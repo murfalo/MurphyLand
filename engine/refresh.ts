@@ -8,7 +8,7 @@ import {
   type DiscoveryMethod, type EditionSnapshot, type Graph, type GraphEdge, type Person, type RawItem, type Source, type State
 } from '../web/rank.ts';
 import {
-  blueskyHandle, blueskyPostKey, digest, discoveryInputs, discoveryKey, feedPerson,
+  blueskyHandle, blueskyPostKey, digest, discoverPrimaryFeedFromBluesky, discoveryInputs, discoveryKey, feedPerson,
   fetchBlueskyEngagement, fetchBlueskyProfiles, fetchSource, guessSource, matchDiscovery, readDiscoveryList, rootDir,
   type DiscoveryInput, type FetchOptions
 } from './fetch.ts';
@@ -431,7 +431,7 @@ async function pull(job: PullJob, options: FetchOptions): Promise<PullResult> {
     const { items, metadata } = await fetchSource(source, authorId, options);
     const unique = [...new Map(items.map(i => [i.id, i])).values()];
     let selected = authorId === SELF && source.adapter === 'ourspace' ? balanced(unique, 34) : unique.toSorted(newest).slice(0, 12);
-    const bsky = hop === 2 ? blueskyHandle(source.uri) : '';
+    const bsky = (hop === 1 || hop === 2) ? blueskyHandle(source.uri) : '';
     if (bsky && selected.length) {
       const engagement = await fetchBlueskyEngagement(bsky, options);
       if (engagement?.size) {
@@ -513,7 +513,7 @@ interface ListScanResult extends DiscoveryInput {
   limit: number;
   followsCount?: number | null;
   error?: string;
-  accepted?: Array<{ person: Person; result: PullResult }>;
+  accepted?: Array<{ person: Person; result: PullResult; extraResults?: PullResult[]; bioCheckedKey?: string }>;
   inactiveFeeds?: PullResult[];
 }
 
@@ -572,10 +572,11 @@ async function scanList(
     choices.push({ target, person, known });
   }
 
-  const accepted: Array<{ person: Person; result: PullResult }> = [];
+  const accepted: Array<{ person: Person; result: PullResult; extraResults?: PullResult[]; bioCheckedKey?: string }> = [];
   const inactiveFeeds: PullResult[] = [];
   let index = 0;
   const inputKey = discoveryKey(input);
+  const BIO_PROBE_TTL_MICROS = 7 * 86_400_000 * 1000;
   while (index < choices.length && accepted.length < limit) {
     const batch = choices.slice(index, index + Math.min(6, limit - accepted.length));
     index += batch.length;
@@ -598,7 +599,34 @@ async function scanList(
       if (!target.siteUrl && metadata.siteUrl) person.siteUrl = metadata.siteUrl;
       if (target.bio) person.bio = target.bio;
       if (target.did) person.blueskyDid = target.did;
-      return { person, result };
+
+      // Harvest primary blog / Substack / YouTube feed from Bluesky bio or custom domain handle
+      const extraResults: PullResult[] = [];
+      let bioCheckedKey: string | undefined;
+      const prevPerson = known ?? cache.discoveredPeople?.[person.id];
+      const alreadyHasPrimary = (prevPerson?.sources ?? []).some(s => !blueskyHandle(s.uri));
+      const bioKey = 'bio ' + person.id;
+      const lastProbe = cache.discoveryChecks?.[bioKey]?.startedMicros ?? 0;
+      if (input.method === 'bluesky' && !alreadyHasPrimary && (startedMicros - lastProbe) > BIO_PROBE_TTL_MICROS) {
+        bioCheckedKey = bioKey;
+        const primary = await discoverPrimaryFeedFromBluesky({ bio: target.bio || '', handle: target.handle || '' }, short);
+        if (primary && !person.sources.some(s => s.uri === primary.source.uri)) {
+          const primaryRes = await readOnce({ authorId: person.id, source: primary.source, hop: targetHop }, { ...short, detectAdapter: true });
+          if (primaryRes.items?.length) {
+            const pMeta = primaryRes.metadata ?? {};
+            const pSrc: Source = {
+              kind: primary.source.kind,
+              label: primary.source.label || pMeta.title || new URL(primary.source.uri).hostname,
+              uri: primary.source.uri,
+              adapter: pMeta.adapter ?? primary.source.adapter
+            };
+            person.sources = [pSrc, ...person.sources];
+            person.siteUrl = primary.siteUrl || pMeta.siteUrl || person.siteUrl;
+            extraResults.push(primaryRes);
+          }
+        }
+      }
+      return { person, result, ...(extraResults.length ? { extraResults } : {}), ...(bioCheckedKey ? { bioCheckedKey } : {}) };
     }));
     for (const entry of verified) {
       if (entry && accepted.length < limit) accepted.push(entry);
@@ -636,14 +664,21 @@ function mergeList(cache: Cache, list: ListScanResult): PullResult[] {
   if (error) return [];
   cache.edges = (cache.edges ?? []).filter(e => discoveryKey(e) !== key);
   const registry = cache.discoveredPeople ??= {};
-  for (const { person } of list.accepted ?? []) {
+  for (const { person, bioCheckedKey } of list.accepted ?? []) {
     const previous = registry[person.id];
-    const sources = new Map([...(previous?.sources ?? []), ...person.sources].map(s => [s.uri, s]));
+    const sources = new Map([...person.sources, ...(previous?.sources ?? [])].map(s => [s.uri, s]));
     const profile = previous?.blueskyDid && !person.blueskyDid ? previous : person;
-    registry[person.id] = { ...previous, ...profile, sources: [...sources.values()] };
+    const siteUrl = person.siteUrl && !/^https:\/\/bsky\.app\//i.test(person.siteUrl)
+      ? person.siteUrl
+      : (previous?.siteUrl && !/^https:\/\/bsky\.app\//i.test(previous.siteUrl) ? previous.siteUrl : profile.siteUrl);
+    registry[person.id] = { ...previous, ...profile, siteUrl, sources: [...sources.values()] };
+    if (bioCheckedKey) checks[bioCheckedKey] = { startedMicros, error: null };
     cache.edges.push({ fromId, toId: person.id, method, originUri });
   }
-  return [...(list.accepted ?? []).map(a => a.result), ...(list.inactiveFeeds ?? [])];
+  return [
+    ...(list.accepted ?? []).flatMap(a => [a.result, ...(a.extraResults ?? [])]),
+    ...(list.inactiveFeeds ?? [])
+  ];
 }
 
 export interface RefreshOptions extends FetchOptions {

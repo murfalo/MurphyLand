@@ -15,7 +15,7 @@
   <a href="https://ml.murfalo.com"><img src="https://img.shields.io/badge/website-ml.murfalo.com-0163cb" alt="Website"></a>
 </p>
 
-Maintain a list of first-degree connections you follow (people and organizations, and their respective links/URIs) and curate them using the default frontend or as you choose. The easiest way to get started is with a fork, an agent, and/or checking out the example feed I curate to my own preferences at [ml.murfalo.com](https://ml.murfalo.com).
+A personal recommendation feed built to inflict joy and mental wellness instead of outrage and slop. There is no ad model or engagement trap here: it exists purely to serve your own interests across RSS, Atom, YouTube, and research feeds while keeping ranking transparent and under your control. Maintain a list of first-degree connections you follow (people and organizations, and their respective links/URIs) and curate them using the default frontend or as you choose. The easiest way to get started is with a fork, an agent, and/or checking out the example feed I curate to my own preferences at [ml.murfalo.com](https://ml.murfalo.com).
 
 ## How it works
 

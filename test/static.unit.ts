@@ -14,8 +14,9 @@ import {
   resolveTheme, safeUrl
 } from '../web/app.ts';
 import {
-  base64ToUtf8, clearAdminSession, commitStateToGitHub, createKonamiDetector, createStaticEngine,
-  diffStates, GITHUB_API_BASE, loadAdminSession, parseRepoSlug, saveAdminSession, statesEqual,
+  base64ToUtf8, clearAdminSession, clearUserSignals, commitStateToGitHub, createKonamiDetector, createStaticEngine,
+  diffStates, GITHUB_API_BASE, loadAdminSession, loadUserSignals, parseRepoSlug, parseYouTubeSubscriptionsCsv,
+  recordItemDwell, recordItemImpression, recordItemOpen, saveAdminSession, saveUserSignals, statesEqual,
   utf8ToBase64, validateRepoConfig, verifyGitHubToken
 } from '../web/client.ts';
 
@@ -46,11 +47,12 @@ test('static builder emits valid JS, strict CSP, and achieves exact parity with 
     blueskyLookup: false
   });
   const nodeEngine = createEngine({ store, dataDir, now });
+  nodeEngine.saveEdition({ date: '2026-11-27' });
   nodeEngine.saveEdition({ date: '2026-11-28' });
 
   const built = await buildStaticSite({ dataDir, outDir, seedGraph, cname: 'ml.murfalo.com', now });
   assert.equal(built.cname, 'ml.murfalo.com');
-  assert.deepEqual(built.editions, ['2026-11-28']);
+  assert.deepEqual(built.editions, ['2026-11-27', '2026-11-28']);
 
   // Verify every emitted JS file parses cleanly as valid JS
   for (const jsFile of ['app.js', 'rank.js', 'client.js', 'theme.js']) {
@@ -63,14 +65,16 @@ test('static builder emits valid JS, strict CSP, and achieves exact parity with 
 
   const bundle = JSON.parse(await readFile(join(outDir, 'data/bundle.json'), 'utf8'));
   assert.equal(bundle.repo.name, 'MurphyLand');
+  assert.equal(Object.keys(bundle.priorEditions || {}).length, 2); // 2026-11-27 snapshot excludes future 2026-11-28 item
   const staticEngine = createStaticEngine(bundle, {
     now,
     fetchEdition: async date => JSON.parse(await readFile(join(outDir, `data/editions/${date}.json`), 'utf8'))
   });
 
-  // Exact feed parity between Node engine and Static browser engine
+  // Exact feed parity between Node engine and Static browser engine (including prior-edition cooldowns)
   const nodeFeed = nodeEngine.feed(new URLSearchParams({ sort: 'curated', limit: '20' }));
   const staticFeed = await staticEngine.feed(new URLSearchParams({ sort: 'curated', limit: '20' }));
+  assert.ok(staticFeed.items.some(i => i.blame.factors.some(f => f.label === 'Featured yesterday')));
   assert.deepEqual(
     staticFeed.items.map(i => [i.id, i.score, i.blame.hop, i.blame.intermediaryId, i.blame.factors]),
     nodeFeed.items.map(i => [i.id, i.score, i.blame.hop, i.blame.intermediaryId, i.blame.factors])
@@ -78,7 +82,7 @@ test('static builder emits valid JS, strict CSP, and achieves exact parity with 
 
   // Archived edition + mutations + exact undo + discoveryPerFollow diff
   assert.equal((await staticEngine.feed(new URLSearchParams({ edition: '2026-11-28' }))).total, 3);
-  await assert.rejects(staticEngine.feed(new URLSearchParams({ edition: '2026-11-27' })), /Edition not found/);
+  await assert.rejects(staticEngine.feed(new URLSearchParams({ edition: '2026-11-26' })), /Edition not found/);
 
   const firstId = staticFeed.items[0].id;
   staticEngine.vote({ itemId: firstId, vote: 1 });
@@ -354,4 +358,64 @@ test('UI helpers enforce URL safety, compact links, fzf posters, Feeling Lucky, 
   assert.ok(daily.includes('node engine/service.ts --refresh --missing-only'));
   assert.ok(daily.includes('ref: ${{ needs.refresh.outputs.sha || github.sha }}'));
   assert.ok(daily.includes('persist-credentials: false') && ci.includes('persist-credentials: false'));
+});
+
+test('private browser UserSignals, YouTube Takeout CSV importer, and static personalization stay strictly local', async () => {
+  // YouTube Takeout subscriptions.csv parsing (BOM, quoted commas, deduplication)
+  const csv = [
+    '\uFEFFChannel Id,Channel Url,Channel Title',
+    'UCXUPKJO5MZQN11PqgIvyuvQ,http://www.youtube.com/channel/UCXUPKJO5MZQN11PqgIvyuvQ,"Andrej Karpathy, AI"',
+    'UCXUPKJO5MZQN11PqgIvyuvQ,http://www.youtube.com/channel/UCXUPKJO5MZQN11PqgIvyuvQ,"Andrej Karpathy, AI"',
+    'UC_x5XG1OV2P6uZZ5FSM9Ttw,https://www.youtube.com/channel/UC_x5XG1OV2P6uZZ5FSM9Ttw,Google for Developers',
+    'invalid,https://example.com,Not A Channel'
+  ].join('\r\n');
+  const channels = parseYouTubeSubscriptionsCsv(csv);
+  assert.equal(channels.length, 2);
+  assert.equal(channels[0].title, 'Andrej Karpathy, AI');
+  assert.equal(channels[0].feedUri, 'https://www.youtube.com/feeds/videos.xml?channel_id=UCXUPKJO5MZQN11PqgIvyuvQ');
+  assert.equal(channels[1].channelId, 'UC_x5XG1OV2P6uZZ5FSM9Ttw');
+
+  // Private localStorage signal helpers: open, dwell (capped at 2700s), impressions, clear
+  const mem = (() => {
+    const m = new Map<string, string>();
+    return { getItem: (k: string) => m.get(k) ?? null, setItem: (k: string, v: string) => { m.set(k, v); }, removeItem: (k: string) => { m.delete(k); } };
+  })();
+  const t0 = Date.parse('2026-11-29T10:00:00Z');
+  const sig = loadUserSignals(mem);
+  assert.equal(sig.enabled, true);
+  recordItemOpen(sig, 'it-a', ['kind:post', 'author:tim', 'word:essay'], t0);
+  recordItemDwell(sig, 'it-a', 9999, t0 + 10_000);
+  recordItemImpression(sig, 'it-b', ['kind:post', 'author:molly'], t0);
+  saveUserSignals(sig, mem);
+  const reloaded = loadUserSignals(mem);
+  assert.equal(reloaded.items['it-a'].opens, 1);
+  assert.equal(reloaded.items['it-a'].dwellSec, 2700);
+  assert.equal(reloaded.items['it-b'].impressions, 1);
+
+  // Static engine applies private browser signals without dirtying committable GitHub state
+  const now = Date.parse('2026-11-29T12:00:00Z');
+  const bundle = {
+    meId: 'murfalo',
+    defaultTaste: 'I like essays.',
+    baseState: { tasteText: 'I like essays.', discoveryPerFollow: 10, votes: {}, voteFeatures: {}, people: [], overrides: {} },
+    people: [
+      { id: 'murfalo', name: 'murfalo', handle: '@murfalo', bio: '', avatar: 'M', color: '#111', siteUrl: 'https://murfalo.com/', followed: true, follows: ['tim'], sources: [] },
+      { id: 'tim', name: 'Tim', handle: '@tim', bio: '', avatar: 'T', color: '#222', siteUrl: 'https://tim.example/', followed: true, follows: [], sources: [{ kind: 'post', label: 'Blog', uri: 'https://tim.example/rss', adapter: 'rss' }] }
+    ],
+    edges: [],
+    items: [
+      { id: 'it-a', authorId: 'tim', title: 'Opened earlier essay', body: 'Detailed essay that the reader already opened earlier today.', itemUri: 'https://tim.example/1', sourceUri: 'https://tim.example/rss', sourceLabel: 'Blog', adapter: 'rss', kind: 'post', publishedAt: '2026-11-29T09:00:00Z', tags: [], media: {}, live: true },
+      { id: 'it-c', authorId: 'tim', title: 'Fresh unread essay', body: 'Another detailed essay from the same author that has not been opened yet.', itemUri: 'https://tim.example/2', sourceUri: 'https://tim.example/rss', sourceLabel: 'Blog', adapter: 'rss', kind: 'post', publishedAt: '2026-11-29T08:00:00Z', tags: [], media: {}, live: true }
+    ]
+  };
+  const eng = createStaticEngine(bundle, { now, sessionStartMs: now, getSignals: () => reloaded });
+  const feed = await eng.feed(new URLSearchParams({ sort: 'curated', limit: '10' }));
+  assert.equal(feed.items[0].id, 'it-c'); // unread ranks ahead of already-opened
+  assert.ok(feed.items[1].blame.factors.some(f => f.label === 'Already opened'));
+  assert.equal(eng.getDiff().dirty, false); // private signals never pollute GitHub state!
+  assert.equal('signals' in eng.exportState(), false);
+
+  const cleared = clearUserSignals(mem, true);
+  assert.deepEqual(cleared.items, {});
+  assert.equal(Object.keys(loadUserSignals(mem).items).length, 0);
 });

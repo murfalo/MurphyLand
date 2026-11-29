@@ -43,13 +43,36 @@ export interface AlsoOnLink {
   adapter?: string;
 }
 
+export type ItemFormat = 'longform' | 'video' | 'short' | 'paper' | 'review' | 'micro';
+
 export interface ItemMedia {
   image?: string;
   rating?: string;
   duration?: string;
   venue?: string;
-  engagement?: { likes: number; reposts: number };
+  engagement?: { likes: number; reposts: number; replies?: number; quotes?: number; hasExternal?: boolean; isQuote?: boolean };
   alsoOn?: AlsoOnLink[];
+}
+
+export interface ItemSignal {
+  opens?: number;
+  dwellSec?: number;
+  impressions?: number;
+  lastSeenAt?: number;
+  lastOpenAt?: number;
+  features?: string[];
+}
+
+export interface UserSignals {
+  enabled: boolean;
+  items: Record<string, ItemSignal>;
+}
+
+export interface BanditModel {
+  weights: Map<string, number>;
+  exposure: Map<string, number>;
+  exampleCount: number;
+  implicitCount: number;
 }
 
 export interface RawItem {
@@ -75,7 +98,7 @@ export interface RawItem {
 export interface Factor {
   label: string;
   delta: number;
-  type: 'taste' | 'trained' | 'graph' | 'recency' | 'quality';
+  type: 'taste' | 'trained' | 'graph' | 'recency' | 'quality' | 'wellness';
 }
 
 export interface Blame {
@@ -129,6 +152,7 @@ export interface State {
 export interface ModelSummary {
   upvotes: number;
   downvotes: number;
+  implicitSignals?: number;
   topPositive: Array<{ feature: string; weight: number }>;
   topNegative: Array<{ feature: string; weight: number }>;
 }
@@ -436,9 +460,16 @@ const routinePatterns: Record<string, RegExp> = {
   'commit': /\b(?:commits?|committed|commit logs?)\b/i,
   'pushed to': /\bpush(?:ed|es) (?:to |[\w./-]+)/i,
   'merged pull request': /\b(?:merged|opened|closed) (?:a |an )?(?:pull request|pr)\b/i,
-  'branch activity': /\b(?:created|deleted) (?:a |the )?(?:branch|tag)\b/i,
+  'branch activity': /\b(?:created|deleted) (?:a |the )?(?:branch|tag|repository)\b/i,
+  'github activity': /\b(?:starred|forked|watched)\s+[\w.-]+\/[\w.-]+/i,
   'software release': /(?:^|\b)release:\s*[\w.-]+\s+v?\d+\.\d+/i
 };
+
+const FORMAT_NOUNS = new Set([
+  'post', 'blog', 'essay', 'article', 'writing', 'paper', 'research', 'scholar', 'journal',
+  'film', 'movie', 'music', 'album', 'record', 'song', 'anime', 'manga', 'book', 'novel',
+  'reading', 'video', 'youtube', 'code', 'coding', 'review', 'log'
+]);
 
 export function parseTaste(tasteText = ''): Record<string, number> {
   const priors: Record<string, number> = Object.create(null);
@@ -450,7 +481,10 @@ export function parseTaste(tasteText = ''): Record<string, number> {
     for (const [kind, pattern] of Object.entries(domains)) {
       if (pattern.test(clause)) priors['kind:' + kind] = sign * 1.35;
     }
-    for (const token of words(clause)) priors['keyword:' + singular(token)] = sign * 0.45;
+    for (const token of words(clause)) {
+      const s = singular(token);
+      if (!FORMAT_NOUNS.has(s)) priors['keyword:' + s] = sign * 0.45;
+    }
     if (/\b(?:routine|commits?|commit logs?|push(?:ed|es)?|pull requests?|branch activity)\b/.test(clause)) {
       for (const phrase of Object.keys(routinePatterns)) priors['keyword:' + phrase] = sign * 2.1;
     }
@@ -458,117 +492,455 @@ export function parseTaste(tasteText = ''): Record<string, number> {
   return priors;
 }
 
-const featureScale: Record<string, number> = { kind: 1.15, author: 1, source: 0.65, hop: 0.45, tag: 0.72, word: 0.65 };
+const featureScale: Record<string, number> = {
+  kind: 1.1, format: 0.9, author: 1.05, domain: 0.75, source: 0.55, hop: 0.4, tag: 0.72, word: 0.62, bi: 0.78
+};
+
+function parseDurationSec(raw?: string): number | null {
+  if (!raw) return null;
+  const s = String(raw).trim();
+  if (/^\d+$/.test(s)) return Number(s);
+  const colon = /^(?:(\d+):)?(\d{1,2}):(\d{2})$/.exec(s);
+  if (colon) return (Number(colon[1] || 0) * 3600) + (Number(colon[2]) * 60) + Number(colon[3]);
+  const iso = /^PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?$/i.exec(s);
+  if (iso && (iso[1] || iso[2] || iso[3])) return (Number(iso[1] || 0) * 3600) + (Number(iso[2] || 0) * 60) + Number(iso[3] || 0);
+  return null;
+}
+
+export function classifyFormat(item: RawItem): ItemFormat {
+  const uri = String(item.itemUri ?? '');
+  const titleTags = String(item.title ?? '') + ' ' + (item.tags ?? []).join(' ');
+  const isYt = item.adapter === 'youtube' || item.kind === 'video' || /(?:^|\.)(?:youtube\.com|youtu\.be)$/i.test(itemHost(uri));
+  const dur = parseDurationSec(item.media?.duration);
+  if (isYt && (/\/shorts\//i.test(uri) || /#shorts?\b/i.test(titleTags) || (dur !== null && dur > 0 && dur <= 65))) {
+    return 'short';
+  }
+  if (isSocialSyndication(item)) return 'micro';
+  if (item.kind === 'paper' || item.adapter === 'openalex' || item.adapter === 'scholar') return 'paper';
+  if (isYt) return 'video';
+  if (item.kind === 'film' || item.kind === 'music' || item.kind === 'anime' || item.kind === 'book') return 'review';
+  return 'longform';
+}
+
+function itemHost(raw: string): string {
+  if (!raw) return '';
+  try { return new URL(raw).hostname.toLowerCase().replace(/^(?:www|m)\./, ''); }
+  catch { return ''; }
+}
+
+const GENERIC_HOSTS = new Set(['bsky.app', 'youtube.com', 'youtu.be', 'github.com', 'news.ycombinator.com', 'doi.org', 'openalex.org', 'scholar.google.com']);
+
+function extractBigrams(text: string): string[] {
+  const list = words(text).map(singular);
+  const out: string[] = [];
+  for (let i = 0; i + 1 < list.length; i++) {
+    if (list[i] !== list[i + 1]) out.push(list[i] + '_' + list[i + 1]);
+  }
+  return out;
+}
 
 export function featuresFor(item: RawItem, hop: number): string[] {
   const tokenCounts = new Map<string, number>();
+  const biCounts = new Map<string, number>();
   function count(text: string, strength: number) {
     for (const word of words(text)) tokenCounts.set(word, (tokenCounts.get(word) ?? 0) + strength);
+    for (const bi of extractBigrams(text)) biCounts.set(bi, (biCounts.get(bi) ?? 0) + strength);
   }
   count(item.title, 3);
   count(item.body, 1);
   const tokens = [...tokenCounts].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, 8);
+  const bigrams = [...biCounts].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, 4);
   const authorId = item.authorId ?? item.author?.id ?? '';
+  const format = classifyFormat(item);
+  const host = itemHost(item.itemUri) || itemHost(item.sourceUri);
   return [...new Set([
-    'kind:' + item.kind, 'author:' + authorId, 'source:' + item.adapter, 'hop:' + hop,
+    'kind:' + item.kind,
+    'format:' + format,
+    'author:' + authorId,
+    'source:' + item.adapter,
+    'hop:' + hop,
+    ...(host && !GENERIC_HOSTS.has(host) ? ['domain:' + host] : []),
     ...(item.tags ?? []).slice(0, 8).map(tag => 'tag:' + String(tag).toLowerCase()),
-    ...tokens.map(([word]) => 'word:' + word)
+    ...tokens.map(([word]) => 'word:' + word),
+    ...bigrams.map(([bi]) => 'bi:' + bi)
   ])];
 }
 
 function vector(features: string[]): Array<[string, number]> {
   const scaled: Array<[string, number]> = features.map(feature => [feature, featureScale[feature.split(':', 1)[0]] ?? 1]);
-  const norm = Math.hypot(...scaled.map(([, value]) => value));
+  const norm = Math.hypot(...scaled.map(([, value]) => value)) || 1;
   return scaled.map(([feature, value]) => [feature, value / norm]);
 }
 
-export function trainModel(votes: Record<string, Vote>, featureSets: Record<string, string[]>): Map<string, number> {
-  const examples = Object.keys(votes || {}).sort().filter(id => Math.abs(votes[id]) === 1 && featureSets?.[id]?.length)
-    .map(id => ({ target: 3 * votes[id], x: vector(featureSets[id]) }));
+function recencyWeight(ts: number | undefined, now: number): number {
+  if (!Number.isFinite(ts) || !ts) return 0.85;
+  const ageDays = Math.max(0, (now - ts) / 86_400_000);
+  return Math.max(0.25, 2 ** (-ageDays / 30));
+}
+
+export function trainBandit(
+  votes: Record<string, Vote>,
+  featureSets: Record<string, string[]>,
+  signals?: UserSignals | null,
+  now = Date.now()
+): BanditModel {
+  const examples: Array<{ target: number; weight: number; x: Array<[string, number]> }> = [];
+  const exposure = new Map<string, number>();
+  const bumpExposure = (feats: string[], amount: number) => {
+    for (const f of feats) {
+      if (f.startsWith('author:') || f.startsWith('domain:')) {
+        exposure.set(f, (exposure.get(f) ?? 0) + amount);
+      }
+    }
+  };
+
+  for (const id of Object.keys(votes || {}).sort()) {
+    const v = votes[id];
+    const feats = featureSets?.[id];
+    if (Math.abs(v) !== 1 || !feats?.length) continue;
+    examples.push({ target: 3 * v, weight: 1.0, x: vector(feats) });
+    bumpExposure(feats, 1);
+  }
+
+  let implicitCount = 0;
+  if (signals && signals.enabled !== false && signals.items) {
+    for (const id of Object.keys(signals.items).sort()) {
+      const sig = signals.items[id];
+      if (!sig || typeof sig !== 'object') continue;
+      const feats = featureSets?.[id] ?? sig.features;
+      if (!feats?.length) continue;
+      const opens = Number(sig.opens || 0);
+      const imps = Number(sig.impressions || 0);
+      if (opens > 0 || imps > 0) bumpExposure(feats, Math.min(3, opens + imps * 0.5));
+      if (Math.abs(votes?.[id] ?? 0) === 1) continue; // explicit vote takes precedence
+      const decay = recencyWeight(sig.lastOpenAt ?? sig.lastSeenAt, now);
+      const dwell = typeof sig.dwellSec === 'number' && Number.isFinite(sig.dwellSec) ? sig.dwellSec : null;
+      if (dwell !== null && dwell >= 90) {
+        examples.push({ target: 2.2, weight: 0.78 * decay, x: vector(feats) });
+        implicitCount++;
+      } else if (opens >= 2) {
+        examples.push({ target: 2.0, weight: 0.72 * decay, x: vector(feats) });
+        implicitCount++;
+      } else if (opens >= 1 && (dwell === null || dwell >= 18)) {
+        examples.push({ target: 1.25, weight: 0.52 * decay, x: vector(feats) });
+        implicitCount++;
+      } else if (opens === 0 && imps >= 2) {
+        examples.push({ target: -0.75, weight: Math.min(0.45, 0.22 * imps) * decay, x: vector(feats) });
+        implicitCount++;
+      }
+    }
+  }
+
   const weights = new Map<string, number>();
-  if (!examples.length) return weights;
+  if (!examples.length) return { weights, exposure, exampleCount: 0, implicitCount };
+  const totalWeight = examples.reduce((s, e) => s + e.weight, 0) || 1;
   for (let pass = 0; pass < 32; pass++) {
     const gradient = new Map<string, number>();
-    for (const { x, target } of examples) {
+    for (const { x, target, weight } of examples) {
       const prediction = x.reduce((sum, [f, v]) => sum + (weights.get(f) ?? 0) * v, 0);
-      for (const [f, v] of x) gradient.set(f, (gradient.get(f) ?? 0) + (target - prediction) * v);
+      const err = (target - prediction) * weight;
+      for (const [f, v] of x) gradient.set(f, (gradient.get(f) ?? 0) + err * v);
     }
     for (const [f, sum] of gradient) {
       const previous = weights.get(f) ?? 0;
-      weights.set(f, previous + 0.75 * (sum / examples.length - 0.12 * previous));
+      weights.set(f, previous + 0.72 * (sum / totalWeight - 0.22 * previous));
     }
   }
-  return weights;
+  // Bayesian small-sample shrinkage: prevents a single vote from dominating the entire feed
+  const shrinkage = totalWeight / (totalWeight + 1.4);
+  for (const [f, v] of weights) weights.set(f, v * shrinkage);
+  return { weights, exposure, exampleCount: examples.length, implicitCount };
+}
+
+export function trainModel(
+  votes: Record<string, Vote>,
+  featureSets: Record<string, string[]>,
+  signals?: UserSignals | null,
+  now = Date.now()
+): Map<string, number> {
+  return trainBandit(votes, featureSets, signals, now).weights;
 }
 
 const rounded = (x: number): number => Math.round(x * 100) / 100 || 0;
 
-export function modelSummary(weights: Map<string, number>, state?: Partial<State>): ModelSummary {
+export function modelSummary(
+  weights: Map<string, number>,
+  state?: Partial<State>,
+  bandit?: Partial<BanditModel>
+): ModelSummary {
   const entries = [...weights].map(([feature, value]) => ({ feature, weight: rounded(value) }));
   const votes = Object.values(state?.votes || {});
   return {
     upvotes: votes.filter(v => v === 1).length,
     downvotes: votes.filter(v => v === -1).length,
+    ...(bandit?.implicitCount !== undefined ? { implicitSignals: bandit.implicitCount } : {}),
     topPositive: entries.filter(e => e.weight > 0).sort((a, b) => b.weight - a.weight || a.feature.localeCompare(b.feature)).slice(0, 8),
     topNegative: entries.filter(e => e.weight < 0).sort((a, b) => a.weight - b.weight || a.feature.localeCompare(b.feature)).slice(0, 8)
   };
 }
 
+const OUTRAGE_FUD_RE = /\b(?:destroyed|obliterated|eviscerates|slams|blasts|rips|claps back|humiliated|you won['’]t believe|we are doomed|are doomed|terrifying new|enormous fear|everyone is panicking|panic over|outrage over|fury over|wake up people|total collapse|shocking truth|meltdown over|case of treason|crisis deepens)\b/i;
+
+function uppercaseRatio(text: string): number {
+  const letters = text.match(/[A-Za-z]/g);
+  if (!letters || letters.length < 20) return 0;
+  let upper = 0;
+  for (const ch of letters) if (ch >= 'A' && ch <= 'Z') upper++;
+  return upper / letters.length;
+}
+
+function dailyRipple(itemId: string, now: number): number {
+  const day = Math.floor(now / 86_400_000);
+  const key = day + ':' + itemId;
+  let h = 2166136261;
+  for (let i = 0; i < key.length; i++) {
+    h ^= key.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return (((h >>> 0) % 2001) / 1000 - 1) * 0.08;
+}
+
+function formatAgeLabel(ageHours: number): string {
+  if (ageHours < 1) return 'just now';
+  if (ageHours < 48) return Math.round(ageHours) + 'h ago';
+  const days = Math.round(ageHours / 24);
+  return days + (days === 1 ? ' day ago' : ' days ago');
+}
+
+export interface ScoreOptions {
+  priors: Record<string, number>;
+  weights: Map<string, number>;
+  bandit?: BanditModel | null;
+  vote?: Vote;
+  now?: number;
+  priorEditions?: Record<string, number>;
+  signals?: UserSignals | null;
+  sessionStartMs?: number;
+}
+
 export function scoreItem(
   item: RawItem,
   graph: Graph,
-  { priors, weights, vote = 0, now = Date.now() }: { priors: Record<string, number>; weights: Map<string, number>; vote?: Vote; now?: number }
+  { priors, weights, bandit, vote = 0, now = Date.now(), priorEditions, signals, sessionStartMs = now }: ScoreOptions
 ): ScoredItem {
   const p = graph.people.get(item.authorId ?? '')!;
   const hop = (p.hop ?? 2) as Hop;
+  const format = classifyFormat(item);
   const blame = provenance(p, graph, item.sourceUri);
   const factors: Factor[] = [];
-  const add = (label: string, value: number, type: Factor['type']) => { factors.push({ label, delta: rounded(value), type }); };
-  add(['Your own feed', 'Direct follow', 'Through a direct follow'][hop], [0.95, 0.8, 0.45][hop], 'graph');
+  const add = (label: string, value: number, type: Factor['type']) => {
+    const d = rounded(value);
+    if (d !== 0 || type === 'recency' || type === 'graph') factors.push({ label, delta: d, type });
+  };
+
+  // 1. Graph provenance (don't let your own logs hijack the top of discovery)
+  add(['Your own feed', 'Direct follow', 'Through a direct follow'][hop], [0.15, 0.9, 0.45][hop], 'graph');
   const via = p.discoveredVia ?? [];
   if (hop === 2 && via.length > 1) {
-    add('Followed by ' + via.length + ' of your follows', Math.min(0.75, 0.25 * (via.length - 1)), 'graph');
-  } else if (hop === 2 && p.discoveryMethod === 'bluesky' && Number.isFinite(p.intermediaryFollowsCount) && (p.intermediaryFollowsCount ?? 0) > 300) {
+    add('Followed by ' + via.length + ' of your follows', Math.min(0.9, 0.3 * (via.length - 1)), 'graph');
+  } else if (hop === 2 && format === 'micro' && p.discoveryMethod === 'bluesky' && Number.isFinite(p.intermediaryFollowsCount) && (p.intermediaryFollowsCount ?? 0) > 300) {
     const fc = p.intermediaryFollowsCount!;
     const penalty = fc > 1500 ? -0.95 : fc > 750 ? -0.65 : -0.35;
     add('Broad Bluesky follow list (' + fc.toLocaleString('en-US') + ' follows)', penalty, 'graph');
   }
-  const age = item.publishedAt ? Math.max(0, Math.floor((now - Date.parse(item.publishedAt)) / 86_400_000)) : null;
-  add(age === null ? 'Publication date unknown' : 'Freshness · ' + age + (age === 1 ? ' day old' : ' days old'), age === null ? 0 : 1.3 * 2 ** (-age / 45), 'recency');
-  const kindPrior = priors['kind:' + item.kind];
-  if (kindPrior) add('Taste for ' + item.kind, kindPrior, 'taste');
+
+  // 2. Format-aware hourly freshness + staleness decay
+  const parsedMs = item.publishedAt ? Date.parse(item.publishedAt) : NaN;
+  const ageHours = Number.isFinite(parsedMs) ? Math.max(0, (now - parsedMs) / 3_600_000) : null;
+  const ageDays = ageHours === null ? null : ageHours / 24;
+  const isFastWire = format === 'micro' || format === 'short' || item.sourceLabel === 'Hacker News';
+  if (ageHours === null || ageDays === null) {
+    add('Publication date unknown', -0.25, 'recency');
+  } else if (isFastWire) {
+    const fresh = 2.0 * 2 ** (-ageHours / 24);
+    const stale = ageDays > 5 ? -Math.min(1.6, 0.25 * (ageDays - 5)) : 0;
+    const net = fresh + stale;
+    add((net < 0 ? 'Stale · ' : 'Freshness · ') + formatAgeLabel(ageHours), net, 'recency');
+  } else if (format === 'paper') {
+    const fresh = 1.95 * 2 ** (-ageHours / 240);
+    const stale = ageDays > 45 ? -Math.min(2.2, 0.015 * (ageDays - 45)) : 0;
+    const net = fresh + stale;
+    add((net < 0 ? 'Older paper · ' : 'Freshness · ') + formatAgeLabel(ageHours), net, 'recency');
+  } else {
+    const fresh = 2.35 * 2 ** (-ageHours / 54);
+    const stale = ageDays > 14 ? -Math.min(1.8, 0.08 * (ageDays - 14)) : 0;
+    const net = fresh + stale;
+    add((net < 0 ? 'Older · ' : 'Freshness · ') + formatAgeLabel(ageHours), net, 'recency');
+  }
+
+  // 3. Taste statement priors (calibrated so short linkless micro-posts don't steal longform essay bonuses)
   const content = [item.title, item.body, ...(item.tags ?? [])].join(' ');
+  const commentaryText = (String(item.body || item.title || ''))
+    .replace(URL_RE, ' ')
+    .replace(/\b[a-z0-9-]+(?:\.[a-z0-9-]+)+\/\S*/gi, ' ')
+    .replace(/\[contains [^\]]+\]/gi, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+  const hasLinkInText = Boolean(item.media?.engagement?.hasExternal) || /https?:\/\/\S+/i.test(content);
+  const isWireHeadline = item.sourceLabel === 'Hacker News' && (!item.body || item.body.trim().length < 20);
+  const kindPrior = priors['kind:' + item.kind];
+  if (kindPrior) {
+    let scale = 1;
+    if (format === 'micro' && item.kind === 'post' && kindPrior > 0) scale = (hasLinkInText && commentaryText.length >= 45) ? 0.65 : 0.25;
+    else if (format === 'short' && kindPrior > 0) scale = 0.2;
+    else if (isWireHeadline && kindPrior > 0) scale = 0.75;
+    add('Taste for ' + item.kind, kindPrior * scale, 'taste');
+  }
   const routine = Object.entries(routinePatterns).find(([phrase, pattern]) => priors['keyword:' + phrase] && pattern.test(content));
   if (routine) add('Routine activity · ' + routine[0], priors['keyword:' + routine[0]], 'taste');
+  let kwTotal = 0;
   for (const word of new Set(words(content).map(singular))) {
     const weight = priors['keyword:' + word];
-    if (weight && !Object.hasOwn(routinePatterns, word)) add('Taste keyword · ' + word, weight, 'taste');
+    if (!weight || Object.hasOwn(routinePatterns, word)) continue;
+    const next = Math.max(-1.6, Math.min(1.6, kwTotal + weight));
+    const applied = next - kwTotal;
+    if (Math.abs(applied) >= 0.01) {
+      add('Taste keyword · ' + word, applied, 'taste');
+      kwTotal = next;
+    }
   }
-  if (item.body && item.body !== item.title && item.body.length >= 45) add('Includes a written summary', 0.18, 'quality');
-  if (item.media?.venue || item.media?.rating) add('Includes a credit or rating', 0.12, 'quality');
-  if (hop === 2 && item.media?.engagement) {
-    const likes = Number(item.media.engagement.likes) || 0;
-    const reposts = Number(item.media.engagement.reposts) || 0;
+
+  // 4. Craft & Mental Wellness signals
+  let wellnessFlagged = false;
+  const textLen = commentaryText.length;
+  if (format === 'video') {
+    add('Full video / essay', 0.75, 'quality');
+  } else if (format === 'short') {
+    add('Wellness · short-form guard', -0.9, 'wellness');
+    wellnessFlagged = true;
+  } else if (format === 'longform' && item.kind !== 'code' && item.body && item.body !== item.title && item.body.length >= 80) {
+    add('Substantive writing', 0.45, 'quality');
+  } else if (format === 'longform' && item.kind !== 'code' && item.body && item.body !== item.title && item.body.length >= 45) {
+    add('Includes a written summary', 0.22, 'quality');
+  } else if (format === 'paper' && (item.media?.venue || (item.body && item.body.length >= 60))) {
+    add('Research publication', 0.3, 'quality');
+  } else if (format === 'review' && (item.media?.venue || item.media?.rating)) {
+    add('Review with credit or rating', 0.3, 'quality');
+  }
+  if (item.media?.image && format !== 'micro' && format !== 'short' && item.kind !== 'code') {
+    add('Visual media', 0.14, 'quality');
+  }
+
+  if (format === 'micro') {
+    const eng = item.media?.engagement;
+    const likes = Number(eng?.likes) || 0;
+    const reposts = Number(eng?.reposts) || 0;
+    const replies = Number(eng?.replies) || 0;
     const signal = likes + 2 * reposts;
-    if (signal < 15) add('Low 2nd-hop engagement (' + likes + (likes === 1 ? ' like)' : ' likes)'), -0.85, 'quality');
-    else if (signal >= 100) add('High 2nd-hop engagement (' + likes + ' likes)', 0.3, 'quality');
+    const ratioed = replies >= 10 && replies > likes * 0.65;
+
+    if (textLen < 40 || (!hasLinkInText && !item.media?.image && textLen < 100)) {
+      add('Brief micro-post', -0.45, 'quality');
+    } else if (hasLinkInText && textLen >= 45) {
+      add('Shares a link with commentary', 0.2, 'quality');
+    }
+    if (ratioed) {
+      add('Wellness · high reply-to-like ratio', -0.95, 'wellness');
+      wellnessFlagged = true;
+    }
+    const isQuoteDunk = (eng?.isQuote || /\[contains quote post/i.test(content)) && !hasLinkInText;
+    if (isQuoteDunk) {
+      add('Wellness · quote-post reaction', -0.55, 'wellness');
+      wellnessFlagged = true;
+    }
+    if (hop === 2 && eng) {
+      if (signal < 15) add('Low 2nd-hop engagement (' + likes + (likes === 1 ? ' like)' : ' likes)'), -0.85, 'quality');
+      else if (!ratioed && signal >= 300) add('Standout 2nd-hop engagement (' + likes + ' likes)', 0.62, 'quality');
+      else if (!ratioed && signal >= 80) add('Strong 2nd-hop engagement (' + likes + ' likes)', 0.38, 'quality');
+    }
   }
-  if (weights.size) {
-    const active = vector(featuresFor(item, hop)).map(([feature, v]) => ({ feature, value: (weights.get(feature) ?? 0) * v }))
-      .filter(e => e.value !== 0).sort((a, b) => Math.abs(b.value) - Math.abs(a.value) || a.feature.localeCompare(b.feature));
-    for (const e of active.slice(0, 4)) add('Votes · ' + e.feature, e.value, 'trained');
-    if (active.length > 4) add('Other learned features (' + (active.length - 4) + ')', active.slice(4).reduce((sum, e) => sum + e.value, 0), 'trained');
+
+  // Outrage / FUD / shouting guard on short social/news headlines (never penalizes academic papers or long essays)
+  if (format === 'micro' || format === 'short' || item.sourceLabel === 'Hacker News') {
+    if (uppercaseRatio(item.title || '') >= 0.45) {
+      add('Wellness · all-caps shouting', -0.6, 'wellness');
+      wellnessFlagged = true;
+    }
+    if (OUTRAGE_FUD_RE.test(item.title || '') || (format === 'micro' && OUTRAGE_FUD_RE.test(item.body || ''))) {
+      add('Wellness · outrage/FUD framing', -0.55, 'wellness');
+      wellnessFlagged = true;
+    }
   }
+
+  // 5. Anti-repetition cooldown (prior daily editions + private browser seen/opened history)
+  let cooldown = 0;
+  let cooldownLabel = '';
+  const edAge = priorEditions?.[item.id];
+  if (typeof edAge === 'number' && edAge >= 1 && edAge <= 3) {
+    cooldown = edAge === 1 ? -2.2 : edAge === 2 ? -1.35 : -0.75;
+    cooldownLabel = edAge === 1 ? 'Featured yesterday' : 'Featured ' + edAge + ' days ago';
+  }
+  const sig = signals && signals.enabled !== false ? signals.items?.[item.id] : undefined;
+  if (sig) {
+    const openedEarlier = (sig.opens ?? 0) > 0 && (sig.lastOpenAt ?? 0) < sessionStartMs;
+    const seenEarlier = (sig.impressions ?? 0) > 0 && (sig.lastSeenAt ?? 0) < sessionStartMs;
+    if (openedEarlier && -2.6 < cooldown) {
+      cooldown = -2.6;
+      cooldownLabel = 'Already opened';
+    } else if (seenEarlier) {
+      const imps = sig.impressions ?? 1;
+      const seenPen = imps >= 3 ? -2.5 : imps === 2 ? -1.7 : -0.95;
+      if (seenPen < cooldown) {
+        cooldown = seenPen;
+        cooldownLabel = imps > 1 ? 'Seen ' + imps + '× earlier' : 'Seen earlier';
+      }
+    }
+  }
+  if (cooldown < 0) add(cooldownLabel, cooldown, 'wellness');
+
+  // 6. Contextual bandit personalization (explicit votes + private reading signals)
+  const itemFeats = featuresFor(item, hop);
+  const wMap = bandit?.weights ?? weights;
+  if (wMap.size) {
+    const rawActive = vector(itemFeats).map(([feature, v]) => ({ feature, value: (wMap.get(feature) ?? 0) * v }))
+      .filter(e => Math.abs(e.value) >= 0.01)
+      .sort((a, b) => Math.abs(b.value) - Math.abs(a.value) || a.feature.localeCompare(b.feature));
+    const totalLearned = rawActive.reduce((s, e) => s + e.value, 0);
+    const capScale = Math.abs(totalLearned) > 2.8 ? 2.8 / Math.abs(totalLearned) : 1;
+    const prefix = (bandit?.implicitCount ?? 0) > 0 ? 'Learned · ' : 'Votes · ';
+    for (const e of rawActive.slice(0, 4)) add(prefix + e.feature, e.value * capScale, 'trained');
+    if (rawActive.length > 4) {
+      add('Other learned features (' + (rawActive.length - 4) + ')', rawActive.slice(4).reduce((sum, e) => sum + e.value * capScale, 0), 'trained');
+    }
+  }
+
+  // 7. Bounded LinUCB-style novelty bonus for fresh, high-craft, under-explored voices
+  if (
+    !wellnessFlagged && cooldown === 0 && hop !== 0 && !isWireHeadline &&
+    format !== 'micro' && format !== 'short' && item.kind !== 'code' &&
+    ageDays !== null && ageDays <= 7
+  ) {
+    const authorExp = bandit?.exposure?.get('author:' + p.id) ?? 0;
+    const ucb = 0.44 / Math.sqrt(1 + authorExp);
+    if (ucb >= 0.14) add('Discovery · fresh voice', ucb, 'quality');
+  }
+
+  // Tiny deterministic daily tie-break ripple so equally good items gently rotate day-to-day
+  const ripple = dailyRipple(item.id, now);
+  if (Math.abs(ripple) >= 0.02) add('Daily variety', ripple, 'quality');
+
   const score = factors.reduce((cents, f) => cents + Math.round(f.delta * 100), 0) / 100;
   const { id, name, handle, siteUrl, avatar, color, followed } = p;
   const { authorId: _authorId, ...fields } = item;
   return { ...fields, author: { id, name, handle, siteUrl, avatar, color, followed: Boolean(followed) }, vote, score, blame: { ...blame, factors } };
 }
 
+function titleTokenSet(item: ScoredItem): Set<string> {
+  return new Set(words([item.title, ...(item.tags ?? []).slice(0, 4)].join(' ')).map(singular));
+}
+
+function jaccard(a: Set<string>, b: Set<string>): number {
+  if (!a.size || !b.size) return 0;
+  let inter = 0;
+  for (const w of a) if (b.has(w)) inter++;
+  return inter / (a.size + b.size - inter);
+}
+
 export function diversifyCurated(
   ranked: ScoredItem[],
   { balanceKinds = true, tieBreak }: { balanceKinds?: boolean; tieBreak?: (a: ScoredItem, b: ScoredItem) => number } = {}
 ): ScoredItem[] {
+  if (ranked.length < 2) return [...ranked];
   const byScore = (a: ScoredItem, b: ScoredItem) => b.score - a.score || (tieBreak ? tieBreak(a, b) : 0);
   const addFactors = (item: ScoredItem, extra: Factor[]): ScoredItem => {
     if (!extra.length) return item;
@@ -576,30 +948,126 @@ export function diversifyCurated(
     const score = factors.reduce((cents, f) => cents + Math.round(f.delta * 100), 0) / 100;
     return { ...item, score, blame: { ...item.blame, factors } };
   };
-  const seenAuthor = new Map<string, number>();
-  const byAuthor = [...ranked].sort(byScore).map(item => {
-    const authorRank = seenAuthor.get(item.author.id) ?? 0;
-    seenAuthor.set(item.author.id, authorRank + 1);
-    return authorRank >= 1
-      ? addFactors(item, [{ label: 'Feed diversity · #' + (authorRank + 1) + ' from ' + item.author.name, delta: rounded(-Math.min(4.5, 1.35 * authorRank)), type: 'quality' }])
+
+  // Pre-sort descending by base score and build top 80 greedily for rhythmic variety + MMR deduplication
+  const pool = [...ranked].sort(byScore).map(item => ({
+    item,
+    format: classifyFormat(item),
+    tokens: titleTokenSet(item)
+  }));
+  const slateLimit = Math.min(80, pool.length);
+  const picked: ScoredItem[] = [];
+  const pickedFormats: ItemFormat[] = [];
+  const pickedKinds: string[] = [];
+  const pickedAuthors: string[] = [];
+  const pickedVia: Array<string | null> = [];
+  const recentTokens: Array<Set<string>> = [];
+  const authorCounts = new Map<string, number>();
+  const kindCounts = new Map<string, number>();
+  const viaCounts = new Map<string, number>();
+  let microCount = 0;
+
+  for (let slot = 0; slot < slateLimit; slot++) {
+    let bestIdx = 0;
+    let bestScore = -Infinity;
+    let bestExtras: Factor[] = [];
+    const scanWindow = Math.min(pool.length, 160);
+    const prevAuthor = pickedAuthors[slot - 1] ?? '';
+    const prevFormat = pickedFormats[slot - 1] ?? '';
+    const prevKind1 = pickedKinds[slot - 1] ?? '';
+    const prevKind2 = pickedKinds[slot - 2] ?? '';
+    const prevVia = pickedVia[slot - 1] ?? null;
+
+    for (let i = 0; i < scanWindow; i++) {
+      const cand = pool[i];
+      const item = cand.item;
+      const extras: Factor[] = [];
+      let adj = 0;
+
+      const aCount = authorCounts.get(item.author.id) ?? 0;
+      if (aCount >= 1) {
+        const pen = -Math.min(4.8, 1.55 * aCount + (item.author.id === prevAuthor ? 1.8 : 0));
+        extras.push({ label: 'Feed diversity · #' + (aCount + 1) + ' from ' + item.author.name, delta: rounded(pen), type: 'quality' });
+        adj += pen;
+      }
+
+      const via = item.blame?.hop === 2 ? item.blame.intermediaryId : null;
+      const vCount = via ? (viaCounts.get(via) ?? 0) : 0;
+      if (via && vCount >= 1) {
+        const pen = -Math.min(2.0, 0.5 * vCount + (via === prevVia ? 0.4 : 0));
+        extras.push({ label: '2nd-hop diversity · #' + (vCount + 1) + ' via same follow', delta: rounded(pen), type: 'quality' });
+        adj += pen;
+      }
+
+      if (balanceKinds) {
+        const microAllowance = Math.floor((slot + 2) / 5);
+        if (cand.format === 'micro' && microCount >= microAllowance) {
+          const pen = -Math.min(2.2, 0.75 * (microCount - microAllowance + 1));
+          extras.push({ label: 'Wellness pacing · deeper reads first', delta: rounded(pen), type: 'wellness' });
+          adj += pen;
+        }
+        const kCount = kindCounts.get(item.kind) ?? 0;
+        const kindAllowance = 3 + Math.floor(slot / 4);
+        if (kCount >= kindAllowance) {
+          const pen = -Math.min(1.6, 0.4 * (kCount - kindAllowance + 1));
+          extras.push({ label: 'Feed diversity · balancing ' + item.kind + 's', delta: rounded(pen), type: 'quality' });
+          adj += pen;
+        }
+        if (slot > 0 && cand.format === prevFormat && aCount === 0) {
+          const pen = -0.32;
+          extras.push({ label: 'Rhythm · alternating formats', delta: pen, type: 'quality' });
+          adj += pen;
+        }
+        if (slot > 1 && item.kind === prevKind1 && item.kind === prevKind2) {
+          const pen = -0.55;
+          extras.push({ label: 'Rhythm · breaking ' + item.kind + ' streak', delta: pen, type: 'quality' });
+          adj += pen;
+        }
+      }
+
+      let maxSim = 0;
+      for (const rt of recentTokens) {
+        const sim = jaccard(cand.tokens, rt);
+        if (sim > maxSim) maxSim = sim;
+      }
+      if (maxSim >= 0.35) {
+        const pen = -Math.min(1.6, 1.45 * maxSim);
+        extras.push({ label: 'Topic variety · similar to nearby post', delta: rounded(pen), type: 'quality' });
+        adj += pen;
+      }
+
+      const eff = item.score + adj;
+      if (eff > bestScore || (eff === bestScore && tieBreak && tieBreak(item, pool[bestIdx].item) < 0)) {
+        bestScore = eff;
+        bestIdx = i;
+        bestExtras = extras;
+      }
+    }
+
+    const chosen = pool.splice(bestIdx, 1)[0];
+    const finalized = addFactors(chosen.item, bestExtras);
+    picked.push(finalized);
+    pickedFormats.push(chosen.format);
+    pickedKinds.push(chosen.item.kind);
+    pickedAuthors.push(chosen.item.author.id);
+    const via = chosen.item.blame?.hop === 2 ? chosen.item.blame.intermediaryId : null;
+    pickedVia.push(via);
+    if (chosen.format === 'micro') microCount++;
+    authorCounts.set(chosen.item.author.id, (authorCounts.get(chosen.item.author.id) ?? 0) + 1);
+    kindCounts.set(chosen.item.kind, (kindCounts.get(chosen.item.kind) ?? 0) + 1);
+    if (via) viaCounts.set(via, (viaCounts.get(via) ?? 0) + 1);
+    recentTokens.push(chosen.tokens);
+    if (recentTokens.length > 5) recentTokens.shift();
+  }
+
+  // Fast linear tail beyond slot 80
+  const tail = pool.map(({ item }) => {
+    const aCount = authorCounts.get(item.author.id) ?? 0;
+    authorCounts.set(item.author.id, aCount + 1);
+    return aCount >= 1
+      ? addFactors(item, [{ label: 'Feed diversity · #' + (aCount + 1) + ' from ' + item.author.name, delta: rounded(-Math.min(4.5, 1.35 * aCount)), type: 'quality' }])
       : item;
   }).sort(byScore);
 
-  const seenKind = new Map<string, number>();
-  const seenIntermediary = new Map<string, number>();
-  return byAuthor.map(item => {
-    const kindRank = seenKind.get(item.kind) ?? 0;
-    seenKind.set(item.kind, kindRank + 1);
-    const via = item.blame?.hop === 2 ? item.blame.intermediaryId : null;
-    const viaRank = via ? (seenIntermediary.get(via) ?? 0) : 0;
-    if (via) seenIntermediary.set(via, viaRank + 1);
-    const extra: Factor[] = [];
-    if (via && viaRank >= 1) {
-      extra.push({ label: '2nd-hop diversity · #' + (viaRank + 1) + ' via same follow', delta: rounded(-Math.min(1.75, 0.45 * viaRank)), type: 'quality' });
-    }
-    if (balanceKinds && kindRank >= 3) {
-      extra.push({ label: 'Feed diversity · balancing ' + item.kind + 's', delta: rounded(-Math.min(1.8, 0.45 * (kindRank - 2))), type: 'quality' });
-    }
-    return addFactors(item, extra);
-  }).sort(byScore);
+  return [...picked, ...tail];
 }

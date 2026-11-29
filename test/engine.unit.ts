@@ -6,15 +6,18 @@ import { join } from 'node:path';
 import type { AddressInfo } from 'node:net';
 import { createServer } from '../server.ts';
 import {
-  blueskyHandle, discoverFeedUrl, discoveryInputs, fetchSource, isPrivateIp, isPublicHost,
-  matchDiscovery, normalizeFeed, parseGwernBlogIndex, parseOpenAlex, parseScholar,
-  parseTwitterInput, readDiscoveryList, resolveTwitterEntry, resolveYouTubeFeed
+  blueskyHandle, discoverFeedUrl, discoverPrimaryFeedFromBluesky, discoveryInputs, extractBioFeedCandidates,
+  fetchSource, isPrivateIp, isPublicHost, matchDiscovery, normalizeFeed, parseGwernBlogIndex,
+  parseOpenAlex, parseScholar, parseTwitterInput, readDiscoveryList, resolveTwitterEntry, resolveYouTubeFeed
 } from '../engine/fetch.ts';
 import { defaultSeed, handleDirectory } from '../engine/people.ts';
 import { cacheKey, computeGraph, createStore, provenance, refreshFeeds } from '../engine/refresh.ts';
 import { createEngine, runRefresh, transpileTs } from '../engine/service.ts';
 import { blogrollLink, decodeEntities, excerpt, exportOurSpaceXml, parseFeed, parseOpml, plainText } from '../engine/xml.ts';
-import { clampDiscoveryLimit, dedupeItems, diversifyCurated, featuresFor, modelSummary, parseDiscoveryLimit, parseTaste, scoreItem, trainModel, type RawItem } from '../web/rank.ts';
+import {
+  clampDiscoveryLimit, classifyFormat, dedupeItems, diversifyCurated, featuresFor, modelSummary,
+  parseDiscoveryLimit, parseTaste, scoreItem, trainBandit, trainModel, type RawItem, type UserSignals
+} from '../web/rank.ts';
 
 const base = 'https://press.example/feed.xml';
 const rss = (body: string) => '<rss version="2.0"><channel><title>Press</title>' + body + '</channel></rss>';
@@ -337,4 +340,125 @@ test('HTTP server serves stripped TypeScript web assets, security headers, API C
   const xmlRes = await fetch(baseUrl + '/api/export/rss.xml');
   assert.equal(xmlRes.status, 200);
   assert.match(await xmlRes.text(), /<rss version="2\.0"/);
+});
+
+test('joy & wellness recommender: formats, guards, prior-edition cooldown, implicit bandit, MMR slate, and bio feed harvesting', async () => {
+  const mkItem = (overrides: Partial<RawItem>): RawItem => ({
+    id: 'it-1', authorId: 'karpathy', title: 'Deep essay on neural scaling',
+    body: 'A thoughtful longform exploration of training dynamics, scaling laws, and architecture trade-offs across modern models.',
+    itemUri: 'https://karpathy.example/post-1', sourceUri: 'https://karpathy.example/rss',
+    sourceLabel: 'Blog', adapter: 'rss', kind: 'post',
+    publishedAt: '2026-11-29T10:00:00Z', tags: ['ai', 'scaling'], media: {},
+    ...overrides
+  });
+
+  // Format classification: short vs full video vs micro vs paper vs review vs longform
+  assert.equal(classifyFormat(mkItem({ adapter: 'youtube', kind: 'video', itemUri: 'https://www.youtube.com/shorts/abc123' })), 'short');
+  assert.equal(classifyFormat(mkItem({ adapter: 'youtube', kind: 'video', title: 'Quick clip #shorts', itemUri: 'https://www.youtube.com/watch?v=abc' })), 'short');
+  assert.equal(classifyFormat(mkItem({ adapter: 'youtube', kind: 'video', itemUri: 'https://www.youtube.com/watch?v=abc', title: 'Full 40-minute video essay' })), 'video');
+  assert.equal(classifyFormat(mkItem({ sourceLabel: 'Bluesky', sourceUri: 'https://bsky.app/profile/a.bsky.social/rss' })), 'micro');
+  assert.equal(classifyFormat(mkItem({ adapter: 'openalex', kind: 'paper' })), 'paper');
+  assert.equal(classifyFormat(mkItem({ sourceLabel: 'Letterboxd', kind: 'film' })), 'review');
+  assert.equal(classifyFormat(mkItem({})), 'longform');
+
+  // Generic format nouns do not leak into raw keyword:* matches, and github activity is penalized
+  const priors = parseTaste('I like papers, films, and posts. Less github activity and commit logs.');
+  assert.ok(priors['kind:paper'] > 0 && priors['kind:film'] > 0 && priors['kind:post'] > 0);
+  assert.equal(priors['keyword:paper'], undefined);
+  assert.equal(priors['keyword:film'], undefined);
+  assert.equal(priors['keyword:post'], undefined);
+  assert.ok(priors['keyword:github activity'] < 0);
+
+  const graph = computeGraph(defaultSeed(), {}, { sources: {}, items: [] });
+  const now = Date.parse('2026-11-29T12:00:00Z');
+  const emptyWeights = new Map<string, number>();
+
+  const ghStar = scoreItem(mkItem({ id: 'gh1', authorId: 'murfalo', title: 'murfalo starred murfalo/MurphyLand', body: '', kind: 'code', sourceLabel: 'GitHub' }), graph, { priors, weights: emptyWeights, now });
+  assert.ok(ghStar.blame.factors.some(f => f.label === 'Routine activity · github activity' && f.delta < 0));
+
+  // Wellness guards: YouTube Short vs full video, ratioed skeet, linkless quote-dunk, shouting/FUD wire headline
+  const ytShort = scoreItem(mkItem({ id: 'yts', adapter: 'youtube', kind: 'video', itemUri: 'https://www.youtube.com/shorts/xyz', title: 'would?' }), graph, { priors, weights: emptyWeights, now });
+  const ytFull = scoreItem(mkItem({ id: 'ytf', adapter: 'youtube', kind: 'video', itemUri: 'https://www.youtube.com/watch?v=xyz', title: 'A deep dive into cinema' }), graph, { priors, weights: emptyWeights, now });
+  assert.ok(ytShort.blame.factors.some(f => f.type === 'wellness' && /short-form/i.test(f.label) && f.delta < 0));
+  assert.ok(ytFull.blame.factors.some(f => f.label === 'Full video / essay' && f.delta > 0));
+  assert.ok(ytFull.score > ytShort.score + 1.5);
+
+  const ratioedSkeet = scoreItem(mkItem({
+    id: 'bs1', sourceLabel: 'Bluesky', sourceUri: 'https://bsky.app/profile/k/rss',
+    title: 'Hot take that got ratioed', body: 'Hot take that got ratioed badly by everyone online.',
+    media: { engagement: { likes: 12, reposts: 1, replies: 30, quotes: 4, hasExternal: false, isQuote: true } }
+  }), graph, { priors, weights: emptyWeights, now });
+  assert.ok(ratioedSkeet.blame.factors.some(f => f.type === 'wellness' && /reply-to-like/i.test(f.label)));
+  assert.ok(ratioedSkeet.blame.factors.some(f => f.type === 'wellness' && /quote-post/i.test(f.label)));
+
+  const fudHeadline = scoreItem(mkItem({
+    id: 'hn1', sourceLabel: 'Hacker News', title: 'EVERYONE IS PANICKING: TOTAL COLLAPSE OF TECH INDUSTRY', body: ''
+  }), graph, { priors, weights: emptyWeights, now });
+  assert.ok(fudHeadline.blame.factors.some(f => /all-caps/i.test(f.label) && f.delta < 0));
+  assert.ok(fudHeadline.blame.factors.some(f => /outrage\/FUD/i.test(f.label) && f.delta < 0));
+
+  // Prior-edition cooldown + private browser cooldown (never yanks items opened in current session)
+  const freshEssay = mkItem({ id: 'e1' });
+  const scoredFresh = scoreItem(freshEssay, graph, { priors, weights: emptyWeights, now });
+  const scoredRepeat = scoreItem(freshEssay, graph, { priors, weights: emptyWeights, now, priorEditions: { e1: 1 } });
+  assert.ok(scoredRepeat.blame.factors.some(f => f.label === 'Featured yesterday' && f.delta === -2.2));
+  assert.ok(scoredRepeat.score < scoredFresh.score - 2);
+
+  const oldOpenSignals: UserSignals = { enabled: true, items: { e1: { opens: 1, dwellSec: 120, impressions: 1, lastOpenAt: now - 3_600_000, lastSeenAt: now - 3_600_000 } } };
+  const currentSessionSignals: UserSignals = { enabled: true, items: { e1: { opens: 1, dwellSec: 120, impressions: 1, lastOpenAt: now + 1000, lastSeenAt: now + 1000 } } };
+  const scoredOpenedEarlier = scoreItem(freshEssay, graph, { priors, weights: emptyWeights, now, signals: oldOpenSignals, sessionStartMs: now });
+  const scoredOpenedNow = scoreItem(freshEssay, graph, { priors, weights: emptyWeights, now, signals: currentSessionSignals, sessionStartMs: now });
+  assert.ok(scoredOpenedEarlier.blame.factors.some(f => f.label === 'Already opened' && f.delta === -2.6));
+  assert.ok(!scoredOpenedNow.blame.factors.some(f => f.label === 'Already opened'));
+
+  // Contextual bandit: deep dwell positive, bounce neutral, repeated skip negative, small-sample shrinkage bounded
+  const fDeep = featuresFor(mkItem({ id: 'd1', title: 'Protein folding enzymes', tags: ['biology'] }), 1);
+  const fBounce = featuresFor(mkItem({ id: 'd2', title: 'Quick clickbait bounce', tags: ['gossip'] }), 1);
+  const fSkip = featuresFor(mkItem({ id: 'd3', authorId: 'gwern', title: 'Skipped crypto rant', tags: ['crypto'] }), 2);
+  const bandit = trainBandit({}, { d1: fDeep, d2: fBounce, d3: fSkip }, {
+    enabled: true,
+    items: {
+      d1: { opens: 1, dwellSec: 150, impressions: 1, lastOpenAt: now - 1000, features: fDeep },
+      d2: { opens: 1, dwellSec: 5, impressions: 1, lastOpenAt: now - 1000, features: fBounce },
+      d3: { opens: 0, impressions: 3, lastSeenAt: now - 1000, features: fSkip }
+    }
+  }, now);
+  assert.equal(bandit.implicitCount, 2); // bounce excluded
+  assert.ok((bandit.weights.get('word:protein') ?? 0) > 0);
+  assert.ok((bandit.weights.get('word:crypto') ?? 0) < 0);
+  assert.ok((bandit.exposure.get('author:karpathy') ?? 0) > 0);
+  const singleVoteBandit = trainBandit({ d1: 1 }, { d1: fDeep }, null, now);
+  const singleNorm = Math.sqrt(new Set(fDeep).size);
+  const singleDot = [...new Set(fDeep)].reduce((s, f) => s + (singleVoteBandit.weights.get(f) ?? 0) / singleNorm, 0);
+  assert.ok(singleDot > 0.5 && singleDot < 1.5, `Bayesian shrinkage keeps 1-vote prediction bounded (got ${singleDot.toFixed(2)})`);
+
+  // Greedy slate: topic MMR deduplication + wellness micro pacing + exact centsSum invariant
+  const nearA = scoreItem(mkItem({ id: 't1', authorId: 'karpathy', publishedAt: '2026-11-29T11:30:00Z', title: 'Protein design enzymes breakthrough', body: 'A detailed deep essay on protein design enzymes and lab results.' }), graph, { priors, weights: emptyWeights, now });
+  const nearB = scoreItem(mkItem({ id: 't2', authorId: 'gwern', publishedAt: '2026-11-29T04:00:00Z', title: 'Protein design enzymes update', body: 'Another essay covering protein design enzymes and folding.' }), graph, { priors, weights: emptyWeights, now });
+  const distinct = scoreItem(mkItem({ id: 't3', authorId: 'tim-oreilly', publishedAt: '2026-11-29T00:00:00Z', title: 'Open web architecture guide', body: 'Longform analysis of federated RSS protocols and syndication.' }), graph, { priors, weights: emptyWeights, now });
+  assert.ok(nearA.score > nearB.score && nearB.score > distinct.score);
+  const slate = diversifyCurated([nearA, nearB, distinct]);
+  assert.equal(slate[0].id, 't1');
+  assert.equal(slate[1].id, 't3'); // MMR separates near-duplicate topic t2 even though t2 scored higher than t3
+  assert.ok(slate[2].blame.factors.some(f => /Topic variety/.test(f.label)));
+  for (const s of slate) {
+    const cents = s.blame.factors.reduce((sum, f) => sum + Math.round(f.delta * 100), 0) / 100;
+    assert.equal(s.score, cents);
+  }
+
+  // Bluesky bio & custom-domain primary feed harvesting
+  const candidates = extractBioFeedCandidates(
+    'Writing at https://writer.substack.com and videos on youtube.com/@coolcreator — also on bsky.app and linktr.ee/nope',
+    'writer.example.org'
+  );
+  assert.deepEqual(candidates, ['https://youtube.com/@coolcreator', 'https://writer.substack.com/feed']);
+  assert.deepEqual(extractBioFeedCandidates('Essayist on bsky.app', 'writer.example.org'), ['https://writer.example.org/']);
+
+  const bioNet = mockNet({
+    'https://writer.example.org/': '<html><head><link rel="alternate" type="application/rss+xml" href="/feed.xml"></head></html>',
+    'https://writer.example.org/feed.xml': rss('<item><title>Bio Blog Post</title><link>https://writer.example.org/p1</link></item>')
+  });
+  const harvested = await discoverPrimaryFeedFromBluesky({ bio: 'Essayist', handle: 'writer.example.org' }, bioNet);
+  assert.equal(harvested?.source.uri, 'https://writer.example.org/feed.xml');
+  assert.equal(harvested?.siteUrl, 'https://writer.example.org/');
 });

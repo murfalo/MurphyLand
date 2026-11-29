@@ -1,10 +1,11 @@
 // Murphy land client UI: dual static-JSON + local-server reader, fzf poster picker,
 // daily editions, configurable 2nd-degree discovery in Follows, Taste, Notify, and Konami Admin Mode.
 
-import { clampDiscoveryLimit, dedupeItems, DEFAULT_DISCOVERY_PER_FOLLOW, MAX_DISCOVERY_PER_FOLLOW, parseDiscoveryLimit } from './rank.ts';
+import { clampDiscoveryLimit, dedupeItems, DEFAULT_DISCOVERY_PER_FOLLOW, featuresFor, MAX_DISCOVERY_PER_FOLLOW, parseDiscoveryLimit } from './rank.ts';
 import {
-  clearAdminSession, commitStateToGitHub, createKonamiDetector, createStaticEngine,
-  loadAdminSession, parseRepoSlug, saveAdminSession, statesEqual, validateRepoConfig, verifyGitHubToken
+  clearAdminSession, clearUserSignals, commitStateToGitHub, createKonamiDetector, createStaticEngine,
+  loadAdminSession, loadUserSignals, parseRepoSlug, parseYouTubeSubscriptionsCsv, recordItemDwell,
+  recordItemImpression, recordItemOpen, saveAdminSession, saveUserSignals, statesEqual, validateRepoConfig, verifyGitHubToken
 } from './client.ts';
 
 const STORAGE_KEY = 'ourspace.local.v2';
@@ -643,6 +644,11 @@ export function bootReader({ brandName = 'Murphy land' } = {}) {
   };
 
   let staticInitPromise: Promise<ReturnType<typeof createStaticEngine>> | null = null;
+  const sessionStartMs = Date.now();
+  let userSignals = loadUserSignals();
+  const sessionImpressed = new Set<string>();
+  let pendingOpen: { id: string; at: number } | null = null;
+
   async function ensureStaticEngine() {
     if (staticEngine) return staticEngine;
     if (!staticInitPromise) {
@@ -671,6 +677,8 @@ export function bootReader({ brandName = 'Murphy land' } = {}) {
         }
         const engine = createStaticEngine(bundle, {
           initialDraft,
+          getSignals: () => userSignals,
+          sessionStartMs,
           fetchEdition: async date => {
             if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) throw new Error('Invalid edition date.');
             const r = await fetch(`./data/editions/${date}.json`, { cache: 'no-cache' });
@@ -1255,6 +1263,7 @@ export function bootReader({ brandName = 'Murphy land' } = {}) {
       }
       $('loadMoreBtn')?.addEventListener('click', run(() => loadFeed({ append: true })));
     }
+    observeImpressions();
   }
 
   let io: IntersectionObserver | null = null;
@@ -1266,6 +1275,46 @@ export function bootReader({ brandName = 'Murphy land' } = {}) {
       if (entries.some(e => e.isIntersecting) && !state.loadingMore && !state.loading) run(() => loadFeed({ append: true }))();
     }, { rootMargin: '260px' });
     io.observe(el);
+  }
+
+  let impIo: IntersectionObserver | null = null;
+  const impTimers = new Map<string, ReturnType<typeof setTimeout>>();
+  function observeImpressions() {
+    if (impIo) { impIo.disconnect(); impIo = null; }
+    for (const t of impTimers.values()) clearTimeout(t);
+    impTimers.clear();
+    if (!userSignals.enabled || state.editionDate || !('IntersectionObserver' in window)) return;
+    const listEl = $('feedList');
+    if (!listEl) return;
+    const itemMap = new Map<string, any>(state.items.map((i: any) => [i.id, i]));
+    impIo = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        const id = (entry.target as HTMLElement).dataset.id || '';
+        if (!id || sessionImpressed.has(id)) continue;
+        if (entry.isIntersecting) {
+          if (!impTimers.has(id)) {
+            impTimers.set(id, setTimeout(() => {
+              impTimers.delete(id);
+              if (!userSignals.enabled || sessionImpressed.has(id)) return;
+              const item = itemMap.get(id);
+              if (!item) return;
+              sessionImpressed.add(id);
+              const { hop } = resolveItemHop(item, { meId: state.me?.id || '', peopleById: state.peopleById });
+              const authorId = item.author?.id ?? item.authorId ?? '';
+              recordItemImpression(userSignals, id, featuresFor({ ...item, authorId, tags: item.tags ?? [] }, hop ?? 2));
+              saveUserSignals(userSignals);
+            }, 1800));
+          }
+        } else if (impTimers.has(id)) {
+          clearTimeout(impTimers.get(id)!);
+          impTimers.delete(id);
+        }
+      }
+    }, { threshold: 0.55 });
+    for (const card of listEl.querySelectorAll('.entry[data-id]')) {
+      const id = (card as HTMLElement).dataset.id || '';
+      if (id && !sessionImpressed.has(id)) impIo.observe(card);
+    }
   }
 
   /* ---------- Sheet panels: Follows, Taste, Notify, About ---------- */
@@ -1367,6 +1416,7 @@ export function bootReader({ brandName = 'Murphy land' } = {}) {
           <textarea id="bulkHandlesInput" rows="3" placeholder="Paste multiple @handles or profile URLs, one per line"></textarea>
           <div class="row-gap">
             <button type="button" class="btn-outline" id="bulkImportBtn">Import handles</button>
+            <label class="btn-outline file-lbl">Import YouTube CSV<input type="file" id="importYoutubeCsvInput" accept=".csv,text/csv" hidden></label>
             <a class="btn-outline" href="${esc(exportHref)}" download="rss.xml" data-export-xml>Export rss.xml</a>
             <button type="button" class="btn-outline" id="exportJsonBtn">Save backup (.json)</button>
             <label class="btn-outline file-lbl">Import backup<input type="file" id="importJsonInput" accept="application/json" hidden></label>
@@ -1386,12 +1436,17 @@ export function bootReader({ brandName = 'Murphy land' } = {}) {
       const [type, val = ''] = String(f || '').split(':');
       if (type === 'author') return 'Author: ' + (state.peopleById.get(val)?.name || val);
       if (type === 'kind') return 'Type: ' + (KIND_LABEL[val] || val);
+      if (type === 'format') return 'Format: ' + val;
+      if (type === 'domain') return 'Site: ' + val;
+      if (type === 'bi') return 'Topic: ' + val.replace(/_/g, ' ');
       if (type === 'hop') return 'Reach: ' + ({ 0: 'Mine', 1: '1st', 2: '2nd' }[val] || val);
       return `${type[0]?.toUpperCase() || ''}${type.slice(1)}: ${val}`;
     };
     const weightsHtml = (entries: any[]) => entries.length
       ? `<ul class="weight-ul">${entries.slice(0, 6).map(e => `<li><span>${esc(labelOf(e.feature))}</span><span>${esc(signed(e.weight))}</span></li>`).join('')}</ul>`
       : '<p class="hint">None yet.</p>';
+    const trackedCount = Object.keys(userSignals.items || {}).length;
+    const implicitNote = Number(m.implicitSignals || 0) ? ` · ${Number(m.implicitSignals)} private signals` : '';
 
     return `
       <form id="sheetTasteForm" class="stack-md">
@@ -1413,10 +1468,15 @@ export function bootReader({ brandName = 'Murphy land' } = {}) {
               <button type="button" class="mini-btn is-primary" data-act="unmute" data-pid="${esc(p.id)}">Unmute</button>
             </li>`).join('')}</ul>
         </section>` : ''}
-      <section class="group-block">
-        <h4>Learned from votes (${Number(m.upvotes || 0)} up · ${Number(m.downvotes || 0)} down)</h4>
+      <section class="group-block stack-sm">
+        <h4>Learned from votes &amp; reading (${Number(m.upvotes || 0)} up · ${Number(m.downvotes || 0)} down${implicitNote})</h4>
         <div class="weights-grid"><div><h5>More of</h5>${weightsHtml(pos)}</div><div><h5>Less of</h5>${weightsHtml(neg)}</div></div>
+        <label class="check-row">
+          <input type="checkbox" id="signalsEnabledCheck" ${userSignals.enabled ? 'checked' : ''}>
+          <span>Learn from opens, read time &amp; skips (private to this browser)</span>
+        </label>
         <div class="row-gap">
+          <button type="button" class="mini-btn" id="clearSignalsBtn" ${trackedCount ? '' : 'disabled'}>Clear reading history${trackedCount ? ` (${trackedCount})` : ''}</button>
           <button type="button" class="mini-btn is-danger" id="resetVotesBtn">${state.resetArmed ? 'Click again to clear all votes' : 'Reset votes'}</button>
           <span id="votesMsg" class="form-msg" role="status"></span>
         </div>
@@ -1468,7 +1528,7 @@ export function bootReader({ brandName = 'Murphy land' } = {}) {
   function renderAboutPanel(): string {
     return `
       <div class="stack-md about-copy">
-        <p>Murphy land is a small personal reader built on standard RSS and Atom feeds, with your follows and reading preferences alongside your feed.</p>
+        <p>Murphy land is a personal reader built on RSS and Atom to optimize for joy and mental wellness instead of ragebait and slop. Your follows, reading signals, and ranking stay under your control.</p>
         <p><a href="${GITHUB_URL}" target="_blank" rel="noopener noreferrer">Fork &amp; customize your own</a> to resist the slopocalypse and take back control over your content and digital life. Ask your agent today!</p>
       </div>`;
   }
@@ -1644,6 +1704,29 @@ export function bootReader({ brandName = 'Murphy land' } = {}) {
       flashButton(e.currentTarget, 'Saved');
     });
 
+    $('importYoutubeCsvInput')?.addEventListener('change', run(async (e: Event) => {
+      const input = e.target as HTMLInputElement;
+      const file = input.files?.[0];
+      if (!file) return;
+      try {
+        const channels = parseYouTubeSubscriptionsCsv(await file.text());
+        if (!channels.length) throw new Error('No YouTube channels found. Export subscriptions.csv from Google Takeout.');
+        const existingUris = new Set(state.people.filter((p: any) => p.hop === 1 && !p.muted).flatMap((p: any) => (p.sources || []).map((s: any) => s.uri)));
+        let added = 0, skipped = 0, failed = 0;
+        for (const ch of channels) {
+          if (existingUris.has(ch.feedUri)) { skipped++; continue; }
+          try { await api('/api/follow', { uri: ch.feedUri, name: ch.title }); added++; existingUris.add(ch.feedUri); }
+          catch { failed++; }
+        }
+        await reloadAll(); renderSheet();
+        const msg = $('extraMsg') || $('followMsg');
+        if (msg) {
+          msg.classList.remove('is-error');
+          msg.textContent = `Imported ${added} YouTube channel${added === 1 ? '' : 's'}${skipped ? ` (${skipped} already followed)` : ''}${failed ? ` (${failed} skipped)` : ''}.`;
+        }
+      } finally { input.value = ''; }
+    }));
+
     $('importJsonInput')?.addEventListener('change', run(async (e: Event) => {
       const input = e.target as HTMLInputElement;
       const file = input.files?.[0];
@@ -1702,6 +1785,22 @@ export function bootReader({ brandName = 'Murphy land' } = {}) {
       if (staticEngine) { staticEngine.discardDraft(); saveDraftStorage(null); }
       await reloadAll(); renderSheet();
       if ($('sheetTasteMsg')) $('sheetTasteMsg').textContent = 'Reset to published defaults.';
+    }));
+
+    $('signalsEnabledCheck')?.addEventListener('change', run(async (e: Event) => {
+      userSignals.enabled = (e.target as HTMLInputElement).checked;
+      saveUserSignals(userSignals);
+      if (userSignals.enabled) observeImpressions();
+      else { if (impIo) impIo.disconnect(); for (const t of impTimers.values()) clearTimeout(t); impTimers.clear(); }
+      await reloadAll(); renderSheet();
+    }));
+
+    $('clearSignalsBtn')?.addEventListener('click', run(async () => {
+      userSignals = clearUserSignals(undefined, userSignals.enabled);
+      sessionImpressed.clear();
+      pendingOpen = null;
+      await reloadAll(); renderSheet();
+      if ($('votesMsg')) $('votesMsg').textContent = 'Cleared browser reading history.';
     }));
 
     $('resetVotesBtn')?.addEventListener('click', run(async () => {
@@ -1989,10 +2088,34 @@ export function bootReader({ brandName = 'Murphy land' } = {}) {
       state.sheetTab = tab.dataset.tab; renderSheet();
     });
 
+    const finishPendingDwell = () => {
+      if (!pendingOpen || !userSignals.enabled) { pendingOpen = null; return; }
+      const dwellSec = Math.round((Date.now() - pendingOpen.at) / 1000);
+      if (dwellSec >= 2) {
+        recordItemDwell(userSignals, pendingOpen.id, dwellSec);
+        saveUserSignals(userSignals);
+      }
+      pendingOpen = null;
+    };
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') finishPendingDwell(); });
+    window.addEventListener('focus', finishPendingDwell);
+
     document.addEventListener('click', run((e: MouseEvent) => {
       const target = e.target as Element;
       const exportXml = target.closest('[data-export-xml]');
       if (exportXml) { e.preventDefault(); return exportOurSpaceXml(exportXml); }
+      const cardLink = target.closest('#feedList .entry[data-id] a[href]') as HTMLAnchorElement | null;
+      if (cardLink && !cardLink.closest('.why-panel') && !cardLink.classList.contains('entry-origin') && userSignals.enabled && !state.editionDate) {
+        const cardId = (cardLink.closest('.entry[data-id]') as HTMLElement | null)?.dataset.id || '';
+        const item = state.items.find((i: any) => i.id === cardId);
+        if (item) {
+          const { hop } = resolveItemHop(item, { meId: state.me?.id || '', peopleById: state.peopleById });
+          const authorId = item.author?.id ?? item.authorId ?? '';
+          recordItemOpen(userSignals, cardId, featuresFor({ ...item, authorId, tags: item.tags ?? [] }, hop ?? 2));
+          saveUserSignals(userSignals);
+          pendingOpen = { id: cardId, at: Date.now() };
+        }
+      }
       const opener = target.closest('[data-open]') as HTMLElement | null;
       if (opener) {
         if (opener.id === 'navMutedBtn') state.followsView = 'muted';

@@ -520,21 +520,92 @@ export async function fetchBlueskyEngagement(handle: string, options: FetchOptio
     const { text } = await documentAt(uri, { ...options, accept: 'application/json', timeoutMs: Math.min(options.timeoutMs ?? 4000, 4000) });
     const { feed } = JSON.parse(text);
     if (!Array.isArray(feed)) return null;
-    const map = new Map<string, { likes: number; reposts: number }>();
+    const map = new Map<string, { likes: number; reposts: number; replies: number; quotes: number; hasExternal: boolean; isQuote: boolean }>();
     for (const entry of feed) {
       if (entry?.reason) continue;
       const post = entry?.post;
       const rkey = typeof post?.uri === 'string' ? post.uri.split('/').pop() : '';
       if (!rkey) continue;
+      const embed = post.embed;
+      const embedType = String(embed?.$type ?? '');
+      const hasExternal = Boolean(embed?.external?.uri || embed?.media?.external?.uri);
+      const isQuote = Boolean(embed?.record || embedType.includes('record'));
       map.set(rkey, {
         likes: Number.isFinite(post.likeCount) ? post.likeCount : 0,
-        reposts: Number.isFinite(post.repostCount) ? post.repostCount : 0
+        reposts: Number.isFinite(post.repostCount) ? post.repostCount : 0,
+        replies: Number.isFinite(post.replyCount) ? post.replyCount : 0,
+        quotes: Number.isFinite(post.quoteCount) ? post.quoteCount : 0,
+        hasExternal,
+        isQuote
       });
     }
     return map;
   } catch {
     return null;
   }
+}
+
+const BIO_SKIP_HOSTS = new Set([
+  'bsky.app', 'bsky.social', 'x.com', 'twitter.com', 'instagram.com', 'facebook.com', 'linkedin.com',
+  'tiktok.com', 'threads.net', 'patreon.com', 'ko-fi.com', 'buymeacoffee.com', 'amazon.com', 'amzn.to',
+  'bookshop.org', 'penguinrandomhouse.com', 'linktr.ee', 'bio.link', 'beacons.ai', 'carrd.co', 't.co',
+  'bit.ly', 'tinyurl.com', 'discord.gg', 'discord.com', 'twitch.tv', 'spotify.com', 'open.spotify.com',
+  'music.apple.com', 'podcasts.apple.com', 'github.com', 'gofundme.com', 'venmo.com', 'paypal.me',
+  'paypal.com', 'etsy.com', 'shopify.com', 'gumroad.com', 'reddit.com', 'mastodon.social'
+]);
+
+const BIO_URL_RE = /\b(?:https?:\/\/[^\s<>)"'\]]+|(?:www\.)?(?:youtube\.com\/(?:@[\w.-]+|channel\/UC[\w-]{20,26}|c\/[\w.-]+)|[a-z0-9-]+\.substack\.com(?:\/[^\s<>)"'\]]*)?))/gi;
+
+export function extractBioFeedCandidates(bio = '', handle = ''): string[] {
+  const candidates: Array<{ url: string; priority: number }> = [];
+  const seen = new Set<string>();
+  const add = (raw: string, basePriority: number) => {
+    const cleaned = String(raw || '').trim().replace(/[.,;:!?)\]]+$/, '');
+    if (!cleaned) return;
+    const withProto = /^https?:\/\//i.test(cleaned) ? cleaned : 'https://' + cleaned;
+    const valid = webUrl(withProto);
+    if (!valid) return;
+    let u: URL;
+    try { u = new URL(valid); } catch { return; }
+    const host = u.hostname.toLowerCase().replace(/^www\./, '');
+    if (!host || !host.includes('.') || host.endsWith('.bsky.social') || BIO_SKIP_HOSTS.has(host)) return;
+    if (/(?:^|\.)(?:amazonaws|cloudfront|google|apple|microsoft|meta)\./i.test(host)) return;
+    const isYt = youtubeHost(host) && /^\/(?:@[\w.-]+|channel\/UC[\w-]{20,26}|c\/[\w.-]+)/i.test(u.pathname);
+    const isSubstack = host.endsWith('.substack.com');
+    const normalized = isSubstack ? u.origin + '/feed' : isYt ? u.origin + u.pathname : u.origin + (u.pathname.length > 1 && u.pathname.length < 40 && !/\.[a-z0-9]{2,5}$/i.test(u.pathname) ? u.pathname : '/');
+    const key = isYt ? normalized.toLowerCase() : host;
+    if (seen.has(key)) return;
+    seen.add(key);
+    const priority = isYt ? 0 : isSubstack ? 1 : basePriority;
+    candidates.push({ url: normalized, priority });
+  };
+  for (const match of String(bio || '').matchAll(BIO_URL_RE)) add(match[0], 2);
+  const cleanHandle = String(handle || '').toLowerCase().replace(/^@/, '');
+  if (validHandle(cleanHandle) && !cleanHandle.endsWith('.bsky.social')) {
+    add('https://' + cleanHandle + '/', 3);
+  }
+  return candidates.sort((a, b) => a.priority - b.priority).slice(0, 2).map(c => c.url);
+}
+
+export async function discoverPrimaryFeedFromBluesky(
+  { bio = '', handle = '' }: { bio?: string; handle?: string },
+  options: FetchOptions = {}
+): Promise<{ source: Source; siteUrl: string } | null> {
+  if (options.blueskyLookup === false) return null;
+  const urls = extractBioFeedCandidates(bio, handle);
+  if (!urls.length) return null;
+  const probeOpts: FetchOptions = { ...options, timeoutMs: Math.min(options.timeoutMs ?? 2800, 2800) };
+  for (const url of urls) {
+    try {
+      const source = await discoverFeedUrl(url, probeOpts);
+      if (blueskyHandle(source.uri)) continue;
+      const siteUrl = source.adapter === 'youtube'
+        ? 'https://www.youtube.com/channel/' + (new URL(source.uri).searchParams.get('channel_id') || '')
+        : new URL(url).origin + '/';
+      return { source, siteUrl };
+    } catch {}
+  }
+  return null;
 }
 
 export function discoveryInputs(person: Person, perFollow = DEFAULT_DISCOVERY_PER_FOLLOW): DiscoveryInput[] {

@@ -3,8 +3,8 @@
 
 import {
   clampDiscoveryLimit, dedupeItems, DEFAULT_DISCOVERY_PER_FOLLOW, diversifyCurated, featuresFor,
-  feedUri, MAX_DISCOVERY_PER_FOLLOW, modelSummary, newest, parseDiscoveryLimit, parseTaste, scoreItem, trainModel,
-  type DiscoveryMethod, type EditionSnapshot, type Graph, type Person, type PersonOverride, type RawItem, type Source, type State, type Vote
+  feedUri, MAX_DISCOVERY_PER_FOLLOW, modelSummary, newest, parseDiscoveryLimit, parseTaste, scoreItem, trainBandit,
+  type DiscoveryMethod, type EditionSnapshot, type Graph, type ItemSignal, type Person, type PersonOverride, type RawItem, type Source, type State, type UserSignals, type Vote
 } from './rank.ts';
 
 const PRIORITY: Record<string, number> = { seed: 0, opml: 1, bluesky: 2, ourspace: 3 };
@@ -376,7 +376,13 @@ export function diffStates(
 
 export function createStaticEngine(
   bundle: any,
-  { initialDraft = null, fetchEdition, now }: { initialDraft?: any; fetchEdition?: (date: string) => Promise<EditionSnapshot>; now?: number | (() => number) } = {}
+  { initialDraft = null, fetchEdition, now, getSignals, sessionStartMs }: {
+    initialDraft?: any;
+    fetchEdition?: (date: string) => Promise<EditionSnapshot>;
+    now?: number | (() => number);
+    getSignals?: () => UserSignals | null;
+    sessionStartMs?: number;
+  } = {}
 ) {
   const fallbackTaste = bundle.defaultTaste || bundle.baseState?.tasteText || '';
   let baseState = normalizeState(bundle.baseState, fallbackTaste);
@@ -384,17 +390,21 @@ export function createStaticEngine(
   const editionCache = new Map<string, EditionSnapshot>();
   const basePeopleIds = new Set<string>((bundle.people || []).map((p: Person) => p.id));
   const currentNow = () => (typeof now === 'function' ? now() : now ?? Date.now());
+  const activeSignals = () => (typeof getSignals === 'function' ? getSignals() : null);
 
   function buildContext() {
+    const nowMs = currentNow();
     const graph = computeStaticGraph(bundle, draftState);
     const featureSets = { ...draftState.voteFeatures };
+    const signals = activeSignals();
     for (const item of bundle.items || []) {
-      if (draftState.votes[item.id] && !featureSets[item.id]) {
+      const needFeat = draftState.votes[item.id] || (signals?.enabled !== false && signals?.items?.[item.id]);
+      if (needFeat && !featureSets[item.id]) {
         featureSets[item.id] = featuresFor(item, graph.people.get(item.authorId)?.hop ?? 2);
       }
     }
-    const weights = trainModel(draftState.votes, featureSets);
-    return { graph, weights, summary: modelSummary(weights, draftState) };
+    const bandit = trainBandit(draftState.votes, featureSets, signals, nowMs);
+    return { graph, bandit, weights: bandit.weights, signals, summary: modelSummary(bandit.weights, draftState, bandit) };
   }
 
   function retain(person: Person) {
@@ -467,9 +477,10 @@ export function createStaticEngine(
       };
     }
 
-    const { graph, weights, summary } = buildContext();
+    const { graph, bandit, weights, signals, summary } = buildContext();
     const priors = parseTaste(draftState.tasteText);
     const nowMs = currentNow();
+    const priorEditions = bundle.priorEditions && typeof bundle.priorEditions === 'object' ? bundle.priorEditions : undefined;
     const visible = dedupeItems((bundle.items || []).filter((i: RawItem) => graph.people.get(i.authorId ?? '')?.hop != null));
     const matches = visible.filter((item: RawItem) => {
       const p = graph.people.get(item.authorId ?? '')!;
@@ -478,7 +489,11 @@ export function createStaticEngine(
       if (author && author !== 'all' && ![p.id, p.handle.replace(/^@/, '')].some(s => s.toLowerCase() === author)) return false;
       return !query || [item.title, item.body, item.sourceLabel, item.kind, item.media?.venue, p.name, p.handle, ...(item.tags || [])].join(' ').toLowerCase().includes(query);
     });
-    const rank = (i: RawItem) => scoreItem(i, graph, { priors, weights, now: nowMs, vote: (draftState.votes[i.id] ?? 0) as Vote });
+    const rank = (i: RawItem) => scoreItem(i, graph, {
+      priors, weights, bandit, now: nowMs, priorEditions, signals,
+      sessionStartMs: sessionStartMs ?? nowMs,
+      vote: (draftState.votes[i.id] ?? 0) as Vote
+    });
     let items;
     if (sort === 'chronological') {
       items = [...matches].sort(newest).slice(offset, offset + limit).map(rank);
@@ -642,6 +657,139 @@ export function createStaticEngine(
     },
     discardDraft: () => { draftState = deepClone(baseState); }
   };
+}
+
+/* ---------- Private browser signals (localStorage only, never pushed to GitHub) ---------- */
+
+export const SIGNALS_STORAGE_KEY = 'murphyland.signals.v1';
+const MAX_SIGNAL_ITEMS = 600;
+const MAX_DWELL_SEC = 2700; // cap at 45 min so overnight tabs don't distort read time
+
+type SignalStorage = Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>;
+
+export function loadUserSignals(storage?: SignalStorage | null): UserSignals {
+  const fallback: UserSignals = { enabled: true, items: {} };
+  try {
+    const store = storage ?? (typeof localStorage !== 'undefined' ? localStorage : null);
+    if (!store) return fallback;
+    const raw = JSON.parse(store.getItem(SIGNALS_STORAGE_KEY) || 'null');
+    if (!raw || typeof raw !== 'object') return fallback;
+    const items: Record<string, ItemSignal> = {};
+    if (raw.items && typeof raw.items === 'object') {
+      for (const [id, sig] of Object.entries<any>(raw.items)) {
+        if (!sig || typeof sig !== 'object') continue;
+        const clean: ItemSignal = {};
+        if (Number.isFinite(sig.opens) && sig.opens > 0) clean.opens = Math.min(50, Math.round(sig.opens));
+        if (Number.isFinite(sig.dwellSec) && sig.dwellSec > 0) clean.dwellSec = Math.min(MAX_DWELL_SEC, Math.round(sig.dwellSec));
+        if (Number.isFinite(sig.impressions) && sig.impressions > 0) clean.impressions = Math.min(50, Math.round(sig.impressions));
+        if (Number.isFinite(sig.lastSeenAt)) clean.lastSeenAt = Number(sig.lastSeenAt);
+        if (Number.isFinite(sig.lastOpenAt)) clean.lastOpenAt = Number(sig.lastOpenAt);
+        if (Array.isArray(sig.features) && sig.features.length) clean.features = sig.features.slice(0, 24).map(String);
+        if (Object.keys(clean).length) items[id] = clean;
+      }
+    }
+    return { enabled: raw.enabled !== false, items };
+  } catch { return fallback; }
+}
+
+export function saveUserSignals(signals: UserSignals, storage?: SignalStorage | null) {
+  try {
+    const store = storage ?? (typeof localStorage !== 'undefined' ? localStorage : null);
+    if (!store) return;
+    const entries = Object.entries(signals.items || {});
+    if (entries.length > MAX_SIGNAL_ITEMS) {
+      entries.sort((a, b) => Math.max(b[1].lastOpenAt ?? 0, b[1].lastSeenAt ?? 0) - Math.max(a[1].lastOpenAt ?? 0, a[1].lastSeenAt ?? 0));
+      signals.items = Object.fromEntries(entries.slice(0, MAX_SIGNAL_ITEMS));
+    }
+    store.setItem(SIGNALS_STORAGE_KEY, JSON.stringify(signals));
+  } catch {}
+}
+
+export function clearUserSignals(storage?: SignalStorage | null, keepEnabled = true): UserSignals {
+  const fresh: UserSignals = { enabled: keepEnabled, items: {} };
+  saveUserSignals(fresh, storage);
+  return fresh;
+}
+
+export function recordItemOpen(signals: UserSignals, itemId: string, features?: string[], now = Date.now()) {
+  if (!signals.enabled || !itemId) return;
+  const cur = signals.items[itemId] ??= {};
+  cur.opens = Math.min(50, (cur.opens ?? 0) + 1);
+  cur.lastOpenAt = now;
+  cur.lastSeenAt = now;
+  if (features?.length && !cur.features?.length) cur.features = features.slice(0, 24);
+}
+
+export function recordItemDwell(signals: UserSignals, itemId: string, dwellSec: number, now = Date.now()) {
+  if (!signals.enabled || !itemId || !Number.isFinite(dwellSec) || dwellSec < 2) return;
+  const cur = signals.items[itemId] ??= {};
+  const clamped = Math.min(MAX_DWELL_SEC, Math.round(dwellSec));
+  cur.dwellSec = Math.max(cur.dwellSec ?? 0, clamped);
+  cur.lastOpenAt = cur.lastOpenAt ?? now;
+}
+
+export function recordItemImpression(signals: UserSignals, itemId: string, features?: string[], now = Date.now()) {
+  if (!signals.enabled || !itemId) return;
+  const cur = signals.items[itemId] ??= {};
+  cur.impressions = Math.min(50, (cur.impressions ?? 0) + 1);
+  cur.lastSeenAt = now;
+  if (features?.length && !cur.features?.length) cur.features = features.slice(0, 24);
+}
+
+/* ---------- YouTube Takeout subscriptions.csv parser ---------- */
+
+function parseCsvLine(line: string): string[] {
+  const fields: string[] = [];
+  let cur = '';
+  let inQuotes = false;
+  for (let i = 0; i < line.length; i++) {
+    const ch = line[i];
+    if (inQuotes) {
+      if (ch === '"' && line[i + 1] === '"') { cur += '"'; i++; }
+      else if (ch === '"') inQuotes = false;
+      else cur += ch;
+    } else if (ch === '"') {
+      inQuotes = true;
+    } else if (ch === ',') {
+      fields.push(cur.trim());
+      cur = '';
+    } else {
+      cur += ch;
+    }
+  }
+  fields.push(cur.trim());
+  return fields;
+}
+
+const YT_CHANNEL_ID_RE = /^UC[\w-]{20,26}$/;
+
+export function parseYouTubeSubscriptionsCsv(text: string): Array<{ channelId: string; title: string; feedUri: string; siteUrl: string }> {
+  const rows = String(text ?? '').replace(/^\uFEFF/, '').split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+  const seen = new Set<string>();
+  const out: Array<{ channelId: string; title: string; feedUri: string; siteUrl: string }> = [];
+  for (const row of rows) {
+    const cols = parseCsvLine(row);
+    if (!cols.length) continue;
+    let id = '';
+    let title = '';
+    for (const c of cols) {
+      if (!id && YT_CHANNEL_ID_RE.test(c)) { id = c; continue; }
+      const urlMatch = /youtube\.com\/channel\/(UC[\w-]{20,26})/i.exec(c);
+      if (!id && urlMatch) { id = urlMatch[1]; continue; }
+    }
+    if (!id) continue;
+    // Standard Google Takeout format: Channel Id, Channel Url, Channel Title
+    title = cols.find(c => c && !YT_CHANNEL_ID_RE.test(c) && !/^https?:\/\//i.test(c)) || id;
+    if (seen.has(id)) continue;
+    seen.add(id);
+    out.push({
+      channelId: id,
+      title,
+      feedUri: 'https://www.youtube.com/feeds/videos.xml?channel_id=' + id,
+      siteUrl: 'https://www.youtube.com/channel/' + id
+    });
+  }
+  return out;
 }
 
 /* ---------- Konami detector & GitHub Contents API admin client ---------- */

@@ -5,7 +5,7 @@ import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import {
   clampDiscoveryLimit, dedupeItems, DEFAULT_DISCOVERY_PER_FOLLOW, diversifyCurated, featuresFor,
-  feedUri, MAX_DISCOVERY_PER_FOLLOW, modelSummary, newest, parseDiscoveryLimit, parseTaste, scoreItem, trainModel,
+  feedUri, MAX_DISCOVERY_PER_FOLLOW, modelSummary, newest, parseDiscoveryLimit, parseTaste, scoreItem, trainBandit,
   type EditionSnapshot, type Person, type Source, type State, type Vote
 } from '../web/rank.ts';
 import {
@@ -145,6 +145,23 @@ export interface EngineOptions extends FetchOptions {
   now?: number | (() => number);
 }
 
+function priorEditionMap(dataDir: string, beforeDate: string): Record<string, number> {
+  const out: Record<string, number> = {};
+  if (!isValidEditionDate(beforeDate)) return out;
+  const targetMs = Date.parse(`${beforeDate}T00:00:00Z`);
+  const priorDates = listEditions(dataDir).filter(d => d < beforeDate).slice(-3);
+  for (const d of priorDates) {
+    const diffDays = Math.round((targetMs - Date.parse(`${d}T00:00:00Z`)) / 86_400_000);
+    if (diffDays < 1 || diffDays > 3) continue;
+    const snap = readEdition(dataDir, d);
+    for (const item of (snap?.items ?? []).slice(0, 45)) {
+      if (!item?.id) continue;
+      if (out[item.id] === undefined || diffDays < out[item.id]) out[item.id] = diffDays;
+    }
+  }
+  return out;
+}
+
 export function createEngine(options: EngineOptions = {}) {
   const store = options.store ?? createStore(options);
   const dataDir = store.dataDir ?? options.dataDir ?? defaultDataDir;
@@ -171,8 +188,8 @@ export function createEngine(options: EngineOptions = {}) {
         featureSets[item.id] = featuresFor(item, graph.people.get(item.authorId ?? '')?.hop ?? 2);
       }
     }
-    const weights = trainModel(state.votes, featureSets);
-    return { weights, summary: modelSummary(weights, state) };
+    const bandit = trainBandit(state.votes, featureSets, null, currentNow());
+    return { bandit, weights: bandit.weights, summary: modelSummary(bandit.weights, state, bandit) };
   }
 
   function graphResponse() {
@@ -226,9 +243,10 @@ export function createEngine(options: EngineOptions = {}) {
 
     const ctx = context();
     const { state, cache, graph } = ctx;
-    const { weights, summary } = model(ctx);
+    const { bandit, weights, summary } = model(ctx);
     const priors = parseTaste(state.tasteText);
     const now = currentNow();
+    const priorEditions = priorEditionMap(dataDir, editionDateKey(now));
     const visible = dedupeItems(cache.items.filter(i => graph.people.get(i.authorId ?? '')?.hop != null));
     const matches = visible.filter(item => {
       const p = graph.people.get(item.authorId ?? '')!;
@@ -237,7 +255,7 @@ export function createEngine(options: EngineOptions = {}) {
       if (author && author !== 'all' && ![p.id, p.handle.replace(/^@/, '')].some(s => s.toLowerCase() === author)) return false;
       return !query || [item.title, item.body, item.sourceLabel, item.kind, item.media?.venue, p.name, p.handle, ...item.tags].join(' ').toLowerCase().includes(query);
     });
-    const rank = (i: (typeof matches)[number]) => scoreItem(i, graph, { priors, weights, now, vote: (state.votes[i.id] ?? 0) as Vote });
+    const rank = (i: (typeof matches)[number]) => scoreItem(i, graph, { priors, weights, bandit, now, priorEditions, vote: (state.votes[i.id] ?? 0) as Vote });
     let items;
     if (sort === 'chronological') {
       items = matches.sort(newest).slice(offset, offset + limit).map(rank);
@@ -484,8 +502,9 @@ export function createEngine(options: EngineOptions = {}) {
     const evalNow = isPast ? cutoffMs : nowMs;
     const ctx = context();
     const { state, cache, graph } = ctx;
-    const { weights, summary } = model(ctx);
+    const { bandit, weights, summary } = model(ctx);
     const priors = parseTaste(state.tasteText);
+    const priorEditions = priorEditionMap(dataDir, date);
     const visible = dedupeItems(cache.items.filter(i => {
       if (graph.people.get(i.authorId ?? '')?.hop == null) return false;
       if (isPast && i.publishedAt) {
@@ -494,7 +513,7 @@ export function createEngine(options: EngineOptions = {}) {
       }
       return true;
     }));
-    const scored = visible.map(i => scoreItem(i, graph, { priors, weights, now: evalNow, vote: (state.votes[i.id] ?? 0) as Vote }));
+    const scored = visible.map(i => scoreItem(i, graph, { priors, weights, bandit, now: evalNow, priorEditions, vote: (state.votes[i.id] ?? 0) as Vote }));
     const ordered = diversifyCurated(scored, { balanceKinds: true, tieBreak: newest });
     const items = ordered.slice(0, limit);
     const savedAt = new Date(evalNow).toISOString();
@@ -724,6 +743,7 @@ export function buildBundle({
   const editionDates = listEditions(dir).filter(isValidEditionDate);
   const engine = createEngine({ store: activeStore, dataDir: dir, now });
   const { today } = engine.editions();
+  const priorEditions = priorEditionMap(dir, editionDateKey(now));
   const repoInfo = parseRepo(process.env.MURPHYLAND_REPO || process.env.OURSPACE_REPO || config.repo);
 
   return {
@@ -731,6 +751,7 @@ export function buildBundle({
     builtAt: new Date(now).toISOString(),
     today: editionDates.at(-1) || today,
     editions: editionDates,
+    priorEditions,
     repo: {
       owner: repoInfo.owner,
       name: repoInfo.name,
