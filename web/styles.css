@@ -287,6 +287,9 @@ code { font: 0.84em var(--mono); background: var(--recess); padding: 0.08em 0.34
 .end-note { font: 600 0.8rem var(--font); color: var(--muted); }
 .colophon { margin-top: 36px; padding-top: 18px; border-top: 1px solid var(--line-soft); text-align: center; font: 600 0.86rem/1.5 var(--font); color: var(--muted); }
 .colophon em { font-style: italic; }
+.colophon-links { margin-top: 6px; font-size: 0.78rem; font-weight: 500; }
+.colophon-links a { font-weight: 600; }
+.colophon-links a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
 
 /* Buttons */
 .link-btn { font: 600 0.78rem var(--font); color: var(--b700); }
