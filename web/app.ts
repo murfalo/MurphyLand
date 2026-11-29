@@ -865,19 +865,13 @@ export function bootReader({ brandName = 'Murphy land' } = {}) {
   /* ---------- Admin Mode ---------- */
 
   function renderAdminControls() {
-    const wrap = $('adminControls');
-    const commitBtn = $('adminCommitBtn');
-    if (!wrap) return;
-    wrap.hidden = !state.admin;
-    if (!state.admin) return;
+    const btn = $('sheetTasteCommitBtn');
+    if (!btn || !state.admin) return;
     const diff = currentDiff();
-    if (commitBtn) {
-      commitBtn.hidden = !diff.dirty && !state.adminCommitting;
-      commitBtn.disabled = state.adminCommitting;
-      commitBtn.textContent = state.adminCommitting
-        ? 'Committing…'
-        : (diff.totalChanges > 1 ? `Commit changes (${diff.totalChanges})` : 'Commit changes');
-    }
+    btn.disabled = state.adminCommitting;
+    btn.textContent = state.adminCommitting
+      ? 'Committing…'
+      : (diff.totalChanges > 0 ? `Commit changes (${diff.totalChanges})` : 'Commit changes');
   }
 
   async function commitAdminChanges(opts?: string | { message?: string; force?: boolean }) {
@@ -887,10 +881,6 @@ export function bootReader({ brandName = 'Murphy land' } = {}) {
     const force = Boolean(typeof opts === 'object' && opts?.force);
     state.adminCommitting = true; state.adminConflict = false; state.adminMessage = ''; state.adminMessageIsError = false;
     renderAdminControls();
-    for (const id of ['sheetTasteCommitBtn', 'followsCommitBtn']) {
-      const b = $(id);
-      if (b) { b.disabled = true; b.textContent = 'Committing…'; }
-    }
     if (!$('adminModal')?.hidden) renderAdminModal();
 
     try {
@@ -1402,15 +1392,8 @@ export function bootReader({ brandName = 'Murphy land' } = {}) {
   function renderFollowsPanel(): string {
     const feedUrl = local.notifications.feedUrl || state.me?.feedUri || 'https://yourdomain.com/rss.xml';
     const followAgentPrompt = `Help me maintain my MurphyLand follows in ${feedUrl}. Find the public RSS/Atom, YouTube, Bluesky, or OpenAlex feeds for the people I want to follow and add them to my feed.`;
-    const diff = currentDiff();
     const exportHref = pageMode === 'static' ? './rss.xml' : '/api/export/rss.xml';
     return `
-      ${state.admin && diff.dirty ? `
-        <div class="admin-inline-bar">
-          <span>${diff.totalChanges} uncommitted change${diff.totalChanges === 1 ? '' : 's'}</span>
-          <button type="button" class="mini-btn is-primary" id="followsCommitBtn" ${state.adminCommitting ? 'disabled' : ''}>${state.adminCommitting ? 'Committing…' : 'Commit to GitHub'}</button>
-        </div>` : ''}
-
       <form id="quickFollowForm" class="quick-form">
         <label class="field-lbl" for="quickFollowInput">Follow a person, organization, or feed</label>
         <div class="input-row">
@@ -1487,7 +1470,7 @@ export function bootReader({ brandName = 'Murphy land' } = {}) {
         <textarea id="sheetTasteInput" rows="4" placeholder="Plain words: what you want more of, and what you want less of.">${esc(state.tasteText)}</textarea>
         <div class="row-gap">
           <button type="submit" class="btn-solid" id="sheetTasteSaveBtn">Save taste</button>
-          ${state.admin ? `<button type="button" class="btn-outline" id="sheetTasteCommitBtn" ${state.adminCommitting ? 'disabled' : ''}>${state.adminCommitting ? 'Committing…' : 'Commit to GitHub'}</button>` : ''}
+          ${state.admin ? `<button type="button" class="btn-outline" id="sheetTasteCommitBtn" ${state.adminCommitting ? 'disabled' : ''}>${state.adminCommitting ? 'Committing…' : (diff.totalChanges > 0 ? `Commit changes (${diff.totalChanges})` : 'Commit changes')}</button>` : ''}
           ${!state.admin && pageMode === 'static' && diff.dirty ? '<button type="button" class="mini-btn" id="resetLocalDraftBtn">Reset local edits</button>' : ''}
           <span id="sheetTasteMsg" class="form-msg" role="status"></span>
         </div>
@@ -1617,14 +1600,6 @@ export function bootReader({ brandName = 'Murphy land' } = {}) {
 
   function bindSheetInner() {
     bindFollowsViewToggle();
-
-    $('followsCommitBtn')?.addEventListener('click', run(async () => {
-      const res = await commitAdminChanges();
-      if (res && $('followMsg')) {
-        $('followMsg').classList.remove('is-error');
-        $('followMsg').textContent = res.alreadySynced ? 'Already synced with GitHub.' : `Committed ${res.shortSha || ''} to GitHub.`;
-      }
-    }));
 
     $('discoveryLimitForm')?.addEventListener('submit', run(async (e: Event) => {
       e.preventDefault();
@@ -2079,11 +2054,6 @@ export function bootReader({ brandName = 'Murphy land' } = {}) {
     renderEditionNav(); renderAdminControls();
     document.addEventListener('keydown', createKonamiDetector(() => openAdminModal()));
 
-    $('adminStatusBtn')?.addEventListener('click', openAdminModal);
-    $('adminCommitBtn')?.addEventListener('click', run(async () => {
-      const res = await commitAdminChanges();
-      if (res) flashButton($('adminStatusLabel') || $('adminStatusBtn'), res.alreadySynced ? 'Synced ✓' : 'Committed ' + (res.shortSha || '✓'), 2600);
-    }));
     $('closeAdminBtn')?.addEventListener('click', closeAdminModal);
     $('prevEditionBtn')?.addEventListener('click', run(() => stepEdition(-1)));
     $('nextEditionBtn')?.addEventListener('click', run(() => stepEdition(1)));
