@@ -406,27 +406,34 @@ test('joy & wellness recommender: formats, guards, prior-edition cooldown, impli
 
   const oldOpenSignals: UserSignals = { enabled: true, items: { e1: { opens: 1, dwellSec: 120, impressions: 1, lastOpenAt: now - 3_600_000, lastSeenAt: now - 3_600_000 } } };
   const currentSessionSignals: UserSignals = { enabled: true, items: { e1: { opens: 1, dwellSec: 120, impressions: 1, lastOpenAt: now + 1000, lastSeenAt: now + 1000 } } };
+  const recentGlanceSignals: UserSignals = { enabled: true, items: { e1: { opens: 0, impressions: 1, lastSeenAt: now - 5 * 60_000 } } };
+  const olderGlanceSignals: UserSignals = { enabled: true, items: { e1: { opens: 0, impressions: 1, lastSeenAt: now - 45 * 60_000 } } };
   const scoredOpenedEarlier = scoreItem(freshEssay, graph, { priors, weights: emptyWeights, now, signals: oldOpenSignals, sessionStartMs: now });
   const scoredOpenedNow = scoreItem(freshEssay, graph, { priors, weights: emptyWeights, now, signals: currentSessionSignals, sessionStartMs: now });
-  assert.ok(scoredOpenedEarlier.blame.factors.some(f => f.label === 'Already opened' && f.delta === -2.6));
+  const scoredRecentGlance = scoreItem(freshEssay, graph, { priors, weights: emptyWeights, now, signals: recentGlanceSignals, sessionStartMs: now });
+  const scoredOlderGlance = scoreItem(freshEssay, graph, { priors, weights: emptyWeights, now, signals: olderGlanceSignals, sessionStartMs: now });
+  assert.ok(scoredOpenedEarlier.blame.factors.some(f => f.label === 'Already opened' && f.delta === -2.4));
   assert.ok(!scoredOpenedNow.blame.factors.some(f => f.label === 'Already opened'));
+  assert.ok(!scoredRecentGlance.blame.factors.some(f => /Seen/.test(f.label)), 'Refreshing within 30m never penalizes seen cards');
+  assert.ok(scoredOlderGlance.blame.factors.some(f => f.label === 'Seen earlier' && f.delta === -0.35));
 
-  // Contextual bandit: deep dwell positive, bounce neutral, repeated skip negative, small-sample shrinkage bounded
+  // Contextual bandit: deep dwell positive, bounce neutral, passive skips NEVER train negative weights
   const fDeep = featuresFor(mkItem({ id: 'd1', title: 'Protein folding enzymes', tags: ['biology'] }), 1);
   const fBounce = featuresFor(mkItem({ id: 'd2', title: 'Quick clickbait bounce', tags: ['gossip'] }), 1);
-  const fSkip = featuresFor(mkItem({ id: 'd3', authorId: 'gwern', title: 'Skipped crypto rant', tags: ['crypto'] }), 2);
+  const fSkip = featuresFor(mkItem({ id: 'd3', authorId: 'gwern', title: 'Glanced past crypto essay', tags: ['crypto'] }), 2);
   const bandit = trainBandit({}, { d1: fDeep, d2: fBounce, d3: fSkip }, {
     enabled: true,
     items: {
       d1: { opens: 1, dwellSec: 150, impressions: 1, lastOpenAt: now - 1000, features: fDeep },
       d2: { opens: 1, dwellSec: 5, impressions: 1, lastOpenAt: now - 1000, features: fBounce },
-      d3: { opens: 0, impressions: 3, lastSeenAt: now - 1000, features: fSkip }
+      d3: { opens: 0, impressions: 4, lastSeenAt: now - 3_600_000, features: fSkip }
     }
   }, now);
-  assert.equal(bandit.implicitCount, 2); // bounce excluded
+  assert.equal(bandit.implicitCount, 1); // only deep dwell trains; bounce and passive skips never punish taste
   assert.ok((bandit.weights.get('word:protein') ?? 0) > 0);
-  assert.ok((bandit.weights.get('word:crypto') ?? 0) < 0);
+  assert.equal(bandit.weights.get('word:crypto'), undefined);
   assert.ok((bandit.exposure.get('author:karpathy') ?? 0) > 0);
+  assert.equal(bandit.exposure.get('author:gwern'), undefined);
   const singleVoteBandit = trainBandit({ d1: 1 }, { d1: fDeep }, null, now);
   const singleNorm = Math.sqrt(new Set(fDeep).size);
   const singleDot = [...new Set(fDeep)].reduce((s, f) => s + (singleVoteBandit.weights.get(f) ?? 0) / singleNorm, 0);

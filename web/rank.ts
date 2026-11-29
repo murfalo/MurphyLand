@@ -613,8 +613,7 @@ export function trainBandit(
       const feats = featureSets?.[id] ?? sig.features;
       if (!feats?.length) continue;
       const opens = Number(sig.opens || 0);
-      const imps = Number(sig.impressions || 0);
-      if (opens > 0 || imps > 0) bumpExposure(feats, Math.min(3, opens + imps * 0.5));
+      if (opens > 0) bumpExposure(feats, Math.min(3, opens));
       if (Math.abs(votes?.[id] ?? 0) === 1) continue; // explicit vote takes precedence
       const decay = recencyWeight(sig.lastOpenAt ?? sig.lastSeenAt, now);
       const dwell = typeof sig.dwellSec === 'number' && Number.isFinite(sig.dwellSec) ? sig.dwellSec : null;
@@ -626,9 +625,6 @@ export function trainBandit(
         implicitCount++;
       } else if (opens >= 1 && (dwell === null || dwell >= 18)) {
         examples.push({ target: 1.25, weight: 0.52 * decay, x: vector(feats) });
-        implicitCount++;
-      } else if (opens === 0 && imps >= 2) {
-        examples.push({ target: -0.75, weight: Math.min(0.45, 0.22 * imps) * decay, x: vector(feats) });
         implicitCount++;
       }
     }
@@ -878,13 +874,15 @@ export function scoreItem(
   const sig = signals && signals.enabled !== false ? signals.items?.[item.id] : undefined;
   if (sig) {
     const openedEarlier = (sig.opens ?? 0) > 0 && (sig.lastOpenAt ?? 0) < sessionStartMs;
-    const seenEarlier = (sig.impressions ?? 0) > 0 && (sig.lastSeenAt ?? 0) < sessionStartMs;
-    if (openedEarlier && -2.6 < cooldown) {
-      cooldown = -2.6;
+    const seenGapMs = sessionStartMs - (sig.lastSeenAt ?? 0);
+    // Require >= 30m since last impression so refreshing the page never scrambles or hides cards
+    const seenEarlier = (sig.impressions ?? 0) > 0 && seenGapMs >= 30 * 60_000;
+    if (openedEarlier && -2.4 < cooldown) {
+      cooldown = -2.4;
       cooldownLabel = 'Already opened';
     } else if (seenEarlier) {
       const imps = sig.impressions ?? 1;
-      const seenPen = imps >= 3 ? -2.5 : imps === 2 ? -1.7 : -0.95;
+      const seenPen = imps >= 3 ? -1.65 : imps === 2 ? -0.95 : -0.35;
       if (seenPen < cooldown) {
         cooldown = seenPen;
         cooldownLabel = imps > 1 ? 'Seen ' + imps + '× earlier' : 'Seen earlier';

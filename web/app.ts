@@ -1309,38 +1309,44 @@ export function bootReader({ brandName = 'Murphy land' } = {}) {
 
   let impIo: IntersectionObserver | null = null;
   const impTimers = new Map<string, ReturnType<typeof setTimeout>>();
-  function observeImpressions() {
-    if (impIo) { impIo.disconnect(); impIo = null; }
+  let hasInteracted = false;
+  function cancelImpressionTimers() {
     for (const t of impTimers.values()) clearTimeout(t);
     impTimers.clear();
+  }
+  function observeImpressions() {
+    if (impIo) { impIo.disconnect(); impIo = null; }
+    cancelImpressionTimers();
     if (!userSignals.enabled || state.editionDate || !('IntersectionObserver' in window)) return;
     const listEl = $('feedList');
     if (!listEl) return;
     const itemMap = new Map<string, any>(state.items.map((i: any) => [i.id, i]));
     impIo = new IntersectionObserver(entries => {
+      if (document.visibilityState !== 'visible' || !hasInteracted) return;
       for (const entry of entries) {
         const id = (entry.target as HTMLElement).dataset.id || '';
         if (!id || sessionImpressed.has(id)) continue;
-        if (entry.isIntersecting) {
+        if (entry.isIntersecting && entry.intersectionRatio >= 0.65) {
           if (!impTimers.has(id)) {
             impTimers.set(id, setTimeout(() => {
               impTimers.delete(id);
-              if (!userSignals.enabled || sessionImpressed.has(id)) return;
+              if (!userSignals.enabled || !hasInteracted || document.visibilityState !== 'visible' || sessionImpressed.has(id)) return;
               const item = itemMap.get(id);
               if (!item) return;
               sessionImpressed.add(id);
               const { hop } = resolveItemHop(item, { meId: state.me?.id || '', peopleById: state.peopleById });
               const authorId = item.author?.id ?? item.authorId ?? '';
-              recordItemImpression(userSignals, id, featuresFor({ ...item, authorId, tags: item.tags ?? [] }, hop ?? 2));
-              saveUserSignals(userSignals);
-            }, 1800));
+              if (recordItemImpression(userSignals, id, featuresFor({ ...item, authorId, tags: item.tags ?? [] }, hop ?? 2))) {
+                saveUserSignals(userSignals);
+              }
+            }, 2500));
           }
         } else if (impTimers.has(id)) {
           clearTimeout(impTimers.get(id)!);
           impTimers.delete(id);
         }
       }
-    }, { threshold: 0.55 });
+    }, { threshold: 0.65 });
     for (const card of listEl.querySelectorAll('.entry[data-id]')) {
       const id = (card as HTMLElement).dataset.id || '';
       if (id && !sessionImpressed.has(id)) impIo.observe(card);
@@ -1503,7 +1509,7 @@ export function bootReader({ brandName = 'Murphy land' } = {}) {
         <div class="weights-grid"><div><h5>More of</h5>${weightsHtml(pos)}</div><div><h5>Less of</h5>${weightsHtml(neg)}</div></div>
         <label class="check-row">
           <input type="checkbox" id="signalsEnabledCheck" ${userSignals.enabled ? 'checked' : ''}>
-          <span>Learn from opens, read time &amp; skips (private to this browser)</span>
+          <span>Learn from opens, read time &amp; plays (private to this browser)</span>
         </label>
         <div class="row-gap">
           <button type="button" class="mini-btn" id="clearSignalsBtn" ${trackedCount ? '' : 'disabled'}>Clear reading history${trackedCount ? ` (${trackedCount})` : ''}</button>
@@ -2127,7 +2133,17 @@ export function bootReader({ brandName = 'Murphy land' } = {}) {
       }
       pendingOpen = null;
     };
-    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') finishPendingDwell(); });
+    const markInteracted = () => {
+      if (hasInteracted) return;
+      hasInteracted = true;
+      observeImpressions();
+    };
+    window.addEventListener('scroll', () => { if (window.scrollY > 80) markInteracted(); }, { passive: true });
+    document.addEventListener('pointerdown', markInteracted, { passive: true, once: true });
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') finishPendingDwell();
+      else cancelImpressionTimers();
+    });
     window.addEventListener('focus', finishPendingDwell);
 
     document.addEventListener('play', (e: Event) => {

@@ -406,12 +406,14 @@ test('private browser UserSignals, YouTube Takeout CSV importer, and static pers
   assert.equal(sig.enabled, true);
   recordItemOpen(sig, 'it-a', ['kind:post', 'author:tim', 'word:essay'], t0);
   recordItemDwell(sig, 'it-a', 9999, t0 + 10_000);
-  recordItemImpression(sig, 'it-b', ['kind:post', 'author:molly'], t0);
+  assert.equal(recordItemImpression(sig, 'it-b', ['kind:post', 'author:molly'], t0), true);
+  assert.equal(recordItemImpression(sig, 'it-b', ['kind:post', 'author:molly'], t0 + 60_000), false); // 30m reload dedupe
+  assert.equal(recordItemImpression(sig, 'it-b', ['kind:post', 'author:molly'], t0 + 35 * 60_000), true);
   saveUserSignals(sig, mem);
   const reloaded = loadUserSignals(mem);
   assert.equal(reloaded.items['it-a'].opens, 1);
   assert.equal(reloaded.items['it-a'].dwellSec, 2700);
-  assert.equal(reloaded.items['it-b'].impressions, 1);
+  assert.equal(reloaded.items['it-b'].impressions, 2);
 
   // Static engine applies private browser signals without dirtying committable GitHub state
   const now = Date.parse('2026-11-29T12:00:00Z');

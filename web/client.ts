@@ -734,12 +734,16 @@ export function recordItemDwell(signals: UserSignals, itemId: string, dwellSec: 
   cur.lastOpenAt = cur.lastOpenAt ?? now;
 }
 
-export function recordItemImpression(signals: UserSignals, itemId: string, features?: string[], now = Date.now()) {
-  if (!signals.enabled || !itemId) return;
+const IMPRESSION_COOLDOWN_MS = 30 * 60_000;
+
+export function recordItemImpression(signals: UserSignals, itemId: string, features?: string[], now = Date.now()): boolean {
+  if (!signals.enabled || !itemId) return false;
   const cur = signals.items[itemId] ??= {};
+  if (cur.lastSeenAt && now - cur.lastSeenAt < IMPRESSION_COOLDOWN_MS) return false;
   cur.impressions = Math.min(50, (cur.impressions ?? 0) + 1);
   cur.lastSeenAt = now;
   if (features?.length && !cur.features?.length) cur.features = features.slice(0, 24);
+  return true;
 }
 
 /* ---------- YouTube Takeout subscriptions.csv parser ---------- */
