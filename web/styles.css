@@ -309,9 +309,8 @@ code { font: 0.84em var(--mono); background: var(--recess); padding: 0.08em 0.34
 /* Floating modal sheet */
 @keyframes pop { from { opacity: 0; transform: translate(-50%, calc(-50% - 6px)); } }
 .sheet-backdrop { position: fixed; inset: 0; background: var(--backdrop); backdrop-filter: blur(2px); z-index: 40; }
-.sheet { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); width: min(560px, calc(100vw - 24px)); max-height: min(84vh, 720px); background: var(--surface); border: 1px solid var(--line-soft); border-radius: var(--r-lg); box-shadow: var(--pop); z-index: 50; display: flex; flex-direction: column; overflow: hidden; animation: pop 0.14s ease-out; }
-.sheet::before { content: ""; display: block; height: 2px; width: 100%; flex: none; background: var(--gradient); }
-.sheet-head { display: flex; justify-content: space-between; align-items: center; padding: 12px 20px 0; border-bottom: 1px solid var(--line-soft); background: var(--bar); }
+.sheet { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); width: min(560px, calc(100vw - 24px)); max-height: min(84vh, 720px); padding-top: 3px; background: linear-gradient(to bottom, transparent 18px, var(--surface) 18px), var(--gradient); border: 1px solid var(--line-soft); border-radius: var(--r-lg); box-shadow: var(--pop); z-index: 50; display: flex; flex-direction: column; overflow: hidden; animation: pop 0.14s ease-out; }
+.sheet-head { display: flex; justify-content: space-between; align-items: center; padding: 12px 20px 0; border-radius: calc(var(--r-lg) - 1px) calc(var(--r-lg) - 1px) 0 0 / calc(var(--r-lg) - 4px) calc(var(--r-lg) - 4px) 0 0; border-bottom: 1px solid var(--line-soft); background: var(--bar); }
 .sheet-title { font: 800 0.94rem/1.2 var(--font); color: var(--g900); padding: 10px 0 11px; }
 .sheet-tabs { display: flex; flex-wrap: wrap; gap: 18px; }
 .sheet-tabs button { font: 700 0.84rem var(--font); color: var(--muted); padding: 8px 0 10px; margin-bottom: -1px; border-bottom: 3px solid transparent; }
