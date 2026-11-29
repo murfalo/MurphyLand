@@ -1564,8 +1564,8 @@ export function bootReader({ brandName = 'Murphy land' } = {}) {
   function renderAboutPanel(): string {
     return `
       <div class="stack-md about-copy">
-        <p>Murphy land is a personal reader built on RSS and Atom to optimize for joy and mental wellness instead of ragebait and slop. Your follows, reading signals, and ranking stay under your control.</p>
-        <p><a href="${GITHUB_URL}" target="_blank" rel="noopener noreferrer">Fork &amp; customize your own</a> to resist the slopocalypse and take back control over your content and digital life. Ask your agent today!</p>
+        <p>Murphy land is a small personal reader built on standard RSS and Atom feeds, with your follows and reading preferences alongside your feed.</p>
+        <p><a href="${GITHUB_URL}" target="_blank" rel="noopener noreferrer">Fork &amp; customize your own</a> to resist the slopocalypse and build a feed that produces joy and mental wellness instead of profiting off outrage and greed. Ask your agent today!</p>
       </div>`;
   }
 
