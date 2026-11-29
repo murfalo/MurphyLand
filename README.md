@@ -17,7 +17,7 @@
 
 The slopocalypse and its consequences have been a disaster for the human race. Addictive algorithms spoonfeed us brain rot at the whims of corporations and politicians. What if they spoonfed us things that bring us joy, connection, and new discoveries instead?
 
-Maintain a list of first-degree connections (say people, organizations, blogs, podcasts) and curate your own personalized feed and front end. Use the default front end or customize it however you choose. The easiest way to get started is with a fork, an agent, and/or checking out the example feed curated to my personal tastes at [ml.murfalo.com](https://ml.murfalo.com).
+Maintain a list of first-degree connections (say people, organizations, blogs, podcasts) and curate your own personalized feed. Use the default front end or customize it however you choose. The easiest way to get started is with a fork, an agent, and/or checking out the example feed curated to my personal tastes at [ml.murfalo.com](https://ml.murfalo.com).
 
 ## How it works
 
