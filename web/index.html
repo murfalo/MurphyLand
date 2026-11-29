@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="referrer" content="no-referrer">
+  <meta name="ourspace-mode" content="server">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' https: data:; connect-src 'self' https://api.github.com; object-src 'none'; base-uri 'self'; form-action 'self';">
+  <title>Murphy land</title>
+  <link rel="icon" href="./favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="./murfalo.png">
+  <link rel="alternate" type="application/rss+xml" title="murfalo" href="https://murfalo.com/rss.xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap">
+  <script src="./theme.js"></script>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <div class="folio">
+    <div class="dateline">
+      <div class="edition-nav" aria-label="Edition date">
+        <button type="button" id="prevEditionBtn" class="ed-arrow" aria-label="Previous day's edition" title="Previous day's edition" disabled>←</button>
+        <time id="editionDate"></time>
+        <button type="button" id="nextEditionBtn" class="ed-arrow" aria-label="Next day's edition" title="Next day's edition" disabled>→</button>
+        <button type="button" id="todayEditionBtn" class="ed-today" hidden>Latest</button>
+      </div>
+      <div class="dateline-right">
+        <nav class="nav" aria-label="Manage">
+          <button type="button" data-open="follows">Follows</button>
+          <button type="button" data-open="taste">Taste</button>
+          <button type="button" data-open="notify">Notifications</button>
+          <button type="button" data-open="about">About</button>
+          <button type="button" id="navMutedBtn" class="nav-muted" data-open="follows" hidden></button>
+        </nav>
+        <div id="adminControls" class="admin-controls" hidden>
+          <button type="button" id="adminCommitBtn" class="admin-commit-btn" hidden>Commit changes</button>
+          <button type="button" id="adminStatusBtn" class="admin-badge" title="Admin mode settings"><span class="admin-dot" aria-hidden="true"></span><span id="adminStatusLabel">Admin</span></button>
+        </div>
+        <div class="dateline-icons">
+          <a class="icon-btn" href="https://murfalo.com/" aria-label="murfalo.com" title="murfalo.com">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9.5 10 3.5l7 6"/><path d="M5 8.2V16a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V8.2"/><path d="M8.5 17v-4.2a1.5 1.5 0 0 1 3 0V17"/></svg>
+          </a>
+          <a class="icon-btn" href="https://murfalo.com/rss.xml" aria-label="RSS feed" title="RSS feed">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5.2" cy="14.8" r="1.3" fill="currentColor" stroke="none"/><path d="M4.5 9.8a5.7 5.7 0 0 1 5.7 5.7"/><path d="M4.5 4.8a10.7 10.7 0 0 1 10.7 10.7"/></svg>
+          </a>
+          <button type="button" id="themeBtn" class="icon-btn theme-btn" aria-label="Toggle color theme"></button>
+        </div>
+      </div>
+    </div>
+
+    <header class="masthead">
+      <a id="brandHome" class="brand" href="./" title="Back to default home view">
+        <img id="brandLogo" class="brand-logo" src="./murfalo.png" alt="Murphy land logo" width="38" height="38">
+        <h1>Murphy land<span class="ver">v0.1</span></h1>
+      </a>
+      <button type="button" id="luckyBtn" class="lucky-btn" title="Visit a random 1st or 2nd degree connection's page">
+        <span class="lucky-dot" aria-hidden="true"></span>I'm feeling lucky
+      </button>
+    </header>
+
+    <main>
+      <section class="feed-meta" aria-label="Feed controls">
+        <div class="feed-meta-left">
+          <label class="endless-toggle">
+            <input type="checkbox" id="endlessToggle">
+            <span>Endless scroll</span>
+          </label>
+          <p id="feedStatus" class="feed-status" role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="feed-filters">
+          <span class="pick" id="hopPick">
+            <input
+              id="hopPicker"
+              type="text"
+              role="combobox"
+              aria-label="Reach"
+              aria-controls="hopPicker-opts"
+              aria-expanded="false"
+              autocomplete="off"
+              spellcheck="false"
+              size="1"
+              readonly
+              value="All reach"
+              placeholder="All reach"
+            ><span class="labels" aria-hidden="true">All reach
+1st
+2nd
+Mine</span>
+          </span>
+          <span class="pick" id="kindPick">
+            <input
+              id="kindPicker"
+              type="text"
+              role="combobox"
+              aria-label="Type"
+              aria-controls="kindPicker-opts"
+              aria-expanded="false"
+              autocomplete="off"
+              spellcheck="false"
+              size="1"
+              readonly
+              value="All types"
+              placeholder="All types"
+            ><span class="labels" aria-hidden="true">All types
+Posts
+Papers
+Videos
+Music
+Books
+Films
+Anime
+Code</span>
+          </span>
+          <span class="pick is-poster" id="posterPick">
+            <input
+              id="posterPicker"
+              type="text"
+              role="combobox"
+              aria-label="Poster"
+              aria-autocomplete="list"
+              aria-controls="posterPicker-opts"
+              aria-expanded="false"
+              autocomplete="off"
+              spellcheck="false"
+              size="1"
+              value="All posters"
+              placeholder="All posters"
+            ><button type="button" id="posterClearBtn" class="pick-clear" aria-label="Clear poster filter" hidden>×</button><span class="labels" aria-hidden="true">All posters</span>
+          </span>
+          <span class="pick" id="sortPick">
+            <input
+              id="sortPicker"
+              type="text"
+              role="combobox"
+              aria-label="Order"
+              aria-controls="sortPicker-opts"
+              aria-expanded="false"
+              autocomplete="off"
+              spellcheck="false"
+              size="1"
+              readonly
+              value="Curated"
+              placeholder="Curated"
+            ><span class="labels" aria-hidden="true">Curated
+Chronological</span>
+          </span>
+        </div>
+      </section>
+
+      <div id="activeFilterBar" class="active-filters" hidden>
+        <div id="activeFilterChips"></div>
+      </div>
+
+      <div id="rerankBanner" class="rerank-bar" hidden>
+        <span>Votes updated.</span>
+        <button type="button" id="rerankBtn" class="link-btn">Re-rank now</button>
+      </div>
+
+      <div id="feedList" class="feed-list" aria-live="polite"></div>
+      <div id="feedFooter" class="feed-footer" hidden></div>
+    </main>
+
+    <footer class="colophon">
+      <p><em>Beware of ideas that are not your own</em></p>
+    </footer>
+  </div>
+
+  <div id="sheetBackdrop" class="sheet-backdrop" hidden></div>
+  <aside id="sheet" class="sheet" role="dialog" aria-modal="true" aria-label="Manage Murphy land" tabindex="-1" hidden>
+    <header class="sheet-head">
+      <div id="sheetTabs" class="sheet-tabs" role="tablist">
+        <button type="button" role="tab" data-tab="follows">Follows</button>
+        <button type="button" role="tab" data-tab="taste">Taste</button>
+        <button type="button" role="tab" data-tab="notify">Notify</button>
+        <button type="button" role="tab" data-tab="about">About</button>
+      </div>
+      <button type="button" id="closeSheetBtn" class="sheet-close" aria-label="Close">×</button>
+    </header>
+    <div id="sheetBody" class="sheet-body"></div>
+  </aside>
+
+  <aside id="adminModal" class="sheet" role="dialog" aria-modal="true" aria-label="Admin mode" tabindex="-1" hidden>
+    <header class="sheet-head">
+      <h2 class="sheet-title">Admin mode</h2>
+      <button type="button" id="closeAdminBtn" class="sheet-close" aria-label="Close">×</button>
+    </header>
+    <div id="adminBody" class="sheet-body"></div>
+  </aside>
+</body>
+</html>

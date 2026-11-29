@@ -1,0 +1,53 @@
+{
+  "tasteText": "I like posts, papers, and reviews of films, albums, anime and books. Show me less routine activity, such as commit logs.",
+  "discoveryPerFollow": 10,
+  "votes": {
+    "656a4dd88e55c61d9cf4": 1
+  },
+  "voteFeatures": {
+    "656a4dd88e55c61d9cf4": [
+      "kind:music",
+      "author:fantano",
+      "source:youtube",
+      "hop:1",
+      "word:album",
+      "word:conway",
+      "word:otis",
+      "word:machine",
+      "word:review",
+      "word:patreon",
+      "word:youtube",
+      "word:alright"
+    ]
+  },
+  "people": [
+    {
+      "id": "feed-bccf395e03344f2cbc7d",
+      "name": "@apples.bsky.social - Apples McGee",
+      "handle": "@apples",
+      "bio": "Public feed from bsky.app.",
+      "avatar": "@-",
+      "color": "#bccf39",
+      "siteUrl": "https://bsky.app/profile/apples.bsky.social",
+      "followed": false,
+      "follows": [],
+      "sources": [
+        {
+          "kind": "post",
+          "label": "Bluesky",
+          "uri": "https://bsky.app/profile/apples.bsky.social/rss",
+          "adapter": "rss"
+        }
+      ]
+    }
+  ],
+  "overrides": {
+    "fantano": {
+      "muted": false
+    },
+    "feed-bccf395e03344f2cbc7d": {
+      "followed": false,
+      "muted": false
+    }
+  }
+}

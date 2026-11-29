@@ -1,0 +1,357 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { execFile } from 'node:child_process';
+import { mkdtemp, readFile, rm } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { promisify } from 'node:util';
+import { defaultSeed } from '../engine/people.ts';
+import { createStore, refreshFeeds } from '../engine/refresh.ts';
+import { buildStaticSite, createEngine, runRefresh } from '../engine/service.ts';
+import {
+  buildClientOurSpaceXml, editionTimeline, filterPostersFzf, formatInlineText, formatUriLabel,
+  highlightFuzzy, nextTheme, personPageUrl, pickLuckyConnection, renderItemHtml, renderWhyHtml,
+  resolveTheme, safeUrl
+} from '../web/app.ts';
+import {
+  base64ToUtf8, clearAdminSession, commitStateToGitHub, createKonamiDetector, createStaticEngine,
+  diffStates, GITHUB_API_BASE, loadAdminSession, parseRepoSlug, saveAdminSession, statesEqual,
+  utf8ToBase64, validateRepoConfig, verifyGitHubToken
+} from '../web/client.ts';
+
+const execFileAsync = promisify(execFile);
+
+test('static builder emits valid JS, strict CSP, and achieves exact parity with Node engine including discoveryPerFollow', async t => {
+  const dir = await mkdtemp(join(tmpdir(), 'ml-static-'));
+  t.after(() => rm(dir, { recursive: true, force: true }));
+  const dataDir = join(dir, 'data');
+  const outDir = join(dir, 'dist');
+  const now = Date.parse('2026-11-28T16:00:00Z');
+
+  const seed = defaultSeed();
+  const me = { ...seed.people[0], sources: [{ kind: 'post', label: 'OurSpace XML', uri: 'https://me.example/rss.xml', adapter: 'ourspace' }], follows: ['tim-oreilly'] };
+  const tim = { ...seed.people.find(p => p.id === 'tim-oreilly')!, sources: [{ kind: 'post', label: 'Radar', uri: 'https://tim.example/rss.xml', adapter: 'rss' }], follows: ['molly-white'] };
+  const molly = { ...seed.people.find(p => p.id === 'molly-white')!, blogrollUrl: undefined, sources: [{ kind: 'post', label: 'Citation Needed', uri: 'https://molly.example/rss.xml', adapter: 'rss' }], follows: [] };
+
+  const pages = new Map([
+    ['https://me.example/rss.xml', '<rss version="2.0" xmlns:ourspace="https://github.com/murfalo/MurphyLand"><channel><title>murfalo</title><link>https://murfalo.com/</link><ourspace:taste>I like essays. Avoid commit logs.</ourspace:taste><item><title>My essay</title><link>https://me.example/p1</link><pubDate>2026-11-28T10:00:00Z</pubDate><description>A written summary of structural biology research with enough length for bonus.</description></item></channel></rss>'],
+    ['https://tim.example/rss.xml', '<rss version="2.0"><channel><title>Tim</title><item><title>Open web</title><link>https://tim.example/p1</link><pubDate>2026-11-27T10:00:00Z</pubDate><description>Detailed essay about open web standards and RSS syndication ecosystems.</description></item></channel></rss>'],
+    ['https://molly.example/rss.xml', '<rss version="2.0"><channel><title>Molly</title><item><title>Accountability</title><link>https://molly.example/p1</link><pubDate>2026-11-26T10:00:00Z</pubDate><description>Long investigation into public infrastructure accountability and tech policy.</description></item></channel></rss>']
+  ]);
+
+  const seedGraph = { people: [me, tim, molly] };
+  const store = createStore({ dataDir, seedGraph });
+  await refreshFeeds(store, {
+    fetchImpl: (async (uri: string | URL | Request) => pages.has(String(uri)) ? new Response(pages.get(String(uri))) : new Response('', { status: 404 })) as typeof fetch,
+    blueskyLookup: false
+  });
+  const nodeEngine = createEngine({ store, dataDir, now });
+  nodeEngine.saveEdition({ date: '2026-11-28' });
+
+  const built = await buildStaticSite({ dataDir, outDir, seedGraph, cname: 'ml.murfalo.com', now });
+  assert.equal(built.cname, 'ml.murfalo.com');
+  assert.deepEqual(built.editions, ['2026-11-28']);
+
+  // Verify every emitted JS file parses cleanly as valid JS
+  for (const jsFile of ['app.js', 'rank.js', 'client.js', 'theme.js']) {
+    await execFileAsync(process.execPath, ['--check', join(outDir, jsFile)]);
+  }
+  const builtHtml = await readFile(join(outDir, 'index.html'), 'utf8');
+  assert.ok(builtHtml.includes('<meta name="ourspace-mode" content="static">'));
+  assert.ok(builtHtml.includes("script-src 'self'"));
+  assert.equal((await readFile(join(outDir, 'CNAME'), 'utf8')).trim(), 'ml.murfalo.com');
+
+  const bundle = JSON.parse(await readFile(join(outDir, 'data/bundle.json'), 'utf8'));
+  assert.equal(bundle.repo.name, 'MurphyLand');
+  const staticEngine = createStaticEngine(bundle, {
+    now,
+    fetchEdition: async date => JSON.parse(await readFile(join(outDir, `data/editions/${date}.json`), 'utf8'))
+  });
+
+  // Exact feed parity between Node engine and Static browser engine
+  const nodeFeed = nodeEngine.feed(new URLSearchParams({ sort: 'curated', limit: '20' }));
+  const staticFeed = await staticEngine.feed(new URLSearchParams({ sort: 'curated', limit: '20' }));
+  assert.deepEqual(
+    staticFeed.items.map(i => [i.id, i.score, i.blame.hop, i.blame.intermediaryId, i.blame.factors]),
+    nodeFeed.items.map(i => [i.id, i.score, i.blame.hop, i.blame.intermediaryId, i.blame.factors])
+  );
+
+  // Archived edition + mutations + exact undo + discoveryPerFollow diff
+  assert.equal((await staticEngine.feed(new URLSearchParams({ edition: '2026-11-28' }))).total, 3);
+  await assert.rejects(staticEngine.feed(new URLSearchParams({ edition: '2026-11-27' })), /Edition not found/);
+
+  const firstId = staticFeed.items[0].id;
+  staticEngine.vote({ itemId: firstId, vote: 1 });
+  assert.equal(staticEngine.getDiff().dirty, true);
+  staticEngine.vote({ itemId: firstId, vote: 0 });
+  assert.equal(staticEngine.getDiff().dirty, false);
+
+  staticEngine.settings({ discoveryPerFollow: 25 });
+  const diffLim = staticEngine.getDiff();
+  assert.equal(diffLim.limitChanged, true);
+  assert.ok(diffLim.summary.some(s => s.includes('25/follow')));
+  for (const bad of ['', null, false, true, -1, 1.5, 999]) {
+    assert.throws(() => staticEngine.settings({ discoveryPerFollow: bad }), /0 and 50/);
+  }
+  staticEngine.settings({ discoveryPerFollow: 10 });
+  assert.equal(staticEngine.getDiff().dirty, false);
+
+  // Unfollowing seed person + exact undo
+  staticEngine.unfollow({ personId: 'tim-oreilly', action: 'unfollow' });
+  assert.equal(staticEngine.getDiff().dirty, true);
+  staticEngine.follow({ personId: 'tim-oreilly' });
+  assert.equal(staticEngine.getDiff().dirty, false);
+
+  // Mute intermediary hides 2nd-hop; promoting restores at hop 1
+  staticEngine.unfollow({ personId: 'tim-oreilly', action: 'mute' });
+  assert.equal((await staticEngine.feed(new URLSearchParams({ hop: '2' }))).total, 0);
+  staticEngine.follow({ personId: 'molly-white' });
+  assert.equal((await staticEngine.feed(new URLSearchParams({ author: 'molly-white' }))).items[0].blame.hop, 1);
+  assert.equal(statesEqual(bundle.baseState, bundle.baseState, bundle.defaultTaste), true);
+  staticEngine.discardDraft();
+  assert.equal(staticEngine.getDiff().dirty, false);
+});
+
+test('staged static HTML and YouTube @handle resolve automatically during --missing-only refresh', async t => {
+  const dir = await mkdtemp(join(tmpdir(), 'ml-staged-'));
+  t.after(() => rm(dir, { recursive: true, force: true }));
+  const me = { ...defaultSeed().people[0], sources: [{ kind: 'post', label: 'Own', uri: 'https://me.example/rss.xml', adapter: 'rss' }], follows: [] };
+  const store = createStore({ dataDir: dir, seedGraph: { people: [me] } });
+  const pages = new Map([
+    ['https://me.example/rss.xml', '<rss version="2.0"><channel><title>Me</title><item><title>Own</title><link>https://me.example/1</link></item></channel></rss>'],
+    ['https://blog.example/', '<!doctype html><html><head><link rel="alternate" type="application/rss+xml" href="/feed.xml"></head></html>'],
+    ['https://blog.example/feed.xml', '<rss version="2.0"><channel><title>Blog</title><item><title>HTML Post</title><link>https://blog.example/p1</link></item></channel></rss>'],
+    ['https://www.youtube.com/@creator', '<html><head><meta itemprop="channelId" content="UC_x5XG1OV2P6uZZ5FSM9Ttw"></head></html>'],
+    ['https://www.youtube.com/feeds/videos.xml?channel_id=UC_x5XG1OV2P6uZZ5FSM9Ttw', '<feed xmlns="http://www.w3.org/2005/Atom" xmlns:yt="http://www.youtube.com/xml/schemas/2015"><title>Creator</title><entry><yt:videoId>abc12345</yt:videoId><title>YT Video</title><link rel="alternate" href="https://www.youtube.com/watch?v=abc12345"/></entry></feed>']
+  ]);
+  await store.change('state', s => {
+    s.people.push(
+      { id: 'feed-html', name: 'blog.example', handle: '@blog', bio: '', avatar: 'BE', color: '#112233', siteUrl: 'https://blog.example/', followed: false, follows: [], sources: [{ kind: 'post', label: 'blog', uri: 'https://blog.example/', adapter: 'rss' }] },
+      { id: 'feed-yt', name: 'yt', handle: '@yt', bio: '', avatar: 'YT', color: '#445566', siteUrl: 'https://www.youtube.com/', followed: false, follows: [], sources: [{ kind: 'post', label: 'yt', uri: 'https://www.youtube.com/@creator', adapter: 'rss' }] }
+    );
+    s.overrides['feed-html'] = { followed: true, muted: false };
+    s.overrides['feed-yt'] = { followed: true, muted: false };
+  });
+  const res = await runRefresh({
+    store, missingOnly: true,
+    fetchImpl: (async (u: string | URL | Request) => pages.has(String(u)) ? new Response(pages.get(String(u))) : new Response('', { status: 404 })) as typeof fetch
+  });
+  assert.equal(res.errors.length, 0);
+  const items = store.read('cache').items;
+  assert.ok(items.some(i => i.title === 'HTML Post'));
+  assert.ok(items.some(i => i.title === 'YT Video' && i.kind === 'video'));
+});
+
+test('Konami detector and GitHub admin client validate inputs, pin API origin, detect conflicts, and store tokens safely', async () => {
+  let triggers = 0;
+  const onKey = createKonamiDetector(() => { triggers++; });
+  const seq = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a', 'Enter'];
+  seq.slice(0, -1).forEach(k => onKey({ key: k }));
+  onKey({ key: 'Enter', target: { tagName: 'INPUT' } });
+  assert.equal(triggers, 0);
+  let prevented = false;
+  ['ArrowUp', ...seq].forEach(k => onKey({ key: k, preventDefault: () => { prevented = true; } }));
+  assert.equal(triggers, 1);
+  assert.equal(prevented, true);
+
+  assert.deepEqual(parseRepoSlug('murfalo/MurphyLand'), { owner: 'murfalo', repo: 'MurphyLand' });
+  assert.throws(() => validateRepoConfig({ owner: '../bad', repo: 'MurphyLand' }), /Invalid GitHub owner/);
+  assert.throws(() => validateRepoConfig({ owner: 'murfalo', repo: 'MurphyLand', statePath: '.github/workflows/x.yml' }), /safe relative \.json/);
+  assert.equal(base64ToUtf8(utf8ToBase64('More papers 📚 — less commits!')), 'More papers 📚 — less commits!');
+
+  const token = 'github_pat_TEST_SECRET_VALUE';
+  await assert.rejects(
+    verifyGitHubToken({
+      token, owner: 'murfalo', repo: 'MurphyLand',
+      fetchImpl: (async (u: string | URL | Request) => {
+        assert.ok(String(u).startsWith(GITHUB_API_BASE + '/repos/murfalo/MurphyLand'));
+        return new Response(JSON.stringify({ permissions: { push: false } }), { status: 200 });
+      }) as typeof fetch
+    }),
+    (err: any) => /read access/.test(err.message) && !err.message.includes(token)
+  );
+
+  const baseState = { tasteText: 'Base', discoveryPerFollow: 10, votes: {}, voteFeatures: {}, people: [], overrides: {} };
+  const remoteChanged = { ...baseState, tasteText: 'Remote' };
+  const localEdited = { ...baseState, tasteText: 'Local' };
+  let puts = 0;
+  const conflictFetch = (async (_u: string | URL | Request, init?: RequestInit) => {
+    if ((init?.method || 'GET') === 'GET') {
+      return new Response(JSON.stringify({ sha: 'sha1', content: utf8ToBase64(JSON.stringify(remoteChanged)) }), { status: 200 });
+    }
+    puts++;
+    return new Response(JSON.stringify({ commit: { sha: 'abcdef123456' } }), { status: 200 });
+  }) as typeof fetch;
+
+  await assert.rejects(
+    commitStateToGitHub({ token, owner: 'murfalo', repo: 'MurphyLand', stateObj: localEdited, expectedBaseState: baseState, fetchImpl: conflictFetch }),
+    (err: any) => err.code === 'CONFLICT'
+  );
+  assert.equal(puts, 0);
+
+  const synced = await commitStateToGitHub({ token, owner: 'murfalo', repo: 'MurphyLand', stateObj: remoteChanged, expectedBaseState: baseState, fetchImpl: conflictFetch });
+  assert.equal(synced.alreadySynced, true);
+  assert.equal(puts, 0);
+
+  const forced = await commitStateToGitHub({ token, owner: 'murfalo', repo: 'MurphyLand', stateObj: localEdited, expectedBaseState: baseState, force: true, fetchImpl: conflictFetch });
+  assert.equal(forced.shortSha, 'abcdef1');
+  assert.equal(puts, 1);
+
+  // Storage defaults to sessionStorage only; remember=true uses localStorage; pre-rename OurSpace session auto-migrates
+  const mem = () => { const m = new Map<string, string>(); return { getItem: (k: string) => m.get(k) ?? null, setItem: (k: string, v: string) => { m.set(k, v); }, removeItem: (k: string) => { m.delete(k); }, size: () => m.size }; };
+  const sess = mem(), pers = mem();
+  saveAdminSession({ token, owner: 'murfalo', repo: 'MurphyLand' }, { remember: false, session: sess, persistent: pers });
+  assert.equal(sess.size(), 1); assert.equal(pers.size(), 0);
+  assert.equal(loadAdminSession({ session: sess, persistent: pers })?.remember, false);
+  clearAdminSession({ session: sess, persistent: pers });
+  assert.equal(loadAdminSession({ session: sess, persistent: pers }), null);
+
+  pers.setItem('ourspace.admin.v1', JSON.stringify({ token, owner: 'murfalo', repo: 'OurSpace', branch: 'main', statePath: 'data/state.json' }));
+  const migrated = loadAdminSession({ session: sess, persistent: pers });
+  assert.equal(migrated?.repo, 'MurphyLand');
+  assert.equal(JSON.parse(pers.getItem('ourspace.admin.v1')!).repo, 'MurphyLand');
+
+  assert.equal(diffStates(baseState, { ...baseState, discoveryPerFollow: 20 }).limitChanged, true);
+});
+
+test('UI helpers enforce URL safety, compact links, fzf posters, Feeling Lucky, themes, editions, and Folio markup', async () => {
+  for (const bad of ['javascript:alert(1)', 'https://example.com/\nfoo', '/foo/../bar', '/%2e%2e/x', '//evil.example/a', 'https://u:p@evil.example/a', 'data:image/svg+xml;base64,PHN2Zz4=']) {
+    assert.equal(safeUrl(bad, true), '#', bad);
+  }
+  assert.equal(safeUrl('./murfalo.png'), './murfalo.png');
+  assert.equal(formatUriLabel('https://api.openalex.org/works?filter=author.id:A5053192926&per-page=15'), 'openalex.org/A5053192926');
+  assert.ok(formatInlineText('Read https://example.com/a', { linkify: true }).includes('<a class="body-link"'));
+
+  const people = [
+    { id: 'murfalo', name: 'murfalo', handle: '@murfalo', hop: 0, siteUrl: 'https://murfalo.com/' },
+    { id: 'simon', name: 'Simon Willison', handle: '@simonw', hop: 1, muted: false, siteUrl: 'https://simonwillison.net/' },
+    { id: 'muted', name: 'Muted', handle: '@m', hop: 1, muted: true, siteUrl: 'https://m.example/' },
+    { id: 'molly', name: 'Molly White', handle: '@molly0xfff', hop: 2, muted: false, siteUrl: 'https://mollywhite.net/' }
+  ];
+  assert.equal(pickLuckyConnection(people, { excludeId: 'simon', random: () => 0 })?.person.id, 'molly');
+  assert.equal(personPageUrl({ siteUrl: '', sources: [{ uri: 'https://www.youtube.com/feeds/videos.xml?channel_id=../../evil' }] }), 'https://www.youtube.com/channel/..%2F..%2Fevil');
+  assert.equal(resolveTheme('system', true), 'dark');
+  assert.equal(nextTheme('system', true), 'light');
+
+  const fzf = filterPostersFzf('sw', people);
+  assert.equal(fzf[0].value, 'simon');
+  assert.ok(highlightFuzzy('Simon Willison', fzf[0].indices).includes('<mark>'));
+  assert.deepEqual(editionTimeline(['2026-11-28', 'bad', '2026-11-27']), ['2026-11-27', '2026-11-28']);
+  assert.ok(buildClientOurSpaceXml({ name: 'murfalo', following: ['https://a.example/rss'] }).includes('<ourspace:following>'));
+
+  const card = renderItemHtml({
+    id: 'x1', title: 'Test Post', body: 'Summary', itemUri: 'https://molly.example/1', sourceUri: 'https://molly.example/rss',
+    sourceLabel: 'Blog', kind: 'post', publishedAt: '2026-11-28T00:00:00Z', vote: 0, score: 1.5,
+    author: { id: 'molly', name: 'Molly White', handle: '@molly0xfff', followed: false },
+    blame: { hop: 2, summary: 'Because you follow Simon', intermediaryId: 'simon', path: [{ id: 'murfalo', name: 'murfalo', feedUri: 'https://murfalo.com/rss.xml' }, { id: 'simon', name: 'Simon', feedUri: 'https://simon.net/atom' }, { id: 'molly', name: 'Molly', feedUri: 'https://molly.example/rss' }], factors: [{ label: 'Direct', delta: 1.5, type: 'graph' }] }
+  }, 0, { openWhy: true, peopleById: new Map([['simon', { id: 'simon', name: 'Simon Willison', followed: true, muted: false }]]) });
+  assert.ok(card.includes('entry-origin') && card.includes('why-panel') && card.includes('Unfollow Simon Willison') && !card.includes('Open ↗'));
+  assert.ok(card.includes('class="meta-hop meta-hop-2"') && card.includes('>2nd</span>'));
+
+  // Compact single-line provenance chain: semantic <ol>/<li class="why-step">, linked names, spaced copyable text, no inline .why-uri bloat
+  const chainMatch = /<ol class="why-chain"[^>]*>([\s\S]*?)<\/ol>/.exec(card);
+  assert.ok(chainMatch);
+  const chainHtml = chainMatch ? chainMatch[1] : '';
+  assert.equal((chainHtml.match(/<li class="why-step"/g) || []).length, 3);
+  assert.equal((chainHtml.match(/class="why-arrow"/g) || []).length, 2);
+  assert.ok(chainHtml.includes('class="why-node-link" href="https://simon.net/atom"'));
+  assert.ok(!chainHtml.includes('why-uri'));
+  assert.equal(chainHtml.replace(/<[^>]+>/g, ''), 'murfalo → Simon → Molly');
+  assert.ok(!card.includes('why-source')); // sourceUri === last path feedUri
+
+  // Distinct source feed still renders .why-source; unsafe/missing feedUri falls back to plain .why-node-name; null path entries ignored
+  const whyMultiFeed = renderWhyHtml({
+    sourceUri: 'https://bsky.app/profile/molly.bsky.social/rss',
+    author: { id: 'molly', name: 'Molly' },
+    blame: {
+      hop: 2,
+      sourceFeedUri: 'https://bsky.app/profile/molly.bsky.social/rss',
+      path: [
+        { id: 'murfalo', name: 'murfalo', feedUri: 'javascript:alert(1)' },
+        null,
+        { id: 'simon', name: 'Simon' },
+        { id: 'molly', name: 'Molly', feedUri: 'https://molly.example/rss' }
+      ],
+      factors: []
+    }
+  });
+  assert.ok(whyMultiFeed.includes('Follow Molly'));
+  assert.equal((whyMultiFeed.match(/<li class="why-step"/g) || []).length, 3);
+  assert.ok(whyMultiFeed.includes('<span class="why-node-name">murfalo</span>'));
+  assert.ok(whyMultiFeed.includes('<span class="why-node-name">Simon</span>'));
+  assert.ok(!whyMultiFeed.includes('javascript:alert'));
+  assert.ok(whyMultiFeed.includes('why-source') && whyMultiFeed.includes('bsky.app/@molly'));
+
+  // Consistent Mine / 1st / 2nd reach badges + Why panel parity including fallback resolution and unknown-hop omission
+  const mineCard = renderItemHtml({
+    id: 'm0', title: 'Own Post', itemUri: 'https://murfalo.com/1', kind: 'post',
+    author: { id: 'murfalo', name: 'murfalo' }, blame: { hop: 0 }
+  }, 0, { meId: 'murfalo', displayName: 'murfalo', openWhy: true });
+  assert.ok(mineCard.includes('class="meta-hop meta-hop-0"') && mineCard.includes('>Mine</span>'));
+  assert.ok(!mineCard.includes('why-actions'));
+
+  const firstCard = renderItemHtml({
+    id: 'm1', title: 'First Post', itemUri: 'https://simon.net/1', kind: 'post',
+    author: { id: 'simon', name: 'Simon Willison' }, blame: { hop: 1 }
+  });
+  assert.ok(firstCard.includes('class="meta-hop meta-hop-1"') && firstCard.includes('>1st</span>'));
+
+  const inferredMine = renderItemHtml({
+    id: 'm0b', title: 'Own Without Blame', itemUri: 'https://murfalo.com/2', kind: 'post',
+    author: { id: 'murfalo', name: 'murfalo' }
+  }, 0, { meId: 'murfalo', displayName: 'murfalo', openWhy: true });
+  assert.ok(inferredMine.includes('class="meta-hop meta-hop-0"') && inferredMine.includes('>Mine</span>'));
+  assert.ok(!inferredMine.includes('Follow murfalo') && !inferredMine.includes('why-actions'));
+
+  const inferredFirst = renderItemHtml({
+    id: 'm1b', title: 'First From Graph', itemUri: 'https://simon.net/2', kind: 'post',
+    author: { id: 'simon', name: 'Simon Willison' }
+  }, 0, { peopleById: new Map([['simon', { id: 'simon', name: 'Simon Willison', hop: 1 }]]) });
+  assert.ok(inferredFirst.includes('class="meta-hop meta-hop-1"') && inferredFirst.includes('>1st</span>'));
+
+  const authorHopOnly = renderItemHtml({
+    id: 'm1c', title: 'First From Author Field', itemUri: 'https://simon.net/3', kind: 'post',
+    author: { id: 'simon', name: 'Simon Willison', hop: 1 }
+  });
+  assert.ok(authorHopOnly.includes('class="meta-hop meta-hop-1"') && authorHopOnly.includes('>1st</span>'));
+
+  const unknownHop = renderItemHtml({
+    id: 'mX', title: 'Orphan', itemUri: 'https://x.example/1', kind: 'post',
+    author: { id: 'ghost', name: 'Ghost' }, blame: { hop: 3 }
+  });
+  assert.ok(!unknownHop.includes('meta-hop'));
+
+  // Contracts: index.html CSP, single CSS file (no @import), defined CSS tokens and dark-theme value parity, SHA-pinned workflows
+  const html = await readFile(new URL('../web/index.html', import.meta.url), 'utf8');
+  const css = await readFile(new URL('../web/styles.css', import.meta.url), 'utf8');
+  assert.ok(html.includes('Murphy land') && html.includes('./theme.js') && html.includes("script-src 'self'"));
+  assert.ok(!css.includes('@import'));
+
+  const lightCss = css.slice(0, css.indexOf('@media (prefers-color-scheme: dark)'));
+  const mediaDarkCss = css.slice(css.indexOf('@media (prefers-color-scheme: dark)'), css.indexOf(':root[data-theme="dark"]'));
+  const explicitDarkCss = css.slice(css.indexOf(':root[data-theme="dark"]'), css.indexOf('*, *::before'));
+  const tokensIn = (block: string) => Object.fromEntries(
+    [...block.matchAll(/(--[a-z0-9-]+)\s*:\s*([^;]+);/gi)].map(m => [m[1], m[2].trim().replace(/\s+/g, ' ')])
+  );
+  const lightVars = tokensIn(lightCss);
+  const mediaDarkVars = tokensIn(mediaDarkCss);
+  const explicitDarkVars = tokensIn(explicitDarkCss);
+  for (const m of css.matchAll(/var\(\s*(--[a-z0-9-]+)\s*\)/gi)) {
+    assert.ok(Object.hasOwn(lightVars, m[1]), `Undefined CSS token without fallback: ${m[1]}`);
+  }
+  for (const tok of ['--p700', '--pink-tint', '--pink-border', '--up-border', '--up-bg', '--chip', '--b200', '--b700', '--green', '--line-hover']) {
+    assert.ok(Object.hasOwn(lightVars, tok) && Object.hasOwn(mediaDarkVars, tok) && Object.hasOwn(explicitDarkVars, tok), `Missing theme token ${tok}`);
+  }
+  assert.deepEqual(mediaDarkVars, explicitDarkVars);
+
+  const daily = await readFile(new URL('../.github/workflows/daily.yml', import.meta.url), 'utf8');
+  const ci = await readFile(new URL('../.github/workflows/ci.yml', import.meta.url), 'utf8');
+  for (const [name, content] of [['daily.yml', daily], ['ci.yml', ci]]) {
+    const uses = [...content.matchAll(/uses:\s*([^\s#]+)/g)].map(m => m[1]);
+    assert.ok(uses.length > 0, name);
+    for (const ref of uses) assert.match(ref, /@[0-9a-f]{40}$/, `${name}: ${ref}`);
+  }
+  assert.ok(daily.includes('node engine/service.ts --refresh --missing-only'));
+  assert.ok(daily.includes('ref: ${{ needs.refresh.outputs.sha || github.sha }}'));
+  assert.ok(daily.includes('persist-credentials: false') && ci.includes('persist-credentials: false'));
+});

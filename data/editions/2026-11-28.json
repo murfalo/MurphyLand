@@ -1,0 +1,5319 @@
+{
+  "date": "2026-11-28",
+  "savedAt": "2026-11-29T04:08:52.382Z",
+  "tasteText": "I like posts, papers, and reviews of films, albums, anime and books. Show me less routine activity, such as commit logs.",
+  "total": 628,
+  "stats": {
+    "totalItems": 628,
+    "liveItems": 628,
+    "followingCount": 15,
+    "secondHopCount": 28,
+    "upvotes": 1,
+    "downvotes": 0
+  },
+  "items": [
+    {
+      "id": "656a4dd88e55c61d9cf4",
+      "title": "Conway the Machine - OTIS ALBUM REVIEW",
+      "body": "Listen: https://www.youtube.com/watch?v=bVl6qk_nvvQ OTIS is just an alright album from Conway. More rap reviews: https://www.youtube.com/playlist?list=PLP4CSgl7K7ormBIO138tYonB949PHnNcP =================================== Subscribe: http://bit.ly/1pBqGCN Patreon: https://www.patreon.com/theneedledrop Official site:…",
+      "itemUri": "https://www.youtube.com/watch?v=_UwAwTU2LYM",
+      "sourceUri": "https://www.youtube.com/feeds/videos.xml?channel_id=UCt7fwAhXDy3oNFTAzF2o8Pw",
+      "sourceLabel": "YouTube",
+      "adapter": "youtube",
+      "kind": "music",
+      "publishedAt": "2026-11-26T05:14:22.000Z",
+      "tags": [],
+      "media": {
+        "image": "https://i.ytimg.com/vi/_UwAwTU2LYM/hqdefault.jpg"
+      },
+      "live": true,
+      "author": {
+        "id": "fantano",
+        "name": "Anthony Fantano (theneedledrop)",
+        "handle": "@theneedledrop",
+        "siteUrl": "https://theneedledrop.com/",
+        "avatar": "AF",
+        "color": "#a45c12",
+        "followed": false
+      },
+      "vote": 1,
+      "score": 6.73,
+      "blame": {
+        "hop": 2,
+        "summary": "Because you follow Trixie Mattel, who follows Anthony Fantano (theneedledrop)",
+        "discoveryMethod": "seed",
+        "intermediaryId": "trixie-mattel",
+        "sourceFeedUri": "https://www.youtube.com/feeds/videos.xml?channel_id=UCt7fwAhXDy3oNFTAzF2o8Pw",
+        "path": [
+          {
+            "id": "murfalo",
+            "name": "murfalo",
+            "feedUri": "https://murfalo.com/rss.xml"
+          },
+          {
+            "id": "trixie-mattel",
+            "name": "Trixie Mattel",
+            "feedUri": "https://www.youtube.com/feeds/videos.xml?channel_id=UC0biFgrMdkv1hFAFLVePODQ"
+          },
+          {
+            "id": "fantano",
+            "name": "Anthony Fantano (theneedledrop)",
+            "feedUri": "https://www.youtube.com/feeds/videos.xml?channel_id=UCt7fwAhXDy3oNFTAzF2o8Pw"
+          }
+        ],
+        "factors": [
+          {
+            "label": "Through a direct follow",
+            "delta": 0.45,
+            "type": "graph"
+          },
+          {
+            "label": "Freshness · 2 days old",
+            "delta": 1.26,
+            "type": "recency"
+          },
+          {
+            "label": "Taste for music",
+            "delta": 1.35,
+            "type": "taste"
+          },
+          {
+            "label": "Taste keyword · album",
+            "delta": 0.45,
+            "type": "taste"
+          },
+          {
+            "label": "Taste keyword · review",
+            "delta": 0.45,
+            "type": "taste"
+          },
+          {
+            "label": "Includes a written summary",
+            "delta": 0.18,
+            "type": "quality"
+          },
+          {
+            "label": "Votes · kind:music",
+            "delta": 0.56,
+            "type": "trained"
+          },
+          {
+            "label": "Votes · author:fantano",
+            "delta": 0.42,
+            "type": "trained"
+          },
+          {
+            "label": "Votes · source:youtube",
+            "delta": 0.18,
+            "type": "trained"
+          },
+          {
+            "label": "Votes · word:album",
+            "delta": 0.18,
+            "type": "trained"
+          },
+          {
+            "label": "Other learned features (7)",
+            "delta": 1.25,
+            "type": "trained"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cd1d54dee52f1d5de940",
+      "title": "Club Kid, 2026 - ★★★★ (contains spoilers)",
+      "body": "This review may contain spoilers. GAY!",
+      "itemUri": "https://letterboxd.com/murfalo/film/club-kid/",
+      "sourceUri": "https://letterboxd.com/murfalo/rss/",
+      "sourceLabel": "Letterboxd",
+      "adapter": "rss",
+      "kind": "film",
+      "publishedAt": "2026-11-28T18:45:32.000Z",
+      "tags": [
+        "Letterboxd"
+      ],
+      "media": {
+        "image": "https://a.ltrbxd.com/resized/film-poster/1/4/5/6/2/4/2/1456242-club-kid-0-600-0-900-crop.jpg?v=b2d52aad9d",
+        "rating": "4.0/5"
+      },
+      "live": true,
+      "author": {
+        "id": "murfalo",
+        "name": "murfalo",
+        "handle": "@murfalo",
+        "siteUrl": "https://murfalo.com/",
+        "avatar": "./murfalo.png",
+        "color": "#bb4554",
+        "followed": true
+      },
+      "vote": 0,
+      "score": 4.35,
+      "blame": {
+        "hop": 0,
+        "summary": "From your own OurSpace feed",
+        "discoveryMethod": "self",
+        "intermediaryId": null,
+        "sourceFeedUri": "https://letterboxd.com/murfalo/rss/",
+        "path": [
+          {
+            "id": "murfalo",
+            "name": "murfalo",
+            "feedUri": "https://murfalo.com/rss.xml"
+          }
+        ],
+        "factors": [
+          {
+            "label": "Your own feed",
+            "delta": 0.95,
+            "type": "graph"
+          },
+          {
+            "label": "Freshness · 0 days old",
+            "delta": 1.3,
+            "type": "recency"
+          },
+          {
+            "label": "Taste for film",
+            "delta": 1.35,
+            "type": "taste"
+          },
+          {
+            "label": "Taste keyword · review",
+            "delta": 0.45,
+            "type": "taste"
+          },
+          {
+            "label": "Includes a credit or rating",
+            "delta": 0.12,
+            "type": "quality"
+          },
+          {
+            "label": "Votes · word:review",
+            "delta": 0.18,
+            "type": "trained"
+          }
+        ]
+      }
+    },
+    {
+      "id": "2fba947745f19834cec1",
+      "title": "I think this gets to the heart of why the newer treks are less magnetic for me — short…",
+      "body": "I think this gets to the heart of why the newer treks are less magnetic for me — short seasons and mashing the quip/catharsis buttons makes the episodes feel like a bunch of irony-poisoned strangers having breakdowns in fast forward [contains quote post or other embedded content]",
+      "itemUri": "https://bsky.app/profile/mattbaume.bsky.social/post/3n34svcnttk2v",
+      "sourceUri": "https://bsky.app/profile/mattbaume.bsky.social/rss",
+      "sourceLabel": "Bluesky",
+      "adapter": "rss",
+      "kind": "post",
+      "publishedAt": "2026-11-25T09:11:00.000Z",
+      "tags": [],
+      "media": {
+        "engagement": {
+          "likes": 119,
+          "reposts": 7
+        }
+      },
+      "live": true,
+      "author": {
+        "id": "matt-baume",
+        "name": "Matt Baume",
+        "handle": "@mattbaume",
+        "siteUrl": "https://www.youtube.com/@MattBaume",
+        "avatar": "MB",
+        "color": "#3f6d6c",
+        "followed": false
+      },
+      "vote": 0,
+      "score": 4.22,
+      "blame": {
+        "hop": 2,
+        "summary": "Because you follow Roxane Gay, who follows Matt Baume (+1 others)",
+        "discoveryMethod": "seed",
+        "intermediaryId": "roxane-gay",
+        "sourceFeedUri": "https://bsky.app/profile/mattbaume.bsky.social/rss",
+        "path": [
+          {
+            "id": "murfalo",
+            "name": "murfalo",
+            "feedUri": "https://murfalo.com/rss.xml"
+          },
+          {
+            "id": "roxane-gay",
+            "name": "Roxane Gay",
+            "feedUri": "https://audacity.substack.com/feed"
+          },
+          {
+            "id": "matt-baume",
+            "name": "Matt Baume",
+            "feedUri": "https://www.youtube.com/feeds/videos.xml?channel_id=UCnSFwk_mZPnUuh0m7Z6T-4g"
+          }
+        ],
+        "factors": [
+          {
+            "label": "Through a direct follow",
+            "delta": 0.45,
+            "type": "graph"
+          },
+          {
+            "label": "Followed by 2 of your follows",
+            "delta": 0.25,
+            "type": "graph"
+          },
+          {
+            "label": "Freshness · 3 days old",
+            "delta": 1.24,
+            "type": "recency"
+          },
+          {
+            "label": "Taste for post",
+            "delta": 1.35,
+            "type": "taste"
+          },
+          {
+            "label": "Taste keyword · post",
+            "delta": 0.45,
+            "type": "taste"
+          },
+          {
+            "label": "Includes a written summary",
+            "delta": 0.18,
+            "type": "quality"
+          },
+          {
+            "label": "High 2nd-hop engagement (119 likes)",
+            "delta": 0.3,
+            "type": "quality"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c2a9fb7d960ebf6f7188",
+      "title": "Cryptography Incident Review Group",
+      "body": "",
+      "itemUri": "https://cirg.org/",
+      "sourceUri": "https://news.ycombinator.com/rss",
+      "sourceLabel": "Hacker News",
+      "adapter": "rss",
+      "kind": "post",
+      "publishedAt": "2026-11-29T01:10:45.000Z",
+      "tags": [],
+      "media": {
+        "alsoOn": [
+          {
+            "label": "Hacker News",
+            "itemUri": "https://news.ycombinator.com/item?id=50683945"
+          }
+        ]
+      },
+      "live": true,
+      "author": {
+        "id": "hacker-news",
+        "name": "Hacker News",
+        "handle": "@hackernews",
+        "siteUrl": "https://news.ycombinator.com/",
+        "avatar": "HN",
+        "color": "#e0661e",
+        "followed": true
+      },
+      "vote": 0,
+      "score": 4.21,
+      "blame": {
+        "hop": 1,
+        "summary": "Because you follow Hacker News",
+        "discoveryMethod": "seed",
+        "intermediaryId": null,
+        "sourceFeedUri": "https://news.ycombinator.com/rss",
+        "path": [
+          {
+            "id": "murfalo",
+            "name": "murfalo",
+            "feedUri": "https://murfalo.com/rss.xml"
+          },
+          {
+            "id": "hacker-news",
+            "name": "Hacker News",
+            "feedUri": "https://news.ycombinator.com/rss"
+          }
+        ],
+        "factors": [
+          {
+            "label": "Direct follow",
+            "delta": 0.8,
+            "type": "graph"
+          },
+          {
+            "label": "Freshness · 0 days old",
+            "delta": 1.3,
+            "type": "recency"
+          },
+          {
+            "label": "Taste for post",
+            "delta": 1.35,
+            "type": "taste"
+          },
+          {
+            "label": "Taste keyword · review",
+            "delta": 0.45,
+            "type": "taste"
+          },
+          {
+            "label": "Votes · word:review",
+            "delta": 0.21,
+            "type": "trained"
+          },
+          {
+            "label": "Votes · hop:1",
+            "delta": 0.1,
+            "type": "trained"
+          }
+        ]
+      }
+    },
+    {
+      "id": "702a52655a74121e9796",
+      "title": "Two big points from this new Anthropic paper: 1) The most AI value comes from changing…",
+      "body": "Two big points from this new Anthropic paper: 1) The most AI value comes from changing the organization & roles 2) There is wide worker resistance to AI adoption (partially due to point 1) Changes that expand what workers do & share AI gains with them could help. https://www.anthropic.com/research/working-with-ai",
+      "itemUri": "https://bsky.app/profile/emollick.bsky.social/post/3n2zw35rhxs2g",
+      "sourceUri": "https://bsky.app/profile/emollick.bsky.social/rss",
+      "sourceLabel": "Bluesky",
+      "adapter": "rss",
+      "kind": "post",
+      "publishedAt": "2026-11-24T05:30:00.000Z",
+      "tags": [],
+      "media": {
+        "engagement": {
+          "likes": 97,
+          "reposts": 11
+        }
+      },
+      "live": true,
+      "author": {
+        "id": "ethan-mollick",
+        "name": "Ethan Mollick",
+        "handle": "@emollick",
+        "siteUrl": "https://www.oneusefulthing.org/",
+        "avatar": "https://substackcdn.com/image/fetch/$s_!hyZZ!,w_256,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fbucketeer-e05bbc84-baa3-437e-9518-adb32be77984.s3.amazonaws.com%2Fpublic%2Fimages%2Fcd2ee4f7-3e71-42f0-92eb-4d3018127e08_1024x1024.png",
+        "color": "#386f60",
+        "followed": false
+      },
+      "vote": 0,
+      "score": 4.2,
+      "blame": {
+        "hop": 2,
+        "summary": "Because you follow Tim O'Reilly, who follows Ethan Mollick (discovered live via Bluesky) (+1 others)",
+        "discoveryMethod": "bluesky",
+        "intermediaryId": "tim-oreilly",
+        "sourceFeedUri": "https://bsky.app/profile/emollick.bsky.social/rss",
+        "path": [
+          {
+            "id": "murfalo",
+            "name": "murfalo",
+            "feedUri": "https://murfalo.com/rss.xml"
+          },
+          {
+            "id": "tim-oreilly",
+            "name": "Tim O'Reilly",
+            "feedUri": "https://www.oreilly.com/radar/feed/"
+          },
+          {
+            "id": "ethan-mollick",
+            "name": "Ethan Mollick",
+            "feedUri": "https://www.oneusefulthing.org/feed"
+          }
+        ],
+        "factors": [
+          {
+            "label": "Through a direct follow",
+            "delta": 0.45,
+            "type": "graph"
+          },
+          {
+            "label": "Followed by 2 of your follows",
+            "delta": 0.25,
+            "type": "graph"
+          },
+          {
+            "label": "Freshness · 4 days old",
+            "delta": 1.22,
+            "type": "recency"
+          },
+          {
+            "label": "Taste for post",
+            "delta": 1.35,
+            "type": "taste"
+          },
+          {
+            "label": "Taste keyword · paper",
+            "delta": 0.45,
+            "type": "taste"
+          },
+          {
+            "label": "Includes a written summary",
+            "delta": 0.18,
+            "type": "quality"
+          },
+          {
+            "label": "High 2nd-hop engagement (97 likes)",
+            "delta": 0.3,
+            "type": "quality"
+          }
+        ]
+      }
+    },
+    {
+      "id": "abf11c3308c51125df05",
+      "title": "Aesop Rock x Blockhead - Trouble Mountain ALBUM REVIEW",
+      "body": "Listen: https://aesoprock.bandcamp.com/album/trouble-mountain One of Aesop Rock's most immediately enjoyable albums. More rap reviews: https://www.youtube.com/playlist?list=PLP4CSgl7K7ormBIO138tYonB949PHnNcP =================================== Subscribe: http://bit.ly/1pBqGCN Patreon: https://www.patreon.com/theneedledrop Official site:…",
+      "itemUri": "https://www.youtube.com/watch?v=emw8gR_5HPA",
+      "sourceUri": "https://www.youtube.com/feeds/videos.xml?channel_id=UCt7fwAhXDy3oNFTAzF2o8Pw",
+      "sourceLabel": "YouTube",
+      "adapter": "youtube",
+      "kind": "music",
+      "publishedAt": "2026-11-24T22:49:52.000Z",
+      "tags": [],
+      "media": {
+        "image": "https://i.ytimg.com/vi/emw8gR_5HPA/hqdefault.jpg"
+      },
+      "live": true,
+      "author": {
+        "id": "fantano",
+        "name": "Anthony Fantano (theneedledrop)",
+        "handle": "@theneedledrop",
+        "siteUrl": "https://theneedledrop.com/",
+        "avatar": "AF",
+        "color": "#a45c12",
+        "followed": false
+      },
+      "vote": 0,
+      "score": 4,
+      "blame": {
+        "hop": 2,
+        "summary": "Because you follow Trixie Mattel, who follows Anthony Fantano (theneedledrop)",
+        "discoveryMethod": "seed",
+        "intermediaryId": "trixie-mattel",
+        "sourceFeedUri": "https://www.youtube.com/feeds/videos.xml?channel_id=UCt7fwAhXDy3oNFTAzF2o8Pw",
+        "path": [
+          {
+            "id": "murfalo",
+            "name": "murfalo",
+            "feedUri": "https://murfalo.com/rss.xml"
+          },
+          {
+            "id": "trixie-mattel",
+            "name": "Trixie Mattel",
+            "feedUri": "https://www.youtube.com/feeds/videos.xml?channel_id=UC0biFgrMdkv1hFAFLVePODQ"
+          },
+          {
+            "id": "fantano",
+            "name": "Anthony Fantano (theneedledrop)",
+            "feedUri": "https://www.youtube.com/feeds/videos.xml?channel_id=UCt7fwAhXDy3oNFTAzF2o8Pw"
+          }
+        ],
+        "factors": [
+          {
+            "label": "Through a direct follow",
+            "delta": 0.45,
+            "type": "graph"
+          },
+          {
+            "label": "Freshness · 4 days old",
+            "delta": 1.22,
+            "type": "recency"
+          },
+          {
+            "label": "Taste for music",
+            "delta": 1.35,
+            "type": "taste"
+          },
+          {
+            "label": "Taste keyword · album",
+            "delta": 0.45,
+            "type": "taste"
+          },
+          {
+            "label": "Taste keyword · review",
+            "delta": 0.45,
+            "type": "taste"
+          },
+          {
+            "label": "Includes a written summary",
+            "delta": 0.18,
+            "type": "quality"
+          },
+          {
+            "label": "Votes · kind:music",
+            "delta": 0.56,
+            "type": "trained"
+          },
+          {
+            "label": "Votes · author:fantano",
+            "delta": 0.42,
+            "type": "trained"
+          },
+          {
+            "label": "Votes · source:youtube",
+            "delta": 0.18,
+            "type": "trained"
+          },
+          {
+            "label": "Votes · word:album",
+            "delta": 0.18,
+            "type": "trained"
+          },
+          {
+            "label": "Other learned features (2)",
+            "delta": 0.36,
+            "type": "trained"
+          },
+          {
+            "label": "Feed diversity · #2 from Anthony Fantano (theneedledrop)",
+            "delta": -1.35,
+            "type": "quality"
+          },
+          {
+            "label": "2nd-hop diversity · #2 via same follow",
+            "delta": -0.45,
+            "type": "quality"
+          }
+        ]
+      }
+    },
+    {
+      "id": "84cca3385eb1a09b3e67",
+      "title": "JoJo Free-wa",
+      "body": "The Friday Post.",
+      "itemUri": "https://hunterharris.substack.com/p/jojo-free-wa",
+      "sourceUri": "https://hunterharris.substack.com/feed",
+      "sourceLabel": "Hung Up",
+      "adapter": "rss",
+      "kind": "film",
+      "publishedAt": "2026-11-28T01:46:28.000Z",
+      "tags": [],
+      "media": {
+        "image": "https://substackcdn.com/image/fetch/$s_!Ms9B!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fb53c4a6c-c241-4835-8c57-546fd5ff86a3_800x500.jpeg"
+      },
+      "live": true,
+      "author": {
+        "id": "hunter-harris",
+        "name": "Hunter Harris",
+        "handle": "@hunterharris",
+        "siteUrl": "https://hunterharris.substack.com/",
+        "avatar": "https://substackcdn.com/image/fetch/$s_!6X0Q!,w_256,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F99eb9216-03fd-48f2-b29b-5b21d5e58d93_1280x1280.png",
+        "color": "#a44a3f",
+        "followed": true
+      },
+      "vote": 0,
+      "score": 3.98,
+      "blame": {
+        "hop": 1,
+        "summary": "Because you follow Hunter Harris",
+        "discoveryMethod": "seed",
+        "intermediaryId": null,
+        "sourceFeedUri": "https://hunterharris.substack.com/feed",
+        "path": [
+          {
+            "id": "murfalo",
+            "name": "murfalo",
+            "feedUri": "https://murfalo.com/rss.xml"
+          },
+          {
+            "id": "hunter-harris",
+            "name": "Hunter Harris",
+            "feedUri": "https://hunterharris.substack.com/feed"
+          }
+        ],
+        "factors": [
+          {
+            "label": "Direct follow",
+            "delta": 0.8,
+            "type": "graph"
+          },
+          {
+            "label": "Freshness · 1 day old",
+            "delta": 1.28,
+            "type": "recency"
+          },
+          {
+            "label": "Taste for film",
+            "delta": 1.35,
+            "type": "taste"
+          },
+          {
+            "label": "Taste keyword · post",
+            "delta": 0.45,
+            "type": "taste"
+          },
+          {
+            "label": "Votes · hop:1",
+            "delta": 0.1,
+            "type": "trained"
+          }
+        ]
+      }
+    },
+    {
+      "id": "7039dff7efeaf6a37725",
+      "title": "every junji ito movie (and more)",
+      "body": "patreon: https://www.patreon.com/HazelYT camera site: https://www.instagram.com/seethisthruuu/ divine hammer info, credits, song list, works cited: https://hazelm.neocities.org/ito thanks ^__^ 00:00:00 every junji ito movie 02:16:56 many junji ito extras",
+      "itemUri": "https://www.youtube.com/watch?v=Rajou1mpHBw",
+      "sourceUri": "https://www.youtube.com/feeds/videos.xml?channel_id=UCjNErCQgCndSOl6t33m1-nQ",
+      "sourceLabel": "YouTube",
+      "adapter": "youtube",
+      "kind": "anime",
+      "publishedAt": "2026-11-27T17:00:18.000Z",
+      "tags": [],
+      "media": {
+        "image": "https://i.ytimg.com/vi/Rajou1mpHBw/hqdefault.jpg"
+      },
+      "live": true,
+      "author": {
+        "id": "hazel",
+        "name": "Hazel",
+        "handle": "@hhhazel",
+        "siteUrl": "https://www.youtube.com/@hhhazel",
+        "avatar": "HZ",
+        "color": "#7c4d8a",
+        "followed": false
+      },
+      "vote": 0,
+      "score": 3.87,
+      "blame": {
+        "hop": 2,
+        "summary": "Because you follow Gwern Branwen, who follows Hazel (+1 others)",
+        "discoveryMethod": "seed",
+        "intermediaryId": "gwern",
+        "sourceFeedUri": "https://www.youtube.com/feeds/videos.xml?channel_id=UCjNErCQgCndSOl6t33m1-nQ",
+        "path": [
+          {
+            "id": "murfalo",
+            "name": "murfalo",
+            "feedUri": "https://murfalo.com/rss.xml"
+          },
+          {
+            "id": "gwern",
+            "name": "Gwern Branwen",
+            "feedUri": "https://gwern.net/blog/index.md"
+          },
+          {
+            "id": "hazel",
+            "name": "Hazel",
+            "feedUri": "https://www.youtube.com/feeds/videos.xml?channel_id=UCjNErCQgCndSOl6t33m1-nQ"
+          }
+        ],
+        "factors": [
+          {
+            "label": "Through a direct follow",
+            "delta": 0.45,
+            "type": "graph"
+          },
+          {
+            "label": "Followed by 2 of your follows",
+            "delta": 0.25,
+            "type": "graph"
+          },
+          {
+            "label": "Freshness · 1 day old",
+            "delta": 1.28,
+            "type": "recency"
+          },
+          {
+            "label": "Taste for anime",
+            "delta": 1.35,
+            "type": "taste"
+          },
+          {
+            "label": "Includes a written summary",
+            "delta": 0.18,
+            "type": "quality"
+          },
+          {
+            "label": "Votes · source:youtube",
+            "delta": 0.18,
+            "type": "trained"
+          },
+          {
+            "label": "Votes · word:patreon",
+            "delta": 0.18,
+            "type": "trained"
+          }
+        ]
+      }
+    },
+    {
+      "id": "92c15b8c631eb20c5677",
+      "kind": "paper",
+      "title": "Tie2 controls the dynamics of tight junction assembly",
+      "body": "The Angiopoietin-Tie2 pathway is a master regulator of vascular homeostasis and stability. This study demonstrates Tie2 regulates tight junction formation at both transcriptional and molecular level. Tie2 receptor clusters trigger the formation of two classes of Tie2 complexes. The Tie2-α5β1 integrin complex activates pAKT/FOXO1…",
+      "itemUri": "https://doi.org/10.64898/2026.11.23.768735",
+      "sourceUri": "https://api.openalex.org/works?filter=author.id:A5053192926,type:article|preprint&sort=publication_date:desc&per-page=15",
+      "sourceLabel": "OpenAlex",
+      "adapter": "openalex",
+      "publishedAt": "2026-11-26T00:00:00.000Z",
+      "tags": [
+        "Barrier Structure and Function Studies",
+        "Angiogenesis and VEGF in Cancer",
+        "Cell Adhesion Molecules Research"
+      ],
+      "media": {
+        "venue": "bioRxiv (Cold Spring Harbor Laboratory)"
+      },
+      "live": true,
+      "author": {
+        "id": "david-baker",
+        "name": "David Baker",
+        "handle": "@davidbaker",
+        "siteUrl": "https://www.bakerlab.org/",
+        "avatar": "DB",
+        "color": "#446e83",
+        "followed": true
+      },
+      "vote": 0,
+      "score": 3.77,
+      "blame": {
+        "hop": 1,
+        "summary": "Because you follow David Baker",
+        "discoveryMethod": "seed",
+        "intermediaryId": null,
+        "sourceFeedUri": "https://api.openalex.org/works?filter=author.id:A5053192926,type:article|preprint&sort=publication_date:desc&per-page=15",
+        "path": [
+          {
+            "id": "murfalo",
+            "name": "murfalo",
+            "feedUri": "https://murfalo.com/rss.xml"
+          },
+          {
+            "id": "david-baker",
+            "name": "David Baker",
+            "feedUri": "https://api.openalex.org/works?filter=author.id:A5053192926,type:article|preprint&sort=publication_date:desc&per-page=15"
+          }
+        ],
+        "factors": [
+          {
+            "label": "Direct follow",
+            "delta": 0.8,
+            "type": "graph"
+          },
+          {
+            "label": "Freshness · 3 days old",
+            "delta": 1.24,
+            "type": "recency"
+          },
+          {
+            "label": "Taste for paper",
+            "delta": 1.35,
+            "type": "taste"
+          },
+          {
+            "label": "Includes a written summary",
+            "delta": 0.18,
+            "type": "quality"
+          },
+          {
+            "label": "Includes a credit or rating",
+            "delta": 0.12,
+            "type": "quality"
+          },
+          {
+            "label": "Votes · hop:1",
+            "delta": 0.08,
+            "type": "trained"
+          }
+        ]
+      }
+    },
+    {
+      "id": "a8a32ac001ed9055f305",
+      "title": "Qwen 3.8 27B on my laptop can interpret model weights, too",
+      "body": "Yesterday's hot paper was Sparks of Weight-Space Programming: LLMs can natively read & write neural network weights by Rikiya Takehi, Jayden Teoh, Alex Zhang, and Omar Khattab. The paper (OK, the authors classify is as a \"blog post\", but it's paper-shaped) found that frontier models, in particular GPT-6 Astra, can both interpret and…",
+      "itemUri": "https://simonwillison.net/2026/Nov/3/qwen-can-interpret-model-weights/",
+      "sourceUri": "https://simonwillison.net/atom/entries/",
+      "sourceLabel": "Weblog",
+      "adapter": "atom",
+      "kind": "post",
+      "publishedAt": "2026-11-03T16:29:48.000Z",
+      "tags": [
+        "machine-learning",
+        "ai",
+        "generative-ai",
+        "local-llms",
+        "llms",
+        "qwen",
+        "paper-review"
+      ],
+      "media": {},
+      "live": true,
+      "author": {
+        "id": "simon-willison",
+        "name": "Simon Willison",
+        "handle": "@simonw",
+        "siteUrl": "https://simonwillison.net/",
+        "avatar": "SW",
+        "color": "#28756d",
+        "followed": true
+      },
+      "vote": 0,
+      "score": 3.73,
+      "blame": {
+        "hop": 1,
+        "summary": "Because you follow Simon Willison",
+        "discoveryMethod": "seed",
+        "intermediaryId": null,
+        "sourceFeedUri": "https://simonwillison.net/atom/entries/",
+        "path": [
+          {
+            "id": "murfalo",
+            "name": "murfalo",
+            "feedUri": "https://murfalo.com/rss.xml"
+          },
+          {
+            "id": "simon-willison",
+            "name": "Simon Willison",
+            "feedUri": "https://simonwillison.net/atom/entries/"
+          }
+        ],
+        "factors": [
+          {
+            "label": "Direct follow",
+            "delta": 0.8,
+            "type": "graph"
+          },
+          {
+            "label": "Freshness · 25 days old",
+            "delta": 0.88,
+            "type": "recency"
+          },
+          {
+            "label": "Taste for post",
+            "delta": 1.35,
+            "type": "taste"
+          },
+          {
+            "label": "Taste keyword · paper",
+            "delta": 0.45,
+            "type": "taste"
+          },
+          {
+            "label": "Taste keyword · post",
+            "delta": 0.45,
+            "type": "taste"
+          },
+          {
+            "label": "Includes a written summary",
+            "delta": 0.18,
+            "type": "quality"
+          },
+          {
+            "label": "Votes · hop:1",
+            "delta": 0.07,
+            "type": "trained"
+          },
+          {
+            "label": "Feed diversity · balancing posts",
+            "delta": -0.45,
+            "type": "quality"
+          }
+        ]
+      }
+    },
+    {
+      "id": "097e51304b3b4d6acc99",
+      "title": "Introducing The Four Wives and Five Deaths of Richard Milford",
+      "body": "The November Audacious Book Club Selection",
+      "itemUri": "https://audacity.substack.com/p/introducing-the-four-wives-and-five",
+      "sourceUri": "https://audacity.substack.com/feed",
+      "sourceLabel": "The Audacity",
+      "adapter": "rss",
+      "kind": "book",
+      "publishedAt": "2026-11-08T22:11:14.000Z",
+      "tags": [],
+      "media": {
+        "image": "https://substackcdn.com/image/fetch/$s_!PxR3!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F4aa159b0-f818-4013-8df1-e19b1e15205b_1693x2594.jpeg"
+      },
+      "live": true,
+      "author": {
+        "id": "roxane-gay",
+        "name": "Roxane Gay",
+        "handle": "@roxanegay",
+        "siteUrl": "https://audacity.substack.com/",
+        "avatar": "https://substackcdn.com/image/fetch/$s_!3zpZ!,w_256,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fbucketeer-e05bbc84-baa3-437e-9518-adb32be77984.s3.amazonaws.com%2Fpublic%2Fimages%2Fc2163c39-d87d-4767-b60c-51df74e13bcd_1067x1067.png",
+        "color": "#7a3b4e",
+        "followed": true
+      },
+      "vote": 0,
+      "score": 3.65,
+      "blame": {
+        "hop": 1,
+        "summary": "Because you follow Roxane Gay",
+        "discoveryMethod": "seed",
+        "intermediaryId": null,
+        "sourceFeedUri": "https://audacity.substack.com/feed",
+        "path": [
+          {
+            "id": "murfalo",
+            "name": "murfalo",
+            "feedUri": "https://murfalo.com/rss.xml"
+          },
+          {
+            "id": "roxane-gay",
+            "name": "Roxane Gay",
+            "feedUri": "https://audacity.substack.com/feed"
+          }
+        ],
+        "factors": [
+          {
+            "label": "Direct follow",
+            "delta": 0.8,
+            "type": "graph"
+          },
+          {
+            "label": "Freshness · 20 days old",
+            "delta": 0.96,
+            "type": "recency"
+          },
+          {
+            "label": "Taste for book",
+            "delta": 1.35,
+            "type": "taste"
+          },
+          {
+            "label": "Taste keyword · book",
+            "delta": 0.45,
+            "type": "taste"
+          },
+          {
+            "label": "Votes · hop:1",
+            "delta": 0.09,
+            "type": "trained"
+          }
+        ]
+      }
+    },
+    {
+      "id": "a24f5b0760b8d08456a0",
+      "title": "Every book in When Harry Met Sally... (1989) #whenharrymetsally",
+      "body": "Every book in When Harry Met Sally... (1989) #whenharrymetsally",
+      "itemUri": "https://www.youtube.com/shorts/8MJbed-ii6Q",
+      "sourceUri": "https://www.youtube.com/feeds/videos.xml?channel_id=UCoOss5XiPpnLHGmLrBvNkJg",
+      "sourceLabel": "YouTube",
+      "adapter": "youtube",
+      "kind": "film",
+      "publishedAt": "2026-11-12T18:00:23.000Z",
+      "tags": [],
+      "media": {
+        "image": "https://i.ytimg.com/vi/8MJbed-ii6Q/hqdefault.jpg"
+      },
+      "live": true,
+      "author": {
+        "id": "mina-le",
+        "name": "Mina Le",
+        "handle": "@minale",
+        "siteUrl": "https://www.youtube.com/@gremlita",
+        "avatar": "ML",
+        "color": "#a85a64",
+        "followed": false
+      },
+      "vote": 0,
+      "score": 3.46,
+      "blame": {
+        "hop": 2,
+        "summary": "Because you follow Hunter Harris, who follows Mina Le",
+        "discoveryMethod": "seed",
+        "intermediaryId": "hunter-harris",
+        "sourceFeedUri": "https://www.youtube.com/feeds/videos.xml?channel_id=UCoOss5XiPpnLHGmLrBvNkJg",
+        "path": [
+          {
+            "id": "murfalo",
+            "name": "murfalo",
+            "feedUri": "https://murfalo.com/rss.xml"
+          },
+          {
+            "id": "hunter-harris",
+            "name": "Hunter Harris",
+            "feedUri": "https://hunterharris.substack.com/feed"
+          },
+          {
+            "id": "mina-le",
+            "name": "Mina Le",
+            "feedUri": "https://www.youtube.com/feeds/videos.xml?channel_id=UCoOss5XiPpnLHGmLrBvNkJg"
+          }
+        ],
+        "factors": [
+          {
+            "label": "Through a direct follow",
+            "delta": 0.45,
+            "type": "graph"
+          },
+          {
+            "label": "Freshness · 16 days old",
+            "delta": 1.02,
+            "type": "recency"
+          },
+          {
+            "label": "Taste for film",
+            "delta": 1.35,
+            "type": "taste"
+          },
+          {
+            "label": "Taste keyword · book",
+            "delta": 0.45,
+            "type": "taste"
+          },
+          {
+            "label": "Votes · source:youtube",
+            "delta": 0.19,
+            "type": "trained"
+          }
+        ]
+      }
+    },
+    {
+      "id": "db1a852e831ba16ac175",
+      "kind": "paper",
+      "title": "Iterative computational and rational design generates diverse PET hydrolases for plastic depolymerization",
+      "body": "Evolutionary relationships among homologous enzymes can be leveraged to introduce large numbers of amino acid substitutions for improved functional properties. Here, we combine evolution-informed design (EVdesign) with rational design to engineer improved poly(ethylene terephthalate) (PET) hydrolases (PETases). Designs derived from…",
+      "itemUri": "https://doi.org/10.1038/s41467-026-78471-3",
+      "sourceUri": "https://api.openalex.org/works?filter=author.id:A5022191527,type:article|preprint&sort=publication_date:desc&per-page=15",
+      "sourceLabel": "OpenAlex",
+      "adapter": "openalex",
+      "publishedAt": "2026-11-03T00:00:00.000Z",
+      "tags": [
+        "Enzyme Catalysis and Immobilization",
+        "Enzyme Production and Characterization",
+        "biodegradable polymer synthesis and properties"
+      ],
+      "media": {
+        "venue": "Nature Communications"
+      },
+      "live": true,
+      "author": {
+        "id": "debora-marks",
+        "name": "Debora Marks",
+        "handle": "@deboramarks",
+        "siteUrl": "https://www.deboramarkslab.com/",
+        "avatar": "DM",
+        "color": "#6a4c7d",
+        "followed": true
+      },
+      "vote": 0,
+      "score": 3.4,
+      "blame": {
+        "hop": 1,
+        "summary": "Because you follow Debora Marks",
+        "discoveryMethod": "seed",
+        "intermediaryId": null,
+        "sourceFeedUri": "https://api.openalex.org/works?filter=author.id:A5022191527,type:article|preprint&sort=publication_date:desc&per-page=15",
+        "path": [
+          {
+            "id": "murfalo",
+            "name": "murfalo",
+            "feedUri": "https://murfalo.com/rss.xml"
+          },
+          {
+            "id": "debora-marks",
+            "name": "Debora Marks",
+            "feedUri": "https://api.openalex.org/works?filter=author.id:A5022191527,type:article|preprint&sort=publication_date:desc&per-page=15"
+          }
+        ],
+        "factors": [
+          {
+            "label": "Direct follow",
+            "delta": 0.8,
+            "type": "graph"
+          },
+          {
+            "label": "Freshness · 26 days old",
+            "delta": 0.87,
+            "type": "recency"
+          },
+          {
+            "label": "Taste for paper",
+            "delta": 1.35,
+            "type": "taste"
+          },
+          {
+            "label": "Includes a written summary",
+            "delta": 0.18,
+            "type": "quality"
+          },
+          {
+            "label": "Includes a credit or rating",
+            "delta": 0.12,
+            "type": "quality"
+          },
+          {
+            "label": "Votes · hop:1",
+            "delta": 0.08,
+            "type": "trained"
+          }
+        ]
+      }
+    },
+    {
+      "id": "133eee3866074c50f055",
+      "kind": "paper",
+      "title": "Co-targeting PARP and SHP2 Overcomes Resistance to Apoptosis and Induces Durable Responses in Breast Cancer",
+      "body": "Resistance to therapeutic interventions contributes to poor long-term cancer patient outcomes. Adaptation to therapy, a common mechanism of drug resistance involving drug-induced activation of pro-survival oncogenic processes, poses a challenge for the implementation of effective precision therapies. Here, we addressed this challenge…",
+      "itemUri": "https://doi.org/10.1158/0008-5472.can-25-0799",
+      "sourceUri": "https://api.openalex.org/works?filter=author.id:A5008166270,type:article|preprint&sort=publication_date:desc&per-page=15",
+      "sourceLabel": "OpenAlex",
+      "adapter": "openalex",
+      "publishedAt": "2026-11-03T00:00:00.000Z",
+      "tags": [
+        "PARP inhibition in cancer therapy",
+        "Cell death mechanisms and regulation",
+        "Breast Cancer Treatment Studies"
+      ],
+      "media": {
+        "venue": "Cancer Research"
+      },
+      "live": true,
+      "author": {
+        "id": "chris-sander",
+        "name": "Chris Sander",
+        "handle": "@chrissander",
+        "siteUrl": "https://www.sanderlab.org/",
+        "avatar": "CS",
+        "color": "#3d5f78",
+        "followed": false
+      },
+      "vote": 0,
+      "score": 3.22,
+      "blame": {
+        "hop": 2,
+        "summary": "Because you follow David Baker, who follows Chris Sander (+1 others)",
+        "discoveryMethod": "seed",
+        "intermediaryId": "david-baker",
+        "sourceFeedUri": "https://api.openalex.org/works?filter=author.id:A5008166270,type:article|preprint&sort=publication_date:desc&per-page=15",
+        "path": [
+          {
+            "id": "murfalo",
+            "name": "murfalo",
+            "feedUri": "https://murfalo.com/rss.xml"
+          },
+          {
+            "id": "david-baker",
+            "name": "David Baker",
+            "feedUri": "https://api.openalex.org/works?filter=author.id:A5053192926,type:article|preprint&sort=publication_date:desc&per-page=15"
+          },
+          {
+            "id": "chris-sander",
+            "name": "Chris Sander",
+            "feedUri": "https://api.openalex.org/works?filter=author.id:A5008166270,type:article|preprint&sort=publication_date:desc&per-page=15"
+          }
+        ],
+        "factors": [
+          {
+            "label": "Through a direct follow",
+            "delta": 0.45,
+            "type": "graph"
+          },
+          {
+            "label": "Followed by 2 of your follows",
+            "delta": 0.25,
+            "type": "graph"
+          },
+          {
+            "label": "Freshness · 26 days old",
+            "delta": 0.87,
+            "type": "recency"
+          },
+          {
+            "label": "Taste for paper",
+            "delta": 1.35,
+            "type": "taste"
+          },
+          {
+            "label": "Includes a written summary",
+            "delta": 0.18,
+            "type": "quality"
+          },
+          {
+            "label": "Includes a credit or rating",
+            "delta": 0.12,
+            "type": "quality"
+          }
+        ]
+      }
+    },
+    {
+      "id": "383b90dddeb49194c731",
+      "title": "The Weird World of Vertical Dramas",
+      "body": "Get Nebula for 50% off: https://go.nebula.tv/philosophytube Watch my exclusive video on Love Lies Bleeding: https://nebula.tv/videos/philosophytube-sex-on-camera-how-love-lies-bleeding-does-intimacy-right?ref=philosophytube Sign up to Patreon: https://www.patreon.com/PhilosophyTube BIBLIOGRAPHY: AV Club, “Inside the Deranged World of…",
+      "itemUri": "https://www.youtube.com/watch?v=4pfhXpts7g4",
+      "sourceUri": "https://www.youtube.com/feeds/videos.xml?channel_id=UC2PA-AKmVpU6NKCGtZq_rKQ",
+      "sourceLabel": "YouTube",
+      "adapter": "youtube",
+      "kind": "video",
+      "publishedAt": "2026-11-28T18:00:11.000Z",
+      "tags": [],
+      "media": {
+        "image": "https://i.ytimg.com/vi/4pfhXpts7g4/hqdefault.jpg"
+      },
+      "live": true,
+      "author": {
+        "id": "philosophy-tube",
+        "name": "Abigail Thorn (Philosophy Tube)",
+        "handle": "@philosophytube",
+        "siteUrl": "https://www.youtube.com/@PhilosophyTube",
+        "avatar": "AT",
+        "color": "#8b3a5c",
+        "followed": true
+      },
+      "vote": 0,
+      "score": 2.73,
+      "blame": {
+        "hop": 1,
+        "summary": "Because you follow Abigail Thorn (Philosophy Tube)",
+        "discoveryMethod": "seed",
+        "intermediaryId": null,
+        "sourceFeedUri": "https://www.youtube.com/feeds/videos.xml?channel_id=UC2PA-AKmVpU6NKCGtZq_rKQ",
+        "path": [
+          {
+            "id": "murfalo",
+            "name": "murfalo",
+            "feedUri": "https://murfalo.com/rss.xml"
+          },
+          {
+            "id": "philosophy-tube",
+            "name": "Abigail Thorn (Philosophy Tube)",
+            "feedUri": "https://www.youtube.com/feeds/videos.xml?channel_id=UC2PA-AKmVpU6NKCGtZq_rKQ"
+          }
+        ],
+        "factors": [
+          {
+            "label": "Direct follow",
+            "delta": 0.8,
+            "type": "graph"
+          },
+          {
+            "label": "Freshness · 0 days old",
+            "delta": 1.3,
+            "type": "recency"
+          },
+          {
+            "label": "Includes a written summary",
+            "delta": 0.18,
+            "type": "quality"
+          },
+          {
+            "label": "Votes · source:youtube",
+            "delta": 0.18,
+            "type": "trained"
+          },
+          {
+            "label": "Votes · word:patreon",
+            "delta": 0.18,
+            "type": "trained"
+          },
+          {
+            "label": "Votes · hop:1",
+            "delta": 0.09,
+            "type": "trained"
+          }
+        ]
+      }
+    },
+    {
+      "id": "d3636c82e9efcf406d1c",
+      "title": "wow, not only is CNN giving Kalshi ad space where viewers expect reporting, but they're…",
+      "body": "wow, not only is CNN giving Kalshi ad space where viewers expect reporting, but they're passing off betting line as a \"37% chance\" [contains quote post or other embedded content]",
+      "itemUri": "https://bsky.app/profile/molly.wiki/post/3n3cmjmbz3k2b",
+      "sourceUri": "https://bsky.app/profile/molly.wiki/rss",
+      "sourceLabel": "Bluesky",
+      "adapter": "rss",
+      "kind": "post",
+      "publishedAt": "2026-11-27T16:33:00.000Z",
+      "tags": [],
+      "media": {
+        "engagement": {
+          "likes": 1358,
+          "reposts": 231
+        }
+      },
+      "live": true,
+      "author": {
+        "id": "molly-white",
+        "name": "Molly White",
+        "handle": "@molly0xfff",
+        "siteUrl": "https://www.mollywhite.net/",
+        "avatar": "https://www.citationneeded.news/favicon.png",
+        "color": "#495fa1",
+        "followed": false
+      },
+      "vote": 0,
+      "score": 2.66,
+      "blame": {
+        "hop": 2,
+        "summary": "Because you follow Tim O'Reilly, who follows Molly White",
+        "discoveryMethod": "seed",
+        "intermediaryId": "tim-oreilly",
+        "sourceFeedUri": "https://bsky.app/profile/molly.wiki/rss",
+        "path": [
+          {
+            "id": "murfalo",
+            "name": "murfalo",
+            "feedUri": "https://murfalo.com/rss.xml"
+          },
+          {
+            "id": "tim-oreilly",
+            "name": "Tim O'Reilly",
+            "feedUri": "https://www.oreilly.com/radar/feed/"
+          },
+          {
+            "id": "molly-white",
+            "name": "Molly White",
+            "feedUri": "https://www.citationneeded.news/rss/"
+          }
+        ],
+        "factors": [
+          {
+            "label": "Through a direct follow",
+            "delta": 0.45,
+            "type": "graph"
+          },
+          {
+            "label": "Freshness · 1 day old",
+            "delta": 1.28,
+            "type": "recency"
+          },
+          {
+            "label": "Taste for post",
+            "delta": 1.35,
+            "type": "taste"
+          },
+          {
+            "label": "Taste keyword · post",
+            "delta": 0.45,
+            "type": "taste"
+          },
+          {
+            "label": "Includes a written summary",
+            "delta": 0.18,
+            "type": "quality"
+          },
+          {
+            "label": "High 2nd-hop engagement (1358 likes)",
+            "delta": 0.3,
+            "type": "quality"
+          },
+          {
+            "label": "2nd-hop diversity · #2 via same follow",
+            "delta": -0.45,
+            "type": "quality"
+          },
+          {
+            "label": "Feed diversity · balancing posts",
+            "delta": -0.9,
+            "type": "quality"
+          }
+        ]
+      }
+    },
+    {
+      "id": "1e937c92ff6c451d209e",
+      "title": "yeule - Evangelic Girl is a Gun",
+      "body": "Rated 90 · 2025 LP",
+      "itemUri": "https://www.albumoftheyear.org/user/murfalo/ratings/#yeule%20-%20Evangelic%20Girl%20is%20a%20Gun",
+      "sourceUri": "https://murfalo.com/rss.xml",
+      "sourceLabel": "AOTY",
+      "adapter": "ourspace",
+      "kind": "music",
+      "publishedAt": "2026-11-21T00:00:00.000Z",
+      "tags": [
+        "AOTY"
+      ],
+      "media": {
+        "rating": "90/100"
+      },
+      "live": true,
+      "author": {
+        "id": "murfalo",
+        "name": "murfalo",
+        "handle": "@murfalo",
+        "siteUrl": "https://murfalo.com/",
+        "avatar": "./murfalo.png",
+        "color": "#bb4554",
+        "followed": true
+      },
+      "vote": 0,
+      "score": 2.34,
+      "blame": {
+        "hop": 0,
+        "summary": "From your own OurSpace feed",
+        "discoveryMethod": "self",
+        "intermediaryId": null,
+        "sourceFeedUri": "https://murfalo.com/rss.xml",
+        "path": [
+          {
+            "id": "murfalo",
+            "name": "murfalo",
+            "feedUri": "https://murfalo.com/rss.xml"
+          }
+        ],
+        "factors": [
+          {
+            "label": "Your own feed",
+            "delta": 0.95,
+            "type": "graph"
+          },
+          {
+            "label": "Freshness · 8 days old",
+            "delta": 1.15,
+            "type": "recency"
+          },
+          {
+            "label": "Taste for music",
+            "delta": 1.35,
+            "type": "taste"
+          },
+          {
+            "label": "Includes a credit or rating",
+            "delta": 0.12,
+            "type": "quality"
+          },
+          {
+            "label": "Votes · kind:music",
+            "delta": 0.57,
+            "type": "trained"
+          },
+          {
+            "label": "Feed diversity · #2 from murfalo",
+            "delta": -1.35,
+            "type": "quality"
+          },
+          {
+            "label": "Feed diversity · balancing musics",
+            "delta": -0.45,
+            "type": "quality"
+          }
+        ]
+      }
+    },
+    {
+      "id": "becf0a5c7cd614dd16da",
+      "title": "Dear Mom",
+      "body": "Some updates on things you’ve missed since you’ve been gone",
+      "itemUri": "https://audacity.substack.com/p/dear-mom",
+      "sourceUri": "https://audacity.substack.com/feed",
+      "sourceLabel": "The Audacity",
+      "adapter": "rss",
+      "kind": "book",
+      "publishedAt": "2026-11-24T18:48:47.000Z",
+      "tags": [],
+      "media": {
+        "image": "https://substackcdn.com/image/fetch/$s_!3zpZ!,w_256,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fbucketeer-e05bbc84-baa3-437e-9518-adb32be77984.s3.amazonaws.com%2Fpublic%2Fimages%2Fc2163c39-d87d-4767-b60c-51df74e13bcd_1067x1067.png"
+      },
+      "live": true,
+      "author": {
+        "id": "roxane-gay",
+        "name": "Roxane Gay",
+        "handle": "@roxanegay",
+        "siteUrl": "https://audacity.substack.com/",
+        "avatar": "https://substackcdn.com/image/fetch/$s_!3zpZ!,w_256,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fbucketeer-e05bbc84-baa3-437e-9518-adb32be77984.s3.amazonaws.com%2Fpublic%2Fimages%2Fc2163c39-d87d-4767-b60c-51df74e13bcd_1067x1067.png",
+        "color": "#7a3b4e",
+        "followed": true
+      },
+      "vote": 0,
+      "score": 2.29,
+      "blame": {
+        "hop": 1,
+        "summary": "Because you follow Roxane Gay",
+        "discoveryMethod": "seed",
+        "intermediaryId": null,
+        "sourceFeedUri": "https://audacity.substack.com/feed",
+        "path": [
+          {
+            "id": "murfalo",
+            "name": "murfalo",
+            "feedUri": "https://murfalo.com/rss.xml"
+          },
+          {
+            "id": "roxane-gay",
+            "name": "Roxane Gay",
+            "feedUri": "https://audacity.substack.com/feed"
+          }
+        ],
+        "factors": [
+          {
+            "label": "Direct follow",
+            "delta": 0.8,
+            "type": "graph"
+          },
+          {
+            "label": "Freshness · 4 days old",
+            "delta": 1.22,
+            "type": "recency"
+          },
+          {
+            "label": "Taste for book",
+            "delta": 1.35,
+            "type": "taste"
+          },
+          {
+            "label": "Includes a written summary",
+            "delta": 0.18,
+            "type": "quality"
+          },
+          {
+            "label": "Votes · hop:1",
+            "delta": 0.09,
+            "type": "trained"
+          },
+          {
+            "label": "Feed diversity · #2 from Roxane Gay",
+            "delta": -1.35,
+            "type": "quality"
+          }
+        ]
+      }
+    },
+    {
+      "id": "29203e45e2a2ec88dd3a",
+      "kind": "paper",
+      "title": "The protease cathepsin K can debulk the cancer glycocalyx",
+      "body": "A Kuo, GS Tender, WD Chow, NM Riley, KC Wen, S Park, JH Paek, ... · Journal of Biological Chemistry 302 (3), 2026",
+      "itemUri": "https://scholar.google.com/citations?view_op=view_citation&hl=en&oe=ASCII&user=spPztUEAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=spPztUEAAAAJ:NObE97JSLecC",
+      "sourceUri": "https://scholar.google.com/citations?user=spPztUEAAAAJ",
+      "sourceLabel": "Google Scholar",
+      "adapter": "scholar",
+      "publishedAt": "2026-01-01T00:00:00.000Z",
+      "tags": [
+        "Google Scholar"
+      ],
+      "media": {
+        "venue": "Journal of Biological Chemistry 302 (3), 2026"
+      },
+      "live": true,
+      "author": {
+        "id": "carolyn-bertozzi",
+        "name": "Carolyn Bertozzi",
+        "handle": "@bertozzilab",
+        "siteUrl": "https://bertozzigroup.stanford.edu/",
+        "avatar": "CB",
+        "color": "#346a72",
+        "followed": true
+      },
+      "vote": 0,
+      "score": 2.09,
+      "blame": {
+        "hop": 1,
+        "summary": "Because you follow Carolyn Bertozzi",
+        "discoveryMethod": "seed",
+        "intermediaryId": null,
+        "sourceFeedUri": "https://scholar.google.com/citations?user=spPztUEAAAAJ",
+        "path": [
+          {
+            "id": "murfalo",
+            "name": "murfalo",
+            "feedUri": "https://murfalo.com/rss.xml"
+          },
+          {
+            "id": "carolyn-bertozzi",
+            "name": "Carolyn Bertozzi",
+            "feedUri": "https://scholar.google.com/citations?user=spPztUEAAAAJ"
+          }
+        ],
+        "factors": [
+          {
+            "label": "Direct follow",
+            "delta": 0.8,
+            "type": "graph"
+          },
+          {
+            "label": "Freshness · 332 days old",
+            "delta": 0.01,
+            "type": "recency"
+          },
+          {
+            "label": "Taste for paper",
+            "delta": 1.35,
+            "type": "taste"
+          },
+          {
+            "label": "Includes a written summary",
+            "delta": 0.18,
+            "type": "quality"
+          },
+          {
+            "label": "Includes a credit or rating",
+            "delta": 0.12,
+            "type": "quality"
+          },
+          {
+            "label": "Votes · hop:1",
+            "delta": 0.08,
+            "type": "trained"
+          },
+          {
+            "label": "Feed diversity · balancing papers",
+            "delta": -0.45,
+            "type": "quality"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c52d42755b4e3164a982",
+      "title": "Assessing AI Impact: Notes for Your CFO",
+      "body": "The following article was originally published on James Shore’s Successful Software blog and is being republished here with the author’s permission. Hi there. This is the epilogue to my series on assessing the impact of AI-assisted software development. It brings all the concepts together into one whole. It’s also good for sharing with…",
+      "itemUri": "https://www.oreilly.com/radar/assessing-ai-impact-notes-for-your-cfo/",
+      "sourceUri": "https://www.oreilly.com/radar/feed/",
+      "sourceLabel": "O’Reilly Radar",
+      "adapter": "rss",
+      "kind": "post",
+      "publishedAt": "2026-11-25T18:43:31.000Z",
+      "tags": [
+        "AI & ML",
+        "Business Strategy",
+        "Measuring IT / Software",
+        "Commentary"
+      ],
+      "media": {
+        "image": "https://www.oreilly.com/radar/wp-content/uploads/sites/3/2026/11/Assessing-AI-impact-Notes-for-your-CFO-image-created-with-ChatGPT.png"
+      },
+      "live": true,
+      "author": {
+        "id": "tim-oreilly",
+        "name": "Tim O'Reilly",
+        "handle": "@timoreilly",
+        "siteUrl": "https://www.oreilly.com/",
+        "avatar": "https://www.oreilly.com/radar/wp-content/uploads/sites/3/2025/04/cropped-favicon_512x512-160x160.png",
+        "color": "#ad4535",
+        "followed": true
+      },
+      "vote": 0,
+      "score": 1.84,
+      "blame": {
+        "hop": 1,
+        "summary": "Because you follow Tim O'Reilly",
+        "discoveryMethod": "seed",
+        "intermediaryId": null,
+        "sourceFeedUri": "https://www.oreilly.com/radar/feed/",
+        "path": [
+          {
+            "id": "murfalo",
+            "name": "murfalo",
+            "feedUri": "https://murfalo.com/rss.xml"
+          },
+          {
+            "id": "tim-oreilly",
+            "name": "Tim O'Reilly",
+            "feedUri": "https://www.oreilly.com/radar/feed/"
+          }
+        ],
+        "factors": [
+          {
+            "label": "Direct follow",
+            "delta": 0.8,
+            "type": "graph"
+          },
+          {
+            "label": "Freshness · 3 days old",
+            "delta": 1.24,
+            "type": "recency"
+          },
+          {
+            "label": "Taste for post",
+            "delta": 1.35,
+            "type": "taste"
+          },
+          {
+            "label": "Includes a written summary",
+            "delta": 0.18,
+            "type": "quality"
+          },
+          {
+            "label": "Votes · hop:1",
+            "delta": 0.07,
+            "type": "trained"
+          },
+          {
+            "label": "Feed diversity · balancing posts",
+            "delta": -1.8,
+            "type": "quality"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ab75f931db1f9ba72961",
+      "title": "Is it a GTA VI spoiler if I post a screenshot of the side of a truck 😶 losing it at…",
+      "body": "Is it a GTA VI spoiler if I post a screenshot of the side of a truck 😶 losing it at something",
+      "itemUri": "https://bsky.app/profile/strucci.bsky.social/post/3n2uywp7os22u",
+      "sourceUri": "https://bsky.app/profile/strucci.bsky.social/rss",
+      "sourceLabel": "Bluesky",
+      "adapter": "rss",
+      "kind": "post",
+      "publishedAt": "2026-11-22T06:38:00.000Z",
+      "tags": [],
+      "media": {},
+      "live": true,
+      "author": {
+        "id": "feed-dbbaf55aab03858fafb5",
+        "name": "Shannon Strucci",
+        "handle": "@strucci.bsky.social",
+        "siteUrl": "https://bsky.app/profile/strucci.bsky.social",
+        "avatar": "SS",
+        "color": "#dbbaf5",
+        "followed": false
+      },
+      "vote": 0,
+      "score": 1.82,
+      "blame": {
+        "hop": 2,
+        "summary": "Because you follow ContraPoints (Natalie Wynn), who follows Shannon Strucci (discovered live via Bluesky)",
+        "discoveryMethod": "bluesky",
+        "intermediaryId": "contrapoints",
+        "sourceFeedUri": "https://bsky.app/profile/strucci.bsky.social/rss",
+        "path": [
+          {
+            "id": "murfalo",
+            "name": "murfalo",
+            "feedUri": "https://murfalo.com/rss.xml"
+          },
+          {
+            "id": "contrapoints",
+            "name": "ContraPoints (Natalie Wynn)",
+            "feedUri": "https://www.youtube.com/feeds/videos.xml?channel_id=UCNvsIonJdJ5E4EXMa65VYpA"
+          },
+          {
+            "id": "feed-dbbaf55aab03858fafb5",
+            "name": "Shannon Strucci",
+            "feedUri": "https://bsky.app/profile/strucci.bsky.social/rss"
+          }
+        ],
+        "factors": [
+          {
+            "label": "Through a direct follow",
+            "delta": 0.45,
+            "type": "graph"
+          },
+          {
+            "label": "Freshness · 6 days old",
+            "delta": 1.19,
+            "type": "recency"
+          },
+          {
+            "label": "Taste for post",
+            "delta": 1.35,
+            "type": "taste"
+          },
+          {
+            "label": "Taste keyword · post",
+            "delta": 0.45,
+            "type": "taste"
+          },
+          {
+            "label": "Includes a written summary",
+            "delta": 0.18,
+            "type": "quality"
+          },
+          {
+            "label": "Feed diversity · balancing posts",
+            "delta": -1.8,
+            "type": "quality"
+          }
+        ]
+      }
+    },
+    {
+      "id": "31b3f855bb671cb06a5c",
+      "title": "v1.138 is live! View counts are available in beta! Now you can see how many people your…",
+      "body": "v1.138 is live! View counts are available in beta! Now you can see how many people your posts are reaching. The numbers are private — they only appear on your own posts and only to you. To turn them on, enable beta features here: https://bsky.app/settings/beta-features. Let us know what you think.",
+      "itemUri": "https://bsky.app/profile/bsky.app/post/3n2opitxdyc2j",
+      "sourceUri": "https://bsky.app/profile/bsky.app/rss",
+      "sourceLabel": "Bluesky",
+      "adapter": "rss",
+      "kind": "post",
+      "publishedAt": "2026-11-19T18:33:00.000Z",
+      "tags": [],
+      "media": {
+        "engagement": {
+          "likes": 2091,
+          "reposts": 354
+        }
+      },
+      "live": true,
+      "author": {
+        "id": "feed-d8a96537c8ea2d239bea",
+        "name": "Bluesky",
+        "handle": "@bsky.app",
+        "siteUrl": "https://bsky.app/profile/bsky.app",
+        "avatar": "B",
+        "color": "#d8a965",
+        "followed": false
+      },
+      "vote": 0,
+      "score": 1.61,
+      "blame": {
+        "hop": 2,
+        "summary": "Because you follow Trixie Mattel, who follows Bluesky (discovered live via Bluesky)",
+        "discoveryMethod": "bluesky",
+        "intermediaryId": "trixie-mattel",
+        "sourceFeedUri": "https://bsky.app/profile/bsky.app/rss",
+        "path": [
+          {
+            "id": "murfalo",
+            "name": "murfalo",
+            "feedUri": "https://murfalo.com/rss.xml"
+          },
+          {
+            "id": "trixie-mattel",
+            "name": "Trixie Mattel",
+            "feedUri": "https://www.youtube.com/feeds/videos.xml?channel_id=UC0biFgrMdkv1hFAFLVePODQ"
+          },
+          {
+            "id": "feed-d8a96537c8ea2d239bea",
+            "name": "Bluesky",
+            "feedUri": "https://bsky.app/profile/bsky.app/rss"
+          }
+        ],
+        "factors": [
+          {
+            "label": "Through a direct follow",
+            "delta": 0.45,
+            "type": "graph"
+          },
+          {
+            "label": "Freshness · 9 days old",
+            "delta": 1.13,
+            "type": "recency"
+          },
+          {
+            "label": "Taste for post",
+            "delta": 1.35,
+            "type": "taste"
+          },
+          {
+            "label": "Taste keyword · post",
+            "delta": 0.45,
+            "type": "taste"
+          },
+          {
+            "label": "Includes a written summary",
+            "delta": 0.18,
+            "type": "quality"
+          },
+          {
+            "label": "High 2nd-hop engagement (2091 likes)",
+            "delta": 0.3,
+            "type": "quality"
+          },
+          {
+            "label": "2nd-hop diversity · #3 via same follow",
+            "delta": -0.9,
+            "type": "quality"
+          },
+          {
+            "label": "Feed diversity · balancing posts",
+            "delta": -1.35,
+            "type": "quality"
+          }
+        ]
+      }
+    },
+    {
+      "id": "661e3b2bb156de5d53d2",
+      "title": "Four or five more low ec vote chud sinks and the presidency becomes a heavy lift for the…",
+      "body": "Four or five more low ec vote chud sinks and the presidency becomes a heavy lift for the gop, but to each their own https://bsky.app/profile/washingtonpost.com/post/3n3djnym6hl2h [contains quote post or other embedded content]",
+      "itemUri": "https://bsky.app/profile/adamserwer.bsky.social/post/3n3ftqfpzhk2c",
+      "sourceUri": "https://bsky.app/profile/adamserwer.bsky.social/rss",
+      "sourceLabel": "Bluesky",
+      "adapter": "rss",
+      "kind": "post",
+      "publishedAt": "2026-11-28T23:20:00.000Z",
+      "tags": [],
+      "media": {
+        "engagement": {
+          "likes": 362,
+          "reposts": 38
+        }
+      },
+      "live": true,
+      "author": {
+        "id": "feed-d1d51ee1dc0252b934fa",
+        "name": "Adam Serwer",
+        "handle": "@adamserwer.bsky.social",
+        "siteUrl": "https://bsky.app/profile/adamserwer.bsky.social",
+        "avatar": "AS",
+        "color": "#d1d51e",
+        "followed": false
+      },
+      "vote": 0,
+      "score": 1.58,
+      "blame": {
+        "hop": 2,
+        "summary": "Because you follow Simon Willison, who follows Adam Serwer (discovered live via Bluesky)",
+        "discoveryMethod": "bluesky",
+        "intermediaryId": "simon-willison",
+        "sourceFeedUri": "https://bsky.app/profile/adamserwer.bsky.social/rss",
+        "path": [
+          {
+            "id": "murfalo",
+            "name": "murfalo",
+            "feedUri": "https://murfalo.com/rss.xml"
+          },
+          {
+            "id": "simon-willison",
+            "name": "Simon Willison",
+            "feedUri": "https://simonwillison.net/atom/entries/"
+          },
+          {
+            "id": "feed-d1d51ee1dc0252b934fa",
+            "name": "Adam Serwer",
+            "feedUri": "https://bsky.app/profile/adamserwer.bsky.social/rss"
+          }
+        ],
+        "factors": [
+          {
+            "label": "Through a direct follow",
+            "delta": 0.45,
+            "type": "graph"
+          },
+          {
+            "label": "Broad Bluesky follow list (1,486 follows)",
+            "delta": -0.65,
+            "type": "graph"
+          },
+          {
+            "label": "Freshness · 0 days old",
+            "delta": 1.3,
+            "type": "recency"
+          },
+          {
+            "label": "Taste for post",
+            "delta": 1.35,
+            "type": "taste"
+          },
+          {
+            "label": "Taste keyword · post",
+            "delta": 0.45,
+            "type": "taste"
+          },
+          {
+            "label": "Includes a written summary",
+            "delta": 0.18,
+            "type": "quality"
+          },
+          {
+            "label": "High 2nd-hop engagement (362 likes)",
+            "delta": 0.3,
+            "type": "quality"
+          },
+          {
+            "label": "Feed diversity · balancing posts",
+            "delta": -1.8,
+            "type": "quality"
+          }
+        ]
+      }
+    },
+    {
+      "id": "7a2972181fb381bef01a",
+      "title": "Biophysical Intelligence Between Genotype and Phenotype",
+      "body": "This is a chapter for a book of my views on the mapping between genotype and phenotype as an intelligent process.",
+      "itemUri": "https://thoughtforms.life/biophysical-intelligence-between-genotype-and-phenotype/",
+      "sourceUri": "https://thoughtforms.life/feed/",
+      "sourceLabel": "Thoughtforms",
+      "adapter": "rss",
+      "kind": "post",
+      "publishedAt": "2026-05-31T10:03:58.000Z",
+      "tags": [
+        "Science/philosophy content",
+        "Text",
+        "chapter",
+        "developmental biology",
+        "paper",
+        "philosophy",
+        "preprint",
+        "science"
+      ],
+      "media": {
+        "image": "https://i0.wp.com/thoughtforms.life/wp-content/uploads/2026/05/Page-0001.jpg?resize=1024%2C791&ssl=1"
+      },
+      "live": true,
+      "author": {
+        "id": "michael-levin",
+        "name": "Michael Levin",
+        "handle": "@drmichaellevin",
+        "siteUrl": "https://thoughtforms.life/",
+        "avatar": "https://i0.wp.com/thoughtforms.life/wp-content/uploads/2023/08/Dr.-Michael-Levin-Site-Logo.png?fit=32%2C32&ssl=1",
+        "color": "#7b6940",
+        "followed": true
+      },
+      "vote": 0,
+      "score": 1.58,
+      "blame": {
+        "hop": 1,
+        "summary": "Because you follow Michael Levin",
+        "discoveryMethod": "seed",
+        "intermediaryId": null,
+        "sourceFeedUri": "https://thoughtforms.life/feed/",
+        "path": [
+          {
+            "id": "murfalo",
+            "name": "murfalo",
+            "feedUri": "https://murfalo.com/rss.xml"
+          },
+          {
+            "id": "michael-levin",
+            "name": "Michael Levin",
+            "feedUri": "https://thoughtforms.life/feed/"
+          }
+        ],
+        "factors": [
+          {
+            "label": "Direct follow",
+            "delta": 0.8,
+            "type": "graph"
+          },
+          {
+            "label": "Freshness · 181 days old",
+            "delta": 0.08,
+            "type": "recency"
+          },
+          {
+            "label": "Taste for post",
+            "delta": 1.35,
+            "type": "taste"
+          },
+          {
+            "label": "Taste keyword · book",
+            "delta": 0.45,
+            "type": "taste"
+          },
+          {
+            "label": "Taste keyword · paper",
+            "delta": 0.45,
+            "type": "taste"
+          },
+          {
+            "label": "Includes a written summary",
+            "delta": 0.18,
+            "type": "quality"
+          },
+          {
+            "label": "Votes · hop:1",
+            "delta": 0.07,
+            "type": "trained"
+          },
+          {
+            "label": "Feed diversity · balancing posts",
+            "delta": -1.8,
+            "type": "quality"
+          }
+        ]
+      }
+    },
+    {
+      "id": "f1a83cd4b1ddf5d8dd05",
+      "title": "The Transformer Family Version 2.0",
+      "body": "Many new Transformer architecture improvements have been proposed since my last post on “The Transformer Family” about three years ago. Here I did a big refactoring and enrichment of that 2020 post — restructure the hierarchy of sections and improve many sections with more recent papers. Version 2.0 is a superset of the old version,…",
+      "itemUri": "https://lilianweng.github.io/posts/2023-01-27-the-transformer-family-v2/",
+      "sourceUri": "https://lilianweng.github.io/index.xml",
+      "sourceLabel": "Lil’Log",
+      "adapter": "rss",
+      "kind": "post",
+      "publishedAt": "2023-01-27T00:00:00.000Z",
+      "tags": [],
+      "media": {},
+      "live": true,
+      "author": {
+        "id": "lilian-weng",
+        "name": "Lilian Weng",
+        "handle": "@lilianweng",
+        "siteUrl": "https://lilianweng.github.io/",
+        "avatar": "LW",
+        "color": "#8d4771",
+        "followed": false
+      },
+      "vote": 0,
+      "score": 1.58,
+      "blame": {
+        "hop": 2,
+        "summary": "Because you follow Andrej Karpathy, who follows Lilian Weng (+2 others)",
+        "discoveryMethod": "seed",
+        "intermediaryId": "karpathy",
+        "sourceFeedUri": "https://lilianweng.github.io/index.xml",
+        "path": [
+          {
+            "id": "murfalo",
+            "name": "murfalo",
+            "feedUri": "https://murfalo.com/rss.xml"
+          },
+          {
+            "id": "karpathy",
+            "name": "Andrej Karpathy",
+            "feedUri": "https://karpathy.bearblog.dev/feed/"
+          },
+          {
+            "id": "lilian-weng",
+            "name": "Lilian Weng",
+            "feedUri": "https://lilianweng.github.io/index.xml"
+          }
+        ],
+        "factors": [
+          {
+            "label": "Through a direct follow",
+            "delta": 0.45,
+            "type": "graph"
+          },
+          {
+            "label": "Followed by 3 of your follows",
+            "delta": 0.5,
+            "type": "graph"
+          },
+          {
+            "label": "Freshness · 1402 days old",
+            "delta": 0,
+            "type": "recency"
+          },
+          {
+            "label": "Taste for post",
+            "delta": 1.35,
+            "type": "taste"
+          },
+          {
+            "label": "Taste keyword · post",
+            "delta": 0.45,
+            "type": "taste"
+          },
+          {
+            "label": "Taste keyword · paper",
+            "delta": 0.45,
+            "type": "taste"
+          },
+          {
+            "label": "Includes a written summary",
+            "delta": 0.18,
+            "type": "quality"
+          },
+          {
+            "label": "Feed diversity · balancing posts",
+            "delta": -1.8,
+            "type": "quality"
+          }
+        ]
+      }
+    },
+    {
+      "id": "4a71961f890da97cdf63",
+      "kind": "paper",
+      "title": "Reprogramming insulin receptor activation with a de novo agonist to overcome severe preclinical insulin resistance",
+      "body": "Computational protein engineering provides a powerful approach to addressing longstanding clinical challenges. Severe insulin resistance syndromes caused by mutations in the insulin receptor (IR) are life-threatening disorders for which effective long-term therapies remain lacking. Here, we define the in vivo activity and therapeutic…",
+      "itemUri": "https://doi.org/10.1126/scitranslmed.aei0487",
+      "sourceUri": "https://api.openalex.org/works?filter=author.id:A5053192926,type:article|preprint&sort=publication_date:desc&per-page=15",
+      "sourceLabel": "OpenAlex",
+      "adapter": "openalex",
+      "publishedAt": "2026-11-25T00:00:00.000Z",
+      "tags": [
+        "Pancreatic function and diabetes",
+        "Metabolism, Diabetes, and Cancer",
+        "Receptor Mechanisms and Signaling"
+      ],
+      "media": {
+        "venue": "Science Translational Medicine"
+      },
+      "live": true,
+      "author": {
+        "id": "david-baker",
+        "name": "David Baker",
+        "handle": "@davidbaker",
+        "siteUrl": "https://www.bakerlab.org/",
+        "avatar": "DB",
+        "color": "#446e83",
+        "followed": true
+      },
+      "vote": 0,
+      "score": 1.5,
+      "blame": {
+        "hop": 1,
+        "summary": "Because you follow David Baker",
+        "discoveryMethod": "seed",
+        "intermediaryId": null,
+        "sourceFeedUri": "https://api.openalex.org/works?filter=author.id:A5053192926,type:article|preprint&sort=publication_date:desc&per-page=15",
+        "path": [
+          {
+            "id": "murfalo",
+            "name": "murfalo",
+            "feedUri": "https://murfalo.com/rss.xml"
+          },
+          {
+            "id": "david-baker",
+            "name": "David Baker",
+            "feedUri": "https://api.openalex.org/works?filter=author.id:A5053192926,type:article|preprint&sort=publication_date:desc&per-page=15"
+          }
+        ],
+        "factors": [
+          {
+            "label": "Direct follow",
+            "delta": 0.8,
+            "type": "graph"
+          },
+          {
+            "label": "Freshness · 4 days old",
+            "delta": 1.22,
+            "type": "recency"
+          },
+          {
+            "label": "Taste for paper",
+            "delta": 1.35,
+            "type": "taste"
+          },
+          {
+            "label": "Includes a written summary",
+            "delta": 0.18,
+            "type": "quality"
+          },
+          {
+            "label": "Includes a credit or rating",
+            "delta": 0.12,
+            "type": "quality"
+          },
+          {
+            "label": "Votes · hop:1",
+            "delta": 0.08,
+            "type": "trained"
+          },
+          {
+            "label": "Feed diversity · #2 from David Baker",
+            "delta": -1.35,
+            "type": "quality"
+          },
+          {
+            "label": "Feed diversity · balancing papers",
+            "delta": -0.9,
+            "type": "quality"
+          }
+        ]
+      }
+    },
+    {
+      "id": "4aeddcac3e44f52b55a0",
+      "title": "HackerTube",
+      "body": "Instead of YouTube, watch HackerTube!",
+      "itemUri": "https://karpathy.bearblog.dev/hacker-tube/",
+      "sourceUri": "https://karpathy.bearblog.dev/feed/",
+      "sourceLabel": "Bear Blog",
+      "adapter": "atom",
+      "kind": "post",
+      "publishedAt": "2026-10-31T17:00:00.000Z",
+      "tags": [],
+      "media": {
+        "image": "https://bear-images.sfo2.cdn.digitaloceanspaces.com/karpathy/image-2.webp"
+      },
+      "live": true,
+      "author": {
+        "id": "karpathy",
+        "name": "Andrej Karpathy",
+        "handle": "@karpathy",
+        "siteUrl": "https://karpathy.ai/",
+        "avatar": "AK",
+        "color": "#4771aa",
+        "followed": true
+      },
+      "vote": 0,
+      "score": 1.5,
+      "blame": {
+        "hop": 1,
+        "summary": "Because you follow Andrej Karpathy",
+        "discoveryMethod": "seed",
+        "intermediaryId": null,
+        "sourceFeedUri": "https://karpathy.bearblog.dev/feed/",
+        "path": [
+          {
+            "id": "murfalo",
+            "name": "murfalo",
+            "feedUri": "https://murfalo.com/rss.xml"
+          },
+          {
+            "id": "karpathy",
+            "name": "Andrej Karpathy",
+            "feedUri": "https://karpathy.bearblog.dev/feed/"
+          }
+        ],
+        "factors": [
+          {
+            "label": "Direct follow",
+            "delta": 0.8,
+            "type": "graph"
+          },
+          {
+            "label": "Freshness · 28 days old",
+            "delta": 0.84,
+            "type": "recency"
+          },
+          {
+            "label": "Taste for post",
+            "delta": 1.35,
+            "type": "taste"
+          },
+          {
+            "label": "Votes · word:youtube",
+            "delta": 0.21,
+            "type": "trained"
+          },
+          {
+            "label": "Votes · hop:1",
+            "delta": 0.1,
+            "type": "trained"
+          },
+          {
+            "label": "Feed diversity · balancing posts",
+            "delta": -1.8,
+            "type": "quality"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dc9f80cd5eca6d480aef",
+      "title": "Is Grand Theft Auto \"Woke\"? What the Hell, Sure.",
+      "body": "Go to https://obscura.com/AVILA for 25% off and protect your privacy for $6/month with the two-party VPN that can’t log what you do online SUPPORT MY WORK: https://www.patreon.com/aretheygay Or, make a one time contribution: https://paypal.com/paypalme/aretheygay BUSINESS INQUIRIES: alex@itsall.gay SOCIALS: Website:…",
+      "itemUri": "https://www.youtube.com/watch?v=9G54TKG8F4I",
+      "sourceUri": "https://www.youtube.com/feeds/videos.xml?channel_id=UC2ME6cK8jWnRSWyUdV0yWJw",
+      "sourceLabel": "YouTube",
+      "adapter": "youtube",
+      "kind": "video",
+      "publishedAt": "2026-11-19T16:32:05.000Z",
+      "tags": [],
+      "media": {
+        "image": "https://i.ytimg.com/vi/9G54TKG8F4I/hqdefault.jpg"
+      },
+      "live": true,
+      "author": {
+        "id": "alexander-avila",
+        "name": "Alexander Avila",
+        "handle": "@alexanderavila",
+        "siteUrl": "https://www.youtube.com/@alexander_avila",
+        "avatar": "AA",
+        "color": "#53629e",
+        "followed": false
+      },
+      "vote": 0,
+      "score": 1.49,
+      "blame": {
+        "hop": 2,
+        "summary": "Because you follow Abigail Thorn (Philosophy Tube), who follows Alexander Avila",
+        "discoveryMethod": "seed",
+        "intermediaryId": "philosophy-tube",
+        "sourceFeedUri": "https://www.youtube.com/feeds/videos.xml?channel_id=UC2ME6cK8jWnRSWyUdV0yWJw",
+        "path": [
+          {
+            "id": "murfalo",
+            "name": "murfalo",
+            "feedUri": "https://murfalo.com/rss.xml"
+          },
+          {
+            "id": "philosophy-tube",
+            "name": "Abigail Thorn (Philosophy Tube)",
+            "feedUri": "https://www.youtube.com/feeds/videos.xml?channel_id=UC2PA-AKmVpU6NKCGtZq_rKQ"
+          },
+          {
+            "id": "alexander-avila",
+            "name": "Alexander Avila",
+            "feedUri": "https://www.youtube.com/feeds/videos.xml?channel_id=UC2ME6cK8jWnRSWyUdV0yWJw"
+          }
+        ],
+        "factors": [
+          {
+            "label": "Through a direct follow",
+            "delta": 0.45,
+            "type": "graph"
+          },
+          {
+            "label": "Freshness · 9 days old",
+            "delta": 1.13,
+            "type": "recency"
+          },
+          {
+            "label": "Taste keyword · log",
+            "delta": -0.45,
+            "type": "taste"
+          },
+          {
+            "label": "Includes a written summary",
+            "delta": 0.18,
+            "type": "quality"
+          },
+          {
+            "label": "Votes · source:youtube",
+            "delta": 0.18,
+            "type": "trained"
+          }
+        ]
+      }
+    },
+    {
+      "id": "aa2fd36424dda1441c97",
+      "title": "Bassvictim - PEACE + WAR ALBUM REVIEW",
+      "body": "Listen: https://www.youtube.com/watch?v=v2vWlWkoUWE There's a good EP or album in here somewhere. More electronic reviews: https://www.youtube.com/playlist?list=PLP4CSgl7K7ormX2pL9h0inES2Ub630NoL =================================== Subscribe: http://bit.ly/1pBqGCN Patreon: https://www.patreon.com/theneedledrop Official site:…",
+      "itemUri": "https://www.youtube.com/watch?v=7iWhoWlMsWs",
+      "sourceUri": "https://www.youtube.com/feeds/videos.xml?channel_id=UCt7fwAhXDy3oNFTAzF2o8Pw",
+      "sourceLabel": "YouTube",
+      "adapter": "youtube",
+      "kind": "music",
+      "publishedAt": "2026-11-13T05:03:40.000Z",
+      "tags": [],
+      "media": {
+        "image": "https://i.ytimg.com/vi/7iWhoWlMsWs/hqdefault.jpg"
+      },
+      "live": true,
+      "author": {
+        "id": "fantano",
+        "name": "Anthony Fantano (theneedledrop)",
+        "handle": "@theneedledrop",
+        "siteUrl": "https://theneedledrop.com/",
+        "avatar": "AF",
+        "color": "#a45c12",
+        "followed": false
+      },
+      "vote": 0,
+      "score": 1.34,
+      "blame": {
+        "hop": 2,
+        "summary": "Because you follow Trixie Mattel, who follows Anthony Fantano (theneedledrop)",
+        "discoveryMethod": "seed",
+        "intermediaryId": "trixie-mattel",
+        "sourceFeedUri": "https://www.youtube.com/feeds/videos.xml?channel_id=UCt7fwAhXDy3oNFTAzF2o8Pw",
+        "path": [
+          {
+            "id": "murfalo",
+            "name": "murfalo",
+            "feedUri": "https://murfalo.com/rss.xml"
+          },
+          {
+            "id": "trixie-mattel",
+            "name": "Trixie Mattel",
+            "feedUri": "https://www.youtube.com/feeds/videos.xml?channel_id=UC0biFgrMdkv1hFAFLVePODQ"
+          },
+          {
+            "id": "fantano",
+            "name": "Anthony Fantano (theneedledrop)",
+            "feedUri": "https://www.youtube.com/feeds/videos.xml?channel_id=UCt7fwAhXDy3oNFTAzF2o8Pw"
+          }
+        ],
+        "factors": [
+          {
+            "label": "Through a direct follow",
+            "delta": 0.45,
+            "type": "graph"
+          },
+          {
+            "label": "Freshness · 15 days old",
+            "delta": 1.03,
+            "type": "recency"
+          },
+          {
+            "label": "Taste for music",
+            "delta": 1.35,
+            "type": "taste"
+          },
+          {
+            "label": "Taste keyword · album",
+            "delta": 0.45,
+            "type": "taste"
+          },
+          {
+            "label": "Taste keyword · review",
+            "delta": 0.45,
+            "type": "taste"
+          },
+          {
+            "label": "Includes a written summary",
+            "delta": 0.18,
+            "type": "quality"
+          },
+          {
+            "label": "Votes · kind:music",
+            "delta": 0.56,
+            "type": "trained"
+          },
+          {
+            "label": "Votes · author:fantano",
+            "delta": 0.42,
+            "type": "trained"
+          },
+          {
+            "label": "Votes · source:youtube",
+            "delta": 0.18,
+            "type": "trained"
+          },
+          {
+            "label": "Votes · word:album",
+            "delta": 0.18,
+            "type": "trained"
+          },
+          {
+            "label": "Other learned features (3)",
+            "delta": 0.54,
+            "type": "trained"
+          },
+          {
+            "label": "Feed diversity · #3 from Anthony Fantano (theneedledrop)",
+            "delta": -2.7,
+            "type": "quality"
+          },
+          {
+            "label": "2nd-hop diversity · #5 via same follow",
+            "delta": -1.75,
+            "type": "quality"
+          }
+        ]
+      }
+    },
+    {
+      "id": "23a617d0ba970c9081ca",
+      "title": "Apparently Steve is putting on a big club night tonight. He claims to have booked a…",
+      "body": "Apparently Steve is putting on a big club night tonight. He claims to have booked a venue and printed flyers that say “Free entry if you bring Steve a pint.”",
+      "itemUri": "https://bsky.app/profile/in-otter-news.bsky.social/post/3n3fslx7fjs24",
+      "sourceUri": "https://bsky.app/profile/in-otter-news.bsky.social/rss",
+      "sourceLabel": "Bluesky",
+      "adapter": "rss",
+      "kind": "post",
+      "publishedAt": "2026-11-28T23:00:00.000Z",
+      "tags": [],
+      "media": {
+        "engagement": {
+          "likes": 192,
+          "reposts": 11
+        }
+      },
+      "live": true,
+      "author": {
+        "id": "feed-d0e7c0bac8f086718b86",
+        "name": "In Otter News",
+        "handle": "@in-otter-news.bsky.social",
+        "siteUrl": "https://bsky.app/profile/in-otter-news.bsky.social",
+        "avatar": "IO",
+        "color": "#d0e7c0",
+        "followed": false
+      },
+      "vote": 0,
+      "score": 1.33,
+      "blame": {
+        "hop": 2,
+        "summary": "Because you follow ContraPoints (Natalie Wynn), who follows In Otter News (discovered live via Bluesky)",
+        "discoveryMethod": "bluesky",
+        "intermediaryId": "contrapoints",
+        "sourceFeedUri": "https://bsky.app/profile/in-otter-news.bsky.social/rss",
+        "path": [
+          {
+            "id": "murfalo",
+            "name": "murfalo",
+            "feedUri": "https://murfalo.com/rss.xml"
+          },
+          {
+            "id": "contrapoints",
+            "name": "ContraPoints (Natalie Wynn)",
+            "feedUri": "https://www.youtube.com/feeds/videos.xml?channel_id=UCNvsIonJdJ5E4EXMa65VYpA"
+          },
+          {
+            "id": "feed-d0e7c0bac8f086718b86",
+            "name": "In Otter News",
+            "feedUri": "https://bsky.app/profile/in-otter-news.bsky.social/rss"
+          }
+        ],
+        "factors": [
+          {
+            "label": "Through a direct follow",
+            "delta": 0.45,
+            "type": "graph"
+          },
+          {
+            "label": "Freshness · 0 days old",
+            "delta": 1.3,
+            "type": "recency"
+          },
+          {
+            "label": "Taste for post",
+            "delta": 1.35,
+            "type": "taste"
+          },
+          {
+            "label": "Includes a written summary",
+            "delta": 0.18,
+            "type": "quality"
+          },
+          {
+            "label": "High 2nd-hop engagement (192 likes)",
+            "delta": 0.3,
+            "type": "quality"
+          },
+          {
+            "label": "2nd-hop diversity · #2 via same follow",
+            "delta": -0.45,
+            "type": "quality"
+          },
+          {
+            "label": "Feed diversity · balancing posts",
+            "delta": -1.8,
+            "type": "quality"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ba8c4fa4377a9ef87d55",
+      "title": "Video is up on Patreon, will post publicly on YouTube later today",
+      "body": "Video is up on Patreon, will post publicly on YouTube later today",
+      "itemUri": "https://bsky.app/profile/contrapoints.bsky.social/post/3mgn3dnzn7k2h",
+      "sourceUri": "https://bsky.app/profile/contrapoints.bsky.social/rss",
+      "sourceLabel": "Bluesky",
+      "adapter": "rss",
+      "kind": "post",
+      "publishedAt": "2026-03-09T14:36:00.000Z",
+      "tags": [],
+      "media": {},
+      "live": true,
+      "author": {
+        "id": "contrapoints",
+        "name": "ContraPoints (Natalie Wynn)",
+        "handle": "@contrapoints",
+        "siteUrl": "https://www.contrapoints.com/",
+        "avatar": "NW",
+        "color": "#8c3f72",
+        "followed": true
+      },
+      "vote": 0,
+      "score": 1.27,
+      "blame": {
+        "hop": 1,
+        "summary": "Because you follow ContraPoints (Natalie Wynn)",
+        "discoveryMethod": "seed",
+        "intermediaryId": null,
+        "sourceFeedUri": "https://bsky.app/profile/contrapoints.bsky.social/rss",
+        "path": [
+          {
+            "id": "murfalo",
+            "name": "murfalo",
+            "feedUri": "https://murfalo.com/rss.xml"
+          },
+          {
+            "id": "contrapoints",
+            "name": "ContraPoints (Natalie Wynn)",
+            "feedUri": "https://www.youtube.com/feeds/videos.xml?channel_id=UCNvsIonJdJ5E4EXMa65VYpA"
+          }
+        ],
+        "factors": [
+          {
+            "label": "Direct follow",
+            "delta": 0.8,
+            "type": "graph"
+          },
+          {
+            "label": "Freshness · 264 days old",
+            "delta": 0.02,
+            "type": "recency"
+          },
+          {
+            "label": "Taste for post",
+            "delta": 1.35,
+            "type": "taste"
+          },
+          {
+            "label": "Taste keyword · post",
+            "delta": 0.45,
+            "type": "taste"
+          },
+          {
+            "label": "Votes · word:patreon",
+            "delta": 0.18,
+            "type": "trained"
+          },
+          {
+            "label": "Votes · word:youtube",
+            "delta": 0.18,
+            "type": "trained"
+          },
+          {
+            "label": "Votes · hop:1",
+            "delta": 0.09,
+            "type": "trained"
+          },
+          {
+            "label": "Feed diversity · balancing posts",
+            "delta": -1.8,
+            "type": "quality"
+          }
+        ]
+      }
+    },
+    {
+      "id": "1d26e01ee9fafba1c13f",
+      "title": "cool & cute old anime magazines",
+      "body": "patreon: https://www.patreon.com/HazelYT camera site: https://www.instagram.com/seethisthruuu/ song list: https://hhhazel.neocities.org/videos/animemag thanks ^__^",
+      "itemUri": "https://www.youtube.com/watch?v=NkN2W5ZI3iQ",
+      "sourceUri": "https://www.youtube.com/feeds/videos.xml?channel_id=UCjNErCQgCndSOl6t33m1-nQ",
+      "sourceLabel": "YouTube",
+      "adapter": "youtube",
+      "kind": "anime",
+      "publishedAt": "2025-08-06T19:00:23.000Z",
+      "tags": [],
+      "media": {
+        "image": "https://i.ytimg.com/vi/NkN2W5ZI3iQ/hqdefault.jpg"
+      },
+      "live": true,
+      "author": {
+        "id": "hazel",
+        "name": "Hazel",
+        "handle": "@hhhazel",
+        "siteUrl": "https://www.youtube.com/@hhhazel",
+        "avatar": "HZ",
+        "color": "#7c4d8a",
+        "followed": false
+      },
+      "vote": 0,
+      "score": 1.24,
+      "blame": {
+        "hop": 2,
+        "summary": "Because you follow Gwern Branwen, who follows Hazel (+1 others)",
+        "discoveryMethod": "seed",
+        "intermediaryId": "gwern",
+        "sourceFeedUri": "https://www.youtube.com/feeds/videos.xml?channel_id=UCjNErCQgCndSOl6t33m1-nQ",
+        "path": [
+          {
+            "id": "murfalo",
+            "name": "murfalo",
+            "feedUri": "https://murfalo.com/rss.xml"
+          },
+          {
+            "id": "gwern",
+            "name": "Gwern Branwen",
+            "feedUri": "https://gwern.net/blog/index.md"
+          },
+          {
+            "id": "hazel",
+            "name": "Hazel",
+            "feedUri": "https://www.youtube.com/feeds/videos.xml?channel_id=UCjNErCQgCndSOl6t33m1-nQ"
+          }
+        ],
+        "factors": [
+          {
+            "label": "Through a direct follow",
+            "delta": 0.45,
+            "type": "graph"
+          },
+          {
+            "label": "Followed by 2 of your follows",
+            "delta": 0.25,
+            "type": "graph"
+          },
+          {
+            "label": "Freshness · 479 days old",
+            "delta": 0,
+            "type": "recency"
+          },
+          {
+            "label": "Taste for anime",
+            "delta": 1.35,
+            "type": "taste"
+          },
+          {
+            "label": "Taste keyword · anime",
+            "delta": 0.45,
+            "type": "taste"
+          },
+          {
+            "label": "Includes a written summary",
+            "delta": 0.18,
+            "type": "quality"
+          },
+          {
+            "label": "Votes · source:youtube",
+            "delta": 0.18,
+            "type": "trained"
+          },
+          {
+            "label": "Votes · word:patreon",
+            "delta": 0.18,
+            "type": "trained"
+          },
+          {
+            "label": "Feed diversity · #2 from Hazel",
+            "delta": -1.35,
+            "type": "quality"
+          },
+          {
+            "label": "2nd-hop diversity · #2 via same follow",
+            "delta": -0.45,
+            "type": "quality"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ad47a2a4c244be41a1de",
+      "title": "would? would.",
+      "body": "Subscribe: https://bit.ly/subtrixie | Make sure to enable ALL push notifications! Watch the latest videos: https://www.youtube.com/playlist?list=PLTuL34VKrA9FXhBiF07oO8qxzkz60vmma Get 10% OFF Trixie Cosmetics (exclusions apply) when you sign up for texts: https://trixiecosmetics.attn.tv/p/tEE/landing-page Executive Producer: Trixie…",
+      "itemUri": "https://www.youtube.com/shorts/dOmNALMAil8",
+      "sourceUri": "https://www.youtube.com/feeds/videos.xml?channel_id=UC0biFgrMdkv1hFAFLVePODQ",
+      "sourceLabel": "YouTube",
+      "adapter": "youtube",
+      "kind": "video",
+      "publishedAt": "2026-11-28T19:00:29.000Z",
+      "tags": [],
+      "media": {
+        "image": "https://i.ytimg.com/vi/dOmNALMAil8/hqdefault.jpg"
+      },
+      "live": true,
+      "author": {
+        "id": "trixie-mattel",
+        "name": "Trixie Mattel",
+        "handle": "@trixiemattel",
+        "siteUrl": "https://www.youtube.com/@trixie",
+        "avatar": "TM",
+        "color": "#c24d7a",
+        "followed": true
+      },
+      "vote": 0,
+      "score": 1.2,
+      "blame": {
+        "hop": 1,
+        "summary": "Because you follow Trixie Mattel",
+        "discoveryMethod": "seed",
+        "intermediaryId": null,
+        "sourceFeedUri": "https://www.youtube.com/feeds/videos.xml?channel_id=UC0biFgrMdkv1hFAFLVePODQ",
+        "path": [
+          {
+            "id": "murfalo",
+            "name": "murfalo",
+            "feedUri": "https://murfalo.com/rss.xml"
+          },
+          {
+            "id": "trixie-mattel",
+            "name": "Trixie Mattel",
+            "feedUri": "https://www.youtube.com/feeds/videos.xml?channel_id=UC0biFgrMdkv1hFAFLVePODQ"
+          }
+        ],
+        "factors": [
+          {
+            "label": "Direct follow",
+            "delta": 0.8,
+            "type": "graph"
+          },
+          {
+            "label": "Freshness · 0 days old",
+            "delta": 1.3,
+            "type": "recency"
+          },
+          {
+            "label": "Includes a written summary",
+            "delta": 0.18,
+            "type": "quality"
+          },
+          {
+            "label": "Votes · source:youtube",
+            "delta": 0.18,
+            "type": "trained"
+          },
+          {
+            "label": "Votes · hop:1",
+            "delta": 0.09,
+            "type": "trained"
+          },
+          {
+            "label": "Feed diversity · #2 from Trixie Mattel",
+            "delta": -1.35,
+            "type": "quality"
+          }
+        ]
+      }
+    },
+    {
+      "id": "a75c3a7de31803fd1c99",
+      "title": "29 Questions for Elizabeth Holmes",
+      "body": "Hung Up x Marina Hyde",
+      "itemUri": "https://hunterharris.substack.com/p/29-questions-for-elizabeth-holmes",
+      "sourceUri": "https://hunterharris.substack.com/feed",
+      "sourceLabel": "Hung Up",
+      "adapter": "rss",
+      "kind": "film",
+      "publishedAt": "2026-11-23T18:42:58.000Z",
+      "tags": [],
+      "media": {
+        "image": "https://substackcdn.com/image/fetch/$s_!0eSd!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F3ab43a2a-c686-421c-81da-4da81e47fc29_800x500.jpeg"
+      },
+      "live": true,
+      "author": {
+        "id": "hunter-harris",
+        "name": "Hunter Harris",
+        "handle": "@hunterharris",
+        "siteUrl": "https://hunterharris.substack.com/",
+        "avatar": "https://substackcdn.com/image/fetch/$s_!6X0Q!,w_256,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F99eb9216-03fd-48f2-b29b-5b21d5e58d93_1280x1280.png",
+        "color": "#a44a3f",
+        "followed": true
+      },
+      "vote": 0,
+      "score": 1.19,
+      "blame": {
+        "hop": 1,
+        "summary": "Because you follow Hunter Harris",
+        "discoveryMethod": "seed",
+        "intermediaryId": null,
+        "sourceFeedUri": "https://hunterharris.substack.com/feed",
+        "path": [
+          {
+            "id": "murfalo",
+            "name": "murfalo",
+            "feedUri": "https://murfalo.com/rss.xml"
+          },
+          {
+            "id": "hunter-harris",
+            "name": "Hunter Harris",
+            "feedUri": "https://hunterharris.substack.com/feed"
+          }
+        ],
+        "factors": [
+          {
+            "label": "Direct follow",
+            "delta": 0.8,
+            "type": "graph"
+          },
+          {
+            "label": "Freshness · 5 days old",
+            "delta": 1.2,
+            "type": "recency"
+          },
+          {
+            "label": "Taste for film",
+            "delta": 1.35,
+            "type": "taste"
+          },
+          {
+            "label": "Votes · hop:1",
+            "delta": 0.09,
+            "type": "trained"
+          },
+          {
+            "label": "Feed diversity · #2 from Hunter Harris",
+            "delta": -1.35,
+            "type": "quality"
+          },
+          {
+            "label": "Feed diversity · balancing films",
+            "delta": -0.9,
+            "type": "quality"
+          }
+        ]
+      }
+    },
+    {
+      "id": "a64ae447bc86f71e0aa6",
+      "title": "Housing is a human right. New York City is proud to fight the federal government's new…",
+      "body": "Housing is a human right. New York City is proud to fight the federal government's new \"mixed-status\" rule — a policy that threatens to take housing assistance away from thousands of families across the country. Find out whether this rule affects your family: nyc.gov/mixedstatus [contains quote post or other embedded content]",
+      "itemUri": "https://bsky.app/profile/mayor.nyc.gov/post/3n3fb73ncic2s",
+      "sourceUri": "https://bsky.app/profile/mayor.nyc.gov/rss",
+      "sourceLabel": "Bluesky",
+      "adapter": "rss",
+      "kind": "post",
+      "publishedAt": "2026-11-28T17:48:00.000Z",
+      "tags": [],
+      "media": {
+        "engagement": {
+          "likes": 1387,
+          "reposts": 382
+        }
+      },
+      "live": true,
+      "author": {
+        "id": "feed-119eb1f409dec775c42d",
+        "name": "Mayor Zohran Kwame Mamdani",
+        "handle": "@mayor.nyc.gov",
+        "siteUrl": "https://bsky.app/profile/mayor.nyc.gov",
+        "avatar": "MZ",
+        "color": "#119eb1",
+        "followed": false
+      },
+      "vote": 0,
+      "score": 1.13,
+      "blame": {
+        "hop": 2,
+        "summary": "Because you follow Simon Willison, who follows Mayor Zohran Kwame Mamdani (discovered live via Bluesky)",
+        "discoveryMethod": "bluesky",
+        "intermediaryId": "simon-willison",
+        "sourceFeedUri": "https://bsky.app/profile/mayor.nyc.gov/rss",
+        "path": [
+          {
+            "id": "murfalo",
+            "name": "murfalo",
+            "feedUri": "https://murfalo.com/rss.xml"
+          },
+          {
+            "id": "simon-willison",
+            "name": "Simon Willison",
+            "feedUri": "https://simonwillison.net/atom/entries/"
+          },
+          {
+            "id": "feed-119eb1f409dec775c42d",
+            "name": "Mayor Zohran Kwame Mamdani",
+            "feedUri": "https://bsky.app/profile/mayor.nyc.gov/rss"
+          }
+        ],
+        "factors": [
+          {
+            "label": "Through a direct follow",
+            "delta": 0.45,
+            "type": "graph"
+          },
+          {
+            "label": "Broad Bluesky follow list (1,486 follows)",
+            "delta": -0.65,
+            "type": "graph"
+          },
+          {
+            "label": "Freshness · 0 days old",
+            "delta": 1.3,
+            "type": "recency"
+          },
+          {
+            "label": "Taste for post",
+            "delta": 1.35,
+            "type": "taste"
+          },
+          {
+            "label": "Taste keyword · post",
+            "delta": 0.45,
+            "type": "taste"
+          },
+          {
+            "label": "Includes a written summary",
+            "delta": 0.18,
+            "type": "quality"
+          },
+          {
+            "label": "High 2nd-hop engagement (1387 likes)",
+            "delta": 0.3,
+            "type": "quality"
+          },
+          {
+            "label": "2nd-hop diversity · #2 via same follow",
+            "delta": -0.45,
+            "type": "quality"
+          },
+          {
+            "label": "Feed diversity · balancing posts",
+            "delta": -1.8,
+            "type": "quality"
+          }
+        ]
+      }
+    },
+    {
+      "id": "62beaa6726bf5dd11fef",
+      "title": "Read more about ASAP's new pan-coronavirus antiviral designed to keep us safe from…",
+      "body": "Read more about ASAP's new pan-coronavirus antiviral designed to keep us safe from future pandemics! [contains quote post or other embedded content]",
+      "itemUri": "https://bsky.app/profile/asapdiscovery.bsky.social/post/3m23hcqnxwc2r",
+      "sourceUri": "https://bsky.app/profile/asapdiscovery.bsky.social/rss",
+      "sourceLabel": "Bluesky",
+      "adapter": "rss",
+      "kind": "post",
+      "publishedAt": "2025-09-30T21:20:00.000Z",
+      "tags": [],
+      "media": {},
+      "live": true,
+      "author": {
+        "id": "feed-5c39559b6669a47bb5b1",
+        "name": "The ASAP Discovery Consortium",
+        "handle": "@asapdiscovery.bsky.social",
+        "siteUrl": "https://bsky.app/profile/asapdiscovery.bsky.social",
+        "avatar": "TA",
+        "color": "#5c3955",
+        "followed": true
+      },
+      "vote": 0,
+      "score": 1.07,
+      "blame": {
+        "hop": 1,
+        "summary": "Because you follow The ASAP Discovery Consortium (discovered live via Bluesky)",
+        "discoveryMethod": "bluesky",
+        "intermediaryId": null,
+        "sourceFeedUri": "https://bsky.app/profile/asapdiscovery.bsky.social/rss",
+        "path": [
+          {
+            "id": "murfalo",
+            "name": "murfalo",
+            "feedUri": "https://murfalo.com/rss.xml"
+          },
+          {
+            "id": "feed-5c39559b6669a47bb5b1",
+            "name": "The ASAP Discovery Consortium",
+            "feedUri": "https://bsky.app/profile/asapdiscovery.bsky.social/rss"
+          }
+        ],
+        "factors": [
+          {
+            "label": "Direct follow",
+            "delta": 0.8,
+            "type": "graph"
+          },
+          {
+            "label": "Freshness · 424 days old",
+            "delta": 0,
+            "type": "recency"
+          },
+          {
+            "label": "Taste for post",
+            "delta": 1.35,
+            "type": "taste"
+          },
+          {
+            "label": "Taste keyword · post",
+            "delta": 0.45,
+            "type": "taste"
+          },
+          {
+            "label": "Includes a written summary",
+            "delta": 0.18,
+            "type": "quality"
+          },
+          {
+            "label": "Votes · hop:1",
+            "delta": 0.09,
+            "type": "trained"
+          },
+          {
+            "label": "Feed diversity · balancing posts",
+            "delta": -1.8,
+            "type": "quality"
+          }
+        ]
+      }
+    },
+    {
+      "id": "3e63472baede6ec6b61e",
+      "title": "Three LLM inflection points in twelve months",
+      "body": "I gave a keynote at the AI Engineer Code Summit a couple of weeks ago, constructed around the idea that there have been three significant inflection points in the abilities of LLMs and coding agents in the past twelve months. Here's the video of the talk. In this post I'm going to pull out the major inflection point theme and…",
+      "itemUri": "https://simonwillison.net/2026/Nov/24/llm-inflection-points/",
+      "sourceUri": "https://simonwillison.net/atom/entries/",
+      "sourceLabel": "Weblog",
+      "adapter": "atom",
+      "kind": "post",
+      "publishedAt": "2026-11-24T23:02:07.000Z",
+      "tags": [
+        "game-design",
+        "my-talks",
+        "ai",
+        "generative-ai",
+        "llms",
+        "annotated-talks",
+        "coding-agents",
+        "claude-code",
+        "codex",
+        "claude-mythos-fable"
+      ],
+      "media": {
+        "image": "https://static.simonwillison.net/static/2026/fable-class.webp",
+        "alsoOn": [
+          {
+            "label": "Bluesky",
+            "itemUri": "https://bsky.app/profile/simonwillison.net/post/3n33rvdsius2a",
+            "sourceUri": "https://bsky.app/profile/simonwillison.net/rss",
+            "adapter": "rss"
+          }
+        ]
+      },
+      "live": true,
+      "author": {
+        "id": "simon-willison",
+        "name": "Simon Willison",
+        "handle": "@simonw",
+        "siteUrl": "https://simonwillison.net/",
+        "avatar": "SW",
+        "color": "#28756d",
+        "followed": true
+      },
+      "vote": 0,
+      "score": 0.92,
+      "blame": {
+        "hop": 1,
+        "summary": "Because you follow Simon Willison",
+        "discoveryMethod": "seed",
+        "intermediaryId": null,
+        "sourceFeedUri": "https://simonwillison.net/atom/entries/",
+        "path": [
+          {
+            "id": "murfalo",
+            "name": "murfalo",
+            "feedUri": "https://murfalo.com/rss.xml"
+          },
+          {
+            "id": "simon-willison",
+            "name": "Simon Willison",
+            "feedUri": "https://simonwillison.net/atom/entries/"
+          }
+        ],
+        "factors": [
+          {
+            "label": "Direct follow",
+            "delta": 0.8,
+            "type": "graph"
+          },
+          {
+            "label": "Freshness · 4 days old",
+            "delta": 1.22,
+            "type": "recency"
+          },
+          {
+            "label": "Taste for post",
+            "delta": 1.35,
+            "type": "taste"
+          },
+          {
+            "label": "Taste keyword · post",
+            "delta": 0.45,
+            "type": "taste"
+          },
+          {
+            "label": "Includes a written summary",
+            "delta": 0.18,
+            "type": "quality"
+          },
+          {
+            "label": "Votes · hop:1",
+            "delta": 0.07,
+            "type": "trained"
+          },
+          {
+            "label": "Feed diversity · #2 from Simon Willison",
+            "delta": -1.35,
+            "type": "quality"
+          },
+          {
+            "label": "Feed diversity · balancing posts",
+            "delta": -1.8,
+            "type": "quality"
+          }
+        ]
+      }
+    },
+    {
+      "id": "006e188532bdc498af23",
+      "title": "Monday we're checking out the Glamlite Barbie Collection on the YouTube channel AND will…",
+      "body": "Monday we're checking out the Glamlite Barbie Collection on the YouTube channel AND will be doing a very special giveaway!! Be there whores!",
+      "itemUri": "https://bsky.app/profile/trixiemattel.bsky.social/post/3mo4liwbpir2i",
+      "sourceUri": "https://bsky.app/profile/trixiemattel.bsky.social/rss",
+      "sourceLabel": "Bluesky",
+      "adapter": "rss",
+      "kind": "post",
+      "publishedAt": "2026-06-12T20:31:00.000Z",
+      "tags": [],
+      "media": {},
+      "live": true,
+      "author": {
+        "id": "trixie-mattel",
+        "name": "Trixie Mattel",
+        "handle": "@trixiemattel",
+        "siteUrl": "https://www.youtube.com/@trixie",
+        "avatar": "TM",
+        "color": "#c24d7a",
+        "followed": true
+      },
+      "vote": 0,
+      "score": 0.9,
+      "blame": {
+        "hop": 1,
+        "summary": "Because you follow Trixie Mattel",
+        "discoveryMethod": "seed",
+        "intermediaryId": null,
+        "sourceFeedUri": "https://bsky.app/profile/trixiemattel.bsky.social/rss",
+        "path": [
+          {
+            "id": "murfalo",
+            "name": "murfalo",
+            "feedUri": "https://murfalo.com/rss.xml"
+          },
+          {
+            "id": "trixie-mattel",
+            "name": "Trixie Mattel",
+            "feedUri": "https://www.youtube.com/feeds/videos.xml?channel_id=UC0biFgrMdkv1hFAFLVePODQ"
+          }
+        ],
+        "factors": [
+          {
+            "label": "Direct follow",
+            "delta": 0.8,
+            "type": "graph"
+          },
+          {
+            "label": "Freshness · 169 days old",
+            "delta": 0.1,
+            "type": "recency"
+          },
+          {
+            "label": "Taste for post",
+            "delta": 1.35,
+            "type": "taste"
+          },
+          {
+            "label": "Includes a written summary",
+            "delta": 0.18,
+            "type": "quality"
+          },
+          {
+            "label": "Votes · word:youtube",
+            "delta": 0.18,
+            "type": "trained"
+          },
+          {
+            "label": "Votes · hop:1",
+            "delta": 0.09,
+            "type": "trained"
+          },
+          {
+            "label": "Feed diversity · balancing posts",
+            "delta": -1.8,
+            "type": "quality"
+          }
+        ]
+      }
+    },
+    {
+      "id": "5fd51f7add932fb4439e",
+      "kind": "post",
+      "title": "Perfume Reviews",
+      "body": "",
+      "itemUri": "https://gwern.net/blog/2025/perfume",
+      "sourceUri": "https://gwern.net/blog/index.md",
+      "sourceLabel": "Gwern Blog",
+      "adapter": "gwern",
+      "publishedAt": "2025-07-05T00:00:00.000Z",
+      "tags": [
+        "Gwern"
+      ],
+      "media": {},
+      "live": true,
+      "author": {
+        "id": "gwern",
+        "name": "Gwern Branwen",
+        "handle": "@gwern",
+        "siteUrl": "https://gwern.net/",
+        "avatar": "GB",
+        "color": "#765589",
+        "followed": true
+      },
+      "vote": 0,
+      "score": 0.9,
+      "blame": {
+        "hop": 1,
+        "summary": "Because you follow Gwern Branwen",
+        "discoveryMethod": "seed",
+        "intermediaryId": null,
+        "sourceFeedUri": "https://gwern.net/blog/index.md",
+        "path": [
+          {
+            "id": "murfalo",
+            "name": "murfalo",
+            "feedUri": "https://murfalo.com/rss.xml"
+          },
+          {
+            "id": "gwern",
+            "name": "Gwern Branwen",
+            "feedUri": "https://gwern.net/blog/index.md"
+          }
+        ],
+        "factors": [
+          {
+            "label": "Direct follow",
+            "delta": 0.8,
+            "type": "graph"
+          },
+          {
+            "label": "Freshness · 512 days old",
+            "delta": 0,
+            "type": "recency"
+          },
+          {
+            "label": "Taste for post",
+            "delta": 1.35,
+            "type": "taste"
+          },
+          {
+            "label": "Taste keyword · review",
+            "delta": 0.45,
+            "type": "taste"
+          },
+          {
+            "label": "Votes · hop:1",
+            "delta": 0.1,
+            "type": "trained"
+          },
+          {
+            "label": "Feed diversity · balancing posts",
+            "delta": -1.8,
+            "type": "quality"
+          }
+        ]
+      }
+    },
+    {
+      "id": "035911e9d2a7ff168e48",
+      "title": "The Four Wives and Five Deaths of Richard Miford: A Whole Lotta Love",
+      "body": "An ABCD",
+      "itemUri": "https://audacity.substack.com/p/the-four-wives-and-five-deaths-of-1dd",
+      "sourceUri": "https://audacity.substack.com/feed",
+      "sourceLabel": "The Audacity",
+      "adapter": "rss",
+      "kind": "book",
+      "publishedAt": "2026-11-24T12:35:32.000Z",
+      "tags": [],
+      "media": {
+        "image": "https://substackcdn.com/image/fetch/$s_!3zpZ!,w_256,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fbucketeer-e05bbc84-baa3-437e-9518-adb32be77984.s3.amazonaws.com%2Fpublic%2Fimages%2Fc2163c39-d87d-4767-b60c-51df74e13bcd_1067x1067.png"
+      },
+      "live": true,
+      "author": {
+        "id": "roxane-gay",
+        "name": "Roxane Gay",
+        "handle": "@roxanegay",
+        "siteUrl": "https://audacity.substack.com/",
+        "avatar": "https://substackcdn.com/image/fetch/$s_!3zpZ!,w_256,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fbucketeer-e05bbc84-baa3-437e-9518-adb32be77984.s3.amazonaws.com%2Fpublic%2Fimages%2Fc2163c39-d87d-4767-b60c-51df74e13bcd_1067x1067.png",
+        "color": "#7a3b4e",
+        "followed": true
+      },
+      "vote": 0,
+      "score": 0.76,
+      "blame": {
+        "hop": 1,
+        "summary": "Because you follow Roxane Gay",
+        "discoveryMethod": "seed",
+        "intermediaryId": null,
+        "sourceFeedUri": "https://audacity.substack.com/feed",
+        "path": [
+          {
+            "id": "murfalo",
+            "name": "murfalo",
+            "feedUri": "https://murfalo.com/rss.xml"
+          },
+          {
+            "id": "roxane-gay",
+            "name": "Roxane Gay",
+            "feedUri": "https://audacity.substack.com/feed"
+          }
+        ],
+        "factors": [
+          {
+            "label": "Direct follow",
+            "delta": 0.8,
+            "type": "graph"
+          },
+          {
+            "label": "Freshness · 4 days old",
+            "delta": 1.22,
+            "type": "recency"
+          },
+          {
+            "label": "Taste for book",
+            "delta": 1.35,
+            "type": "taste"
+          },
+          {
+            "label": "Votes · hop:1",
+            "delta": 0.09,
+            "type": "trained"
+          },
+          {
+            "label": "Feed diversity · #3 from Roxane Gay",
+            "delta": -2.7,
+            "type": "quality"
+          }
+        ]
+      }
+    },
+    {
+      "id": "5d4a8ba230228dc10d2a",
+      "title": "What better way to celebrate Thanksgiving than with 1980's biggest turkey? Join me for a…",
+      "body": "What better way to celebrate Thanksgiving than with 1980's biggest turkey? Join me for a special livestream of THE APPLE, a bonkers disco-sci-fi-biblical-musical fiasco and one of my favorite films ever made. Thursday at noon pacific at twitch.tv/mattbaume",
+      "itemUri": "https://bsky.app/profile/mattbaume.bsky.social/post/3n33popdoz22n",
+      "sourceUri": "https://bsky.app/profile/mattbaume.bsky.social/rss",
+      "sourceLabel": "Bluesky",
+      "adapter": "rss",
+      "kind": "post",
+      "publishedAt": "2026-11-24T22:41:00.000Z",
+      "tags": [],
+      "media": {
+        "engagement": {
+          "likes": 93,
+          "reposts": 6
+        }
+      },
+      "live": true,
+      "author": {
+        "id": "matt-baume",
+        "name": "Matt Baume",
+        "handle": "@mattbaume",
+        "siteUrl": "https://www.youtube.com/@MattBaume",
+        "avatar": "MB",
+        "color": "#3f6d6c",
+        "followed": false
+      },
+      "vote": 0,
+      "score": 0.6,
+      "blame": {
+        "hop": 2,
+        "summary": "Because you follow Roxane Gay, who follows Matt Baume (+1 others)",
+        "discoveryMethod": "seed",
+        "intermediaryId": "roxane-gay",
+        "sourceFeedUri": "https://bsky.app/profile/mattbaume.bsky.social/rss",
+        "path": [
+          {
+            "id": "murfalo",
+            "name": "murfalo",
+            "feedUri": "https://murfalo.com/rss.xml"
+          },
+          {
+            "id": "roxane-gay",
+            "name": "Roxane Gay",
+            "feedUri": "https://audacity.substack.com/feed"
+          },
+          {
+            "id": "matt-baume",
+            "name": "Matt Baume",
+            "feedUri": "https://www.youtube.com/feeds/videos.xml?channel_id=UCnSFwk_mZPnUuh0m7Z6T-4g"
+          }
+        ],
+        "factors": [
+          {
+            "label": "Through a direct follow",
+            "delta": 0.45,
+            "type": "graph"
+          },
+          {
+            "label": "Followed by 2 of your follows",
+            "delta": 0.25,
+            "type": "graph"
+          },
+          {
+            "label": "Freshness · 4 days old",
+            "delta": 1.22,
+            "type": "recency"
+          },
+          {
+            "label": "Taste for post",
+            "delta": 1.35,
+            "type": "taste"
+          },
+          {
+            "label": "Taste keyword · film",
+            "delta": 0.45,
+            "type": "taste"
+          },
+          {
+            "label": "Includes a written summary",
+            "delta": 0.18,
+            "type": "quality"
+          },
+          {
+            "label": "High 2nd-hop engagement (93 likes)",
+            "delta": 0.3,
+            "type": "quality"
+          },
+          {
+            "label": "Feed diversity · #2 from Matt Baume",
+            "delta": -1.35,
+            "type": "quality"
+          },
+          {
+            "label": "2nd-hop diversity · #2 via same follow",
+            "delta": -0.45,
+            "type": "quality"
+          },
+          {
+            "label": "Feed diversity · balancing posts",
+            "delta": -1.8,
+            "type": "quality"
+          }
+        ]
+      }
+    },
+    {
+      "id": "8a1022f531708152d1c4",
+      "title": "October Creator Diary",
+      "body": "https://www.patreon.com/posts/172015119",
+      "itemUri": "https://www.youtube.com/shorts/GiqJZuP9vE4",
+      "sourceUri": "https://www.youtube.com/feeds/videos.xml?channel_id=UC2PA-AKmVpU6NKCGtZq_rKQ",
+      "sourceLabel": "YouTube",
+      "adapter": "youtube",
+      "kind": "video",
+      "publishedAt": "2026-10-11T00:16:56.000Z",
+      "tags": [],
+      "media": {
+        "image": "https://i.ytimg.com/vi/GiqJZuP9vE4/hqdefault.jpg"
+      },
+      "live": true,
+      "author": {
+        "id": "philosophy-tube",
+        "name": "Abigail Thorn (Philosophy Tube)",
+        "handle": "@philosophytube",
+        "siteUrl": "https://www.youtube.com/@PhilosophyTube",
+        "avatar": "AT",
+        "color": "#8b3a5c",
+        "followed": true
+      },
+      "vote": 0,
+      "score": 0.56,
+      "blame": {
+        "hop": 1,
+        "summary": "Because you follow Abigail Thorn (Philosophy Tube)",
+        "discoveryMethod": "seed",
+        "intermediaryId": null,
+        "sourceFeedUri": "https://www.youtube.com/feeds/videos.xml?channel_id=UC2PA-AKmVpU6NKCGtZq_rKQ",
+        "path": [
+          {
+            "id": "murfalo",
+            "name": "murfalo",
+            "feedUri": "https://murfalo.com/rss.xml"
+          },
+          {
+            "id": "philosophy-tube",
+            "name": "Abigail Thorn (Philosophy Tube)",
+            "feedUri": "https://www.youtube.com/feeds/videos.xml?channel_id=UC2PA-AKmVpU6NKCGtZq_rKQ"
+          }
+        ],
+        "factors": [
+          {
+            "label": "Direct follow",
+            "delta": 0.8,
+            "type": "graph"
+          },
+          {
+            "label": "Freshness · 49 days old",
+            "delta": 0.61,
+            "type": "recency"
+          },
+          {
+            "label": "Taste keyword · post",
+            "delta": 0.45,
+            "type": "taste"
+          },
+          {
+            "label": "Votes · source:youtube",
+            "delta": 0.2,
+            "type": "trained"
+          },
+          {
+            "label": "Votes · word:patreon",
+            "delta": 0.2,
+            "type": "trained"
+          },
+          {
+            "label": "Votes · hop:1",
+            "delta": 0.1,
+            "type": "trained"
+          },
+          {
+            "label": "Feed diversity · #2 from Abigail Thorn (Philosophy Tube)",
+            "delta": -1.35,
+            "type": "quality"
+          },
+          {
+            "label": "Feed diversity · balancing videos",
+            "delta": -0.45,
+            "type": "quality"
+          }
+        ]
+      }
+    },
+    {
+      "id": "17ec769404dc29801cd6",
+      "title": "Huh, reading some Tadao Kikumoto interviews, apparently the TR-808's creators never…",
+      "body": "Huh, reading some Tadao Kikumoto interviews, apparently the TR-808's creators never actually heard the 808 kick properly while making it, because back then speaker tech just wasn't there yet. They could see the cone move, but they couldn't hear it.",
+      "itemUri": "https://bsky.app/profile/www.zoeblade.com/post/3n3akkol2wk2h",
+      "sourceUri": "https://bsky.app/profile/www.zoeblade.com/rss",
+      "sourceLabel": "Bluesky",
+      "adapter": "rss",
+      "kind": "post",
+      "publishedAt": "2026-11-26T20:53:00.000Z",
+      "tags": [],
+      "media": {
+        "engagement": {
+          "likes": 14,
+          "reposts": 2
+        }
+      },
+      "live": true,
+      "author": {
+        "id": "feed-d38d23a33eca7687da31",
+        "name": "Zoë Blade",
+        "handle": "@www.zoeblade.com",
+        "siteUrl": "https://bsky.app/profile/www.zoeblade.com",
+        "avatar": "ZB",
+        "color": "#d38d23",
+        "followed": false
+      },
+      "vote": 0,
+      "score": 0.54,
+      "blame": {
+        "hop": 2,
+        "summary": "Because you follow ContraPoints (Natalie Wynn), who follows Zoë Blade (discovered live via Bluesky)",
+        "discoveryMethod": "bluesky",
+        "intermediaryId": "contrapoints",
+        "sourceFeedUri": "https://bsky.app/profile/www.zoeblade.com/rss",
+        "path": [
+          {
+            "id": "murfalo",
+            "name": "murfalo",
+            "feedUri": "https://murfalo.com/rss.xml"
+          },
+          {
+            "id": "contrapoints",
+            "name": "ContraPoints (Natalie Wynn)",
+            "feedUri": "https://www.youtube.com/feeds/videos.xml?channel_id=UCNvsIonJdJ5E4EXMa65VYpA"
+          },
+          {
+            "id": "feed-d38d23a33eca7687da31",
+            "name": "Zoë Blade",
+            "feedUri": "https://bsky.app/profile/www.zoeblade.com/rss"
+          }
+        ],
+        "factors": [
+          {
+            "label": "Through a direct follow",
+            "delta": 0.45,
+            "type": "graph"
+          },
+          {
+            "label": "Freshness · 2 days old",
+            "delta": 1.26,
+            "type": "recency"
+          },
+          {
+            "label": "Taste for post",
+            "delta": 1.35,
+            "type": "taste"
+          },
+          {
+            "label": "Includes a written summary",
+            "delta": 0.18,
+            "type": "quality"
+          },
+          {
+            "label": "2nd-hop diversity · #3 via same follow",
+            "delta": -0.9,
+            "type": "quality"
+          },
+          {
+            "label": "Feed diversity · balancing posts",
+            "delta": -1.8,
+            "type": "quality"
+          }
+        ]
+      }
+    },
+    {
+      "id": "fe1c9ec65fbe0b4a9227",
+      "title": "Evermore: The Theme Park That Wasn't",
+      "body": "The word of the video is “theoretical.” References and further reading: https://www.jennywebsite.com/evermore-references Special Thanks: Disney Dan - voice of PR Wizard https://www.youtube.com/channel/UCeqwjbVfwiPVg75sNPZvxmw Defunctland - voice of Lawyer Dragon https://www.youtube.com/channel/UCVo63lbKHjC04KqYhwSZ_Pg Rob from Midway to…",
+      "itemUri": "https://www.youtube.com/watch?v=L9OhTB5eBqQ",
+      "sourceUri": "https://www.youtube.com/feeds/videos.xml?channel_id=UC7-E5xhZBZdW-8d7V80mzfg",
+      "sourceLabel": "YouTube",
+      "adapter": "youtube",
+      "kind": "film",
+      "publishedAt": "2022-11-05T02:07:43.000Z",
+      "tags": [],
+      "media": {
+        "image": "https://i.ytimg.com/vi/L9OhTB5eBqQ/hqdefault.jpg"
+      },
+      "live": true,
+      "author": {
+        "id": "jenny-nicholson",
+        "name": "Jenny Nicholson",
+        "handle": "@jennynicholson",
+        "siteUrl": "https://www.youtube.com/@JennyNicholson",
+        "avatar": "JN",
+        "color": "#925c82",
+        "followed": false
+      },
+      "vote": 0,
+      "score": 0.54,
+      "blame": {
+        "hop": 2,
+        "summary": "Because you follow ContraPoints (Natalie Wynn), who follows Jenny Nicholson",
+        "discoveryMethod": "seed",
+        "intermediaryId": "contrapoints",
+        "sourceFeedUri": "https://www.youtube.com/feeds/videos.xml?channel_id=UC7-E5xhZBZdW-8d7V80mzfg",
+        "path": [
+          {
+            "id": "murfalo",
+            "name": "murfalo",
+            "feedUri": "https://murfalo.com/rss.xml"
+          },
+          {
+            "id": "contrapoints",
+            "name": "ContraPoints (Natalie Wynn)",
+            "feedUri": "https://www.youtube.com/feeds/videos.xml?channel_id=UCNvsIonJdJ5E4EXMa65VYpA"
+          },
+          {
+            "id": "jenny-nicholson",
+            "name": "Jenny Nicholson",
+            "feedUri": "https://www.youtube.com/feeds/videos.xml?channel_id=UC7-E5xhZBZdW-8d7V80mzfg"
+          }
+        ],
+        "factors": [
+          {
+            "label": "Through a direct follow",
+            "delta": 0.45,
+            "type": "graph"
+          },
+          {
+            "label": "Freshness · 1485 days old",
+            "delta": 0,
+            "type": "recency"
+          },
+          {
+            "label": "Taste for film",
+            "delta": 1.35,
+            "type": "taste"
+          },
+          {
+            "label": "Includes a written summary",
+            "delta": 0.18,
+            "type": "quality"
+          },
+          {
+            "label": "Votes · source:youtube",
+            "delta": 0.18,
+            "type": "trained"
+          },
+          {
+            "label": "Votes · word:youtube",
+            "delta": 0.18,
+            "type": "trained"
+          },
+          {
+            "label": "2nd-hop diversity · #4 via same follow",
+            "delta": -1.35,
+            "type": "quality"
+          },
+          {
+            "label": "Feed diversity · balancing films",
+            "delta": -0.45,
+            "type": "quality"
+          }
+        ]
+      }
+    },
+    {
+      "id": "0de833326c699062188a",
+      "title": "Trusting an Agent Beyond Your Expertise",
+      "body": "I have a Raspberry Pi on my home network running Pi-hole, a flight tracking setup, and a few services around them, with an external solid-state drive attached to it. When I first described the machine to my coding agent, I said there was nothing particularly complicated or compute intensive running on it, or so I […]",
+      "itemUri": "https://www.oreilly.com/radar/trusting-an-agent-beyond-your-expertise/",
+      "sourceUri": "https://www.oreilly.com/radar/feed/",
+      "sourceLabel": "O’Reilly Radar",
+      "adapter": "rss",
+      "kind": "post",
+      "publishedAt": "2026-11-24T16:53:28.000Z",
+      "tags": [
+        "AI & ML",
+        "AI Agents",
+        "AI Governance",
+        "Commentary"
+      ],
+      "media": {
+        "image": "https://www.oreilly.com/radar/wp-content/uploads/sites/3/2026/11/Trusting-an-agent-beyond-your-expertise-image-created-with-ChatGPT.png"
+      },
+      "live": true,
+      "author": {
+        "id": "tim-oreilly",
+        "name": "Tim O'Reilly",
+        "handle": "@timoreilly",
+        "siteUrl": "https://www.oreilly.com/",
+        "avatar": "https://www.oreilly.com/radar/wp-content/uploads/sites/3/2025/04/cropped-favicon_512x512-160x160.png",
+        "color": "#ad4535",
+        "followed": true
+      },
+      "vote": 0,
+      "score": 0.47,
+      "blame": {
+        "hop": 1,
+        "summary": "Because you follow Tim O'Reilly",
+        "discoveryMethod": "seed",
+        "intermediaryId": null,
+        "sourceFeedUri": "https://www.oreilly.com/radar/feed/",
+        "path": [
+          {
+            "id": "murfalo",
+            "name": "murfalo",
+            "feedUri": "https://murfalo.com/rss.xml"
+          },
+          {
+            "id": "tim-oreilly",
+            "name": "Tim O'Reilly",
+            "feedUri": "https://www.oreilly.com/radar/feed/"
+          }
+        ],
+        "factors": [
+          {
+            "label": "Direct follow",
+            "delta": 0.8,
+            "type": "graph"
+          },
+          {
+            "label": "Freshness · 4 days old",
+            "delta": 1.22,
+            "type": "recency"
+          },
+          {
+            "label": "Taste for post",
+            "delta": 1.35,
+            "type": "taste"
+          },
+          {
+            "label": "Includes a written summary",
+            "delta": 0.18,
+            "type": "quality"
+          },
+          {
+            "label": "Votes · hop:1",
+            "delta": 0.07,
+            "type": "trained"
+          },
+          {
+            "label": "Feed diversity · #2 from Tim O'Reilly",
+            "delta": -1.35,
+            "type": "quality"
+          },
+          {
+            "label": "Feed diversity · balancing posts",
+            "delta": -1.8,
+            "type": "quality"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c950ba4bacafb45a1e28",
+      "title": "Lua as a Query Language",
+      "body": "",
+      "itemUri": "https://remy.wang/blog/lua-ql.html",
+      "sourceUri": "https://news.ycombinator.com/rss",
+      "sourceLabel": "Hacker News",
+      "adapter": "rss",
+      "kind": "post",
+      "publishedAt": "2026-11-29T00:09:06.000Z",
+      "tags": [],
+      "media": {
+        "alsoOn": [
+          {
+            "label": "Hacker News",
+            "itemUri": "https://news.ycombinator.com/item?id=50683565"
+          }
+        ]
+      },
+      "live": true,
+      "author": {
+        "id": "hacker-news",
+        "name": "Hacker News",
+        "handle": "@hackernews",
+        "siteUrl": "https://news.ycombinator.com/",
+        "avatar": "HN",
+        "color": "#e0661e",
+        "followed": true
+      },
+      "vote": 0,
+      "score": 0.41,
+      "blame": {
+        "hop": 1,
+        "summary": "Because you follow Hacker News",
+        "discoveryMethod": "seed",
+        "intermediaryId": null,
+        "sourceFeedUri": "https://news.ycombinator.com/rss",
+        "path": [
+          {
+            "id": "murfalo",
+            "name": "murfalo",
+            "feedUri": "https://murfalo.com/rss.xml"
+          },
+          {
+            "id": "hacker-news",
+            "name": "Hacker News",
+            "feedUri": "https://news.ycombinator.com/rss"
+          }
+        ],
+        "factors": [
+          {
+            "label": "Direct follow",
+            "delta": 0.8,
+            "type": "graph"
+          },
+          {
+            "label": "Freshness · 0 days old",
+            "delta": 1.3,
+            "type": "recency"
+          },
+          {
+            "label": "Taste for post",
+            "delta": 1.35,
+            "type": "taste"
+          },
+          {
+            "label": "Votes · hop:1",
+            "delta": 0.11,
+            "type": "trained"
+          },
+          {
+            "label": "Feed diversity · #2 from Hacker News",
+            "delta": -1.35,
+            "type": "quality"
+          },
+          {
+            "label": "Feed diversity · balancing posts",
+            "delta": -1.8,
+            "type": "quality"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ace56e54ca970ce92a8a",
+      "title": "Fortune Telling and Speculative Design",
+      "body": "Practical tools for design engineers to explore possible futures through speculative design",
+      "itemUri": "https://maggieappleton.com/fortune-telling",
+      "sourceUri": "https://maggieappleton.com/rss.xml",
+      "sourceLabel": "Digital garden",
+      "adapter": "rss",
+      "kind": "post",
+      "publishedAt": "2026-11-04T00:00:00.000Z",
+      "tags": [],
+      "media": {},
+      "live": true,
+      "author": {
+        "id": "maggie-appleton",
+        "name": "Maggie Appleton",
+        "handle": "@mappletons",
+        "siteUrl": "https://maggieappleton.com/",
+        "avatar": "MA",
+        "color": "#986347",
+        "followed": false
+      },
+      "vote": 0,
+      "score": 0.41,
+      "blame": {
+        "hop": 2,
+        "summary": "Because you follow Tim O'Reilly, who follows Maggie Appleton (discovered live via Bluesky) (+1 others)",
+        "discoveryMethod": "bluesky",
+        "intermediaryId": "tim-oreilly",
+        "sourceFeedUri": "https://maggieappleton.com/rss.xml",
+        "path": [
+          {
+            "id": "murfalo",
+            "name": "murfalo",
+            "feedUri": "https://murfalo.com/rss.xml"
+          },
+          {
+            "id": "tim-oreilly",
+            "name": "Tim O'Reilly",
+            "feedUri": "https://www.oreilly.com/radar/feed/"
+          },
+          {
+            "id": "maggie-appleton",
+            "name": "Maggie Appleton",
+            "feedUri": "https://maggieappleton.com/rss.xml"
+          }
+        ],
+        "factors": [
+          {
+            "label": "Through a direct follow",
+            "delta": 0.45,
+            "type": "graph"
+          },
+          {
+            "label": "Followed by 2 of your follows",
+            "delta": 0.25,
+            "type": "graph"
+          },
+          {
+            "label": "Freshness · 25 days old",
+            "delta": 0.88,
+            "type": "recency"
+          },
+          {
+            "label": "Taste for post",
+            "delta": 1.35,
+            "type": "taste"
+          },
+          {
+            "label": "Includes a written summary",
+            "delta": 0.18,
+            "type": "quality"
+          },
+          {
+            "label": "2nd-hop diversity · #3 via same follow",
+            "delta": -0.9,
+            "type": "quality"
+          },
+          {
+            "label": "Feed diversity · balancing posts",
+            "delta": -1.8,
+            "type": "quality"
+          }
+        ]
+      }
+    },
+    {
+      "id": "67abf3351e0baadba53f",
+      "title": "The Crazy World of Vertical Microdramas",
+      "body": "Use code MINALE to get 50% off Core, Plus, and Advanced annual and monthly plans for the month of November. ➤ PRODUCTION directed, written, produced by Mina Le co-writer: Madison Huizinga editor: Charlee Reiff ➤ INTERVIEWEES Nathan Ramos-Park https://www.koreapino.com/ https://www.instagram.com/nathanramospark/…",
+      "itemUri": "https://www.youtube.com/watch?v=gOkCbPkFV2c",
+      "sourceUri": "https://www.youtube.com/feeds/videos.xml?channel_id=UCoOss5XiPpnLHGmLrBvNkJg",
+      "sourceLabel": "YouTube",
+      "adapter": "youtube",
+      "kind": "film",
+      "publishedAt": "2026-11-23T17:00:26.000Z",
+      "tags": [],
+      "media": {
+        "image": "https://i.ytimg.com/vi/gOkCbPkFV2c/hqdefault.jpg"
+      },
+      "live": true,
+      "author": {
+        "id": "mina-le",
+        "name": "Mina Le",
+        "handle": "@minale",
+        "siteUrl": "https://www.youtube.com/@gremlita",
+        "avatar": "ML",
+        "color": "#a85a64",
+        "followed": false
+      },
+      "vote": 0,
+      "score": 0.21,
+      "blame": {
+        "hop": 2,
+        "summary": "Because you follow Hunter Harris, who follows Mina Le",
+        "discoveryMethod": "seed",
+        "intermediaryId": "hunter-harris",
+        "sourceFeedUri": "https://www.youtube.com/feeds/videos.xml?channel_id=UCoOss5XiPpnLHGmLrBvNkJg",
+        "path": [
+          {
+            "id": "murfalo",
+            "name": "murfalo",
+            "feedUri": "https://murfalo.com/rss.xml"
+          },
+          {
+            "id": "hunter-harris",
+            "name": "Hunter Harris",
+            "feedUri": "https://hunterharris.substack.com/feed"
+          },
+          {
+            "id": "mina-le",
+            "name": "Mina Le",
+            "feedUri": "https://www.youtube.com/feeds/videos.xml?channel_id=UCoOss5XiPpnLHGmLrBvNkJg"
+          }
+        ],
+        "factors": [
+          {
+            "label": "Through a direct follow",
+            "delta": 0.45,
+            "type": "graph"
+          },
+          {
+            "label": "Freshness · 5 days old",
+            "delta": 1.2,
+            "type": "recency"
+          },
+          {
+            "label": "Taste for film",
+            "delta": 1.35,
+            "type": "taste"
+          },
+          {
+            "label": "Includes a written summary",
+            "delta": 0.18,
+            "type": "quality"
+          },
+          {
+            "label": "Votes · source:youtube",
+            "delta": 0.18,
+            "type": "trained"
+          },
+          {
+            "label": "Feed diversity · #2 from Mina Le",
+            "delta": -1.35,
+            "type": "quality"
+          },
+          {
+            "label": "2nd-hop diversity · #2 via same follow",
+            "delta": -0.45,
+            "type": "quality"
+          },
+          {
+            "label": "Feed diversity · balancing films",
+            "delta": -1.35,
+            "type": "quality"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c281691ccf648ebeb7b6",
+      "title": "Interactive MindMap is online",
+      "body": "A favorite tool to organize my own thinking or to learn about a new topic is to make a mindmap. Mindmaps allow you to abstract the logical structure of a topic from the details, to exploit spatial representations without drowning in linear text, and to let geometric symmetries identify what is missing or unbalanced from […]",
+      "itemUri": "https://thoughtforms.life/interactive-mindmap-is-online/",
+      "sourceUri": "https://thoughtforms.life/feed/",
+      "sourceLabel": "Thoughtforms",
+      "adapter": "rss",
+      "kind": "post",
+      "publishedAt": "2026-11-04T02:56:40.000Z",
+      "tags": [
+        "Science/philosophy content",
+        "Text",
+        "philosophy",
+        "science"
+      ],
+      "media": {
+        "image": "https://s.w.org/images/core/emoji/17.0.2/72x72/2197.png"
+      },
+      "live": true,
+      "author": {
+        "id": "michael-levin",
+        "name": "Michael Levin",
+        "handle": "@drmichaellevin",
+        "siteUrl": "https://thoughtforms.life/",
+        "avatar": "https://i0.wp.com/thoughtforms.life/wp-content/uploads/2023/08/Dr.-Michael-Levin-Site-Logo.png?fit=32%2C32&ssl=1",
+        "color": "#7b6940",
+        "followed": true
+      },
+      "vote": 0,
+      "score": 0.13,
+      "blame": {
+        "hop": 1,
+        "summary": "Because you follow Michael Levin",
+        "discoveryMethod": "seed",
+        "intermediaryId": null,
+        "sourceFeedUri": "https://thoughtforms.life/feed/",
+        "path": [
+          {
+            "id": "murfalo",
+            "name": "murfalo",
+            "feedUri": "https://murfalo.com/rss.xml"
+          },
+          {
+            "id": "michael-levin",
+            "name": "Michael Levin",
+            "feedUri": "https://thoughtforms.life/feed/"
+          }
+        ],
+        "factors": [
+          {
+            "label": "Direct follow",
+            "delta": 0.8,
+            "type": "graph"
+          },
+          {
+            "label": "Freshness · 25 days old",
+            "delta": 0.88,
+            "type": "recency"
+          },
+          {
+            "label": "Taste for post",
+            "delta": 1.35,
+            "type": "taste"
+          },
+          {
+            "label": "Includes a written summary",
+            "delta": 0.18,
+            "type": "quality"
+          },
+          {
+            "label": "Votes · hop:1",
+            "delta": 0.07,
+            "type": "trained"
+          },
+          {
+            "label": "Feed diversity · #2 from Michael Levin",
+            "delta": -1.35,
+            "type": "quality"
+          },
+          {
+            "label": "Feed diversity · balancing posts",
+            "delta": -1.8,
+            "type": "quality"
+          }
+        ]
+      }
+    },
+    {
+      "id": "2955655bdd59180623fc",
+      "kind": "paper",
+      "title": "Iterative computational and rational design generates diverse PET hydrolases for plastic depolymerization",
+      "body": "Evolutionary relationships among homologous enzymes can be leveraged to introduce large numbers of amino acid substitutions for improved functional properties. Here, we combine evolution-informed design (EVdesign) with rational design to engineer improved poly(ethylene terephthalate) (PET) hydrolases (PETases). Designs derived from…",
+      "itemUri": "https://doi.org/10.1038/s41467-026-78471-3",
+      "sourceUri": "https://api.openalex.org/works?filter=author.id:A5008166270,type:article|preprint&sort=publication_date:desc&per-page=15",
+      "sourceLabel": "OpenAlex",
+      "adapter": "openalex",
+      "publishedAt": "2026-11-03T00:00:00.000Z",
+      "tags": [
+        "Enzyme Catalysis and Immobilization",
+        "Enzyme Production and Characterization",
+        "biodegradable polymer synthesis and properties"
+      ],
+      "media": {
+        "venue": "Nature Communications"
+      },
+      "live": true,
+      "author": {
+        "id": "chris-sander",
+        "name": "Chris Sander",
+        "handle": "@chrissander",
+        "siteUrl": "https://www.sanderlab.org/",
+        "avatar": "CS",
+        "color": "#3d5f78",
+        "followed": false
+      },
+      "vote": 0,
+      "score": 0.07,
+      "blame": {
+        "hop": 2,
+        "summary": "Because you follow David Baker, who follows Chris Sander (+1 others)",
+        "discoveryMethod": "seed",
+        "intermediaryId": "david-baker",
+        "sourceFeedUri": "https://api.openalex.org/works?filter=author.id:A5008166270,type:article|preprint&sort=publication_date:desc&per-page=15",
+        "path": [
+          {
+            "id": "murfalo",
+            "name": "murfalo",
+            "feedUri": "https://murfalo.com/rss.xml"
+          },
+          {
+            "id": "david-baker",
+            "name": "David Baker",
+            "feedUri": "https://api.openalex.org/works?filter=author.id:A5053192926,type:article|preprint&sort=publication_date:desc&per-page=15"
+          },
+          {
+            "id": "chris-sander",
+            "name": "Chris Sander",
+            "feedUri": "https://api.openalex.org/works?filter=author.id:A5008166270,type:article|preprint&sort=publication_date:desc&per-page=15"
+          }
+        ],
+        "factors": [
+          {
+            "label": "Through a direct follow",
+            "delta": 0.45,
+            "type": "graph"
+          },
+          {
+            "label": "Followed by 2 of your follows",
+            "delta": 0.25,
+            "type": "graph"
+          },
+          {
+            "label": "Freshness · 26 days old",
+            "delta": 0.87,
+            "type": "recency"
+          },
+          {
+            "label": "Taste for paper",
+            "delta": 1.35,
+            "type": "taste"
+          },
+          {
+            "label": "Includes a written summary",
+            "delta": 0.18,
+            "type": "quality"
+          },
+          {
+            "label": "Includes a credit or rating",
+            "delta": 0.12,
+            "type": "quality"
+          },
+          {
+            "label": "Feed diversity · #2 from Chris Sander",
+            "delta": -1.35,
+            "type": "quality"
+          },
+          {
+            "label": "2nd-hop diversity · #2 via same follow",
+            "delta": -0.45,
+            "type": "quality"
+          },
+          {
+            "label": "Feed diversity · balancing papers",
+            "delta": -1.35,
+            "type": "quality"
+          }
+        ]
+      }
+    },
+    {
+      "id": "0092a378c2e904af6cba",
+      "title": "The \"outside agitator\" narrative pre-dates the Civil Rights Movement as well. It was…",
+      "body": "The \"outside agitator\" narrative pre-dates the Civil Rights Movement as well. It was supposedly outside agitators who were responsible for filling the otherwise docile and grateful slaves' heads with all that crazy talk of freedom, causing drapetomania. [contains quote post or other embedded content]",
+      "itemUri": "https://bsky.app/profile/miamckenzie.bsky.social/post/3mdb4xyg64c2o",
+      "sourceUri": "https://bsky.app/profile/miamckenzie.bsky.social/rss",
+      "sourceLabel": "Bluesky",
+      "adapter": "rss",
+      "kind": "post",
+      "publishedAt": "2026-01-25T16:17:00.000Z",
+      "tags": [],
+      "media": {
+        "engagement": {
+          "likes": 57,
+          "reposts": 28
+        }
+      },
+      "live": true,
+      "author": {
+        "id": "feed-bbc6a2e97376ca309ada",
+        "name": "Mia McKenzie",
+        "handle": "@miamckenzie.bsky.social",
+        "siteUrl": "https://bsky.app/profile/miamckenzie.bsky.social",
+        "avatar": "MM",
+        "color": "#bbc6a2",
+        "followed": false
+      },
+      "vote": 0,
+      "score": 0.04,
+      "blame": {
+        "hop": 2,
+        "summary": "Because you follow Roxane Gay, who follows Mia McKenzie (discovered live via Bluesky)",
+        "discoveryMethod": "bluesky",
+        "intermediaryId": "roxane-gay",
+        "sourceFeedUri": "https://bsky.app/profile/miamckenzie.bsky.social/rss",
+        "path": [
+          {
+            "id": "murfalo",
+            "name": "murfalo",
+            "feedUri": "https://murfalo.com/rss.xml"
+          },
+          {
+            "id": "roxane-gay",
+            "name": "Roxane Gay",
+            "feedUri": "https://audacity.substack.com/feed"
+          },
+          {
+            "id": "feed-bbc6a2e97376ca309ada",
+            "name": "Mia McKenzie",
+            "feedUri": "https://bsky.app/profile/miamckenzie.bsky.social/rss"
+          }
+        ],
+        "factors": [
+          {
+            "label": "Through a direct follow",
+            "delta": 0.45,
+            "type": "graph"
+          },
+          {
+            "label": "Freshness · 307 days old",
+            "delta": 0.01,
+            "type": "recency"
+          },
+          {
+            "label": "Taste for post",
+            "delta": 1.35,
+            "type": "taste"
+          },
+          {
+            "label": "Taste keyword · post",
+            "delta": 0.45,
+            "type": "taste"
+          },
+          {
+            "label": "Includes a written summary",
+            "delta": 0.18,
+            "type": "quality"
+          },
+          {
+            "label": "High 2nd-hop engagement (57 likes)",
+            "delta": 0.3,
+            "type": "quality"
+          },
+          {
+            "label": "2nd-hop diversity · #3 via same follow",
+            "delta": -0.9,
+            "type": "quality"
+          },
+          {
+            "label": "Feed diversity · balancing posts",
+            "delta": -1.8,
+            "type": "quality"
+          }
+        ]
+      }
+    },
+    {
+      "id": "f49360f0475385a88f4f",
+      "title": "Charli xcx - BRAT",
+      "body": "Rated 100 · 2024 LP",
+      "itemUri": "https://www.albumoftheyear.org/user/murfalo/ratings/#Charli%20xcx%20-%20BRAT",
+      "sourceUri": "https://murfalo.com/rss.xml",
+      "sourceLabel": "AOTY",
+      "adapter": "ourspace",
+      "kind": "music",
+      "publishedAt": "2026-11-16T00:00:00.000Z",
+      "tags": [
+        "AOTY"
+      ],
+      "media": {
+        "rating": "100/100"
+      },
+      "live": true,
+      "author": {
+        "id": "murfalo",
+        "name": "murfalo",
+        "handle": "@murfalo",
+        "siteUrl": "https://murfalo.com/",
+        "avatar": "./murfalo.png",
+        "color": "#bb4554",
+        "followed": true
+      },
+      "vote": 0,
+      "score": 0.03,
+      "blame": {
+        "hop": 0,
+        "summary": "From your own OurSpace feed",
+        "discoveryMethod": "self",
+        "intermediaryId": null,
+        "sourceFeedUri": "https://murfalo.com/rss.xml",
+        "path": [
+          {
+            "id": "murfalo",
+            "name": "murfalo",
+            "feedUri": "https://murfalo.com/rss.xml"
+          }
+        ],
+        "factors": [
+          {
+            "label": "Your own feed",
+            "delta": 0.95,
+            "type": "graph"
+          },
+          {
+            "label": "Freshness · 13 days old",
+            "delta": 1.06,
+            "type": "recency"
+          },
+          {
+            "label": "Taste for music",
+            "delta": 1.35,
+            "type": "taste"
+          },
+          {
+            "label": "Includes a credit or rating",
+            "delta": 0.12,
+            "type": "quality"
+          },
+          {
+            "label": "Votes · kind:music",
+            "delta": 0.6,
+            "type": "trained"
+          },
+          {
+            "label": "Feed diversity · #3 from murfalo",
+            "delta": -2.7,
+            "type": "quality"
+          },
+          {
+            "label": "Feed diversity · balancing musics",
+            "delta": -1.35,
+            "type": "quality"
+          }
+        ]
+      }
+    },
+    {
+      "id": "8caea6e9d9a2ddc25f2c",
+      "kind": "paper",
+      "title": "Dual-graph deconvolution of enzyme fitness: an interpretable framework to identify and explain catalytic modulators",
+      "body": "Models trained on protein sequences can predict mutational effects, but their outputs represent a convolution of different phenotypes. Isolating stability-independent activity effects is essential for rational enzyme design, allosteric drug design and functional annotation, yet existing pLM-based deconvolution methods lack…",
+      "itemUri": "https://doi.org/10.64898/2026.10.15.759402",
+      "sourceUri": "https://api.openalex.org/works?filter=author.id:A5022191527,type:article|preprint&sort=publication_date:desc&per-page=15",
+      "sourceLabel": "OpenAlex",
+      "adapter": "openalex",
+      "publishedAt": "2026-10-15T00:00:00.000Z",
+      "tags": [
+        "Protein Structure and Dynamics",
+        "Enzyme Catalysis and Immobilization",
+        "Machine Learning in Bioinformatics"
+      ],
+      "media": {
+        "venue": "bioRxiv (Cold Spring Harbor Laboratory)"
+      },
+      "live": true,
+      "author": {
+        "id": "debora-marks",
+        "name": "Debora Marks",
+        "handle": "@deboramarks",
+        "siteUrl": "https://www.deboramarkslab.com/",
+        "avatar": "DM",
+        "color": "#6a4c7d",
+        "followed": true
+      },
+      "vote": 0,
+      "score": 0.03,
+      "blame": {
+        "hop": 1,
+        "summary": "Because you follow Debora Marks",
+        "discoveryMethod": "seed",
+        "intermediaryId": null,
+        "sourceFeedUri": "https://api.openalex.org/works?filter=author.id:A5022191527,type:article|preprint&sort=publication_date:desc&per-page=15",
+        "path": [
+          {
+            "id": "murfalo",
+            "name": "murfalo",
+            "feedUri": "https://murfalo.com/rss.xml"
+          },
+          {
+            "id": "debora-marks",
+            "name": "Debora Marks",
+            "feedUri": "https://api.openalex.org/works?filter=author.id:A5022191527,type:article|preprint&sort=publication_date:desc&per-page=15"
+          }
+        ],
+        "factors": [
+          {
+            "label": "Direct follow",
+            "delta": 0.8,
+            "type": "graph"
+          },
+          {
+            "label": "Freshness · 45 days old",
+            "delta": 0.65,
+            "type": "recency"
+          },
+          {
+            "label": "Taste for paper",
+            "delta": 1.35,
+            "type": "taste"
+          },
+          {
+            "label": "Includes a written summary",
+            "delta": 0.18,
+            "type": "quality"
+          },
+          {
+            "label": "Includes a credit or rating",
+            "delta": 0.12,
+            "type": "quality"
+          },
+          {
+            "label": "Votes · hop:1",
+            "delta": 0.08,
+            "type": "trained"
+          },
+          {
+            "label": "Feed diversity · #2 from Debora Marks",
+            "delta": -1.35,
+            "type": "quality"
+          },
+          {
+            "label": "Feed diversity · balancing papers",
+            "delta": -1.8,
+            "type": "quality"
+          }
+        ]
+      }
+    },
+    {
+      "id": "f4877ba54f150a987b5b",
+      "title": "We're hiring an Engineering Manager, Growth at Buffer! 🌱 We're looking for someone who…",
+      "body": "We're hiring an Engineering Manager, Growth at Buffer! 🌱 We're looking for someone who loves building thoughtful products, cares about UX, and helps engineers do work they're proud of. 🔗 Apply now: https://buffer.com/journey/7085c73e-c2a7-4b2f-9a36-49d780e03c2a?ashby_jid=7085c73e-c2a7-4b2f-9a36-49d780e03c2a",
+      "itemUri": "https://bsky.app/profile/buffer.com/post/3n2qxgi7vod2m",
+      "sourceUri": "https://bsky.app/profile/buffer.com/rss",
+      "sourceLabel": "Bluesky",
+      "adapter": "rss",
+      "kind": "post",
+      "publishedAt": "2026-11-20T16:00:00.000Z",
+      "tags": [],
+      "media": {
+        "engagement": {
+          "likes": 12,
+          "reposts": 4
+        }
+      },
+      "live": true,
+      "author": {
+        "id": "feed-b56ef9c484ff61338d47",
+        "name": "Buffer",
+        "handle": "@buffer.com",
+        "siteUrl": "https://bsky.app/profile/buffer.com",
+        "avatar": "B",
+        "color": "#b56ef9",
+        "followed": false
+      },
+      "vote": 0,
+      "score": -0.02,
+      "blame": {
+        "hop": 2,
+        "summary": "Because you follow Trixie Mattel, who follows Buffer (discovered live via Bluesky)",
+        "discoveryMethod": "bluesky",
+        "intermediaryId": "trixie-mattel",
+        "sourceFeedUri": "https://bsky.app/profile/buffer.com/rss",
+        "path": [
+          {
+            "id": "murfalo",
+            "name": "murfalo",
+            "feedUri": "https://murfalo.com/rss.xml"
+          },
+          {
+            "id": "trixie-mattel",
+            "name": "Trixie Mattel",
+            "feedUri": "https://www.youtube.com/feeds/videos.xml?channel_id=UC0biFgrMdkv1hFAFLVePODQ"
+          },
+          {
+            "id": "feed-b56ef9c484ff61338d47",
+            "name": "Buffer",
+            "feedUri": "https://bsky.app/profile/buffer.com/rss"
+          }
+        ],
+        "factors": [
+          {
+            "label": "Through a direct follow",
+            "delta": 0.45,
+            "type": "graph"
+          },
+          {
+            "label": "Freshness · 8 days old",
+            "delta": 1.15,
+            "type": "recency"
+          },
+          {
+            "label": "Taste for post",
+            "delta": 1.35,
+            "type": "taste"
+          },
+          {
+            "label": "Includes a written summary",
+            "delta": 0.18,
+            "type": "quality"
+          },
+          {
+            "label": "2nd-hop diversity · #4 via same follow",
+            "delta": -1.35,
+            "type": "quality"
+          },
+          {
+            "label": "Feed diversity · balancing posts",
+            "delta": -1.8,
+            "type": "quality"
+          }
+        ]
+      }
+    },
+    {
+      "id": "01807ca89eda3f75994b",
+      "title": "Alright. Could I post the video tonight? Yes. Should I? No. See you tomorrow! [contains…",
+      "body": "Alright. Could I post the video tonight? Yes. Should I? No. See you tomorrow! [contains quote post or other embedded content]",
+      "itemUri": "https://bsky.app/profile/contrapoints.bsky.social/post/3mgiyhsjosc2x",
+      "sourceUri": "https://bsky.app/profile/contrapoints.bsky.social/rss",
+      "sourceLabel": "Bluesky",
+      "adapter": "rss",
+      "kind": "post",
+      "publishedAt": "2026-03-07T23:34:00.000Z",
+      "tags": [],
+      "media": {},
+      "live": true,
+      "author": {
+        "id": "contrapoints",
+        "name": "ContraPoints (Natalie Wynn)",
+        "handle": "@contrapoints",
+        "siteUrl": "https://www.contrapoints.com/",
+        "avatar": "NW",
+        "color": "#8c3f72",
+        "followed": true
+      },
+      "vote": 0,
+      "score": -0.08,
+      "blame": {
+        "hop": 1,
+        "summary": "Because you follow ContraPoints (Natalie Wynn)",
+        "discoveryMethod": "seed",
+        "intermediaryId": null,
+        "sourceFeedUri": "https://bsky.app/profile/contrapoints.bsky.social/rss",
+        "path": [
+          {
+            "id": "murfalo",
+            "name": "murfalo",
+            "feedUri": "https://murfalo.com/rss.xml"
+          },
+          {
+            "id": "contrapoints",
+            "name": "ContraPoints (Natalie Wynn)",
+            "feedUri": "https://www.youtube.com/feeds/videos.xml?channel_id=UCNvsIonJdJ5E4EXMa65VYpA"
+          }
+        ],
+        "factors": [
+          {
+            "label": "Direct follow",
+            "delta": 0.8,
+            "type": "graph"
+          },
+          {
+            "label": "Freshness · 266 days old",
+            "delta": 0.02,
+            "type": "recency"
+          },
+          {
+            "label": "Taste for post",
+            "delta": 1.35,
+            "type": "taste"
+          },
+          {
+            "label": "Taste keyword · post",
+            "delta": 0.45,
+            "type": "taste"
+          },
+          {
+            "label": "Includes a written summary",
+            "delta": 0.18,
+            "type": "quality"
+          },
+          {
+            "label": "Votes · word:alright",
+            "delta": 0.18,
+            "type": "trained"
+          },
+          {
+            "label": "Votes · hop:1",
+            "delta": 0.09,
+            "type": "trained"
+          },
+          {
+            "label": "Feed diversity · #2 from ContraPoints (Natalie Wynn)",
+            "delta": -1.35,
+            "type": "quality"
+          },
+          {
+            "label": "Feed diversity · balancing posts",
+            "delta": -1.8,
+            "type": "quality"
+          }
+        ]
+      }
+    },
+    {
+      "id": "1f08f28df6fa23823c58",
+      "title": "Learning a few things about running SQLite",
+      "body": "Hello! I’ve been working on a Django site recently, and I decided to use SQLite as the database. When I was getting started with using SQLite as database for a website I read a bunch of blog posts about how it is totally fine to use SQLite in production for a small site and I think it is totally fine, but what I did not fully appreciate…",
+      "itemUri": "https://jvns.ca/blog/2026/07/17/learning-about-running-sqlite/",
+      "sourceUri": "https://jvns.ca/atom.xml",
+      "sourceLabel": "Julia’s blog",
+      "adapter": "atom",
+      "kind": "post",
+      "publishedAt": "2026-07-17T00:00:00.000Z",
+      "tags": [],
+      "media": {},
+      "live": true,
+      "author": {
+        "id": "julia-evans",
+        "name": "Julia Evans",
+        "handle": "@b0rk",
+        "siteUrl": "https://jvns.ca/",
+        "avatar": "JE",
+        "color": "#874a90",
+        "followed": false
+      },
+      "vote": 0,
+      "score": -0.11,
+      "blame": {
+        "hop": 2,
+        "summary": "Because you follow Simon Willison, who follows Julia Evans",
+        "discoveryMethod": "seed",
+        "intermediaryId": "simon-willison",
+        "sourceFeedUri": "https://jvns.ca/atom.xml",
+        "path": [
+          {
+            "id": "murfalo",
+            "name": "murfalo",
+            "feedUri": "https://murfalo.com/rss.xml"
+          },
+          {
+            "id": "simon-willison",
+            "name": "Simon Willison",
+            "feedUri": "https://simonwillison.net/atom/entries/"
+          },
+          {
+            "id": "julia-evans",
+            "name": "Julia Evans",
+            "feedUri": "https://jvns.ca/atom.xml"
+          }
+        ],
+        "factors": [
+          {
+            "label": "Through a direct follow",
+            "delta": 0.45,
+            "type": "graph"
+          },
+          {
+            "label": "Freshness · 135 days old",
+            "delta": 0.16,
+            "type": "recency"
+          },
+          {
+            "label": "Taste for post",
+            "delta": 1.35,
+            "type": "taste"
+          },
+          {
+            "label": "Taste keyword · post",
+            "delta": 0.45,
+            "type": "taste"
+          },
+          {
+            "label": "Includes a written summary",
+            "delta": 0.18,
+            "type": "quality"
+          },
+          {
+            "label": "2nd-hop diversity · #3 via same follow",
+            "delta": -0.9,
+            "type": "quality"
+          },
+          {
+            "label": "Feed diversity · balancing posts",
+            "delta": -1.8,
+            "type": "quality"
+          }
+        ]
+      }
+    },
+    {
+      "id": "6876c2934f278a4e06ce",
+      "title": "Our CEO, Peng Fu, and Chief Policy and Partnerships Officer @richardgold.bsky.social are…",
+      "body": "Our CEO, Peng Fu, and Chief Policy and Partnerships Officer @richardgold.bsky.social are in Paris this week for the OECD Workshop on Open Science and Innovation Partnerships. We’re excited to hear how the discussions unfold and to learn from the insights and lessons emerging from the workshop! [contains quote post or other embedded…",
+      "itemUri": "https://bsky.app/profile/conscience-network.bsky.social/post/3mjf74hil4k2j",
+      "sourceUri": "https://bsky.app/profile/conscience-network.bsky.social/rss",
+      "sourceLabel": "Bluesky",
+      "adapter": "rss",
+      "kind": "post",
+      "publishedAt": "2026-04-13T15:38:00.000Z",
+      "tags": [],
+      "media": {
+        "engagement": {
+          "likes": 0,
+          "reposts": 1
+        }
+      },
+      "live": true,
+      "author": {
+        "id": "feed-2873aace058fd489a322",
+        "name": "Conscience",
+        "handle": "@conscience-network.bsky.social",
+        "siteUrl": "https://bsky.app/profile/conscience-network.bsky.social",
+        "avatar": "C",
+        "color": "#2873aa",
+        "followed": false
+      },
+      "vote": 0,
+      "score": -0.18,
+      "blame": {
+        "hop": 2,
+        "summary": "Because you follow The ASAP Discovery Consortium, who follows Conscience (discovered live via Bluesky)",
+        "discoveryMethod": "bluesky",
+        "intermediaryId": "feed-5c39559b6669a47bb5b1",
+        "sourceFeedUri": "https://bsky.app/profile/conscience-network.bsky.social/rss",
+        "path": [
+          {
+            "id": "murfalo",
+            "name": "murfalo",
+            "feedUri": "https://murfalo.com/rss.xml"
+          },
+          {
+            "id": "feed-5c39559b6669a47bb5b1",
+            "name": "The ASAP Discovery Consortium",
+            "feedUri": "https://bsky.app/profile/asapdiscovery.bsky.social/rss"
+          },
+          {
+            "id": "feed-2873aace058fd489a322",
+            "name": "Conscience",
+            "feedUri": "https://bsky.app/profile/conscience-network.bsky.social/rss"
+          }
+        ],
+        "factors": [
+          {
+            "label": "Through a direct follow",
+            "delta": 0.45,
+            "type": "graph"
+          },
+          {
+            "label": "Freshness · 229 days old",
+            "delta": 0.04,
+            "type": "recency"
+          },
+          {
+            "label": "Taste for post",
+            "delta": 1.35,
+            "type": "taste"
+          },
+          {
+            "label": "Taste keyword · post",
+            "delta": 0.45,
+            "type": "taste"
+          },
+          {
+            "label": "Includes a written summary",
+            "delta": 0.18,
+            "type": "quality"
+          },
+          {
+            "label": "Low 2nd-hop engagement (0 likes)",
+            "delta": -0.85,
+            "type": "quality"
+          },
+          {
+            "label": "Feed diversity · balancing posts",
+            "delta": -1.8,
+            "type": "quality"
+          }
+        ]
+      }
+    },
+    {
+      "id": "5ab23fabda3f6f1400c6",
+      "title": "2025 LLM Year in Review",
+      "body": "2025 Year in Review of LLM paradigm changes",
+      "itemUri": "https://karpathy.bearblog.dev/year-in-review-2025/",
+      "sourceUri": "https://karpathy.bearblog.dev/feed/",
+      "sourceLabel": "Bear Blog",
+      "adapter": "atom",
+      "kind": "post",
+      "publishedAt": "2025-12-19T18:00:00.000Z",
+      "tags": [],
+      "media": {
+        "image": "https://bear-images.sfo2.cdn.digitaloceanspaces.com/karpathy/unnamed.webp"
+      },
+      "live": true,
+      "author": {
+        "id": "karpathy",
+        "name": "Andrej Karpathy",
+        "handle": "@karpathy",
+        "siteUrl": "https://karpathy.ai/",
+        "avatar": "AK",
+        "color": "#4771aa",
+        "followed": true
+      },
+      "vote": 0,
+      "score": -0.24,
+      "blame": {
+        "hop": 1,
+        "summary": "Because you follow Andrej Karpathy",
+        "discoveryMethod": "seed",
+        "intermediaryId": null,
+        "sourceFeedUri": "https://karpathy.bearblog.dev/feed/",
+        "path": [
+          {
+            "id": "murfalo",
+            "name": "murfalo",
+            "feedUri": "https://murfalo.com/rss.xml"
+          },
+          {
+            "id": "karpathy",
+            "name": "Andrej Karpathy",
+            "feedUri": "https://karpathy.bearblog.dev/feed/"
+          }
+        ],
+        "factors": [
+          {
+            "label": "Direct follow",
+            "delta": 0.8,
+            "type": "graph"
+          },
+          {
+            "label": "Freshness · 344 days old",
+            "delta": 0.01,
+            "type": "recency"
+          },
+          {
+            "label": "Taste for post",
+            "delta": 1.35,
+            "type": "taste"
+          },
+          {
+            "label": "Taste keyword · review",
+            "delta": 0.45,
+            "type": "taste"
+          },
+          {
+            "label": "Votes · word:review",
+            "delta": 0.2,
+            "type": "trained"
+          },
+          {
+            "label": "Votes · hop:1",
+            "delta": 0.1,
+            "type": "trained"
+          },
+          {
+            "label": "Feed diversity · #2 from Andrej Karpathy",
+            "delta": -1.35,
+            "type": "quality"
+          },
+          {
+            "label": "Feed diversity · balancing posts",
+            "delta": -1.8,
+            "type": "quality"
+          }
+        ]
+      }
+    },
+    {
+      "id": "3c23865f01d8b11ced65",
+      "title": "Very excited that the clinical trial results for our PRIMA retinal prosthesis are…",
+      "body": "Very excited that the clinical trial results for our PRIMA retinal prosthesis are published today in the New England Journal of Medicine! This is the first time that patients who are blind due to photoreceptor loss have been able to intuitively see again. https://www.youtube.com/watch?v=J_qTLT8kJPU",
+      "itemUri": "https://bsky.app/profile/maxhodak.bsky.social/post/3m3ngofn55c2h",
+      "sourceUri": "https://bsky.app/profile/maxhodak.bsky.social/rss",
+      "sourceLabel": "Bluesky",
+      "adapter": "rss",
+      "kind": "post",
+      "publishedAt": "2025-10-20T18:21:00.000Z",
+      "tags": [],
+      "media": {
+        "engagement": {
+          "likes": 18,
+          "reposts": 4
+        }
+      },
+      "live": true,
+      "author": {
+        "id": "feed-c1930c3ed710b3cfe453",
+        "name": "Max Hodak",
+        "handle": "@maxhodak.bsky.social",
+        "siteUrl": "https://bsky.app/profile/maxhodak.bsky.social",
+        "avatar": "MH",
+        "color": "#c1930c",
+        "followed": false
+      },
+      "vote": 0,
+      "score": -0.27,
+      "blame": {
+        "hop": 2,
+        "summary": "Because you follow Andrej Karpathy, who follows Max Hodak (discovered live via Bluesky)",
+        "discoveryMethod": "bluesky",
+        "intermediaryId": "karpathy",
+        "sourceFeedUri": "https://bsky.app/profile/maxhodak.bsky.social/rss",
+        "path": [
+          {
+            "id": "murfalo",
+            "name": "murfalo",
+            "feedUri": "https://murfalo.com/rss.xml"
+          },
+          {
+            "id": "karpathy",
+            "name": "Andrej Karpathy",
+            "feedUri": "https://karpathy.bearblog.dev/feed/"
+          },
+          {
+            "id": "feed-c1930c3ed710b3cfe453",
+            "name": "Max Hodak",
+            "feedUri": "https://bsky.app/profile/maxhodak.bsky.social/rss"
+          }
+        ],
+        "factors": [
+          {
+            "label": "Through a direct follow",
+            "delta": 0.45,
+            "type": "graph"
+          },
+          {
+            "label": "Freshness · 404 days old",
+            "delta": 0,
+            "type": "recency"
+          },
+          {
+            "label": "Taste for post",
+            "delta": 1.35,
+            "type": "taste"
+          },
+          {
+            "label": "Includes a written summary",
+            "delta": 0.18,
+            "type": "quality"
+          },
+          {
+            "label": "2nd-hop diversity · #2 via same follow",
+            "delta": -0.45,
+            "type": "quality"
+          },
+          {
+            "label": "Feed diversity · balancing posts",
+            "delta": -1.8,
+            "type": "quality"
+          }
+        ]
+      }
+    },
+    {
+      "id": "9178871b1e7f4ba6e2e1",
+      "title": "ASAP is incredibly proud to help pioneer new ways of making medicines globally…",
+      "body": "ASAP is incredibly proud to help pioneer new ways of making medicines globally affordable and accessible for all. [contains quote post or other embedded content]",
+      "itemUri": "https://bsky.app/profile/asapdiscovery.bsky.social/post/3lnss2r4vi22x",
+      "sourceUri": "https://bsky.app/profile/asapdiscovery.bsky.social/rss",
+      "sourceLabel": "Bluesky",
+      "adapter": "rss",
+      "kind": "post",
+      "publishedAt": "2025-04-27T17:36:00.000Z",
+      "tags": [],
+      "media": {},
+      "live": true,
+      "author": {
+        "id": "feed-5c39559b6669a47bb5b1",
+        "name": "The ASAP Discovery Consortium",
+        "handle": "@asapdiscovery.bsky.social",
+        "siteUrl": "https://bsky.app/profile/asapdiscovery.bsky.social",
+        "avatar": "TA",
+        "color": "#5c3955",
+        "followed": true
+      },
+      "vote": 0,
+      "score": -0.28,
+      "blame": {
+        "hop": 1,
+        "summary": "Because you follow The ASAP Discovery Consortium (discovered live via Bluesky)",
+        "discoveryMethod": "bluesky",
+        "intermediaryId": null,
+        "sourceFeedUri": "https://bsky.app/profile/asapdiscovery.bsky.social/rss",
+        "path": [
+          {
+            "id": "murfalo",
+            "name": "murfalo",
+            "feedUri": "https://murfalo.com/rss.xml"
+          },
+          {
+            "id": "feed-5c39559b6669a47bb5b1",
+            "name": "The ASAP Discovery Consortium",
+            "feedUri": "https://bsky.app/profile/asapdiscovery.bsky.social/rss"
+          }
+        ],
+        "factors": [
+          {
+            "label": "Direct follow",
+            "delta": 0.8,
+            "type": "graph"
+          },
+          {
+            "label": "Freshness · 580 days old",
+            "delta": 0,
+            "type": "recency"
+          },
+          {
+            "label": "Taste for post",
+            "delta": 1.35,
+            "type": "taste"
+          },
+          {
+            "label": "Taste keyword · post",
+            "delta": 0.45,
+            "type": "taste"
+          },
+          {
+            "label": "Includes a written summary",
+            "delta": 0.18,
+            "type": "quality"
+          },
+          {
+            "label": "Votes · hop:1",
+            "delta": 0.09,
+            "type": "trained"
+          },
+          {
+            "label": "Feed diversity · #2 from The ASAP Discovery Consortium",
+            "delta": -1.35,
+            "type": "quality"
+          },
+          {
+            "label": "Feed diversity · balancing posts",
+            "delta": -1.8,
+            "type": "quality"
+          }
+        ]
+      }
+    }
+  ]
+}

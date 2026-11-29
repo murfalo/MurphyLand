@@ -1,0 +1,340 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { mkdtemp, rm } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import type { AddressInfo } from 'node:net';
+import { createServer } from '../server.ts';
+import {
+  blueskyHandle, discoverFeedUrl, discoveryInputs, fetchSource, isPrivateIp, isPublicHost,
+  matchDiscovery, normalizeFeed, parseGwernBlogIndex, parseOpenAlex, parseScholar,
+  parseTwitterInput, readDiscoveryList, resolveTwitterEntry, resolveYouTubeFeed
+} from '../engine/fetch.ts';
+import { defaultSeed, handleDirectory } from '../engine/people.ts';
+import { cacheKey, computeGraph, createStore, provenance, refreshFeeds } from '../engine/refresh.ts';
+import { createEngine, runRefresh, transpileTs } from '../engine/service.ts';
+import { blogrollLink, decodeEntities, excerpt, exportOurSpaceXml, parseFeed, parseOpml, plainText } from '../engine/xml.ts';
+import { clampDiscoveryLimit, dedupeItems, diversifyCurated, featuresFor, modelSummary, parseDiscoveryLimit, parseTaste, scoreItem, trainModel, type RawItem } from '../web/rank.ts';
+
+const base = 'https://press.example/feed.xml';
+const rss = (body: string) => '<rss version="2.0"><channel><title>Press</title>' + body + '</channel></rss>';
+const atom = (body: string) => '<feed xmlns="http://www.w3.org/2005/Atom"><title>Journal</title>' + body + '</feed>';
+
+function mockNet(map: Record<string, string>) {
+  const calls: string[] = [];
+  const fetchImpl = (async (url: string | URL | Request, opts?: RequestInit) => {
+    const key = String(url);
+    calls.push(key);
+    assert.ok(opts?.signal instanceof AbortSignal);
+    if (!Object.hasOwn(map, key)) return new Response('', { status: 404 });
+    return new Response(map[key]);
+  }) as typeof fetch;
+  return { calls, fetchImpl };
+}
+
+test('XML/RSS/Atom/OPML parsing, entity decoding, excerpts, and dual-namespace OurSpace export', () => {
+  assert.equal(decodeEntities('&#38;#39; &amp;lt; &#x1F642; &nbsp; &mdash; &ntilde;&rarr;&lambda;'), "' < 🙂 \u00a0 — ñ→λ");
+  assert.equal(plainText('&#60;p&#62;An &amp;amp; B&#60;/p&#62;<script>junk</script><p>C&#39;s</p>'), "An & B C's");
+  assert.equal(excerpt('short words then another', 14), 'short words…');
+
+  const entry = '<item><title><![CDATA[A <em>little</em> news]]></title><guid>urn:1</guid><link>/story</link>' +
+    '<description><![CDATA[<p>One &amp; two.</p><img src="/cover.jpg">]]></description>' +
+    '<category>Blog</category><pubDate>Mon, 02 Jan 2023 08:00:00 GMT</pubDate></item>';
+  const legacyXml = '<rss xmlns:o="https://github.com/murfalo/OurSpace" xmlns:a="http://www.w3.org/2005/Atom"><channel>' +
+    '<o:taste>More books</o:taste><o:following>https://peer.example/rss</o:following><a:link rel="me" href="/me"/>' + entry + '</channel></rss>';
+  const parsed = parseFeed(legacyXml, base);
+  assert.equal(parsed.adapter, 'ourspace');
+  assert.deepEqual(parsed.following, ['https://peer.example/rss']);
+  assert.deepEqual(parsed.identities, ['https://press.example/me']);
+
+  const [item] = normalizeFeed(parsed, { uri: base, kind: 'post', label: 'Press', adapter: 'rss' }, 'murfalo');
+  assert.equal(item.title, 'A little news');
+  assert.equal(item.itemUri, 'https://press.example/story');
+  assert.equal(item.media.image, 'https://press.example/cover.jpg');
+
+  const exported = exportOurSpaceXml({ me: { name: 'M & M', siteUrl: 'https://press.example/', feedUri: base }, ...parsed, items: [item], tasteText: 'Books < film & art' });
+  const round = parseFeed(exported, base);
+  assert.equal(round.adapter, 'ourspace');
+  assert.equal(round.tasteText, 'Books < film & art');
+  assert.deepEqual(round.following, ['https://peer.example/rss']);
+
+  const opml = '<opml><body xml:base="/feeds/"><outline text="Folder"><outline text="R &amp; D" xmlUrl="rss" htmlUrl="../j"/><outline xmlUrl="rss"/></outline></body></opml>';
+  assert.deepEqual(parseOpml(opml, 'https://press.example/list.opml'), [{ xmlUrl: 'https://press.example/feeds/rss', htmlUrl: 'https://press.example/j', title: 'R & D' }]);
+  assert.equal(blogrollLink('<html><base href="/f/"><script>"<a href=bad.opml>"</script><link rel="blogroll" href="subs.opml"></html>', 'https://press.example/p'), 'https://press.example/f/subs.opml');
+  assert.throws(() => parseFeed('<html>not xml</html>'), /RSS or Atom/);
+});
+
+test('platform adapters parse YouTube, Scholar, OpenAlex, Gwern, HTML alternates, and Sivers notes', async () => {
+  const ch = 'UCXUPKJO5MZQN11PqgIvyuvQ';
+  const yt = 'https://www.youtube.com/feeds/videos.xml?channel_id=' + ch;
+  assert.equal(await resolveYouTubeFeed(ch), yt);
+  assert.equal(await resolveYouTubeFeed('youtube.com/@maker', mockNet({ 'https://youtube.com/@maker': `<link rel="canonical" href="/channel/${ch}">` })), yt);
+
+  const scholarSrc = { uri: 'https://scholar.google.com/citations?user=abc', adapter: 'scholar', label: 'Google Scholar', kind: 'paper' };
+  const [paper] = parseScholar('<table><tr class="gsc_a_tr"><td><a class="gsc_a_at" href="/citations?citation_for_view=abc:1">Paper</a><div class="gs_gray">A. Author</div><div class="gs_gray">Nature</div></td><td class="gsc_a_y">2025</td></tr></table>', scholarSrc, 'sci');
+  assert.equal(paper.media.venue, 'Nature');
+  assert.equal(paper.publishedAt, '2025-01-01T00:00:00.000Z');
+
+  const oaSrc = { uri: 'https://api.openalex.org/works?filter=author.id:A1', adapter: 'openalex', label: 'OpenAlex', kind: 'paper' };
+  const oa = parseOpenAlex({
+    results: [
+      { id: 'https://openalex.org/W1', display_name: 'Protein Design', doi: 'https://doi.org/10.1/x', publication_date: '2026-05-01', primary_location: { source: { display_name: 'Science' } }, abstract_inverted_index: { Novel: [0], fold: [1] } },
+      { id: 'https://openalex.org/W2', display_name: 'Dataset', doi: 'https://doi.org/10.1/z', primary_location: { source: { display_name: 'Zenodo' } } }
+    ]
+  }, oaSrc, 'baker');
+  assert.equal(oa.length, 1);
+  assert.equal(oa[0].body, 'Novel fold');
+
+  const gw = parseGwernBlogIndex('- [`Test &amp; Note`{=html}](/blog/2026/test){#2026-03-01 .link}', { uri: 'https://gwern.net/blog/index.md', adapter: 'gwern', label: 'Gwern', kind: 'post' }, 'gwern');
+  assert.equal(gw[0].title, 'Test & Note');
+  assert.equal(gw[0].itemUri, 'https://gwern.net/blog/2026/test');
+
+  const net = mockNet({
+    'https://site.example/': '<html><head><link rel="alternate" type="application/atom+xml" href="/atom.xml"></head></html>',
+    'https://site.example/atom.xml': atom('<entry><title>Book Notes</title><link href="https://sive.rs/book/Test"/></entry>')
+  });
+  const discovered = await discoverFeedUrl('https://site.example/', net);
+  assert.equal(discovered.adapter, 'atom');
+  const [sivers] = normalizeFeed(parseFeed(atom('<entry><title>Notes</title><link href="https://sive.rs/book/X"/></entry>')), { uri: base, kind: 'post', label: 'Sivers', adapter: 'atom' }, 'derek-sivers');
+  assert.equal(sivers.kind, 'book');
+});
+
+test('SSRF protection blocks private IPv4/IPv6/IMDS, DNS rebinding, private redirects, redirect loops, localPath abuse, and bogus charsets', async () => {
+  for (const ip of ['127.0.0.1', '10.0.0.1', '172.16.0.1', '192.168.1.1', '169.254.169.254', '100.64.0.1', '::1', 'fc00::1', 'fe80::1', '::ffff:127.0.0.1', '::ffff:169.254.169.254', '2002:7f00:0001::', '64:ff9b::1']) {
+    assert.equal(isPrivateIp(ip), true, ip);
+  }
+  for (const pub of ['1.1.1.1', '8.8.8.8', '2606:4700:4700::1111']) assert.equal(isPrivateIp(pub), false, pub);
+  for (const bad of ['localhost', 'a.local', 'metadata.google.internal', '169.254.169.254', '[::1]']) assert.equal(isPublicHost(bad), false, bad);
+
+  let called = 0;
+  const neverFetch = (async () => { called++; return new Response(''); }) as typeof fetch;
+  await assert.rejects(discoverFeedUrl('http://169.254.169.254/latest', { fetchImpl: neverFetch }), /Private or local/);
+  await assert.rejects(discoverFeedUrl('https://evil.example/rss', { fetchImpl: neverFetch, lookupImpl: async () => [{ address: '127.0.0.1', family: 4 }] }), /Private or local/);
+  await assert.rejects(discoverFeedUrl('https://dead.example/rss', { fetchImpl: neverFetch, lookupImpl: async () => { throw new Error('ENOTFOUND'); } }), /Could not resolve/);
+  assert.equal(called, 0);
+
+  await assert.rejects(
+    fetchSource({ uri: 'https://pub.example/feed', adapter: 'rss', kind: 'post', label: 'Pub' }, 'pub', {
+      fetchImpl: (async () => new Response(null, { status: 302, headers: { location: 'http://169.254.169.254/' } })) as typeof fetch
+    }),
+    /Private or local/
+  );
+  await assert.rejects(
+    fetchSource({ uri: 'https://loop.example/0', adapter: 'rss', kind: 'post', label: 'Loop' }, 'loop', {
+      fetchImpl: (async (u) => new Response(null, { status: 302, headers: { location: String(u) + '1' } })) as typeof fetch
+    }),
+    /Too many redirects/
+  );
+
+  // localPath must never read local files (even for owner); bogus charset falls back to UTF-8
+  let hitNet = false;
+  const res = await fetchSource({ uri: 'https://ok.example/rss', adapter: 'ourspace', kind: 'post', label: 'OK', localPath: '/etc/passwd' } as any, 'murfalo', {
+    fetchImpl: (async () => {
+      hitNet = true;
+      return new Response(rss('<item><title>OK</title><link>https://ok.example/1</link></item>'), { headers: { 'content-type': 'application/xml; charset=bogus-charset' } });
+    }) as typeof fetch
+  });
+  assert.equal(hitNet, true);
+  assert.equal(res.items[0].title, 'OK');
+});
+
+test('dedupeItems merges same-author cross-source syndication and keeps distinct items separate', () => {
+  const native: RawItem = { id: 'a', authorId: 'simon', title: 'SQLite Tricks', body: 'Deep dive into SQLite.', itemUri: 'https://simon.example/sqlite', sourceUri: 'https://simon.example/atom', sourceLabel: 'Weblog', adapter: 'atom', kind: 'post', publishedAt: '2026-11-28T10:00:00Z', tags: ['sqlite'], media: { image: 'https://simon.example/img.png' } };
+  const bsky: RawItem = { id: 'b', authorId: 'simon', title: 'SQLite Tricks https://simon.example/sqlite?utm_source=bsky', body: 'Check out https://simon.example/sqlite', itemUri: 'https://bsky.app/profile/simon/post/1', sourceUri: 'https://bsky.app/profile/simon/rss', sourceLabel: 'Bluesky', adapter: 'rss', kind: 'post', publishedAt: '2026-11-28T11:00:00Z', tags: ['social'], media: {} };
+  const other: RawItem = { id: 'c', authorId: 'simon', title: 'Another Post', body: 'Unrelated.', itemUri: 'https://simon.example/other', sourceUri: 'https://simon.example/atom', sourceLabel: 'Weblog', adapter: 'atom', kind: 'post', publishedAt: '2026-11-28T12:00:00Z', tags: [], media: {} };
+
+  const out = dedupeItems([bsky, native, other]);
+  assert.equal(out.length, 2);
+  const merged = out.find(i => i.id === 'a')!;
+  assert.equal(merged.media.alsoOn?.[0]?.label, 'Bluesky');
+  assert.ok(merged.tags.includes('sqlite') && merged.tags.includes('social'));
+});
+
+test('ranker parses taste clauses, trains + undoes votes exactly, scores consensus, and diversifies authors', () => {
+  const priors = parseTaste('I like papers and film reviews. Less routine commit logs and crypto.');
+  assert.ok(priors['kind:paper'] > 0 && priors['kind:film'] > 0);
+  assert.ok(priors['keyword:commit'] < 0 && priors['keyword:crypto'] < 0);
+
+  const f1 = featuresFor({ id: '1', authorId: 'a', title: 'Protein design', body: '', itemUri: 'https://a/1', sourceUri: 'https://a/rss', sourceLabel: 'A', adapter: 'rss', kind: 'paper', publishedAt: null, tags: [], media: {} }, 1);
+  const f2 = featuresFor({ id: '2', authorId: 'b', title: 'Release v1.2', body: '', itemUri: 'https://b/1', sourceUri: 'https://b/rss', sourceLabel: 'B', adapter: 'rss', kind: 'code', publishedAt: null, tags: [], media: {} }, 2);
+  const w1 = trainModel({ '1': 1 }, { '1': f1, '2': f2 });
+  const w2 = trainModel({ '1': 1, '2': -1 }, { '1': f1, '2': f2 });
+  const summary = modelSummary(w2, { votes: { '1': 1, '2': -1 } });
+  assert.equal(summary.upvotes, 1);
+  assert.equal(summary.downvotes, 1);
+  assert.deepEqual([...trainModel({ '1': 1 }, { '1': f1 })], [...w1]);
+
+  const graph = computeGraph(defaultSeed(), {}, { sources: {}, items: [] });
+  const now = Date.parse('2026-11-28T12:00:00Z');
+  const a1 = scoreItem({ id: 'a1', authorId: 'karpathy', title: 'Essay 1', body: 'A sufficiently long written summary to receive the written summary bonus.', itemUri: 'https://k/1', sourceUri: 'https://k/rss', sourceLabel: 'Blog', adapter: 'rss', kind: 'post', publishedAt: '2026-11-28T00:00:00Z', tags: [], media: {} }, graph, { priors, weights: w1, now });
+  const a2 = scoreItem({ id: 'a2', authorId: 'karpathy', title: 'Essay 2', body: 'A sufficiently long written summary to receive the written summary bonus.', itemUri: 'https://k/2', sourceUri: 'https://k/rss', sourceLabel: 'Blog', adapter: 'rss', kind: 'post', publishedAt: '2026-11-27T00:00:00Z', tags: [], media: {} }, graph, { priors, weights: w1, now });
+  const b1 = scoreItem({ id: 'b1', authorId: 'gwern', title: 'Essay B', body: 'A sufficiently long written summary to receive the written summary bonus.', itemUri: 'https://g/1', sourceUri: 'https://g/rss', sourceLabel: 'Blog', adapter: 'rss', kind: 'post', publishedAt: '2026-11-26T00:00:00Z', tags: [], media: {} }, graph, { priors, weights: w1, now });
+  // Score matches cents-exact sum of displayed factors
+  const centsSum = a1.blame.factors.reduce((s, f) => s + Math.round(f.delta * 100), 0) / 100;
+  assert.equal(a1.score, centsSum);
+  const diversified = diversifyCurated([a1, a2, b1]);
+  assert.equal(diversified[0].id, 'a1');
+  assert.equal(diversified[1].id, 'b1');
+});
+
+test('graph provenance priority, live discovery matching, and configurable discoveryPerFollow capping + expansion', async t => {
+  const dir = await mkdtemp(join(tmpdir(), 'ml-discovery-'));
+  t.after(() => rm(dir, { recursive: true, force: true }));
+
+  assert.equal(blueskyHandle('https://bsky.app/profile/molly.wiki/rss'), 'molly.wiki');
+  assert.equal(blueskyHandle('http://bsky.app/profile/molly.wiki/rss'), '');
+  const seed = defaultSeed();
+  const baseGraph = computeGraph(seed, {}, { sources: {}, items: [] });
+  assert.equal(matchDiscovery(baseGraph.people, { handle: 'molly.wiki', name: 'Molly', siteUrl: '', source: { uri: 'https://bsky.app/profile/molly.wiki/rss', kind: 'post', label: 'Bluesky', adapter: 'rss' } })?.id, 'molly-white');
+
+  // Build isolated graph: murfalo -> tim (with 6 Bluesky follows + already-followed bob) + bob
+  const me = { ...seed.people[0], sources: [{ kind: 'post', label: 'Own', uri: 'https://me.example/rss', adapter: 'rss' }], follows: ['tim', 'bob'] };
+  const tim = { id: 'tim', name: 'Tim', handle: '@tim', bio: '', avatar: 'T', color: '#333', siteUrl: 'https://tim.example/', followed: true, hop: 1 as const, follows: [], sources: [{ kind: 'post', label: 'Bluesky', uri: 'https://bsky.app/profile/tim.example/rss', adapter: 'rss' }] };
+  const bob = { id: 'bob', name: 'Bob', handle: '@bob', bio: '', avatar: 'B', color: '#444', siteUrl: 'https://bob.example/', followed: true, hop: 1 as const, follows: [], sources: [{ kind: 'post', label: 'Bluesky', uri: 'https://bsky.app/profile/bob.example/rss', adapter: 'rss' }] };
+  const store = createStore({ dataDir: dir, seedGraph: { people: [me, tim, bob] } });
+
+  const bskyFollows = [
+    { handle: 'bob.example', displayName: 'Bob', did: 'did:plc:bob' },
+    ...Array.from({ length: 6 }, (_, i) => ({ handle: `friend${i + 1}.example`, displayName: `Friend ${i + 1}`, did: `did:plc:f${i + 1}` }))
+  ];
+  const fetchImpl = (async (u: string | URL | Request) => {
+    const uri = String(u);
+    if (uri === 'https://me.example/rss') return new Response(rss('<item><title>Me</title><link>https://me.example/1</link></item>'));
+    if (uri === 'https://bsky.app/profile/tim.example/rss') return new Response(rss('<item><title>Tim</title><link>https://bsky.app/profile/tim.example/post/1</link></item>'));
+    if (uri === 'https://bsky.app/profile/bob.example/rss') return new Response(rss('<item><title>Bob</title><link>https://bsky.app/profile/bob.example/post/1</link></item>'));
+    if (uri.startsWith('https://public.api.bsky.app/xrpc/app.bsky.graph.getFollows?actor=tim.example')) return Response.json({ follows: bskyFollows });
+    if (uri.startsWith('https://public.api.bsky.app/xrpc/app.bsky.graph.getFollows?actor=bob.example')) return Response.json({ follows: [] });
+    if (uri.startsWith('https://public.api.bsky.app/xrpc/app.bsky.actor.getProfiles?')) {
+      return Response.json({ profiles: [{ handle: 'tim.example', followsCount: 20 }, { handle: 'bob.example', followsCount: 0 }, ...bskyFollows.map(f => ({ handle: f.handle, followersCount: 100, postsCount: 10 }))] });
+    }
+    const m = /^https:\/\/bsky\.app\/profile\/(friend\d+\.example)\/rss$/.exec(uri);
+    if (m) return new Response(rss(`<item><title>Post from ${m[1]}</title><link>https://bsky.app/profile/${m[1]}/post/1</link></item>`));
+    return new Response('', { status: 404 });
+  }) as typeof fetch;
+
+  // Coercion safety: null/empty/boolean must NOT silently coerce to 0 or 1
+  assert.equal(clampDiscoveryLimit(null), 10);
+  assert.equal(clampDiscoveryLimit(''), 10);
+  assert.equal(clampDiscoveryLimit(false), 10);
+  assert.equal(clampDiscoveryLimit(true), 10);
+  for (const bad of ['', '  ', null, undefined, false, true, [], -1, 1.5, 51, '10.5']) {
+    assert.equal(parseDiscoveryLimit(bad), null, String(bad));
+  }
+  assert.equal(parseDiscoveryLimit('0'), 0);
+  assert.equal(parseDiscoveryLimit('25'), 25);
+
+  // Start with discoveryPerFollow = 2 -> already-followed bob must NOT steal one of Tim's 2nd-degree slots
+  await store.change('state', s => { s.discoveryPerFollow = 2; });
+  await refreshFeeds(store, { fetchImpl });
+  const eng = createEngine({ store, dataDir: dir, fetchImpl });
+  assert.equal(eng.graph().people.filter(p => p.hop === 2).length, 2);
+
+  // Lowering to 1 immediately caps hop-2 count; refreshing another person must NOT wipe Tim's cached edges
+  await eng.settings({ discoveryPerFollow: 1 });
+  assert.equal(eng.graph().people.filter(p => p.hop === 2).length, 1);
+  await refreshFeeds(store, { fetchImpl, personId: 'bob' });
+  await eng.settings({ discoveryPerFollow: 2 });
+  assert.equal(eng.graph().people.filter(p => p.hop === 2).length, 2);
+
+  // Lowering to 0 disables live Bluesky 2nd-degree edges immediately
+  await eng.settings({ discoveryPerFollow: 0 });
+  assert.equal(eng.graph().people.filter(p => p.hop === 2).length, 0);
+
+  // Raising to 5 causes runRefresh({ missingOnly: true }) to re-scan and pull 5 real 2nd-degree follows
+  await eng.settings({ discoveryPerFollow: 5 });
+  const expanded = await runRefresh({ store, missingOnly: true, fetchImpl });
+  assert.equal(expanded.skipped, false);
+  assert.equal(eng.graph().people.filter(p => p.hop === 2).length, 5);
+
+  // Subsequent --missing-only skips cleanly with zero extra work
+  const noop = await runRefresh({ store, missingOnly: true, fetchImpl });
+  assert.equal(noop.skipped, true);
+
+  // Verify discoveryInputs scales candidate limit with perFollow
+  assert.ok(discoveryInputs(tim, 15)[0].uri.includes('limit=60'));
+  // Verify edge provenance priority
+  const g2 = computeGraph({ people: [me, tim, bob] }, store.read('state'), store.read('cache'));
+  const p2 = g2.people.get(eng.graph().people.find(p => p.hop === 2)!.id)!;
+  assert.match(provenance(p2, g2, p2.sources[0].uri).summary, /discovered live via Bluesky/);
+  assert.equal(provenance(g2.me, g2, g2.me.sources[0].uri).summary, 'From your own feed');
+});
+
+test('Twitter handle parser & resolver handle URLs, YTD JSON, ID-only exports, directory, and bridges', async () => {
+  const parsed = parseTwitterInput({ rawText: 'window.YTD.following.part0 = [{"following":{"accountId":"123"}},{"screen_name":"karpathy"}];' });
+  assert.equal(parsed.entries[0].handle, 'karpathy');
+  assert.ok(parsed.notes.some(n => /numeric account IDs/.test(n)));
+  assert.equal(handleDirectory.get('fchollet')?.id, 'francois-chollet');
+  const resolved = await resolveTwitterEntry({ handle: 'fchollet', uri: '' }, new Map(), { blueskyLookup: false });
+  assert.equal(resolved.person?.id, 'francois-chollet');
+  const bridge = await resolveTwitterEntry({ handle: 'someone', uri: 'https://rsshub.example/twitter/user/someone' }, new Map(), { blueskyLookup: false });
+  assert.equal(bridge.source?.label, 'RSS bridge');
+});
+
+test('HTTP server serves stripped TypeScript web assets, security headers, API CRUD, settings, and daily editions', async t => {
+  const dir = await mkdtemp(join(tmpdir(), 'ml-http-'));
+  t.after(() => rm(dir, { recursive: true, force: true }));
+  const seed = defaultSeed();
+  const me = { ...seed.people[0], sources: [{ kind: 'post', label: 'Own', uri: 'https://me.example/rss', adapter: 'ourspace' }], follows: ['tim-oreilly'] };
+  const tim = { ...seed.people.find(p => p.id === 'tim-oreilly')!, sources: [{ kind: 'post', label: 'Radar', uri: 'https://tim.example/rss', adapter: 'rss' }], follows: [] };
+  const net = mockNet({
+    'https://me.example/rss': rss('<item><title>My Post</title><link>https://me.example/1</link><pubDate>2026-11-28T10:00:00Z</pubDate></item>'),
+    'https://tim.example/rss': rss('<item><title>Tim Post</title><link>https://tim.example/1</link><pubDate>2026-11-28T11:00:00Z</pubDate></item>'),
+    'https://new.example/rss': rss('<item><title>New Post</title><link>https://new.example/1</link><pubDate>2026-11-28T12:00:00Z</pubDate></item>')
+  });
+
+  const server = createServer({ dataDir: dir, seedGraph: { people: [me, tim] }, fetchImpl: net.fetchImpl, blueskyLookup: false, now: Date.parse('2026-11-28T16:00:00Z') });
+  await new Promise<void>(r => server.listen(0, '127.0.0.1', r));
+  t.after(() => new Promise<void>(r => server.close(() => r())));
+  const baseUrl = `http://127.0.0.1:${(server.address() as AddressInfo).port}`;
+
+  // Static HTML + on-the-fly TS->JS serving + security headers + path traversal rejection
+  const home = await fetch(baseUrl + '/');
+  assert.equal(home.status, 200);
+  assert.equal(home.headers.get('x-frame-options'), 'DENY');
+  const appJs = await fetch(baseUrl + '/app.js');
+  assert.equal(appJs.status, 200);
+  assert.match(appJs.headers.get('content-type') || '', /javascript/);
+  const appCode = await appJs.text();
+  assert.ok(appCode.includes("from './rank.js'") && !appCode.includes("from './rank.ts'"));
+  // Raw encoded traversal and non-web files must be rejected
+  assert.equal((await fetch(baseUrl + '/..%2fpackage.json')).status, 400);
+  assert.equal((await fetch(baseUrl + '/app.ts')).status, 404);
+  assert.equal((await fetch(baseUrl + '/v2', { redirect: 'manual' })).status, 302);
+
+  // Refresh, feed, vote, taste, settings, follow, mute, edition snapshot, XML export
+  const post = (p: string, b: unknown) => fetch(baseUrl + p, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(b) });
+  assert.equal((await (await post('/api/refresh', {})).json()).refreshedSources, 2);
+
+  const feed = await (await fetch(baseUrl + '/api/feed?sort=curated&limit=10')).json();
+  assert.equal(feed.total, 2);
+
+  const voted = await (await post('/api/vote', { itemId: feed.items[0].id, vote: 1 })).json();
+  assert.equal(voted.modelSummary.upvotes, 1);
+
+  const setRes = await (await post('/api/settings', { discoveryPerFollow: 18 })).json();
+  assert.equal(setRes.discoveryPerFollow, 18);
+  assert.equal((await (await fetch(baseUrl + '/api/graph')).json()).settings.discoveryPerFollow, 18);
+  for (const bad of [999, -1, '', null, false, true, []]) {
+    assert.equal((await post('/api/settings', { discoveryPerFollow: bad })).status, 400);
+  }
+  assert.equal((await (await post('/api/refresh', { missingOnly: true })).json()).skipped, true);
+
+  // transpileTs rewrites static + dynamic imports without corrupting strings/comments/regexes
+  const rewritten = transpileTs(`import { a } from './rank.ts';\nconst s = "import x from './stay.ts'";\nconst re = /['"\`]/;\nconst load = () => import('./lazy.ts');\n`);
+  assert.ok(rewritten.includes("from './rank.js'"));
+  assert.ok(rewritten.includes(`"import x from './stay.ts'"`));
+  assert.ok(rewritten.includes("import('./lazy.js')"));
+
+  const followed = await (await post('/api/follow', { uri: 'https://new.example/rss', name: 'New' })).json();
+  assert.equal(followed.fetchedCount, 1);
+  assert.equal((await post('/api/unfollow', { personId: followed.person.id, action: 'mute' })).status, 200);
+
+  const savedEd = await (await post('/api/editions', { date: '2026-11-28' })).json();
+  assert.equal(savedEd.date, '2026-11-28');
+  assert.deepEqual((await (await fetch(baseUrl + '/api/editions')).json()).dates, ['2026-11-28']);
+  assert.equal((await (await fetch(baseUrl + '/api/feed?edition=2026-11-28')).json()).editionDate, '2026-11-28');
+
+  const xmlRes = await fetch(baseUrl + '/api/export/rss.xml');
+  assert.equal(xmlRes.status, 200);
+  assert.match(await xmlRes.text(), /<rss version="2\.0"/);
+});
