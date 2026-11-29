@@ -1274,9 +1274,6 @@ export function bootReader({ brandName = 'Murphy land' } = {}) {
       }
     }
 
-    const banner = $('rerankBanner');
-    if (banner) banner.hidden = !state.rerankDirty || state.sort !== 'curated';
-
     const footer = $('feedFooter');
     if (footer) {
       footer.hidden = !state.items.length;
@@ -1506,6 +1503,11 @@ export function bootReader({ brandName = 'Murphy land' } = {}) {
         </section>` : ''}
       <section class="group-block stack-sm">
         <h4>Learned from votes &amp; reading (${Number(m.upvotes || 0)} up · ${Number(m.downvotes || 0)} down${implicitNote})</h4>
+        ${state.rerankDirty && state.sort === 'curated' ? `
+          <div class="rerank-bar">
+            <span>Votes updated.</span>
+            <button type="button" id="sheetRerankBtn" class="link-btn">Re-rank now</button>
+          </div>` : ''}
         <div class="weights-grid"><div><h5>More of</h5>${weightsHtml(pos)}</div><div><h5>Less of</h5>${weightsHtml(neg)}</div></div>
         <label class="check-row">
           <input type="checkbox" id="signalsEnabledCheck" ${userSignals.enabled ? 'checked' : ''}>
@@ -1823,6 +1825,12 @@ export function bootReader({ brandName = 'Murphy land' } = {}) {
       if ($('sheetTasteMsg')) $('sheetTasteMsg').textContent = 'Reset to published defaults.';
     }));
 
+    $('sheetRerankBtn')?.addEventListener('click', run(async () => {
+      state.rerankDirty = false;
+      await loadFeed(); renderSheet();
+      if ($('votesMsg')) $('votesMsg').textContent = 'Feed re-ranked.';
+    }));
+
     $('signalsEnabledCheck')?.addEventListener('change', run(async (e: Event) => {
       userSignals.enabled = (e.target as HTMLInputElement).checked;
       saveUserSignals(userSignals);
@@ -2115,7 +2123,6 @@ export function bootReader({ brandName = 'Murphy land' } = {}) {
       renderFeed();
     }));
 
-    $('rerankBtn')?.addEventListener('click', run(() => { state.rerankDirty = false; return loadFeed(); }));
     $('closeSheetBtn')?.addEventListener('click', closeSheet);
     $('sheetBackdrop')?.addEventListener('click', () => { closeSheet(); closeAdminModal(); });
     $('sheetTabs')?.addEventListener('click', (e: MouseEvent) => {
