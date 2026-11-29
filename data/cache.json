@@ -1,5 +1,5 @@
 {
-  "lastRefreshedAt": "2026-11-29T05:07:21.682Z",
+  "lastRefreshedAt": "2026-11-29T15:19:33.321Z",
   "sources": {
     "murfalo https://murfalo.com/rss.xml": {
       "adapter": "ourspace",
@@ -17,12 +17,12 @@
         "https://bsky.app/profile/murfalo.bsky.social"
       ],
       "following": [],
-      "tasteText": "",
+      "tasteText": "I like posts, papers, and reviews of films, albums, anime and books. Show me less routine activity, such as commit logs.",
       "uri": "https://murfalo.com/rss.xml",
       "authorId": "murfalo",
-      "startedMicros": 1795925327356969,
-      "attemptedAt": "2026-11-29T04:08:47.356Z",
-      "lastSuccessAt": "2026-11-29T04:08:52.015Z",
+      "startedMicros": 1795965560077082,
+      "attemptedAt": "2026-11-29T15:19:20.077Z",
+      "lastSuccessAt": "2026-11-29T15:19:31.518Z",
       "status": "live",
       "error": null
     },
@@ -35,9 +35,9 @@
       "tasteText": "",
       "uri": "https://letterboxd.com/murfalo/rss/",
       "authorId": "murfalo",
-      "startedMicros": 1795925327361219,
-      "attemptedAt": "2026-11-29T04:08:47.361Z",
-      "lastSuccessAt": "2026-11-29T04:08:52.015Z",
+      "startedMicros": 1795965560080844,
+      "attemptedAt": "2026-11-29T15:19:20.080Z",
+      "lastSuccessAt": "2026-11-29T15:19:31.518Z",
       "status": "live",
       "error": null
     },
@@ -50,9 +50,9 @@
       "tasteText": "",
       "uri": "https://myanimelist.net/rss.php?type=rw&u=murfalo",
       "authorId": "murfalo",
-      "startedMicros": 1795925327361349,
-      "attemptedAt": "2026-11-29T04:08:47.361Z",
-      "lastSuccessAt": "2026-11-29T04:08:52.015Z",
+      "startedMicros": 1795965560080974,
+      "attemptedAt": "2026-11-29T15:19:20.080Z",
+      "lastSuccessAt": "2026-11-29T15:19:31.518Z",
       "status": "live",
       "error": null
     },
@@ -65,9 +65,9 @@
       "tasteText": "",
       "uri": "https://bsky.app/profile/murfalo.bsky.social/rss",
       "authorId": "murfalo",
-      "startedMicros": 1795925327361416,
-      "attemptedAt": "2026-11-29T04:08:47.361Z",
-      "lastSuccessAt": "2026-11-29T04:08:52.015Z",
+      "startedMicros": 1795965560081046,
+      "attemptedAt": "2026-11-29T15:19:20.081Z",
+      "lastSuccessAt": "2026-11-29T15:19:31.518Z",
       "status": "live",
       "error": null
     },
@@ -80,9 +80,9 @@
       "tasteText": "",
       "uri": "https://github.com/murfalo.atom",
       "authorId": "murfalo",
-      "startedMicros": 1795925327361448,
-      "attemptedAt": "2026-11-29T04:08:47.361Z",
-      "lastSuccessAt": "2026-11-29T04:08:52.015Z",
+      "startedMicros": 1795965560081079,
+      "attemptedAt": "2026-11-29T15:19:20.081Z",
+      "lastSuccessAt": "2026-11-29T15:19:31.518Z",
       "status": "live",
       "error": null
     },
@@ -95,9 +95,9 @@
       "tasteText": "",
       "uri": "https://karpathy.bearblog.dev/feed/",
       "authorId": "karpathy",
-      "startedMicros": 1795925327569718,
-      "attemptedAt": "2026-11-29T04:08:47.569Z",
-      "lastSuccessAt": "2026-11-29T04:08:52.015Z",
+      "startedMicros": 1795965560358446,
+      "attemptedAt": "2026-11-29T15:19:20.358Z",
+      "lastSuccessAt": "2026-11-29T15:19:31.518Z",
       "status": "live",
       "error": null
     },
@@ -110,9 +110,9 @@
       "tasteText": "",
       "uri": "https://www.youtube.com/feeds/videos.xml?channel_id=UCXUPKJO5MZQN11PqgIvyuvQ",
       "authorId": "karpathy",
-      "startedMicros": 1795925327583185,
-      "attemptedAt": "2026-11-29T04:08:47.583Z",
-      "lastSuccessAt": "2026-11-29T04:08:52.015Z",
+      "startedMicros": 1795965560475741,
+      "attemptedAt": "2026-11-29T15:19:20.475Z",
+      "lastSuccessAt": "2026-11-29T15:19:31.518Z",
       "status": "live",
       "error": null
     },
@@ -120,8 +120,8 @@
       "adapter": "scholar",
       "uri": "https://scholar.google.com/citations?user=l8WuQJgAAAAJ",
       "authorId": "karpathy",
-      "startedMicros": 1795925327623338,
-      "attemptedAt": "2026-11-29T04:08:47.623Z",
+      "startedMicros": 1795965560487335,
+      "attemptedAt": "2026-11-29T15:19:20.487Z",
       "lastSuccessAt": "2026-11-29T03:48:25.060Z",
       "status": "cached",
       "error": "HTTP 403 from scholar.google.com"
@@ -135,9 +135,9 @@
       "tasteText": "",
       "uri": "https://www.oreilly.com/radar/feed/",
       "authorId": "tim-oreilly",
-      "startedMicros": 1795925327801723,
-      "attemptedAt": "2026-11-29T04:08:47.801Z",
-      "lastSuccessAt": "2026-11-29T04:08:52.015Z",
+      "startedMicros": 1795965560538842,
+      "attemptedAt": "2026-11-29T15:19:20.538Z",
+      "lastSuccessAt": "2026-11-29T15:19:31.518Z",
       "status": "live",
       "error": null,
       "logo": "https://www.oreilly.com/radar/wp-content/uploads/sites/3/2025/04/cropped-favicon_512x512-160x160.png"
@@ -151,9 +151,9 @@
       "tasteText": "",
       "uri": "https://bsky.app/profile/timoreilly.bsky.social/rss",
       "authorId": "tim-oreilly",
-      "startedMicros": 1795925327834575,
-      "attemptedAt": "2026-11-29T04:08:47.834Z",
-      "lastSuccessAt": "2026-11-29T04:08:52.015Z",
+      "startedMicros": 1795965560841460,
+      "attemptedAt": "2026-11-29T15:19:20.841Z",
+      "lastSuccessAt": "2026-11-29T15:19:31.518Z",
       "status": "live",
       "error": null
     },
@@ -166,9 +166,9 @@
       "tasteText": "",
       "uri": "https://simonwillison.net/atom/entries/",
       "authorId": "simon-willison",
-      "startedMicros": 1795925328108349,
-      "attemptedAt": "2026-11-29T04:08:48.108Z",
-      "lastSuccessAt": "2026-11-29T04:08:52.015Z",
+      "startedMicros": 1795965560929624,
+      "attemptedAt": "2026-11-29T15:19:20.929Z",
+      "lastSuccessAt": "2026-11-29T15:19:31.518Z",
       "status": "live",
       "error": null
     },
@@ -181,9 +181,9 @@
       "tasteText": "",
       "uri": "https://bsky.app/profile/simonwillison.net/rss",
       "authorId": "simon-willison",
-      "startedMicros": 1795925328124761,
-      "attemptedAt": "2026-11-29T04:08:48.124Z",
-      "lastSuccessAt": "2026-11-29T04:08:52.015Z",
+      "startedMicros": 1795965560975520,
+      "attemptedAt": "2026-11-29T15:19:20.975Z",
+      "lastSuccessAt": "2026-11-29T15:19:31.518Z",
       "status": "live",
       "error": null
     },
@@ -193,9 +193,9 @@
       "siteUrl": "https://gwern.net/",
       "uri": "https://gwern.net/blog/index.md",
       "authorId": "gwern",
-      "startedMicros": 1795925328220891,
-      "attemptedAt": "2026-11-29T04:08:48.220Z",
-      "lastSuccessAt": "2026-11-29T04:08:52.015Z",
+      "startedMicros": 1795965561028764,
+      "attemptedAt": "2026-11-29T15:19:21.028Z",
+      "lastSuccessAt": "2026-11-29T15:19:31.518Z",
       "status": "live",
       "error": null
     },
@@ -203,9 +203,9 @@
       "adapter": "openalex",
       "uri": "https://api.openalex.org/works?filter=author.id:A5053192926,type:article|preprint&sort=publication_date:desc&per-page=15",
       "authorId": "david-baker",
-      "startedMicros": 1795925328233822,
-      "attemptedAt": "2026-11-29T04:08:48.233Z",
-      "lastSuccessAt": "2026-11-29T04:08:52.015Z",
+      "startedMicros": 1795965561045158,
+      "attemptedAt": "2026-11-29T15:19:21.045Z",
+      "lastSuccessAt": "2026-11-29T15:19:31.518Z",
       "status": "live",
       "error": null
     },
@@ -218,9 +218,9 @@
       "tasteText": "",
       "uri": "https://thoughtforms.life/feed/",
       "authorId": "michael-levin",
-      "startedMicros": 1795925328394481,
-      "attemptedAt": "2026-11-29T04:08:48.394Z",
-      "lastSuccessAt": "2026-11-29T04:08:52.015Z",
+      "startedMicros": 1795965561112655,
+      "attemptedAt": "2026-11-29T15:19:21.112Z",
+      "lastSuccessAt": "2026-11-29T15:19:31.518Z",
       "status": "live",
       "error": null,
       "logo": "https://i0.wp.com/thoughtforms.life/wp-content/uploads/2023/08/Dr.-Michael-Levin-Site-Logo.png?fit=32%2C32&ssl=1"
@@ -234,9 +234,9 @@
       "tasteText": "",
       "uri": "https://www.youtube.com/feeds/videos.xml?channel_id=UCNvsIonJdJ5E4EXMa65VYpA",
       "authorId": "contrapoints",
-      "startedMicros": 1795925328408311,
-      "attemptedAt": "2026-11-29T04:08:48.408Z",
-      "lastSuccessAt": "2026-11-29T04:08:52.015Z",
+      "startedMicros": 1795965561345557,
+      "attemptedAt": "2026-11-29T15:19:21.345Z",
+      "lastSuccessAt": "2026-11-29T15:19:31.518Z",
       "status": "live",
       "error": null
     },
@@ -249,9 +249,9 @@
       "tasteText": "",
       "uri": "https://bsky.app/profile/contrapoints.bsky.social/rss",
       "authorId": "contrapoints",
-      "startedMicros": 1795925328422280,
-      "attemptedAt": "2026-11-29T04:08:48.422Z",
-      "lastSuccessAt": "2026-11-29T04:08:52.015Z",
+      "startedMicros": 1795965561351382,
+      "attemptedAt": "2026-11-29T15:19:21.351Z",
+      "lastSuccessAt": "2026-11-29T15:19:31.518Z",
       "status": "live",
       "error": null
     },
@@ -259,8 +259,8 @@
       "adapter": "scholar",
       "uri": "https://scholar.google.com/citations?user=spPztUEAAAAJ",
       "authorId": "carolyn-bertozzi",
-      "startedMicros": 1795925328616176,
-      "attemptedAt": "2026-11-29T04:08:48.616Z",
+      "startedMicros": 1795965561360393,
+      "attemptedAt": "2026-11-29T15:19:21.360Z",
       "lastSuccessAt": "2026-11-29T03:48:25.060Z",
       "status": "cached",
       "error": "HTTP 403 from scholar.google.com"
@@ -269,9 +269,9 @@
       "adapter": "openalex",
       "uri": "https://api.openalex.org/works?filter=author.id:A5022191527,type:article|preprint&sort=publication_date:desc&per-page=15",
       "authorId": "debora-marks",
-      "startedMicros": 1795925328640079,
-      "attemptedAt": "2026-11-29T04:08:48.640Z",
-      "lastSuccessAt": "2026-11-29T04:08:52.015Z",
+      "startedMicros": 1795965561471867,
+      "attemptedAt": "2026-11-29T15:19:21.471Z",
+      "lastSuccessAt": "2026-11-29T15:19:31.518Z",
       "status": "live",
       "error": null
     },
@@ -284,9 +284,9 @@
       "tasteText": "",
       "uri": "https://www.youtube.com/feeds/videos.xml?channel_id=UC2PA-AKmVpU6NKCGtZq_rKQ",
       "authorId": "philosophy-tube",
-      "startedMicros": 1795925328789212,
-      "attemptedAt": "2026-11-29T04:08:48.789Z",
-      "lastSuccessAt": "2026-11-29T04:08:52.015Z",
+      "startedMicros": 1795965561486036,
+      "attemptedAt": "2026-11-29T15:19:21.486Z",
+      "lastSuccessAt": "2026-11-29T15:19:31.518Z",
       "status": "live",
       "error": null
     },
@@ -299,8 +299,8 @@
       "tasteText": "",
       "uri": "https://hunterharris.substack.com/feed",
       "authorId": "hunter-harris",
-      "startedMicros": 1795925328797286,
-      "attemptedAt": "2026-11-29T04:08:48.797Z",
+      "startedMicros": 1795965561494249,
+      "attemptedAt": "2026-11-29T15:19:21.494Z",
       "lastSuccessAt": "2026-11-29T03:41:44.462Z",
       "status": "cached",
       "error": "HTTP 403 from hunterharris.substack.com",
@@ -315,8 +315,8 @@
       "tasteText": "",
       "uri": "https://audacity.substack.com/feed",
       "authorId": "roxane-gay",
-      "startedMicros": 1795925328834599,
-      "attemptedAt": "2026-11-29T04:08:48.834Z",
+      "startedMicros": 1795965561530565,
+      "attemptedAt": "2026-11-29T15:19:21.530Z",
       "lastSuccessAt": "2026-11-29T03:41:44.462Z",
       "status": "cached",
       "error": "HTTP 403 from audacity.substack.com",
@@ -331,9 +331,9 @@
       "tasteText": "",
       "uri": "https://bsky.app/profile/roxanegay.bsky.social/rss",
       "authorId": "roxane-gay",
-      "startedMicros": 1795925328874549,
-      "attemptedAt": "2026-11-29T04:08:48.874Z",
-      "lastSuccessAt": "2026-11-29T04:08:52.015Z",
+      "startedMicros": 1795965561565777,
+      "attemptedAt": "2026-11-29T15:19:21.565Z",
+      "lastSuccessAt": "2026-11-29T15:19:31.518Z",
       "status": "live",
       "error": null
     },
@@ -346,9 +346,9 @@
       "tasteText": "",
       "uri": "https://www.youtube.com/feeds/videos.xml?channel_id=UC0biFgrMdkv1hFAFLVePODQ",
       "authorId": "trixie-mattel",
-      "startedMicros": 1795925328876856,
-      "attemptedAt": "2026-11-29T04:08:48.876Z",
-      "lastSuccessAt": "2026-11-29T04:08:52.015Z",
+      "startedMicros": 1795965561697394,
+      "attemptedAt": "2026-11-29T15:19:21.697Z",
+      "lastSuccessAt": "2026-11-29T15:19:31.518Z",
       "status": "live",
       "error": null
     },
@@ -361,9 +361,9 @@
       "tasteText": "",
       "uri": "https://bsky.app/profile/trixiemattel.bsky.social/rss",
       "authorId": "trixie-mattel",
-      "startedMicros": 1795925328985046,
-      "attemptedAt": "2026-11-29T04:08:48.985Z",
-      "lastSuccessAt": "2026-11-29T04:08:52.015Z",
+      "startedMicros": 1795965561771997,
+      "attemptedAt": "2026-11-29T15:19:21.771Z",
+      "lastSuccessAt": "2026-11-29T15:19:31.518Z",
       "status": "live",
       "error": null
     },
@@ -376,9 +376,9 @@
       "tasteText": "",
       "uri": "https://lilianweng.github.io/index.xml",
       "authorId": "lilian-weng",
-      "startedMicros": 1795925329027784,
-      "attemptedAt": "2026-11-29T04:08:49.027Z",
-      "lastSuccessAt": "2026-11-29T04:08:52.015Z",
+      "startedMicros": 1795965561819394,
+      "attemptedAt": "2026-11-29T15:19:21.819Z",
+      "lastSuccessAt": "2026-11-29T15:19:31.518Z",
       "status": "live",
       "error": null
     },
@@ -391,9 +391,9 @@
       "tasteText": "",
       "uri": "https://www.oneusefulthing.org/feed",
       "authorId": "ethan-mollick",
-      "startedMicros": 1795925329068637,
-      "attemptedAt": "2026-11-29T04:08:49.068Z",
-      "lastSuccessAt": "2026-11-29T04:08:52.015Z",
+      "startedMicros": 1795965561880426,
+      "attemptedAt": "2026-11-29T15:19:21.880Z",
+      "lastSuccessAt": "2026-11-29T15:19:31.518Z",
       "status": "live",
       "error": null,
       "logo": "https://substackcdn.com/image/fetch/$s_!hyZZ!,w_256,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fbucketeer-e05bbc84-baa3-437e-9518-adb32be77984.s3.amazonaws.com%2Fpublic%2Fimages%2Fcd2ee4f7-3e71-42f0-92eb-4d3018127e08_1024x1024.png"
@@ -407,9 +407,9 @@
       "tasteText": "",
       "uri": "https://jvns.ca/atom.xml",
       "authorId": "julia-evans",
-      "startedMicros": 1795925329220389,
-      "attemptedAt": "2026-11-29T04:08:49.220Z",
-      "lastSuccessAt": "2026-11-29T04:08:52.015Z",
+      "startedMicros": 1795965561997825,
+      "attemptedAt": "2026-11-29T15:19:21.997Z",
+      "lastSuccessAt": "2026-11-29T15:19:31.518Z",
       "status": "live",
       "error": null
     },
@@ -422,9 +422,9 @@
       "tasteText": "",
       "uri": "https://maggieappleton.com/rss.xml",
       "authorId": "maggie-appleton",
-      "startedMicros": 1795925329231037,
-      "attemptedAt": "2026-11-29T04:08:49.231Z",
-      "lastSuccessAt": "2026-11-29T04:08:52.015Z",
+      "startedMicros": 1795965562075652,
+      "attemptedAt": "2026-11-29T15:19:22.075Z",
+      "lastSuccessAt": "2026-11-29T15:19:31.518Z",
       "status": "live",
       "error": null
     },
@@ -437,9 +437,9 @@
       "tasteText": "",
       "uri": "https://www.youtube.com/feeds/videos.xml?channel_id=UC7-E5xhZBZdW-8d7V80mzfg",
       "authorId": "jenny-nicholson",
-      "startedMicros": 1795925329380586,
-      "attemptedAt": "2026-11-29T04:08:49.380Z",
-      "lastSuccessAt": "2026-11-29T04:08:52.015Z",
+      "startedMicros": 1795965562199312,
+      "attemptedAt": "2026-11-29T15:19:22.199Z",
+      "lastSuccessAt": "2026-11-29T15:19:31.518Z",
       "status": "live",
       "error": null
     },
@@ -452,9 +452,9 @@
       "tasteText": "",
       "uri": "https://www.citationneeded.news/rss/",
       "authorId": "molly-white",
-      "startedMicros": 1795925329425465,
-      "attemptedAt": "2026-11-29T04:08:49.425Z",
-      "lastSuccessAt": "2026-11-29T04:08:52.015Z",
+      "startedMicros": 1795965562208760,
+      "attemptedAt": "2026-11-29T15:19:22.208Z",
+      "lastSuccessAt": "2026-11-29T15:19:31.518Z",
       "status": "live",
       "error": null,
       "logo": "https://www.citationneeded.news/favicon.png"
@@ -468,9 +468,9 @@
       "tasteText": "",
       "uri": "https://bsky.app/profile/molly.wiki/rss",
       "authorId": "molly-white",
-      "startedMicros": 1795925329443568,
-      "attemptedAt": "2026-11-29T04:08:49.443Z",
-      "lastSuccessAt": "2026-11-29T04:08:52.015Z",
+      "startedMicros": 1795965562322581,
+      "attemptedAt": "2026-11-29T15:19:22.322Z",
+      "lastSuccessAt": "2026-11-29T15:19:31.518Z",
       "status": "live",
       "error": null
     },
@@ -478,9 +478,9 @@
       "adapter": "openalex",
       "uri": "https://api.openalex.org/works?filter=author.id:A5008166270,type:article|preprint&sort=publication_date:desc&per-page=15",
       "authorId": "chris-sander",
-      "startedMicros": 1795925329586422,
-      "attemptedAt": "2026-11-29T04:08:49.586Z",
-      "lastSuccessAt": "2026-11-29T04:08:52.015Z",
+      "startedMicros": 1795965562339823,
+      "attemptedAt": "2026-11-29T15:19:22.339Z",
+      "lastSuccessAt": "2026-11-29T15:19:31.518Z",
       "status": "live",
       "error": null
     },
@@ -493,9 +493,9 @@
       "tasteText": "",
       "uri": "https://www.youtube.com/feeds/videos.xml?channel_id=UCt7fwAhXDy3oNFTAzF2o8Pw",
       "authorId": "fantano",
-      "startedMicros": 1795925329686752,
-      "attemptedAt": "2026-11-29T04:08:49.686Z",
-      "lastSuccessAt": "2026-11-29T04:08:52.015Z",
+      "startedMicros": 1795965562356113,
+      "attemptedAt": "2026-11-29T15:19:22.356Z",
+      "lastSuccessAt": "2026-11-29T15:19:31.518Z",
       "status": "live",
       "error": null
     },
@@ -508,9 +508,9 @@
       "tasteText": "",
       "uri": "https://www.youtube.com/feeds/videos.xml?channel_id=UCjNErCQgCndSOl6t33m1-nQ",
       "authorId": "hazel",
-      "startedMicros": 1795925329695099,
-      "attemptedAt": "2026-11-29T04:08:49.695Z",
-      "lastSuccessAt": "2026-11-29T04:08:52.015Z",
+      "startedMicros": 1795965562366582,
+      "attemptedAt": "2026-11-29T15:19:22.366Z",
+      "lastSuccessAt": "2026-11-29T15:19:31.518Z",
       "status": "live",
       "error": null
     },
@@ -523,9 +523,9 @@
       "tasteText": "",
       "uri": "https://www.youtube.com/feeds/videos.xml?channel_id=UCoOss5XiPpnLHGmLrBvNkJg",
       "authorId": "mina-le",
-      "startedMicros": 1795925329702414,
-      "attemptedAt": "2026-11-29T04:08:49.702Z",
-      "lastSuccessAt": "2026-11-29T04:08:52.015Z",
+      "startedMicros": 1795965562509028,
+      "attemptedAt": "2026-11-29T15:19:22.509Z",
+      "lastSuccessAt": "2026-11-29T15:19:31.518Z",
       "status": "live",
       "error": null
     },
@@ -538,9 +538,9 @@
       "tasteText": "",
       "uri": "https://www.youtube.com/feeds/videos.xml?channel_id=UC2ME6cK8jWnRSWyUdV0yWJw",
       "authorId": "alexander-avila",
-      "startedMicros": 1795925329832223,
-      "attemptedAt": "2026-11-29T04:08:49.832Z",
-      "lastSuccessAt": "2026-11-29T04:08:52.015Z",
+      "startedMicros": 1795965562539273,
+      "attemptedAt": "2026-11-29T15:19:22.539Z",
+      "lastSuccessAt": "2026-11-29T15:19:31.518Z",
       "status": "live",
       "error": null
     },
@@ -553,9 +553,9 @@
       "tasteText": "",
       "uri": "https://www.youtube.com/feeds/videos.xml?channel_id=UCnSFwk_mZPnUuh0m7Z6T-4g",
       "authorId": "matt-baume",
-      "startedMicros": 1795925329840155,
-      "attemptedAt": "2026-11-29T04:08:49.840Z",
-      "lastSuccessAt": "2026-11-29T04:08:52.015Z",
+      "startedMicros": 1795965562585671,
+      "attemptedAt": "2026-11-29T15:19:22.585Z",
+      "lastSuccessAt": "2026-11-29T15:19:31.518Z",
       "status": "live",
       "error": null
     },
@@ -568,9 +568,9 @@
       "tasteText": "",
       "uri": "https://bsky.app/profile/mattbaume.bsky.social/rss",
       "authorId": "matt-baume",
-      "startedMicros": 1795925329849227,
-      "attemptedAt": "2026-11-29T04:08:49.849Z",
-      "lastSuccessAt": "2026-11-29T04:08:52.015Z",
+      "startedMicros": 1795965562732756,
+      "attemptedAt": "2026-11-29T15:19:22.732Z",
+      "lastSuccessAt": "2026-11-29T15:19:31.518Z",
       "status": "live",
       "error": null
     },
@@ -583,9 +583,9 @@
       "tasteText": "",
       "uri": "https://bsky.app/profile/asapdiscovery.bsky.social/rss",
       "authorId": "feed-5c39559b6669a47bb5b1",
-      "startedMicros": 1795928831528809,
-      "attemptedAt": "2026-11-29T05:07:11.528Z",
-      "lastSuccessAt": "2026-11-29T05:07:12.272Z",
+      "startedMicros": 1795965562847982,
+      "attemptedAt": "2026-11-29T15:19:22.847Z",
+      "lastSuccessAt": "2026-11-29T15:19:31.518Z",
       "status": "live",
       "error": null
     },
@@ -598,9 +598,9 @@
       "tasteText": "",
       "uri": "https://bsky.app/profile/emollick.bsky.social/rss",
       "authorId": "ethan-mollick",
-      "startedMicros": 1795928833717569,
-      "attemptedAt": "2026-11-29T05:07:13.717Z",
-      "lastSuccessAt": "2026-11-29T05:07:14.736Z",
+      "startedMicros": 1795965561910204,
+      "attemptedAt": "2026-11-29T15:19:21.910Z",
+      "lastSuccessAt": "2026-11-29T15:19:31.518Z",
       "status": "live",
       "error": null
     },
@@ -613,9 +613,9 @@
       "tasteText": "",
       "uri": "https://bsky.app/profile/maggieappleton.com/rss",
       "authorId": "maggie-appleton",
-      "startedMicros": 1795928833717687,
-      "attemptedAt": "2026-11-29T05:07:13.717Z",
-      "lastSuccessAt": "2026-11-29T05:07:14.736Z",
+      "startedMicros": 1795965562132312,
+      "attemptedAt": "2026-11-29T15:19:22.132Z",
+      "lastSuccessAt": "2026-11-29T15:19:31.518Z",
       "status": "live",
       "error": null
     },
@@ -628,9 +628,9 @@
       "tasteText": "",
       "uri": "https://bsky.app/profile/kylestratis.com/rss",
       "authorId": "feed-0b64d005c8f16baa2db4",
-      "startedMicros": 1795928833717737,
-      "attemptedAt": "2026-11-29T05:07:13.717Z",
-      "lastSuccessAt": "2026-11-29T05:07:14.736Z",
+      "startedMicros": 1795965562882382,
+      "attemptedAt": "2026-11-29T15:19:22.882Z",
+      "lastSuccessAt": "2026-11-29T15:19:31.518Z",
       "status": "live",
       "error": null
     },
@@ -673,9 +673,9 @@
       "tasteText": "",
       "uri": "https://bsky.app/profile/adamserwer.bsky.social/rss",
       "authorId": "feed-d1d51ee1dc0252b934fa",
-      "startedMicros": 1795928835014962,
-      "attemptedAt": "2026-11-29T05:07:15.014Z",
-      "lastSuccessAt": "2026-11-29T05:07:16.519Z",
+      "startedMicros": 1795965563011125,
+      "attemptedAt": "2026-11-29T15:19:23.011Z",
+      "lastSuccessAt": "2026-11-29T15:19:31.518Z",
       "status": "live",
       "error": null
     },
@@ -688,9 +688,9 @@
       "tasteText": "",
       "uri": "https://bsky.app/profile/in-otter-news.bsky.social/rss",
       "authorId": "feed-d0e7c0bac8f086718b86",
-      "startedMicros": 1795928836814840,
-      "attemptedAt": "2026-11-29T05:07:16.814Z",
-      "lastSuccessAt": "2026-11-29T05:07:17.996Z",
+      "startedMicros": 1795965563124417,
+      "attemptedAt": "2026-11-29T15:19:23.124Z",
+      "lastSuccessAt": "2026-11-29T15:19:31.518Z",
       "status": "live",
       "error": null
     },
@@ -703,9 +703,9 @@
       "tasteText": "",
       "uri": "https://bsky.app/profile/strucci.bsky.social/rss",
       "authorId": "feed-dbbaf55aab03858fafb5",
-      "startedMicros": 1795928836814894,
-      "attemptedAt": "2026-11-29T05:07:16.814Z",
-      "lastSuccessAt": "2026-11-29T05:07:17.996Z",
+      "startedMicros": 1795965563231761,
+      "attemptedAt": "2026-11-29T15:19:23.231Z",
+      "lastSuccessAt": "2026-11-29T15:19:31.518Z",
       "status": "live",
       "error": null
     },
@@ -718,9 +718,9 @@
       "tasteText": "",
       "uri": "https://bsky.app/profile/www.zoeblade.com/rss",
       "authorId": "feed-d38d23a33eca7687da31",
-      "startedMicros": 1795928836814913,
-      "attemptedAt": "2026-11-29T05:07:16.814Z",
-      "lastSuccessAt": "2026-11-29T05:07:17.996Z",
+      "startedMicros": 1795965563323405,
+      "attemptedAt": "2026-11-29T15:19:23.323Z",
+      "lastSuccessAt": "2026-11-29T15:19:31.518Z",
       "status": "live",
       "error": null
     },
@@ -733,9 +733,9 @@
       "tasteText": "",
       "uri": "https://bsky.app/profile/calliekhouri.bsky.social/rss",
       "authorId": "feed-0eb1399c2de7bce00edc",
-      "startedMicros": 1795928838294013,
-      "attemptedAt": "2026-11-29T05:07:18.294Z",
-      "lastSuccessAt": "2026-11-29T05:07:19.272Z",
+      "startedMicros": 1795965563497811,
+      "attemptedAt": "2026-11-29T15:19:23.497Z",
+      "lastSuccessAt": "2026-11-29T15:19:31.518Z",
       "status": "live",
       "error": null
     },
@@ -748,9 +748,9 @@
       "tasteText": "",
       "uri": "https://bsky.app/profile/dansaltzstein.bsky.social/rss",
       "authorId": "feed-c001a93f5683f3f3480f",
-      "startedMicros": 1795928838294068,
-      "attemptedAt": "2026-11-29T05:07:18.294Z",
-      "lastSuccessAt": "2026-11-29T05:07:19.272Z",
+      "startedMicros": 1795965563579496,
+      "attemptedAt": "2026-11-29T15:19:23.579Z",
+      "lastSuccessAt": "2026-11-29T15:19:31.518Z",
       "status": "live",
       "error": null
     },
@@ -763,9 +763,9 @@
       "tasteText": "",
       "uri": "https://bsky.app/profile/miamckenzie.bsky.social/rss",
       "authorId": "feed-bbc6a2e97376ca309ada",
-      "startedMicros": 1795928838294083,
-      "attemptedAt": "2026-11-29T05:07:18.294Z",
-      "lastSuccessAt": "2026-11-29T05:07:19.272Z",
+      "startedMicros": 1795965563755572,
+      "attemptedAt": "2026-11-29T15:19:23.755Z",
+      "lastSuccessAt": "2026-11-29T15:19:31.518Z",
       "status": "live",
       "error": null
     },
@@ -778,9 +778,9 @@
       "tasteText": "",
       "uri": "https://bsky.app/profile/buffer.com/rss",
       "authorId": "feed-b56ef9c484ff61338d47",
-      "startedMicros": 1795928839512209,
-      "attemptedAt": "2026-11-29T05:07:19.512Z",
-      "lastSuccessAt": "2026-11-29T05:07:19.934Z",
+      "startedMicros": 1795965563782852,
+      "attemptedAt": "2026-11-29T15:19:23.782Z",
+      "lastSuccessAt": "2026-11-29T15:19:31.518Z",
       "status": "live",
       "error": null
     },
@@ -793,9 +793,9 @@
       "tasteText": "",
       "uri": "https://bsky.app/profile/bsky.app/rss",
       "authorId": "feed-d8a96537c8ea2d239bea",
-      "startedMicros": 1795928839512279,
-      "attemptedAt": "2026-11-29T05:07:19.512Z",
-      "lastSuccessAt": "2026-11-29T05:07:19.934Z",
+      "startedMicros": 1795965563854582,
+      "attemptedAt": "2026-11-29T15:19:23.854Z",
+      "lastSuccessAt": "2026-11-29T15:19:31.518Z",
       "status": "live",
       "error": null
     },
@@ -808,9 +808,9 @@
       "tasteText": "",
       "uri": "https://bsky.app/profile/polarishub.io/rss",
       "authorId": "feed-59954fe0502d76ac5ec8",
-      "startedMicros": 1795928840184379,
-      "attemptedAt": "2026-11-29T05:07:20.184Z",
-      "lastSuccessAt": "2026-11-29T05:07:21.682Z",
+      "startedMicros": 1795965564100751,
+      "attemptedAt": "2026-11-29T15:19:24.100Z",
+      "lastSuccessAt": "2026-11-29T15:19:31.518Z",
       "status": "live",
       "error": null
     },
@@ -823,9 +823,9 @@
       "tasteText": "",
       "uri": "https://bsky.app/profile/conscience-network.bsky.social/rss",
       "authorId": "feed-2873aace058fd489a322",
-      "startedMicros": 1795928840184494,
-      "attemptedAt": "2026-11-29T05:07:20.184Z",
-      "lastSuccessAt": "2026-11-29T05:07:21.682Z",
+      "startedMicros": 1795965564133408,
+      "attemptedAt": "2026-11-29T15:19:24.133Z",
+      "lastSuccessAt": "2026-11-29T15:19:31.518Z",
       "status": "live",
       "error": null
     },
@@ -838,9 +838,9 @@
       "tasteText": "",
       "uri": "https://bsky.app/profile/covid-moonshot.bsky.social/rss",
       "authorId": "feed-e791cd5fa9d8c53fbbdf",
-      "startedMicros": 1795928840184524,
-      "attemptedAt": "2026-11-29T05:07:20.184Z",
-      "lastSuccessAt": "2026-11-29T05:07:21.682Z",
+      "startedMicros": 1795965564201702,
+      "attemptedAt": "2026-11-29T15:19:24.201Z",
+      "lastSuccessAt": "2026-11-29T15:19:31.518Z",
       "status": "live",
       "error": null
     },
@@ -853,9 +853,9 @@
       "tasteText": "",
       "uri": "https://bsky.app/profile/apples.bsky.social/rss",
       "authorId": "feed-bccf395e03344f2cbc7d",
-      "startedMicros": 1795925329948289,
-      "attemptedAt": "2026-11-29T04:08:49.948Z",
-      "lastSuccessAt": "2026-11-29T04:08:52.015Z",
+      "startedMicros": 1795965562744262,
+      "attemptedAt": "2026-11-29T15:19:22.744Z",
+      "lastSuccessAt": "2026-11-29T15:19:31.518Z",
       "status": "live",
       "error": null
     },
@@ -913,9 +913,9 @@
       "tasteText": "",
       "uri": "https://bsky.app/profile/erikahall.bsky.social/rss",
       "authorId": "feed-7ad907f1c018fafc3ff6",
-      "startedMicros": 1795928835641909,
-      "attemptedAt": "2026-11-29T05:07:15.641Z",
-      "lastSuccessAt": "2026-11-29T05:07:16.519Z",
+      "startedMicros": 1795965564241140,
+      "attemptedAt": "2026-11-29T15:19:24.241Z",
+      "lastSuccessAt": "2026-11-29T15:19:31.518Z",
       "status": "live",
       "error": null
     },
@@ -928,9 +928,9 @@
       "tasteText": "",
       "uri": "https://news.ycombinator.com/rss",
       "authorId": "hacker-news",
-      "startedMicros": 1795925329021117,
-      "attemptedAt": "2026-11-29T04:08:49.021Z",
-      "lastSuccessAt": "2026-11-29T04:08:52.015Z",
+      "startedMicros": 1795965561805030,
+      "attemptedAt": "2026-11-29T15:19:21.805Z",
+      "lastSuccessAt": "2026-11-29T15:19:31.518Z",
       "status": "live",
       "error": null
     },
@@ -943,9 +943,9 @@
       "tasteText": "",
       "uri": "https://bsky.app/profile/karpathy.bsky.social/rss",
       "authorId": "karpathy",
-      "startedMicros": 1795928833717718,
-      "attemptedAt": "2026-11-29T05:07:13.717Z",
-      "lastSuccessAt": "2026-11-29T05:07:14.736Z",
+      "startedMicros": 1795965560535471,
+      "attemptedAt": "2026-11-29T15:19:20.535Z",
+      "lastSuccessAt": "2026-11-29T15:19:31.518Z",
       "status": "live",
       "error": null
     },
@@ -958,9 +958,9 @@
       "tasteText": "",
       "uri": "https://bsky.app/profile/mayor.nyc.gov/rss",
       "authorId": "feed-119eb1f409dec775c42d",
-      "startedMicros": 1795928835015036,
-      "attemptedAt": "2026-11-29T05:07:15.015Z",
-      "lastSuccessAt": "2026-11-29T05:07:16.519Z",
+      "startedMicros": 1795965564326909,
+      "attemptedAt": "2026-11-29T15:19:24.326Z",
+      "lastSuccessAt": "2026-11-29T15:19:31.518Z",
       "status": "live",
       "error": null
     },
@@ -973,9 +973,9 @@
       "tasteText": "",
       "uri": "https://bsky.app/profile/maxhodak.bsky.social/rss",
       "authorId": "feed-c1930c3ed710b3cfe453",
-      "startedMicros": 1795928832527672,
-      "attemptedAt": "2026-11-29T05:07:12.527Z",
-      "lastSuccessAt": "2026-11-29T05:07:13.439Z",
+      "startedMicros": 1795965564970543,
+      "attemptedAt": "2026-11-29T15:19:24.970Z",
+      "lastSuccessAt": "2026-11-29T15:19:31.518Z",
       "status": "live",
       "error": null
     },
@@ -988,9 +988,9 @@
       "tasteText": "",
       "uri": "https://bsky.app/profile/jasonbenn.com/rss",
       "authorId": "feed-0cf0390633f9dfd8f1bb",
-      "startedMicros": 1795928832527846,
-      "attemptedAt": "2026-11-29T05:07:12.527Z",
-      "lastSuccessAt": "2026-11-29T05:07:13.439Z",
+      "startedMicros": 1795965565034128,
+      "attemptedAt": "2026-11-29T15:19:25.034Z",
+      "lastSuccessAt": "2026-11-29T15:19:31.518Z",
       "status": "live",
       "error": null
     },
@@ -1003,9 +1003,9 @@
       "tasteText": "",
       "uri": "https://bsky.app/profile/eladgil.bsky.social/rss",
       "authorId": "feed-88519ce162a1108d6732",
-      "startedMicros": 1795928832527903,
-      "attemptedAt": "2026-11-29T05:07:12.527Z",
-      "lastSuccessAt": "2026-11-29T05:07:13.439Z",
+      "startedMicros": 1795965565036459,
+      "attemptedAt": "2026-11-29T15:19:25.036Z",
+      "lastSuccessAt": "2026-11-29T15:19:31.518Z",
       "status": "live",
       "error": null
     },
@@ -1018,9 +1018,9 @@
       "tasteText": "",
       "uri": "https://bsky.app/profile/emmz.bsky.social/rss",
       "authorId": "feed-ca938535cbab36fed1eb",
-      "startedMicros": 1795928832527975,
-      "attemptedAt": "2026-11-29T05:07:12.527Z",
-      "lastSuccessAt": "2026-11-29T05:07:13.439Z",
+      "startedMicros": 1795965565279140,
+      "attemptedAt": "2026-11-29T15:19:25.279Z",
+      "lastSuccessAt": "2026-11-29T15:19:31.518Z",
       "status": "live",
       "error": null
     },
@@ -1033,9 +1033,9 @@
       "tasteText": "",
       "uri": "https://bsky.app/profile/brettaylor.bsky.social/rss",
       "authorId": "feed-a4307985dc8a2e1202e6",
-      "startedMicros": 1795928832528037,
-      "attemptedAt": "2026-11-29T05:07:12.528Z",
-      "lastSuccessAt": "2026-11-29T05:07:13.439Z",
+      "startedMicros": 1795965565281814,
+      "attemptedAt": "2026-11-29T15:19:25.281Z",
+      "lastSuccessAt": "2026-11-29T15:19:31.518Z",
       "status": "live",
       "error": null
     },
@@ -1048,9 +1048,9 @@
       "tasteText": "",
       "uri": "https://bsky.app/profile/jeremyjordan.me/rss",
       "authorId": "feed-287224d2e7cf22525c44",
-      "startedMicros": 1795928832528085,
-      "attemptedAt": "2026-11-29T05:07:12.528Z",
-      "lastSuccessAt": "2026-11-29T05:07:13.439Z",
+      "startedMicros": 1795965565577839,
+      "attemptedAt": "2026-11-29T15:19:25.577Z",
+      "lastSuccessAt": "2026-11-29T15:19:31.518Z",
       "status": "live",
       "error": null
     },
@@ -1063,9 +1063,9 @@
       "tasteText": "",
       "uri": "https://bsky.app/profile/kipp.ly/rss",
       "authorId": "feed-765048f2728eca4142e4",
-      "startedMicros": 1795928833004486,
-      "attemptedAt": "2026-11-29T05:07:13.004Z",
-      "lastSuccessAt": "2026-11-29T05:07:13.439Z",
+      "startedMicros": 1795965565754873,
+      "attemptedAt": "2026-11-29T15:19:25.754Z",
+      "lastSuccessAt": "2026-11-29T15:19:31.518Z",
       "status": "live",
       "error": null
     },
@@ -1078,9 +1078,9 @@
       "tasteText": "",
       "uri": "https://bsky.app/profile/beff.bsky.social/rss",
       "authorId": "feed-b801cfc857e69d161420",
-      "startedMicros": 1795928833004693,
-      "attemptedAt": "2026-11-29T05:07:13.004Z",
-      "lastSuccessAt": "2026-11-29T05:07:13.439Z",
+      "startedMicros": 1795965565923862,
+      "attemptedAt": "2026-11-29T15:19:25.923Z",
+      "lastSuccessAt": "2026-11-29T15:19:31.518Z",
       "status": "live",
       "error": null
     },
@@ -1093,9 +1093,9 @@
       "tasteText": "",
       "uri": "https://bsky.app/profile/10x.bsky.social/rss",
       "authorId": "feed-4a409f092b0b2235d31e",
-      "startedMicros": 1795928833004833,
-      "attemptedAt": "2026-11-29T05:07:13.004Z",
-      "lastSuccessAt": "2026-11-29T05:07:13.439Z",
+      "startedMicros": 1795965565963755,
+      "attemptedAt": "2026-11-29T15:19:25.963Z",
+      "lastSuccessAt": "2026-11-29T15:19:31.518Z",
       "status": "live",
       "error": null
     },
@@ -1108,9 +1108,9 @@
       "tasteText": "",
       "uri": "https://bsky.app/profile/tszzl.bsky.social/rss",
       "authorId": "feed-9a9cf2cc718c748f960b",
-      "startedMicros": 1795928833004897,
-      "attemptedAt": "2026-11-29T05:07:13.004Z",
-      "lastSuccessAt": "2026-11-29T05:07:13.439Z",
+      "startedMicros": 1795965566136926,
+      "attemptedAt": "2026-11-29T15:19:26.136Z",
+      "lastSuccessAt": "2026-11-29T15:19:31.518Z",
       "status": "live",
       "error": null
     },
@@ -1123,9 +1123,9 @@
       "tasteText": "",
       "uri": "https://bsky.app/profile/stevenlevy.bsky.social/rss",
       "authorId": "feed-f94373b43735e9694edb",
-      "startedMicros": 1795928833717752,
-      "attemptedAt": "2026-11-29T05:07:13.717Z",
-      "lastSuccessAt": "2026-11-29T05:07:14.736Z",
+      "startedMicros": 1795965566206487,
+      "attemptedAt": "2026-11-29T15:19:26.206Z",
+      "lastSuccessAt": "2026-11-29T15:19:31.518Z",
       "status": "live",
       "error": null
     },
@@ -1138,9 +1138,9 @@
       "tasteText": "",
       "uri": "https://bsky.app/profile/ai-disclosures.bsky.social/rss",
       "authorId": "feed-332a620bd4e16cfc505a",
-      "startedMicros": 1795928833717780,
-      "attemptedAt": "2026-11-29T05:07:13.717Z",
-      "lastSuccessAt": "2026-11-29T05:07:14.736Z",
+      "startedMicros": 1795965566454328,
+      "attemptedAt": "2026-11-29T15:19:26.454Z",
+      "lastSuccessAt": "2026-11-29T15:19:31.518Z",
       "status": "live",
       "error": null
     },
@@ -1153,9 +1153,9 @@
       "tasteText": "",
       "uri": "https://bsky.app/profile/phillipcarter.dev/rss",
       "authorId": "feed-aa05a9891c2f7138f9ea",
-      "startedMicros": 1795928834248035,
-      "attemptedAt": "2026-11-29T05:07:14.248Z",
-      "lastSuccessAt": "2026-11-29T05:07:14.736Z",
+      "startedMicros": 1795965566669314,
+      "attemptedAt": "2026-11-29T15:19:26.669Z",
+      "lastSuccessAt": "2026-11-29T15:19:31.518Z",
       "status": "live",
       "error": null
     },
@@ -1168,9 +1168,9 @@
       "tasteText": "",
       "uri": "https://bsky.app/profile/mcuban.bsky.social/rss",
       "authorId": "feed-1a8330c1a67eab7a4e15",
-      "startedMicros": 1795928834248119,
-      "attemptedAt": "2026-11-29T05:07:14.248Z",
-      "lastSuccessAt": "2026-11-29T05:07:14.736Z",
+      "startedMicros": 1795965566799430,
+      "attemptedAt": "2026-11-29T15:19:26.799Z",
+      "lastSuccessAt": "2026-11-29T15:19:31.518Z",
       "status": "live",
       "error": null
     },
@@ -1183,9 +1183,9 @@
       "tasteText": "",
       "uri": "https://bsky.app/profile/noupside.bsky.social/rss",
       "authorId": "feed-24373c9db15043ed485a",
-      "startedMicros": 1795928834248138,
-      "attemptedAt": "2026-11-29T05:07:14.248Z",
-      "lastSuccessAt": "2026-11-29T05:07:14.736Z",
+      "startedMicros": 1795965566842841,
+      "attemptedAt": "2026-11-29T15:19:26.842Z",
+      "lastSuccessAt": "2026-11-29T15:19:31.518Z",
       "status": "live",
       "error": null
     },
@@ -1198,9 +1198,9 @@
       "tasteText": "",
       "uri": "https://bsky.app/profile/complexly.org/rss",
       "authorId": "feed-977bbfcbf030daee748b",
-      "startedMicros": 1795928834248155,
-      "attemptedAt": "2026-11-29T05:07:14.248Z",
-      "lastSuccessAt": "2026-11-29T05:07:14.736Z",
+      "startedMicros": 1795965566996098,
+      "attemptedAt": "2026-11-29T15:19:26.996Z",
+      "lastSuccessAt": "2026-11-29T15:19:31.518Z",
       "status": "live",
       "error": null
     },
@@ -1213,9 +1213,9 @@
       "tasteText": "",
       "uri": "https://bsky.app/profile/daralind.bsky.social/rss",
       "authorId": "feed-5b6a84fd8b57ccfbff20",
-      "startedMicros": 1795928835015065,
-      "attemptedAt": "2026-11-29T05:07:15.015Z",
-      "lastSuccessAt": "2026-11-29T05:07:16.519Z",
+      "startedMicros": 1795965567143613,
+      "attemptedAt": "2026-11-29T15:19:27.143Z",
+      "lastSuccessAt": "2026-11-29T15:19:31.518Z",
       "status": "live",
       "error": null
     },
@@ -1228,9 +1228,9 @@
       "tasteText": "",
       "uri": "https://bsky.app/profile/davidpierce.xyz/rss",
       "authorId": "feed-80cea1e5124e0285038c",
-      "startedMicros": 1795928835015100,
-      "attemptedAt": "2026-11-29T05:07:15.015Z",
-      "lastSuccessAt": "2026-11-29T05:07:16.519Z",
+      "startedMicros": 1795965567413727,
+      "attemptedAt": "2026-11-29T15:19:27.413Z",
+      "lastSuccessAt": "2026-11-29T15:19:31.518Z",
       "status": "live",
       "error": null
     },
@@ -1243,9 +1243,9 @@
       "tasteText": "",
       "uri": "https://bsky.app/profile/joshwcomeau.com/rss",
       "authorId": "feed-297ba50ebe72a44704a6",
-      "startedMicros": 1795928835015123,
-      "attemptedAt": "2026-11-29T05:07:15.015Z",
-      "lastSuccessAt": "2026-11-29T05:07:16.519Z",
+      "startedMicros": 1795965567600239,
+      "attemptedAt": "2026-11-29T15:19:27.600Z",
+      "lastSuccessAt": "2026-11-29T15:19:31.518Z",
       "status": "live",
       "error": null
     },
@@ -1258,9 +1258,9 @@
       "tasteText": "",
       "uri": "https://bsky.app/profile/seantcollins.com/rss",
       "authorId": "feed-ebff89b82a33f36b5fc4",
-      "startedMicros": 1795928835015143,
-      "attemptedAt": "2026-11-29T05:07:15.015Z",
-      "lastSuccessAt": "2026-11-29T05:07:16.519Z",
+      "startedMicros": 1795965567636690,
+      "attemptedAt": "2026-11-29T15:19:27.636Z",
+      "lastSuccessAt": "2026-11-29T15:19:31.518Z",
       "status": "live",
       "error": null
     },
@@ -1273,9 +1273,9 @@
       "tasteText": "",
       "uri": "https://bsky.app/profile/annierau.bsky.social/rss",
       "authorId": "feed-ae312bb15ee2955e1e48",
-      "startedMicros": 1795928835641974,
-      "attemptedAt": "2026-11-29T05:07:15.641Z",
-      "lastSuccessAt": "2026-11-29T05:07:16.519Z",
+      "startedMicros": 1795965567948600,
+      "attemptedAt": "2026-11-29T15:19:27.948Z",
+      "lastSuccessAt": "2026-11-29T15:19:31.518Z",
       "status": "live",
       "error": null
     },
@@ -1288,9 +1288,9 @@
       "tasteText": "",
       "uri": "https://bsky.app/profile/swtch.com/rss",
       "authorId": "feed-1175bcae751d405a86e2",
-      "startedMicros": 1795928835642021,
-      "attemptedAt": "2026-11-29T05:07:15.642Z",
-      "lastSuccessAt": "2026-11-29T05:07:16.519Z",
+      "startedMicros": 1795965568062999,
+      "attemptedAt": "2026-11-29T15:19:28.062Z",
+      "lastSuccessAt": "2026-11-29T15:19:31.518Z",
       "status": "live",
       "error": null
     },
@@ -1303,9 +1303,9 @@
       "tasteText": "",
       "uri": "https://bsky.app/profile/forrestbrazeal.bsky.social/rss",
       "authorId": "feed-f2bdff73deeeb4cf51da",
-      "startedMicros": 1795928836112658,
-      "attemptedAt": "2026-11-29T05:07:16.112Z",
-      "lastSuccessAt": "2026-11-29T05:07:16.519Z",
+      "startedMicros": 1795965568429378,
+      "attemptedAt": "2026-11-29T15:19:28.429Z",
+      "lastSuccessAt": "2026-11-29T15:19:31.518Z",
       "status": "live",
       "error": null
     },
@@ -1318,9 +1318,9 @@
       "tasteText": "",
       "uri": "https://bsky.app/profile/bobchipman.bsky.social/rss",
       "authorId": "feed-ed0582c7ae919fe4e962",
-      "startedMicros": 1795928836814931,
-      "attemptedAt": "2026-11-29T05:07:16.814Z",
-      "lastSuccessAt": "2026-11-29T05:07:17.996Z",
+      "startedMicros": 1795965568553060,
+      "attemptedAt": "2026-11-29T15:19:28.553Z",
+      "lastSuccessAt": "2026-11-29T15:19:31.518Z",
       "status": "live",
       "error": null
     },
@@ -1333,9 +1333,9 @@
       "tasteText": "",
       "uri": "https://bsky.app/profile/captaindisillusion.bsky.social/rss",
       "authorId": "feed-da7b9f881e8638ade977",
-      "startedMicros": 1795928836814946,
-      "attemptedAt": "2026-11-29T05:07:16.814Z",
-      "lastSuccessAt": "2026-11-29T05:07:17.996Z",
+      "startedMicros": 1795965568657557,
+      "attemptedAt": "2026-11-29T15:19:28.657Z",
+      "lastSuccessAt": "2026-11-29T15:19:31.518Z",
       "status": "live",
       "error": null
     },
@@ -1348,9 +1348,9 @@
       "tasteText": "",
       "uri": "https://bsky.app/profile/neilcic.com/rss",
       "authorId": "feed-3991721e84dc97b516a8",
-      "startedMicros": 1795928836814960,
-      "attemptedAt": "2026-11-29T05:07:16.814Z",
-      "lastSuccessAt": "2026-11-29T05:07:17.996Z",
+      "startedMicros": 1795965568848595,
+      "attemptedAt": "2026-11-29T15:19:28.848Z",
+      "lastSuccessAt": "2026-11-29T15:19:31.518Z",
       "status": "live",
       "error": null
     },
@@ -1363,9 +1363,9 @@
       "tasteText": "",
       "uri": "https://bsky.app/profile/boxelderdust.bsky.social/rss",
       "authorId": "feed-e24aa3b617bc98e9c281",
-      "startedMicros": 1795928837294534,
-      "attemptedAt": "2026-11-29T05:07:17.294Z",
-      "lastSuccessAt": "2026-11-29T05:07:17.996Z",
+      "startedMicros": 1795965569089346,
+      "attemptedAt": "2026-11-29T15:19:29.089Z",
+      "lastSuccessAt": "2026-11-29T15:19:31.518Z",
       "status": "live",
       "error": null
     },
@@ -1378,9 +1378,9 @@
       "tasteText": "",
       "uri": "https://bsky.app/profile/sslee.bsky.social/rss",
       "authorId": "feed-df96254c28c11820b453",
-      "startedMicros": 1795928837294618,
-      "attemptedAt": "2026-11-29T05:07:17.294Z",
-      "lastSuccessAt": "2026-11-29T05:07:17.996Z",
+      "startedMicros": 1795965569104291,
+      "attemptedAt": "2026-11-29T15:19:29.104Z",
+      "lastSuccessAt": "2026-11-29T15:19:31.518Z",
       "status": "live",
       "error": null
     },
@@ -1393,9 +1393,9 @@
       "tasteText": "",
       "uri": "https://bsky.app/profile/tadstoermer.bsky.social/rss",
       "authorId": "feed-c810185bd2223656d8df",
-      "startedMicros": 1795928837294638,
-      "attemptedAt": "2026-11-29T05:07:17.294Z",
-      "lastSuccessAt": "2026-11-29T05:07:17.996Z",
+      "startedMicros": 1795965569117032,
+      "attemptedAt": "2026-11-29T15:19:29.117Z",
+      "lastSuccessAt": "2026-11-29T15:19:31.518Z",
       "status": "live",
       "error": null
     },
@@ -1408,9 +1408,9 @@
       "tasteText": "",
       "uri": "https://bsky.app/profile/dhnexon.net/rss",
       "authorId": "feed-1b6b2ef510c6240813fd",
-      "startedMicros": 1795928837294663,
-      "attemptedAt": "2026-11-29T05:07:17.294Z",
-      "lastSuccessAt": "2026-11-29T05:07:17.996Z",
+      "startedMicros": 1795965569303329,
+      "attemptedAt": "2026-11-29T15:19:29.303Z",
+      "lastSuccessAt": "2026-11-29T15:19:31.518Z",
       "status": "live",
       "error": null
     },
@@ -1423,9 +1423,9 @@
       "tasteText": "",
       "uri": "https://bsky.app/profile/literaryhub.bsky.social/rss",
       "authorId": "feed-fafec58136867f190d5d",
-      "startedMicros": 1795928838294099,
-      "attemptedAt": "2026-11-29T05:07:18.294Z",
-      "lastSuccessAt": "2026-11-29T05:07:19.272Z",
+      "startedMicros": 1795965569454360,
+      "attemptedAt": "2026-11-29T15:19:29.454Z",
+      "lastSuccessAt": "2026-11-29T15:19:31.518Z",
       "status": "live",
       "error": null
     },
@@ -1438,9 +1438,9 @@
       "tasteText": "",
       "uri": "https://bsky.app/profile/electricliterature.com/rss",
       "authorId": "feed-555443b8553d5b9b0e48",
-      "startedMicros": 1795928838294113,
-      "attemptedAt": "2026-11-29T05:07:18.294Z",
-      "lastSuccessAt": "2026-11-29T05:07:19.272Z",
+      "startedMicros": 1795965569587511,
+      "attemptedAt": "2026-11-29T15:19:29.587Z",
+      "lastSuccessAt": "2026-11-29T15:19:31.518Z",
       "status": "live",
       "error": null
     },
@@ -1453,9 +1453,9 @@
       "tasteText": "",
       "uri": "https://bsky.app/profile/seamas.bsky.social/rss",
       "authorId": "feed-f4da9bca2f61f9993d5a",
-      "startedMicros": 1795928838294126,
-      "attemptedAt": "2026-11-29T05:07:18.294Z",
-      "lastSuccessAt": "2026-11-29T05:07:19.272Z",
+      "startedMicros": 1795965569752313,
+      "attemptedAt": "2026-11-29T15:19:29.752Z",
+      "lastSuccessAt": "2026-11-29T15:19:31.518Z",
       "status": "live",
       "error": null
     },
@@ -1468,9 +1468,9 @@
       "tasteText": "",
       "uri": "https://bsky.app/profile/kamalaharris.com/rss",
       "authorId": "feed-c05c58943e758042622d",
-      "startedMicros": 1795928838787171,
-      "attemptedAt": "2026-11-29T05:07:18.787Z",
-      "lastSuccessAt": "2026-11-29T05:07:19.272Z",
+      "startedMicros": 1795965569769670,
+      "attemptedAt": "2026-11-29T15:19:29.769Z",
+      "lastSuccessAt": "2026-11-29T15:19:31.518Z",
       "status": "live",
       "error": null
     },
@@ -1483,9 +1483,9 @@
       "tasteText": "",
       "uri": "https://bsky.app/profile/tressiemcphd.bsky.social/rss",
       "authorId": "feed-3dc6c6b3f97496c514d0",
-      "startedMicros": 1795928838787272,
-      "attemptedAt": "2026-11-29T05:07:18.787Z",
-      "lastSuccessAt": "2026-11-29T05:07:19.272Z",
+      "startedMicros": 1795965570001970,
+      "attemptedAt": "2026-11-29T15:19:30.001Z",
+      "lastSuccessAt": "2026-11-29T15:19:31.518Z",
       "status": "live",
       "error": null
     },
@@ -1498,9 +1498,9 @@
       "tasteText": "",
       "uri": "https://bsky.app/profile/manishakrishnan.bsky.social/rss",
       "authorId": "feed-fa8af2269792826a65aa",
-      "startedMicros": 1795928838787311,
-      "attemptedAt": "2026-11-29T05:07:18.787Z",
-      "lastSuccessAt": "2026-11-29T05:07:19.272Z",
+      "startedMicros": 1795965570011082,
+      "attemptedAt": "2026-11-29T15:19:30.011Z",
+      "lastSuccessAt": "2026-11-29T15:19:31.518Z",
       "status": "live",
       "error": null
     },
@@ -1513,9 +1513,9 @@
       "tasteText": "",
       "uri": "https://bsky.app/profile/petebuttigieg.bsky.social/rss",
       "authorId": "feed-db649762470d61ce3515",
-      "startedMicros": 1795928838787347,
-      "attemptedAt": "2026-11-29T05:07:18.787Z",
-      "lastSuccessAt": "2026-11-29T05:07:19.272Z",
+      "startedMicros": 1795965570155771,
+      "attemptedAt": "2026-11-29T15:19:30.155Z",
+      "lastSuccessAt": "2026-11-29T15:19:31.518Z",
       "status": "live",
       "error": null
     },
@@ -1528,9 +1528,9 @@
       "tasteText": "",
       "uri": "https://bsky.app/profile/fojardias.bsky.social/rss",
       "authorId": "feed-ad04543f66ad9ce59a60",
-      "startedMicros": 1795928840184552,
-      "attemptedAt": "2026-11-29T05:07:20.184Z",
-      "lastSuccessAt": "2026-11-29T05:07:21.682Z",
+      "startedMicros": 1795965570440222,
+      "attemptedAt": "2026-11-29T15:19:30.440Z",
+      "lastSuccessAt": "2026-11-29T15:19:31.518Z",
       "status": "live",
       "error": null
     },
@@ -1543,9 +1543,9 @@
       "tasteText": "",
       "uri": "https://bsky.app/profile/sukritsingh92.bsky.social/rss",
       "authorId": "feed-dd501f2d361221654b88",
-      "startedMicros": 1795928840184573,
-      "attemptedAt": "2026-11-29T05:07:20.184Z",
-      "lastSuccessAt": "2026-11-29T05:07:21.682Z",
+      "startedMicros": 1795965570441368,
+      "attemptedAt": "2026-11-29T15:19:30.441Z",
+      "lastSuccessAt": "2026-11-29T15:19:31.518Z",
       "status": "live",
       "error": null
     },
@@ -1558,9 +1558,9 @@
       "tasteText": "",
       "uri": "https://bsky.app/profile/foldingathome.org/rss",
       "authorId": "feed-f45647e9d6d84018d2e0",
-      "startedMicros": 1795928840184593,
-      "attemptedAt": "2026-11-29T05:07:20.184Z",
-      "lastSuccessAt": "2026-11-29T05:07:21.682Z",
+      "startedMicros": 1795965570610689,
+      "attemptedAt": "2026-11-29T15:19:30.610Z",
+      "lastSuccessAt": "2026-11-29T15:19:31.518Z",
       "status": "live",
       "error": null
     },
@@ -1573,9 +1573,9 @@
       "tasteText": "",
       "uri": "https://bsky.app/profile/jchodera.bsky.social/rss",
       "authorId": "feed-e61928640b77074986df",
-      "startedMicros": 1795928840678048,
-      "attemptedAt": "2026-11-29T05:07:20.678Z",
-      "lastSuccessAt": "2026-11-29T05:07:21.682Z",
+      "startedMicros": 1795965570634579,
+      "attemptedAt": "2026-11-29T15:19:30.634Z",
+      "lastSuccessAt": "2026-11-29T15:19:31.518Z",
       "status": "live",
       "error": null
     },
@@ -1588,9 +1588,9 @@
       "tasteText": "",
       "uri": "https://bsky.app/profile/medchemica.com/rss",
       "authorId": "feed-c3a320be4e052afd3c1b",
-      "startedMicros": 1795928840678091,
-      "attemptedAt": "2026-11-29T05:07:20.678Z",
-      "lastSuccessAt": "2026-11-29T05:07:21.682Z",
+      "startedMicros": 1795965570854183,
+      "attemptedAt": "2026-11-29T15:19:30.854Z",
+      "lastSuccessAt": "2026-11-29T15:19:31.518Z",
       "status": "live",
       "error": null
     },
@@ -1603,9 +1603,9 @@
       "tasteText": "",
       "uri": "https://bsky.app/profile/dndi.org/rss",
       "authorId": "feed-f78cdd892ddf2617575b",
-      "startedMicros": 1795928840678131,
-      "attemptedAt": "2026-11-29T05:07:20.678Z",
-      "lastSuccessAt": "2026-11-29T05:07:21.682Z",
+      "startedMicros": 1795965571007655,
+      "attemptedAt": "2026-11-29T15:19:31.007Z",
+      "lastSuccessAt": "2026-11-29T15:19:31.518Z",
       "status": "live",
       "error": null
     },
@@ -1618,14 +1618,732 @@
       "tasteText": "",
       "uri": "https://bsky.app/profile/griffen-ed.bsky.social/rss",
       "authorId": "feed-ac25be9073dca8adcebb",
-      "startedMicros": 1795928841131847,
-      "attemptedAt": "2026-11-29T05:07:21.131Z",
-      "lastSuccessAt": "2026-11-29T05:07:21.682Z",
+      "startedMicros": 1795965571030259,
+      "attemptedAt": "2026-11-29T15:19:31.030Z",
+      "lastSuccessAt": "2026-11-29T15:19:31.518Z",
+      "status": "live",
+      "error": null
+    },
+    "feed-1d0293ea8f7213d08539 https://bsky.app/profile/donmoyn.bsky.social/rss": {
+      "adapter": "rss",
+      "title": "@donmoyn.bsky.social - Don Moynihan",
+      "siteUrl": "https://bsky.app/profile/donmoyn.bsky.social",
+      "identities": [],
+      "following": [],
+      "tasteText": "",
+      "uri": "https://bsky.app/profile/donmoyn.bsky.social/rss",
+      "authorId": "feed-1d0293ea8f7213d08539",
+      "startedMicros": 1795965572642191,
+      "attemptedAt": "2026-11-29T15:19:32.642Z",
+      "lastSuccessAt": "2026-11-29T15:19:33.321Z",
       "status": "live",
       "error": null
     }
   },
   "items": [
+    {
+      "id": "eef36e65f4aa1c5685f6",
+      "authorId": "feed-ebff89b82a33f36b5fc4",
+      "title": "On day 3 of pumpkin pie with cranberry sauce for breakfast. I have purchased two pies…",
+      "body": "On day 3 of pumpkin pie with cranberry sauce for breakfast. I have purchased two pies for this purpose alone so far. [contains quote post or other embedded content]",
+      "itemUri": "https://bsky.app/profile/seantcollins.com/post/3n3hiy6nefs25",
+      "sourceUri": "https://bsky.app/profile/seantcollins.com/rss",
+      "sourceLabel": "Bluesky",
+      "adapter": "rss",
+      "kind": "post",
+      "publishedAt": "2026-11-29T15:13:00.000Z",
+      "tags": [],
+      "media": {
+        "engagement": {
+          "likes": 8,
+          "reposts": 0
+        }
+      },
+      "live": true
+    },
+    {
+      "id": "903d5ab6b3c6a68e4746",
+      "authorId": "feed-3dc6c6b3f97496c514d0",
+      "title": "gotta artisanal code your eugenics, my guy. [contains quote post or other embedded…",
+      "body": "gotta artisanal code your eugenics, my guy. [contains quote post or other embedded content]",
+      "itemUri": "https://bsky.app/profile/tressiemcphd.bsky.social/post/3n3hileodss2j",
+      "sourceUri": "https://bsky.app/profile/tressiemcphd.bsky.social/rss",
+      "sourceLabel": "Bluesky",
+      "adapter": "rss",
+      "kind": "post",
+      "publishedAt": "2026-11-29T15:06:00.000Z",
+      "tags": [],
+      "media": {
+        "engagement": {
+          "likes": 58,
+          "reposts": 10
+        }
+      },
+      "live": true
+    },
+    {
+      "id": "5e71fe1e32d032d357a0",
+      "authorId": "feed-3dc6c6b3f97496c514d0",
+      "title": "Why I’ve been watching it: [contains quote post or other embedded content]",
+      "body": "Why I’ve been watching it: [contains quote post or other embedded content]",
+      "itemUri": "https://bsky.app/profile/tressiemcphd.bsky.social/post/3n3hiiom4322j",
+      "sourceUri": "https://bsky.app/profile/tressiemcphd.bsky.social/rss",
+      "sourceLabel": "Bluesky",
+      "adapter": "rss",
+      "kind": "post",
+      "publishedAt": "2026-11-29T15:04:00.000Z",
+      "tags": [],
+      "media": {
+        "engagement": {
+          "likes": 93,
+          "reposts": 17
+        }
+      },
+      "live": true
+    },
+    {
+      "id": "c9371fa601dc7dc37a3f",
+      "authorId": "feed-ebff89b82a33f36b5fc4",
+      "title": "When I started doing Transcendental Meditation, beloved by David Lynch and Paul…",
+      "body": "When I started doing Transcendental Meditation, beloved by David Lynch and Paul McCartney and Martin Scorsese, Mike Love was a useful reminder that this wouldn't automatically make me awesome.",
+      "itemUri": "https://bsky.app/profile/seantcollins.com/post/3n3hiieosqs27",
+      "sourceUri": "https://bsky.app/profile/seantcollins.com/rss",
+      "sourceLabel": "Bluesky",
+      "adapter": "rss",
+      "kind": "post",
+      "publishedAt": "2026-11-29T15:04:00.000Z",
+      "tags": [],
+      "media": {
+        "engagement": {
+          "likes": 26,
+          "reposts": 0
+        }
+      },
+      "live": true
+    },
+    {
+      "id": "2a61f1b950b4ca92ce4e",
+      "authorId": "feed-1d0293ea8f7213d08539",
+      "title": "This is what actual censorship looks like [contains quote post or other embedded content]",
+      "body": "This is what actual censorship looks like [contains quote post or other embedded content]",
+      "itemUri": "https://bsky.app/profile/donmoyn.bsky.social/post/3n3higxnqik2e",
+      "sourceUri": "https://bsky.app/profile/donmoyn.bsky.social/rss",
+      "sourceLabel": "Bluesky",
+      "adapter": "rss",
+      "kind": "post",
+      "publishedAt": "2026-11-29T15:03:00.000Z",
+      "tags": [],
+      "media": {
+        "engagement": {
+          "likes": 96,
+          "reposts": 32
+        }
+      },
+      "live": true
+    },
+    {
+      "id": "a9850780285a76b0c981",
+      "authorId": "feed-d0e7c0bac8f086718b86",
+      "title": "Steve's gone off in a huff again. Says I'm going to miss him when he's gone. He has…",
+      "body": "Steve's gone off in a huff again. Says I'm going to miss him when he's gone. He has 'gone' but only to the kitchen. I might let this one diffuse itself?",
+      "itemUri": "https://bsky.app/profile/in-otter-news.bsky.social/post/3n3hianrxgf2l",
+      "sourceUri": "https://bsky.app/profile/in-otter-news.bsky.social/rss",
+      "sourceLabel": "Bluesky",
+      "adapter": "rss",
+      "kind": "post",
+      "publishedAt": "2026-11-29T15:00:00.000Z",
+      "tags": [],
+      "media": {
+        "engagement": {
+          "likes": 61,
+          "reposts": 5
+        }
+      },
+      "live": true
+    },
+    {
+      "id": "f81327afea4ca7160c87",
+      "authorId": "feed-fafec58136867f190d5d",
+      "title": "Mohammed El-Kurd talks to Hanna Phifer about victimhood, resilience, and portraying…",
+      "body": "Mohammed El-Kurd talks to Hanna Phifer about victimhood, resilience, and portraying Palestinian genocide. https://bit.ly/4CsDPsC",
+      "itemUri": "https://bsky.app/profile/literaryhub.bsky.social/post/3n3hiapdvox2n",
+      "sourceUri": "https://bsky.app/profile/literaryhub.bsky.social/rss",
+      "sourceLabel": "Bluesky",
+      "adapter": "rss",
+      "kind": "post",
+      "publishedAt": "2026-11-29T15:00:00.000Z",
+      "tags": [],
+      "media": {
+        "engagement": {
+          "likes": 0,
+          "reposts": 0
+        }
+      },
+      "live": true
+    },
+    {
+      "id": "a78c4ddfa81c0e97877d",
+      "authorId": "feed-d1d51ee1dc0252b934fa",
+      "title": "My daughter told me the eggs I made were “too scrambled”",
+      "body": "My daughter told me the eggs I made were “too scrambled”",
+      "itemUri": "https://bsky.app/profile/adamserwer.bsky.social/post/3n3hi4evjrk25",
+      "sourceUri": "https://bsky.app/profile/adamserwer.bsky.social/rss",
+      "sourceLabel": "Bluesky",
+      "adapter": "rss",
+      "kind": "post",
+      "publishedAt": "2026-11-29T14:57:00.000Z",
+      "tags": [],
+      "media": {
+        "engagement": {
+          "likes": 264,
+          "reposts": 5
+        }
+      },
+      "live": true
+    },
+    {
+      "id": "2b9ab980ca14e81f7f45",
+      "authorId": "hacker-news",
+      "title": "Dario Amodi – Geohot",
+      "body": "",
+      "itemUri": "https://geohot.github.io//blog/jekyll/update/2026/11/29/dario-amodei.html",
+      "sourceUri": "https://news.ycombinator.com/rss",
+      "sourceLabel": "Hacker News",
+      "adapter": "rss",
+      "kind": "post",
+      "publishedAt": "2026-11-29T14:46:51.000Z",
+      "tags": [],
+      "media": {
+        "alsoOn": [
+          {
+            "label": "Hacker News",
+            "itemUri": "https://news.ycombinator.com/item?id=50688387"
+          }
+        ]
+      },
+      "live": true
+    },
+    {
+      "id": "de7e0bb54d5dab031855",
+      "authorId": "feed-1d0293ea8f7213d08539",
+      "title": "I do sort of wonder about how much the possibility of a peerage affects UK society -…",
+      "body": "I do sort of wonder about how much the possibility of a peerage affects UK society - like do people in positions of power self-censor slightly on the off chance they might lose out on end-of-year honors? [contains quote post or other embedded content]",
+      "itemUri": "https://bsky.app/profile/donmoyn.bsky.social/post/3n3hh7sd5ec2l",
+      "sourceUri": "https://bsky.app/profile/donmoyn.bsky.social/rss",
+      "sourceLabel": "Bluesky",
+      "adapter": "rss",
+      "kind": "post",
+      "publishedAt": "2026-11-29T14:41:00.000Z",
+      "tags": [],
+      "media": {
+        "engagement": {
+          "likes": 22,
+          "reposts": 1
+        }
+      },
+      "live": true
+    },
+    {
+      "id": "2d0a6ebd687c637155bf",
+      "authorId": "feed-aa05a9891c2f7138f9ea",
+      "title": "[contains quote post or other embedded content]",
+      "body": "[contains quote post or other embedded content]",
+      "itemUri": "https://bsky.app/profile/phillipcarter.dev/post/3n3hh4ivges2a",
+      "sourceUri": "https://bsky.app/profile/phillipcarter.dev/rss",
+      "sourceLabel": "Bluesky",
+      "adapter": "rss",
+      "kind": "post",
+      "publishedAt": "2026-11-29T14:40:00.000Z",
+      "tags": [],
+      "media": {
+        "engagement": {
+          "likes": 19,
+          "reposts": 3
+        }
+      },
+      "live": true
+    },
+    {
+      "id": "50235e1caf090543c469",
+      "authorId": "feed-1d0293ea8f7213d08539",
+      "title": "If El-Sayed does nothing else, making Republicans explain that Trump doesn't understand…",
+      "body": "If El-Sayed does nothing else, making Republicans explain that Trump doesn't understand the healthcare system he has deeply damaged is worth it [contains quote post or other embedded content]",
+      "itemUri": "https://bsky.app/profile/donmoyn.bsky.social/post/3n3hglsarss2m",
+      "sourceUri": "https://bsky.app/profile/donmoyn.bsky.social/rss",
+      "sourceLabel": "Bluesky",
+      "adapter": "rss",
+      "kind": "post",
+      "publishedAt": "2026-11-29T14:30:00.000Z",
+      "tags": [],
+      "media": {
+        "engagement": {
+          "likes": 549,
+          "reposts": 84
+        }
+      },
+      "live": true
+    },
+    {
+      "id": "0b6a47bf12e2de18c9e4",
+      "authorId": "hacker-news",
+      "title": "Netflix viewers to pay BBC license fee even if they don't watch BBC",
+      "body": "",
+      "itemUri": "https://www.theguardian.com/politics/live/2026/nov/29/labour-bbc-iplayer-licence-fee-netflix-disney-amazon-prime-education-misinformation-curriculum-latest-news-updates",
+      "sourceUri": "https://news.ycombinator.com/rss",
+      "sourceLabel": "Hacker News",
+      "adapter": "rss",
+      "kind": "post",
+      "publishedAt": "2026-11-29T14:14:59.000Z",
+      "tags": [],
+      "media": {
+        "alsoOn": [
+          {
+            "label": "Hacker News",
+            "itemUri": "https://news.ycombinator.com/item?id=50688088"
+          }
+        ]
+      },
+      "live": true
+    },
+    {
+      "id": "690761c3d0e39c5a481d",
+      "authorId": "hacker-news",
+      "title": "Show HN: A free online PDF editor that runs in the browser",
+      "body": "",
+      "itemUri": "https://pdfbop.com/",
+      "sourceUri": "https://news.ycombinator.com/rss",
+      "sourceLabel": "Hacker News",
+      "adapter": "rss",
+      "kind": "post",
+      "publishedAt": "2026-11-29T14:06:26.000Z",
+      "tags": [],
+      "media": {
+        "alsoOn": [
+          {
+            "label": "Hacker News",
+            "itemUri": "https://news.ycombinator.com/item?id=50688015"
+          }
+        ]
+      },
+      "live": true
+    },
+    {
+      "id": "659bd93f20cc329d3ade",
+      "authorId": "hacker-news",
+      "title": "Google account banned due to Gemini usage",
+      "body": "",
+      "itemUri": "https://twitter.com/complex_maths/status/2126864616538165581",
+      "sourceUri": "https://news.ycombinator.com/rss",
+      "sourceLabel": "Hacker News",
+      "adapter": "rss",
+      "kind": "post",
+      "publishedAt": "2026-11-29T14:01:07.000Z",
+      "tags": [],
+      "media": {
+        "alsoOn": [
+          {
+            "label": "Hacker News",
+            "itemUri": "https://news.ycombinator.com/item?id=50687973"
+          }
+        ]
+      },
+      "live": true
+    },
+    {
+      "id": "d49e5a32dd6709c6f092",
+      "authorId": "feed-fafec58136867f190d5d",
+      "title": "These seven books by Gaston Bachelard, Christopher Alexander, Clare Cooper Marcus and…",
+      "body": "These seven books by Gaston Bachelard, Christopher Alexander, Clare Cooper Marcus and more show us what architecture has to teach about storytelling. https://bit.ly/4B1Uthn",
+      "itemUri": "https://bsky.app/profile/literaryhub.bsky.social/post/3n3hevicd3s2x",
+      "sourceUri": "https://bsky.app/profile/literaryhub.bsky.social/rss",
+      "sourceLabel": "Bluesky",
+      "adapter": "rss",
+      "kind": "post",
+      "publishedAt": "2026-11-29T14:00:00.000Z",
+      "tags": [],
+      "media": {
+        "engagement": {
+          "likes": 5,
+          "reposts": 1
+        }
+      },
+      "live": true
+    },
+    {
+      "id": "7a61e35763986c4f9868",
+      "authorId": "feed-1d0293ea8f7213d08539",
+      "title": "Bit I added to my piece on USAID Files - the State Department is actually doing the…",
+      "body": "Bit I added to my piece on USAID Files - the State Department is actually doing the things USAID is accused of. But because they are funding fellow right-wing propagandists, the USAID Files people are fine with that https://donmoynihan.substack.com/p/usaid-gets-the-twitter-files-treatment",
+      "itemUri": "https://bsky.app/profile/donmoyn.bsky.social/post/3n3hetl2a322f",
+      "sourceUri": "https://bsky.app/profile/donmoyn.bsky.social/rss",
+      "sourceLabel": "Bluesky",
+      "adapter": "rss",
+      "kind": "post",
+      "publishedAt": "2026-11-29T13:59:00.000Z",
+      "tags": [],
+      "media": {
+        "engagement": {
+          "likes": 248,
+          "reposts": 53
+        }
+      },
+      "live": true
+    },
+    {
+      "id": "4a9e18e267cab9936765",
+      "authorId": "feed-1d0293ea8f7213d08539",
+      "title": "Apparently this is fake news. Can't believe an outfit as prestigious as Yahoo News would…",
+      "body": "Apparently this is fake news. Can't believe an outfit as prestigious as Yahoo News would get something wrong. Now deleting. [contains quote post or other embedded content]",
+      "itemUri": "https://bsky.app/profile/donmoyn.bsky.social/post/3n3heojxhwc2f",
+      "sourceUri": "https://bsky.app/profile/donmoyn.bsky.social/rss",
+      "sourceLabel": "Bluesky",
+      "adapter": "rss",
+      "kind": "post",
+      "publishedAt": "2026-11-29T13:56:00.000Z",
+      "tags": [],
+      "media": {
+        "engagement": {
+          "likes": 34,
+          "reposts": 0
+        }
+      },
+      "live": true
+    },
+    {
+      "id": "36e6cc380f1e80ead40e",
+      "authorId": "hacker-news",
+      "title": "Crowdsourcing AI Agents to Solve P Equals NP",
+      "body": "",
+      "itemUri": "https://pequalnp.com/pnp",
+      "sourceUri": "https://news.ycombinator.com/rss",
+      "sourceLabel": "Hacker News",
+      "adapter": "rss",
+      "kind": "post",
+      "publishedAt": "2026-11-29T13:43:04.000Z",
+      "tags": [],
+      "media": {
+        "alsoOn": [
+          {
+            "label": "Hacker News",
+            "itemUri": "https://news.ycombinator.com/item?id=50687817"
+          }
+        ]
+      },
+      "live": true
+    },
+    {
+      "id": "818714af5f1ea94c44b3",
+      "authorId": "feed-ebff89b82a33f36b5fc4",
+      "title": "Welcome to STC Sunday Morning! I reviewed the entirety of Blade Runner 2099, starting…",
+      "body": "Welcome to STC Sunday Morning! I reviewed the entirety of Blade Runner 2099, starting with the series premiere. A work of intelligence, subtlety, color, and overwhelming visual spectacle, with unshakeable performances by Hunter Schafer and Michelle Yeoh. One of the best shows of the year.…",
+      "itemUri": "https://bsky.app/profile/seantcollins.com/post/3n3hdr7qfnc27",
+      "sourceUri": "https://bsky.app/profile/seantcollins.com/rss",
+      "sourceLabel": "Bluesky",
+      "adapter": "rss",
+      "kind": "post",
+      "publishedAt": "2026-11-29T13:40:00.000Z",
+      "tags": [],
+      "media": {
+        "engagement": {
+          "likes": 29,
+          "reposts": 4
+        }
+      },
+      "live": true
+    },
+    {
+      "id": "15941abeef2be213338e",
+      "authorId": "feed-ebff89b82a33f36b5fc4",
+      "title": "From the way everybody loved to hate him, they should have called him Mike Love",
+      "body": "From the way everybody loved to hate him, they should have called him Mike Love",
+      "itemUri": "https://bsky.app/profile/seantcollins.com/post/3n3hdjz4md227",
+      "sourceUri": "https://bsky.app/profile/seantcollins.com/rss",
+      "sourceLabel": "Bluesky",
+      "adapter": "rss",
+      "kind": "post",
+      "publishedAt": "2026-11-29T13:36:00.000Z",
+      "tags": [],
+      "media": {
+        "engagement": {
+          "likes": 21,
+          "reposts": 0
+        }
+      },
+      "live": true
+    },
+    {
+      "id": "132bb2894bc7b30f73ea",
+      "authorId": "hacker-news",
+      "title": "Your family should have a shared two-factor authentication code",
+      "body": "",
+      "itemUri": "https://shkspr.mobi/blog/2026/11/your-family-should-have-a-shared-two-factor-authentication-code/",
+      "sourceUri": "https://news.ycombinator.com/rss",
+      "sourceLabel": "Hacker News",
+      "adapter": "rss",
+      "kind": "post",
+      "publishedAt": "2026-11-29T13:02:00.000Z",
+      "tags": [],
+      "media": {
+        "alsoOn": [
+          {
+            "label": "Hacker News",
+            "itemUri": "https://news.ycombinator.com/item?id=50687538"
+          }
+        ]
+      },
+      "live": true
+    },
+    {
+      "id": "fcb26366a243f7520ed3",
+      "authorId": "feed-d0e7c0bac8f086718b86",
+      "title": "Steve has been told not to sit on the good chairs. But Steve has no respect for authority.",
+      "body": "Steve has been told not to sit on the good chairs. But Steve has no respect for authority.",
+      "itemUri": "https://bsky.app/profile/in-otter-news.bsky.social/post/3n3hbk42teu24",
+      "sourceUri": "https://bsky.app/profile/in-otter-news.bsky.social/rss",
+      "sourceLabel": "Bluesky",
+      "adapter": "rss",
+      "kind": "post",
+      "publishedAt": "2026-11-29T13:00:00.000Z",
+      "tags": [],
+      "media": {
+        "engagement": {
+          "likes": 385,
+          "reposts": 22
+        }
+      },
+      "live": true
+    },
+    {
+      "id": "e1430438c222762cdd0e",
+      "authorId": "hacker-news",
+      "title": "Borland's DOS compilers, rebuilt from their own binaries",
+      "body": "",
+      "itemUri": "https://github.com/abedegno/borland-reborn",
+      "sourceUri": "https://news.ycombinator.com/rss",
+      "sourceLabel": "Hacker News",
+      "adapter": "rss",
+      "kind": "post",
+      "publishedAt": "2026-11-29T12:51:39.000Z",
+      "tags": [],
+      "media": {
+        "alsoOn": [
+          {
+            "label": "Hacker News",
+            "itemUri": "https://news.ycombinator.com/item?id=50687448"
+          }
+        ]
+      },
+      "live": true
+    },
+    {
+      "id": "800ffbc154168477ad77",
+      "authorId": "hacker-news",
+      "title": "So You Want to Build a Mainstream Formally Verifiable Language",
+      "body": "",
+      "itemUri": "https://danilafe.com/blog/verifiable_language/",
+      "sourceUri": "https://news.ycombinator.com/rss",
+      "sourceLabel": "Hacker News",
+      "adapter": "rss",
+      "kind": "post",
+      "publishedAt": "2026-11-29T11:37:24.000Z",
+      "tags": [],
+      "media": {
+        "alsoOn": [
+          {
+            "label": "Hacker News",
+            "itemUri": "https://news.ycombinator.com/item?id=50687017"
+          }
+        ]
+      },
+      "live": true
+    },
+    {
+      "id": "beaab69b16248dbb7d91",
+      "authorId": "hacker-news",
+      "title": "Google Antigravity ACP using \"custom-agent\" consumes 4x quota per token",
+      "body": "",
+      "itemUri": "https://github.com/google-antigravity/antigravity-cli/issues/1890",
+      "sourceUri": "https://news.ycombinator.com/rss",
+      "sourceLabel": "Hacker News",
+      "adapter": "rss",
+      "kind": "post",
+      "publishedAt": "2026-11-29T10:46:31.000Z",
+      "tags": [],
+      "media": {
+        "alsoOn": [
+          {
+            "label": "Hacker News",
+            "itemUri": "https://news.ycombinator.com/item?id=50686688"
+          }
+        ]
+      },
+      "live": true
+    },
+    {
+      "id": "a1b92d591731b1078297",
+      "authorId": "hacker-news",
+      "title": "Domes",
+      "body": "",
+      "itemUri": "https://www.shelterpub.com/domes",
+      "sourceUri": "https://news.ycombinator.com/rss",
+      "sourceLabel": "Hacker News",
+      "adapter": "rss",
+      "kind": "post",
+      "publishedAt": "2026-11-29T10:27:46.000Z",
+      "tags": [],
+      "media": {
+        "alsoOn": [
+          {
+            "label": "Hacker News",
+            "itemUri": "https://news.ycombinator.com/item?id=50686603"
+          }
+        ]
+      },
+      "live": true
+    },
+    {
+      "id": "e96a40c747f678e9d6ef",
+      "authorId": "hacker-news",
+      "title": "'Enormous fear': Scientist shares arrest by ICE despite pristine paper trail",
+      "body": "",
+      "itemUri": "https://www.science.org/content/article/enormous-fear-scientist-shares-arrest-ice-despite-pristine-paper-trail",
+      "sourceUri": "https://news.ycombinator.com/rss",
+      "sourceLabel": "Hacker News",
+      "adapter": "rss",
+      "kind": "post",
+      "publishedAt": "2026-11-29T08:41:43.000Z",
+      "tags": [],
+      "media": {
+        "alsoOn": [
+          {
+            "label": "Hacker News",
+            "itemUri": "https://news.ycombinator.com/item?id=50686093"
+          }
+        ]
+      },
+      "live": true
+    },
+    {
+      "id": "b31b22524a80e3889267",
+      "authorId": "hacker-news",
+      "title": "Get a Cable Modem Go to Jail (1999)",
+      "body": "",
+      "itemUri": "http://telecom.csail.mit.edu/judy-sammel.html",
+      "sourceUri": "https://news.ycombinator.com/rss",
+      "sourceLabel": "Hacker News",
+      "adapter": "rss",
+      "kind": "post",
+      "publishedAt": "2026-11-29T08:37:49.000Z",
+      "tags": [],
+      "media": {
+        "alsoOn": [
+          {
+            "label": "Hacker News",
+            "itemUri": "https://news.ycombinator.com/item?id=50686078"
+          }
+        ]
+      },
+      "live": true
+    },
+    {
+      "id": "f7509a3c52356cbf362f",
+      "authorId": "matt-baume",
+      "title": "Sometimes I find images on my computer that I can't remember why I saved but I also…",
+      "body": "Sometimes I find images on my computer that I can't remember why I saved but I also can't bring myself to delete",
+      "itemUri": "https://bsky.app/profile/mattbaume.bsky.social/post/3n3glun77bc2s",
+      "sourceUri": "https://bsky.app/profile/mattbaume.bsky.social/rss",
+      "sourceLabel": "Bluesky",
+      "adapter": "rss",
+      "kind": "post",
+      "publishedAt": "2026-11-29T06:32:00.000Z",
+      "tags": [],
+      "media": {
+        "engagement": {
+          "likes": 200,
+          "reposts": 20
+        }
+      },
+      "live": true
+    },
+    {
+      "id": "5f8e4879e8ddb4fa9ae2",
+      "authorId": "murfalo",
+      "title": "murfalo starred murfalo/MurphyLand",
+      "body": "murfalo starred murfalo/MurphyLand · November 28, 2026 21:56 murfalo/MurphyLand Personalizable digital community to combat the slopocalypse TypeScript 1 Updated Nov 29",
+      "itemUri": "https://github.com/murfalo/MurphyLand",
+      "sourceUri": "https://github.com/murfalo.atom",
+      "sourceLabel": "GitHub",
+      "adapter": "atom",
+      "kind": "code",
+      "publishedAt": "2026-11-29T05:56:59.000Z",
+      "tags": [
+        "GitHub"
+      ],
+      "media": {
+        "image": "https://avatars.githubusercontent.com/u/899362?s=30&v=4"
+      },
+      "live": true
+    },
+    {
+      "id": "7ebd677873c253843efc",
+      "authorId": "feed-e24aa3b617bc98e9c281",
+      "title": "Trying to rotate in my head the amount of lost in the terminally online LARP sauce you…",
+      "body": "Trying to rotate in my head the amount of lost in the terminally online LARP sauce you have to be as a soft-handed computer-touching left-wing satire writer calling yourself“union person” and giving your avatar a hard hat [contains quote post or other embedded content]",
+      "itemUri": "https://bsky.app/profile/boxelderdust.bsky.social/post/3n3ghvhtvos26",
+      "sourceUri": "https://bsky.app/profile/boxelderdust.bsky.social/rss",
+      "sourceLabel": "Bluesky",
+      "adapter": "rss",
+      "kind": "post",
+      "publishedAt": "2026-11-29T05:21:00.000Z",
+      "tags": [],
+      "media": {
+        "engagement": {
+          "likes": 131,
+          "reposts": 14
+        }
+      },
+      "live": true
+    },
+    {
+      "id": "25f3ac9272ee4faaef17",
+      "authorId": "molly-white",
+      "title": "At the risk of ruining your schadenfreude over the Trumps' WLFI token crash, the Trump…",
+      "body": "At the risk of ruining your schadenfreude over the Trumps' WLFI token crash, the Trump family largely structured this venture so they could cash out early and leave other investors holding the bag. [contains quote post or other embedded content]",
+      "itemUri": "https://bsky.app/profile/molly.wiki/post/3n3ggwt7jss2f",
+      "sourceUri": "https://bsky.app/profile/molly.wiki/rss",
+      "sourceLabel": "Bluesky",
+      "adapter": "rss",
+      "kind": "post",
+      "publishedAt": "2026-11-29T05:04:00.000Z",
+      "tags": [],
+      "media": {
+        "engagement": {
+          "likes": 683,
+          "reposts": 196
+        }
+      },
+      "live": true
+    },
+    {
+      "id": "6f41f9fe9321f180f863",
+      "authorId": "molly-white",
+      "title": "It's a defi loan, so the lenders are people (and institutions) who deposit tokens into a…",
+      "body": "It's a defi loan, so the lenders are people (and institutions) who deposit tokens into a pool for yield. There are no credit checks, and lenders often have no idea who's borrowing from them. Loans are overcollateralized but not always by high quality assets (as World Liberty is demonstrating). [contains quote post or other embedded…",
+      "itemUri": "https://bsky.app/profile/molly.wiki/post/3n3gfx6vlek2f",
+      "sourceUri": "https://bsky.app/profile/molly.wiki/rss",
+      "sourceLabel": "Bluesky",
+      "adapter": "rss",
+      "kind": "post",
+      "publishedAt": "2026-11-29T04:46:00.000Z",
+      "tags": [],
+      "media": {
+        "engagement": {
+          "likes": 220,
+          "reposts": 24
+        }
+      },
+      "live": true
+    },
     {
       "id": "966b6b3f4a533389230f",
       "authorId": "ethan-mollick",
@@ -1640,9 +2358,66 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 9,
-          "reposts": 1
+          "likes": 57,
+          "reposts": 3
         }
+      },
+      "live": true
+    },
+    {
+      "id": "94a0b0137e267c11efc0",
+      "authorId": "feed-1d0293ea8f7213d08539",
+      "title": "Sorta surprised that having Marjorie Taylor Greene as a hobby is such a turn-off for…",
+      "body": "Sorta surprised that having Marjorie Taylor Greene as a hobby is such a turn-off for other women but't argue with the logic [contains quote post or other embedded content]",
+      "itemUri": "https://bsky.app/profile/donmoyn.bsky.social/post/3n3gczor4722f",
+      "sourceUri": "https://bsky.app/profile/donmoyn.bsky.social/rss",
+      "sourceLabel": "Bluesky",
+      "adapter": "rss",
+      "kind": "post",
+      "publishedAt": "2026-11-29T03:54:00.000Z",
+      "tags": [],
+      "media": {
+        "engagement": {
+          "likes": 137,
+          "reposts": 8
+        }
+      },
+      "live": true
+    },
+    {
+      "id": "33590a4afbcee3d72bfd",
+      "authorId": "feed-1d0293ea8f7213d08539",
+      "title": "This is why real coaches play it safe by only consuming ice-cream sandwiches [contains…",
+      "body": "This is why real coaches play it safe by only consuming ice-cream sandwiches [contains quote post or other embedded content]",
+      "itemUri": "https://bsky.app/profile/donmoyn.bsky.social/post/3n3gcraapcs2f",
+      "sourceUri": "https://bsky.app/profile/donmoyn.bsky.social/rss",
+      "sourceLabel": "Bluesky",
+      "adapter": "rss",
+      "kind": "post",
+      "publishedAt": "2026-11-29T03:49:00.000Z",
+      "tags": [],
+      "media": {
+        "engagement": {
+          "likes": 205,
+          "reposts": 21
+        }
+      },
+      "live": true
+    },
+    {
+      "id": "a22116f860f63a8891d6",
+      "authorId": "murfalo",
+      "title": "murfalo created a branch",
+      "body": "murfalo created a branch in murfalo/MurphyLand · November 29, 2026 03:47 refs/heads/main in murfalo/MurphyLand Updated Nov 29",
+      "itemUri": "https://github.com/murfalo/MurphyLand/compare/0000000000...4f18bc7400",
+      "sourceUri": "https://github.com/murfalo.atom",
+      "sourceLabel": "GitHub",
+      "adapter": "atom",
+      "kind": "code",
+      "publishedAt": "2026-11-29T03:47:10.000Z",
+      "tags": [],
+      "media": {
+        "image": "https://avatars.githubusercontent.com/u/899362?s=30&v=4"
       },
       "live": true
     },
@@ -1660,8 +2435,8 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 65,
-          "reposts": 12
+          "likes": 132,
+          "reposts": 22
         }
       },
       "live": true
@@ -1680,8 +2455,8 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 70,
-          "reposts": 21
+          "likes": 134,
+          "reposts": 39
         }
       },
       "live": true
@@ -1700,8 +2475,8 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 78,
-          "reposts": 9
+          "likes": 220,
+          "reposts": 22
         }
       },
       "live": true
@@ -1720,31 +2495,9 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 91,
-          "reposts": 2
+          "likes": 102,
+          "reposts": 5
         }
-      },
-      "live": true
-    },
-    {
-      "id": "0f2d932f40baaf100c60",
-      "authorId": "hacker-news",
-      "title": "Attention Kmart shoppers – music played over the store PA",
-      "body": "",
-      "itemUri": "https://www.attentionshoppers.net/",
-      "sourceUri": "https://news.ycombinator.com/rss",
-      "sourceLabel": "Hacker News",
-      "adapter": "rss",
-      "kind": "post",
-      "publishedAt": "2026-11-29T02:24:23.000Z",
-      "tags": [],
-      "media": {
-        "alsoOn": [
-          {
-            "label": "Hacker News",
-            "itemUri": "https://news.ycombinator.com/item?id=50684400"
-          }
-        ]
       },
       "live": true
     },
@@ -1762,7 +2515,7 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 13,
+          "likes": 18,
           "reposts": 2
         }
       },
@@ -1782,8 +2535,8 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 560,
-          "reposts": 51
+          "likes": 847,
+          "reposts": 65
         }
       },
       "live": true
@@ -1822,7 +2575,7 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 11,
+          "likes": 12,
           "reposts": 1
         }
       },
@@ -1842,7 +2595,7 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 13,
+          "likes": 17,
           "reposts": 0
         }
       },
@@ -1862,8 +2615,8 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 23,
-          "reposts": 1
+          "likes": 36,
+          "reposts": 3
         }
       },
       "live": true
@@ -1882,8 +2635,8 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 577,
-          "reposts": 217
+          "likes": 1578,
+          "reposts": 607
         }
       },
       "live": true
@@ -1902,7 +2655,7 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 124,
+          "likes": 152,
           "reposts": 15
         }
       },
@@ -1926,46 +2679,42 @@
       "live": true
     },
     {
-      "id": "3b7a48b71e78474861ec",
-      "authorId": "hacker-news",
-      "title": "Elephant in the Server Room: >50% of WordPress Sites Run PHP That's EOL by Jan",
-      "body": "",
-      "itemUri": "https://adamgreenough.net/blog/wordpress-php-versions/",
-      "sourceUri": "https://news.ycombinator.com/rss",
-      "sourceLabel": "Hacker News",
+      "id": "b42490d25ec8cfda1dbb",
+      "authorId": "feed-1d0293ea8f7213d08539",
+      "title": "Lmao this guy lives in Florida [contains quote post or other embedded content]",
+      "body": "Lmao this guy lives in Florida [contains quote post or other embedded content]",
+      "itemUri": "https://bsky.app/profile/donmoyn.bsky.social/post/3n3fzvrkaus2l",
+      "sourceUri": "https://bsky.app/profile/donmoyn.bsky.social/rss",
+      "sourceLabel": "Bluesky",
       "adapter": "rss",
       "kind": "post",
-      "publishedAt": "2026-11-29T01:14:32.000Z",
+      "publishedAt": "2026-11-29T01:11:00.000Z",
       "tags": [],
       "media": {
-        "alsoOn": [
-          {
-            "label": "Hacker News",
-            "itemUri": "https://news.ycombinator.com/item?id=50683972"
-          }
-        ]
+        "engagement": {
+          "likes": 297,
+          "reposts": 30
+        }
       },
       "live": true
     },
     {
-      "id": "c2a9fb7d960ebf6f7188",
-      "authorId": "hacker-news",
-      "title": "Cryptography Incident Review Group",
-      "body": "",
-      "itemUri": "https://cirg.org/",
-      "sourceUri": "https://news.ycombinator.com/rss",
-      "sourceLabel": "Hacker News",
+      "id": "ab78111bbd4310a85061",
+      "authorId": "feed-1d0293ea8f7213d08539",
+      "title": "Sure, I mean obviously it’s working for him [contains quote post or other embedded…",
+      "body": "Sure, I mean obviously it’s working for him [contains quote post or other embedded content]",
+      "itemUri": "https://bsky.app/profile/donmoyn.bsky.social/post/3n3fzu227uk2l",
+      "sourceUri": "https://bsky.app/profile/donmoyn.bsky.social/rss",
+      "sourceLabel": "Bluesky",
       "adapter": "rss",
       "kind": "post",
-      "publishedAt": "2026-11-29T01:10:45.000Z",
+      "publishedAt": "2026-11-29T01:10:00.000Z",
       "tags": [],
       "media": {
-        "alsoOn": [
-          {
-            "label": "Hacker News",
-            "itemUri": "https://news.ycombinator.com/item?id=50683945"
-          }
-        ]
+        "engagement": {
+          "likes": 749,
+          "reposts": 55
+        }
       },
       "live": true
     },
@@ -1981,12 +2730,7 @@
       "kind": "post",
       "publishedAt": "2026-11-29T01:06:00.000Z",
       "tags": [],
-      "media": {
-        "engagement": {
-          "likes": 14,
-          "reposts": 0
-        }
-      },
+      "media": {},
       "live": true
     },
     {
@@ -2003,8 +2747,8 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 38,
-          "reposts": 3
+          "likes": 53,
+          "reposts": 4
         }
       },
       "live": true
@@ -2043,8 +2787,8 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 23,
-          "reposts": 5
+          "likes": 25,
+          "reposts": 6
         }
       },
       "live": true
@@ -2063,8 +2807,8 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 380,
-          "reposts": 46
+          "likes": 467,
+          "reposts": 56
         }
       },
       "live": true
@@ -2083,31 +2827,29 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 75,
-          "reposts": 13
+          "likes": 104,
+          "reposts": 19
         }
       },
       "live": true
     },
     {
-      "id": "c950ba4bacafb45a1e28",
-      "authorId": "hacker-news",
-      "title": "Lua as a Query Language",
-      "body": "",
-      "itemUri": "https://remy.wang/blog/lua-ql.html",
-      "sourceUri": "https://news.ycombinator.com/rss",
-      "sourceLabel": "Hacker News",
+      "id": "591138a3cf4bb5d0043d",
+      "authorId": "feed-1d0293ea8f7213d08539",
+      "title": "Musk’s response to abuses of his systems are…to charge more money for users. To extract…",
+      "body": "Musk’s response to abuses of his systems are…to charge more money for users. To extract more. [contains quote post or other embedded content]",
+      "itemUri": "https://bsky.app/profile/donmoyn.bsky.social/post/3n3fvvaonlk2l",
+      "sourceUri": "https://bsky.app/profile/donmoyn.bsky.social/rss",
+      "sourceLabel": "Bluesky",
       "adapter": "rss",
       "kind": "post",
-      "publishedAt": "2026-11-29T00:09:06.000Z",
+      "publishedAt": "2026-11-28T23:59:00.000Z",
       "tags": [],
       "media": {
-        "alsoOn": [
-          {
-            "label": "Hacker News",
-            "itemUri": "https://news.ycombinator.com/item?id=50683565"
-          }
-        ]
+        "engagement": {
+          "likes": 449,
+          "reposts": 135
+        }
       },
       "live": true
     },
@@ -2125,8 +2867,8 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 369,
-          "reposts": 38
+          "likes": 446,
+          "reposts": 48
         }
       },
       "live": true
@@ -2145,8 +2887,8 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 884,
-          "reposts": 103
+          "likes": 1242,
+          "reposts": 134
         }
       },
       "live": true
@@ -2165,8 +2907,8 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 198,
-          "reposts": 11
+          "likes": 262,
+          "reposts": 17
         }
       },
       "live": true
@@ -2185,8 +2927,8 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 19,
-          "reposts": 3
+          "likes": 38,
+          "reposts": 9
         }
       },
       "live": true
@@ -2212,28 +2954,6 @@
       "live": true
     },
     {
-      "id": "6a4ca7e584765472bea0",
-      "authorId": "hacker-news",
-      "title": "Show HN: Peat, a fork of Neon's serverless Postgres, on Postgres 18 and 19",
-      "body": "",
-      "itemUri": "https://github.com/Zabaca/peat",
-      "sourceUri": "https://news.ycombinator.com/rss",
-      "sourceLabel": "Hacker News",
-      "adapter": "rss",
-      "kind": "post",
-      "publishedAt": "2026-11-28T22:39:20.000Z",
-      "tags": [],
-      "media": {
-        "alsoOn": [
-          {
-            "label": "Hacker News",
-            "itemUri": "https://news.ycombinator.com/item?id=50682897"
-          }
-        ]
-      },
-      "live": true
-    },
-    {
       "id": "dd92161a3e7df577b2f2",
       "authorId": "feed-ed0582c7ae919fe4e962",
       "title": "The thing about \"American Exceptionalism\" is ...if your default position is that the…",
@@ -2245,34 +2965,7 @@
       "kind": "post",
       "publishedAt": "2026-11-28T22:37:00.000Z",
       "tags": [],
-      "media": {
-        "engagement": {
-          "likes": 44,
-          "reposts": 8
-        }
-      },
-      "live": true
-    },
-    {
-      "id": "5098315f52d955e1841d",
-      "authorId": "hacker-news",
-      "title": "PocketBase has moved off GitHub",
-      "body": "",
-      "itemUri": "https://github.com/pocketbase/pocketbase/issues/7872",
-      "sourceUri": "https://news.ycombinator.com/rss",
-      "sourceLabel": "Hacker News",
-      "adapter": "rss",
-      "kind": "post",
-      "publishedAt": "2026-11-28T22:12:15.000Z",
-      "tags": [],
-      "media": {
-        "alsoOn": [
-          {
-            "label": "Hacker News",
-            "itemUri": "https://news.ycombinator.com/item?id=50682659"
-          }
-        ]
-      },
+      "media": {},
       "live": true
     },
     {
@@ -2289,75 +2982,9 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 1,
+          "likes": 2,
           "reposts": 0
         }
-      },
-      "live": true
-    },
-    {
-      "id": "b5723df491fb6108b307",
-      "authorId": "hacker-news",
-      "title": "Show HN: Venndetta, daily Venn diagram puzzles about real-world data",
-      "body": "",
-      "itemUri": "https://trost.co/venndetta/",
-      "sourceUri": "https://news.ycombinator.com/rss",
-      "sourceLabel": "Hacker News",
-      "adapter": "rss",
-      "kind": "post",
-      "publishedAt": "2026-11-28T21:47:13.000Z",
-      "tags": [],
-      "media": {
-        "alsoOn": [
-          {
-            "label": "Hacker News",
-            "itemUri": "https://news.ycombinator.com/item?id=50682432"
-          }
-        ]
-      },
-      "live": true
-    },
-    {
-      "id": "890aedee0be1cd3d85b4",
-      "authorId": "hacker-news",
-      "title": "The importance of understanding what the fuck is going on",
-      "body": "",
-      "itemUri": "https://blog.jsbarretto.com/post/understanding",
-      "sourceUri": "https://news.ycombinator.com/rss",
-      "sourceLabel": "Hacker News",
-      "adapter": "rss",
-      "kind": "post",
-      "publishedAt": "2026-11-28T21:41:36.000Z",
-      "tags": [],
-      "media": {
-        "alsoOn": [
-          {
-            "label": "Hacker News",
-            "itemUri": "https://news.ycombinator.com/item?id=50682381"
-          }
-        ]
-      },
-      "live": true
-    },
-    {
-      "id": "567ca377f8c24da21b55",
-      "authorId": "hacker-news",
-      "title": "Show HN: Archive95, an independent archive of the early web",
-      "body": "",
-      "itemUri": "https://archive95.net/",
-      "sourceUri": "https://news.ycombinator.com/rss",
-      "sourceLabel": "Hacker News",
-      "adapter": "rss",
-      "kind": "post",
-      "publishedAt": "2026-11-28T21:17:51.000Z",
-      "tags": [],
-      "media": {
-        "alsoOn": [
-          {
-            "label": "Hacker News",
-            "itemUri": "https://news.ycombinator.com/item?id=50682132"
-          }
-        ]
       },
       "live": true
     },
@@ -2375,7 +3002,7 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 11,
+          "likes": 13,
           "reposts": 1
         }
       },
@@ -2415,31 +3042,9 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 2389,
-          "reposts": 364
+          "likes": 3006,
+          "reposts": 435
         }
-      },
-      "live": true
-    },
-    {
-      "id": "4af8f6a7e05c90f3e620",
-      "authorId": "hacker-news",
-      "title": "Werner Vogels' Tech predictions for 2027 and beyond",
-      "body": "",
-      "itemUri": "https://www.allthingsdistributed.com/2026/11/tech-predictions-for-2027-and-beyond.html",
-      "sourceUri": "https://news.ycombinator.com/rss",
-      "sourceLabel": "Hacker News",
-      "adapter": "rss",
-      "kind": "post",
-      "publishedAt": "2026-11-28T20:47:38.000Z",
-      "tags": [],
-      "media": {
-        "alsoOn": [
-          {
-            "label": "Hacker News",
-            "itemUri": "https://news.ycombinator.com/item?id=50681878"
-          }
-        ]
       },
       "live": true
     },
@@ -2459,46 +3064,22 @@
       "live": true
     },
     {
-      "id": "68133785b7257182c6b4",
-      "authorId": "hacker-news",
-      "title": "Show HN: I made a tiny live replica of SFO",
-      "body": "",
-      "itemUri": "https://tinysfo.com/",
-      "sourceUri": "https://news.ycombinator.com/rss",
-      "sourceLabel": "Hacker News",
+      "id": "b05e089d19d9146adde9",
+      "authorId": "feed-1d0293ea8f7213d08539",
+      "title": "Buy the dip! [contains quote post or other embedded content]",
+      "body": "Buy the dip! [contains quote post or other embedded content]",
+      "itemUri": "https://bsky.app/profile/donmoyn.bsky.social/post/3n3fjlavqe22m",
+      "sourceUri": "https://bsky.app/profile/donmoyn.bsky.social/rss",
+      "sourceLabel": "Bluesky",
       "adapter": "rss",
       "kind": "post",
-      "publishedAt": "2026-11-28T20:19:37.000Z",
+      "publishedAt": "2026-11-28T20:18:00.000Z",
       "tags": [],
       "media": {
-        "alsoOn": [
-          {
-            "label": "Hacker News",
-            "itemUri": "https://news.ycombinator.com/item?id=50681616"
-          }
-        ]
-      },
-      "live": true
-    },
-    {
-      "id": "c16ace480176b6e8647b",
-      "authorId": "hacker-news",
-      "title": "Gmail \"Send as\" ends January 2027",
-      "body": "",
-      "itemUri": "https://emailfa.st/blog/gmail-send-as-ending-cloudflare-email-routing",
-      "sourceUri": "https://news.ycombinator.com/rss",
-      "sourceLabel": "Hacker News",
-      "adapter": "rss",
-      "kind": "post",
-      "publishedAt": "2026-11-28T20:07:37.000Z",
-      "tags": [],
-      "media": {
-        "alsoOn": [
-          {
-            "label": "Hacker News",
-            "itemUri": "https://news.ycombinator.com/item?id=50681509"
-          }
-        ]
+        "engagement": {
+          "likes": 147,
+          "reposts": 15
+        }
       },
       "live": true
     },
@@ -2551,25 +3132,30 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 186,
-          "reposts": 18
+          "likes": 232,
+          "reposts": 22
         }
       },
       "live": true
     },
     {
-      "id": "17d80e78d1b9c0d4043d",
-      "authorId": "feed-ebff89b82a33f36b5fc4",
-      "title": "I absolutely love hearing the opinions of the absolute sacks of dogshit, just human…",
-      "body": "I absolutely love hearing the opinions of the absolute sacks of dogshit, just human prolapsed assholes, who are still on Twitter. Please, *please* keep screenshotting them and showing them to me...but wait until I've made my popcorn first!",
-      "itemUri": "https://bsky.app/profile/seantcollins.com/post/3n3fhup7mhk2i",
-      "sourceUri": "https://bsky.app/profile/seantcollins.com/rss",
+      "id": "df0677f9201913ee994e",
+      "authorId": "feed-1d0293ea8f7213d08539",
+      "title": "The use of solitary confinement to punish a critic of the regime is an absolute scandal…",
+      "body": "The use of solitary confinement to punish a critic of the regime is an absolute scandal [contains quote post or other embedded content]",
+      "itemUri": "https://bsky.app/profile/donmoyn.bsky.social/post/3n3fi23b2c22m",
+      "sourceUri": "https://bsky.app/profile/donmoyn.bsky.social/rss",
       "sourceLabel": "Bluesky",
       "adapter": "rss",
       "kind": "post",
-      "publishedAt": "2026-11-28T19:48:00.000Z",
+      "publishedAt": "2026-11-28T19:51:00.000Z",
       "tags": [],
-      "media": {},
+      "media": {
+        "engagement": {
+          "likes": 1633,
+          "reposts": 571
+        }
+      },
       "live": true
     },
     {
@@ -2586,8 +3172,8 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 615,
-          "reposts": 76
+          "likes": 670,
+          "reposts": 78
         }
       },
       "live": true
@@ -2606,7 +3192,7 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 48,
+          "likes": 52,
           "reposts": 9
         }
       },
@@ -2643,7 +3229,7 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 8,
+          "likes": 9,
           "reposts": 2
         }
       },
@@ -2663,7 +3249,7 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 29,
+          "likes": 30,
           "reposts": 2
         }
       },
@@ -2707,21 +3293,6 @@
       "live": true
     },
     {
-      "id": "d196b85237742d9fa0ab",
-      "authorId": "feed-ebff89b82a33f36b5fc4",
-      "title": "[contains quote post or other embedded content]",
-      "body": "[contains quote post or other embedded content]",
-      "itemUri": "https://bsky.app/profile/seantcollins.com/post/3n3fdrudi7c2i",
-      "sourceUri": "https://bsky.app/profile/seantcollins.com/rss",
-      "sourceLabel": "Bluesky",
-      "adapter": "rss",
-      "kind": "post",
-      "publishedAt": "2026-11-28T18:35:00.000Z",
-      "tags": [],
-      "media": {},
-      "live": true
-    },
-    {
       "id": "1da9308c065fdcb8a81d",
       "authorId": "feed-3dc6c6b3f97496c514d0",
       "title": "I’m a huge fan of the raglan tee and it is just like this. It’s impossible to find a…",
@@ -2735,8 +3306,8 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 201,
-          "reposts": 3
+          "likes": 228,
+          "reposts": 4
         }
       },
       "live": true
@@ -2772,7 +3343,7 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 11,
+          "likes": 12,
           "reposts": 3
         }
       },
@@ -2792,8 +3363,8 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 763,
-          "reposts": 60
+          "likes": 907,
+          "reposts": 78
         }
       },
       "live": true
@@ -2812,8 +3383,8 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 826,
-          "reposts": 69
+          "likes": 946,
+          "reposts": 73
         }
       },
       "live": true
@@ -2847,8 +3418,8 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 1433,
-          "reposts": 391
+          "likes": 1706,
+          "reposts": 440
         }
       },
       "live": true
@@ -2883,21 +3454,6 @@
       "live": true
     },
     {
-      "id": "6ee86b128dfca781a4ed",
-      "authorId": "feed-ed0582c7ae919fe4e962",
-      "title": "I dunno man, needing to loudly \"remind\" 🙄 everyone that the balloon parade is \"really a…",
-      "body": "I dunno man, needing to loudly \"remind\" 🙄 everyone that the balloon parade is \"really a commercial!!!\" kinda has big 'Early 2000s Penn & Teller' energy and I feel like people should clock that in themselves and notice how profoundly and publicly Penn Jillette outgrew that mode 🤷‍♂️",
-      "itemUri": "https://bsky.app/profile/bobchipman.bsky.social/post/3n3fayhrfhc2c",
-      "sourceUri": "https://bsky.app/profile/bobchipman.bsky.social/rss",
-      "sourceLabel": "Bluesky",
-      "adapter": "rss",
-      "kind": "post",
-      "publishedAt": "2026-11-28T17:45:00.000Z",
-      "tags": [],
-      "media": {},
-      "live": true
-    },
-    {
       "id": "dfab1ded8970b8ea5c8c",
       "authorId": "feed-d1d51ee1dc0252b934fa",
       "title": "So were all the people insisting mamdani “cancelled” the macy’s parade for islamist…",
@@ -2911,8 +3467,8 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 928,
-          "reposts": 97
+          "likes": 1015,
+          "reposts": 107
         }
       },
       "live": true
@@ -2931,7 +3487,7 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 0,
+          "likes": 1,
           "reposts": 0
         }
       },
@@ -2971,7 +3527,7 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 27,
+          "likes": 29,
           "reposts": 0
         }
       },
@@ -2991,7 +3547,7 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 110,
+          "likes": 125,
           "reposts": 4
         }
       },
@@ -3009,12 +3565,7 @@
       "kind": "post",
       "publishedAt": "2026-11-28T16:15:00.000Z",
       "tags": [],
-      "media": {
-        "engagement": {
-          "likes": 150,
-          "reposts": 6
-        }
-      },
+      "media": {},
       "live": true
     },
     {
@@ -3084,12 +3635,7 @@
       "kind": "post",
       "publishedAt": "2026-11-28T15:56:00.000Z",
       "tags": [],
-      "media": {
-        "engagement": {
-          "likes": 92,
-          "reposts": 0
-        }
-      },
+      "media": {},
       "live": true
     },
     {
@@ -3126,8 +3672,8 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 3280,
-          "reposts": 433
+          "likes": 3487,
+          "reposts": 443
         }
       },
       "live": true
@@ -3146,7 +3692,7 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 10,
+          "likes": 11,
           "reposts": 0
         }
       },
@@ -3166,8 +3712,8 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 346,
-          "reposts": 37
+          "likes": 368,
+          "reposts": 40
         }
       },
       "live": true
@@ -3186,7 +3732,7 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 572,
+          "likes": 594,
           "reposts": 48
         }
       },
@@ -3266,8 +3812,8 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 751,
-          "reposts": 55
+          "likes": 778,
+          "reposts": 58
         }
       },
       "live": true
@@ -3306,7 +3852,7 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 62,
+          "likes": 63,
           "reposts": 4
         }
       },
@@ -3361,7 +3907,7 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 110,
+          "likes": 112,
           "reposts": 9
         }
       },
@@ -3385,21 +3931,6 @@
           "reposts": 0
         }
       },
-      "live": true
-    },
-    {
-      "id": "1e755c2604e32ad33d6f",
-      "authorId": "feed-3dc6c6b3f97496c514d0",
-      "title": "“Now we’ve got Matthew McConaughey and Billy Bob Thornton giving us their takes. That’s…",
-      "body": "“Now we’ve got Matthew McConaughey and Billy Bob Thornton giving us their takes. That’s what that wrought!” I showed my husband Magic Mike and now we are here.",
-      "itemUri": "https://bsky.app/profile/tressiemcphd.bsky.social/post/3n3dmmbo4hk2u",
-      "sourceUri": "https://bsky.app/profile/tressiemcphd.bsky.social/rss",
-      "sourceLabel": "Bluesky",
-      "adapter": "rss",
-      "kind": "post",
-      "publishedAt": "2026-11-28T02:07:00.000Z",
-      "tags": [],
-      "media": {},
       "live": true
     },
     {
@@ -3570,26 +4101,6 @@
       "live": true
     },
     {
-      "id": "6439a1ea299e734b87e5",
-      "authorId": "feed-fafec58136867f190d5d",
-      "title": "What happened to the girlboss? https://bit.ly/4lmLCSC",
-      "body": "What happened to the girlboss? https://bit.ly/4lmLCSC",
-      "itemUri": "https://bsky.app/profile/literaryhub.bsky.social/post/3n3dfitibxx2m",
-      "sourceUri": "https://bsky.app/profile/literaryhub.bsky.social/rss",
-      "sourceLabel": "Bluesky",
-      "adapter": "rss",
-      "kind": "post",
-      "publishedAt": "2026-11-28T00:00:00.000Z",
-      "tags": [],
-      "media": {
-        "engagement": {
-          "likes": 4,
-          "reposts": 0
-        }
-      },
-      "live": true
-    },
-    {
       "id": "6d75e299349188d25c44",
       "authorId": "feed-119eb1f409dec775c42d",
       "title": "Untitled entry",
@@ -3603,8 +4114,8 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 1568,
-          "reposts": 207
+          "likes": 1583,
+          "reposts": 208
         }
       },
       "live": true
@@ -3623,7 +4134,7 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 2,
+          "likes": 3,
           "reposts": 3
         }
       },
@@ -3643,7 +4154,7 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 164,
+          "likes": 165,
           "reposts": 11
         }
       },
@@ -3685,26 +4196,6 @@
       "live": true
     },
     {
-      "id": "99fdcc9446f833735e45",
-      "authorId": "feed-fafec58136867f190d5d",
-      "title": "“Unlike other sexuality studies, Davis’s book centered women’s experiences; unlike other…",
-      "body": "“Unlike other sexuality studies, Davis’s book centered women’s experiences; unlike other works on women, it validated female sexuality.” Meet Katharine Bement Davis, sexology pioneer. https://bit.ly/3V28cpb",
-      "itemUri": "https://bsky.app/profile/literaryhub.bsky.social/post/3n3dc5j5bdx2m",
-      "sourceUri": "https://bsky.app/profile/literaryhub.bsky.social/rss",
-      "sourceLabel": "Bluesky",
-      "adapter": "rss",
-      "kind": "post",
-      "publishedAt": "2026-11-27T23:00:00.000Z",
-      "tags": [],
-      "media": {
-        "engagement": {
-          "likes": 15,
-          "reposts": 4
-        }
-      },
-      "live": true
-    },
-    {
       "id": "272081f83076068fb468",
       "authorId": "molly-white",
       "title": "i guess the memecoin was just a gateway drug",
@@ -3718,8 +4209,8 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 361,
-          "reposts": 32
+          "likes": 368,
+          "reposts": 34
         }
       },
       "live": true
@@ -3738,7 +4229,7 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 529,
+          "likes": 534,
           "reposts": 40
         }
       },
@@ -3778,7 +4269,7 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 241,
+          "likes": 243,
           "reposts": 20
         }
       },
@@ -3805,26 +4296,6 @@
       "live": true
     },
     {
-      "id": "5de2ace49f6b408e39a9",
-      "authorId": "feed-d0e7c0bac8f086718b86",
-      "title": "That's not how it works, Steve.",
-      "body": "That's not how it works, Steve.",
-      "itemUri": "https://bsky.app/profile/in-otter-news.bsky.social/post/3n3cy32p2ze2v",
-      "sourceUri": "https://bsky.app/profile/in-otter-news.bsky.social/rss",
-      "sourceLabel": "Bluesky",
-      "adapter": "rss",
-      "kind": "post",
-      "publishedAt": "2026-11-27T20:00:00.000Z",
-      "tags": [],
-      "media": {
-        "engagement": {
-          "likes": 266,
-          "reposts": 25
-        }
-      },
-      "live": true
-    },
-    {
       "id": "38085091cf15afcc4fd4",
       "authorId": "feed-7ad907f1c018fafc3ff6",
       "title": "If you want your own random chicken painting, or to give as a gift, for the next couple…",
@@ -3835,21 +4306,6 @@
       "adapter": "rss",
       "kind": "post",
       "publishedAt": "2026-11-27T19:00:00.000Z",
-      "tags": [],
-      "media": {},
-      "live": true
-    },
-    {
-      "id": "9605db55b75a3aa94188",
-      "authorId": "feed-3dc6c6b3f97496c514d0",
-      "title": "I've talked with different unions about profession and job specific data demands for…",
-      "body": "I've talked with different unions about profession and job specific data demands for labor. It's hard, complex work but its a part of the larger reconstitution of civil society that we will have to do, immediately and over the long-haul. [contains quote post or other embedded content]",
-      "itemUri": "https://bsky.app/profile/tressiemcphd.bsky.social/post/3n3csjb3hj22m",
-      "sourceUri": "https://bsky.app/profile/tressiemcphd.bsky.social/rss",
-      "sourceLabel": "Bluesky",
-      "adapter": "rss",
-      "kind": "post",
-      "publishedAt": "2026-11-27T18:20:00.000Z",
       "tags": [],
       "media": {},
       "live": true
@@ -3883,7 +4339,7 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 682,
+          "likes": 688,
           "reposts": 19
         }
       },
@@ -3903,8 +4359,8 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 202,
-          "reposts": 85
+          "likes": 218,
+          "reposts": 89
         }
       },
       "live": true
@@ -3940,8 +4396,8 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 6557,
-          "reposts": 1430
+          "likes": 6602,
+          "reposts": 1439
         }
       },
       "live": true
@@ -3960,28 +4416,8 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 1358,
-          "reposts": 231
-        }
-      },
-      "live": true
-    },
-    {
-      "id": "5e93bc2169aad22f601b",
-      "authorId": "feed-d0e7c0bac8f086718b86",
-      "title": "🍷 Notes of oak. Steve is getting hammered:…",
-      "body": "🍷 Notes of oak. Steve is getting hammered: https://shop.inotternews.co.uk/products/hammered-steve-mug",
-      "itemUri": "https://bsky.app/profile/in-otter-news.bsky.social/post/3n3cmiec7xk25",
-      "sourceUri": "https://bsky.app/profile/in-otter-news.bsky.social/rss",
-      "sourceLabel": "Bluesky",
-      "adapter": "rss",
-      "kind": "post",
-      "publishedAt": "2026-11-27T16:32:00.000Z",
-      "tags": [],
-      "media": {
-        "engagement": {
-          "likes": 150,
-          "reposts": 14
+          "likes": 1367,
+          "reposts": 233
         }
       },
       "live": true
@@ -4040,7 +4476,7 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 196,
+          "likes": 197,
           "reposts": 16
         }
       },
@@ -4081,7 +4517,7 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 2733,
+          "likes": 2735,
           "reposts": 382
         }
       },
@@ -4141,7 +4577,7 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 2553,
+          "likes": 2557,
           "reposts": 401
         }
       },
@@ -4281,8 +4717,8 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 3631,
-          "reposts": 229
+          "likes": 3633,
+          "reposts": 231
         }
       },
       "live": true
@@ -4301,8 +4737,8 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 6286,
-          "reposts": 1024
+          "likes": 6287,
+          "reposts": 1023
         }
       },
       "live": true
@@ -4321,8 +4757,8 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 1434,
-          "reposts": 273
+          "likes": 1439,
+          "reposts": 274
         }
       },
       "live": true
@@ -4342,7 +4778,7 @@
       "media": {
         "engagement": {
           "likes": 2040,
-          "reposts": 384
+          "reposts": 385
         }
       },
       "live": true
@@ -4458,7 +4894,7 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 4269,
+          "likes": 4271,
           "reposts": 776
         }
       },
@@ -4478,7 +4914,7 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 358,
+          "likes": 361,
           "reposts": 9
         }
       },
@@ -4519,7 +4955,7 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 2169,
+          "likes": 2170,
           "reposts": 481
         }
       },
@@ -4579,8 +5015,8 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 7717,
-          "reposts": 1140
+          "likes": 7719,
+          "reposts": 1141
         }
       },
       "live": true
@@ -4597,12 +5033,7 @@
       "kind": "post",
       "publishedAt": "2026-11-25T21:56:00.000Z",
       "tags": [],
-      "media": {
-        "engagement": {
-          "likes": 82,
-          "reposts": 0
-        }
-      },
+      "media": {},
       "live": true
     },
     {
@@ -4841,8 +5272,8 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 1220,
-          "reposts": 250
+          "likes": 1230,
+          "reposts": 254
         }
       },
       "live": true
@@ -4861,7 +5292,7 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 37,
+          "likes": 38,
           "reposts": 14
         }
       },
@@ -4901,7 +5332,7 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 218,
+          "likes": 219,
           "reposts": 62
         }
       },
@@ -4968,21 +5399,6 @@
       "live": true
     },
     {
-      "id": "7eac9539da5d0eb01096",
-      "authorId": "feed-d1d51ee1dc0252b934fa",
-      "title": "Going to the gym at a different time than usual is so weird. Who are these people",
-      "body": "Going to the gym at a different time than usual is so weird. Who are these people",
-      "itemUri": "https://bsky.app/profile/adamserwer.bsky.social/post/3n35chchz6k2a",
-      "sourceUri": "https://bsky.app/profile/adamserwer.bsky.social/rss",
-      "sourceLabel": "Bluesky",
-      "adapter": "rss",
-      "kind": "post",
-      "publishedAt": "2026-11-25T13:50:00.000Z",
-      "tags": [],
-      "media": {},
-      "live": true
-    },
-    {
       "id": "4ed326485d98a614d361",
       "authorId": "feed-5b6a84fd8b57ccfbff20",
       "title": "“Voluntary departure” is a specific term in US immigration law that is VERY DIFFERENT…",
@@ -5036,7 +5452,7 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 111,
+          "likes": 112,
           "reposts": 23
         }
       },
@@ -5056,7 +5472,7 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 128,
+          "likes": 129,
           "reposts": 31
         }
       },
@@ -5096,7 +5512,7 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 171,
+          "likes": 172,
           "reposts": 2
         }
       },
@@ -5419,8 +5835,8 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 429,
-          "reposts": 104
+          "likes": 431,
+          "reposts": 105
         }
       },
       "live": true
@@ -5520,7 +5936,7 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 4137,
+          "likes": 4136,
           "reposts": 449
         }
       },
@@ -5540,7 +5956,7 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 75,
+          "likes": 76,
           "reposts": 9
         }
       },
@@ -6259,7 +6675,7 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 289,
+          "likes": 290,
           "reposts": 23
         }
       },
@@ -6321,26 +6737,6 @@
         "engagement": {
           "likes": 56,
           "reposts": 1
-        }
-      },
-      "live": true
-    },
-    {
-      "id": "afaf16e65e035c37e2e0",
-      "authorId": "matt-baume",
-      "title": "Let us prepare for Thanksgiving in the traditional manner, with a viewing of Addams…",
-      "body": "Let us prepare for Thanksgiving in the traditional manner, with a viewing of Addams Family Values. Watch-along starts now, come join us: twitch.tv/mattbaume",
-      "itemUri": "https://bsky.app/profile/mattbaume.bsky.social/post/3n2wfqwiqd22s",
-      "sourceUri": "https://bsky.app/profile/mattbaume.bsky.social/rss",
-      "sourceLabel": "Bluesky",
-      "adapter": "rss",
-      "kind": "post",
-      "publishedAt": "2026-11-22T20:00:00.000Z",
-      "tags": [],
-      "media": {
-        "engagement": {
-          "likes": 203,
-          "reposts": 18
         }
       },
       "live": true
@@ -6484,7 +6880,7 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 1035,
+          "likes": 1036,
           "reposts": 200
         }
       },
@@ -6519,7 +6915,7 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 2930,
+          "likes": 2931,
           "reposts": 592
         }
       },
@@ -6654,46 +7050,6 @@
         "engagement": {
           "likes": 1,
           "reposts": 0
-        }
-      },
-      "live": true
-    },
-    {
-      "id": "1dc040d85c0e089216fb",
-      "authorId": "molly-white",
-      "title": "saw John Travolta at a bowling alley. turned to my friend and said “wow that guy really…",
-      "body": "saw John Travolta at a bowling alley. turned to my friend and said “wow that guy really looks like John Travolta”. [contains quote post or other embedded content]",
-      "itemUri": "https://bsky.app/profile/molly.wiki/post/3n2saraapd22f",
-      "sourceUri": "https://bsky.app/profile/molly.wiki/rss",
-      "sourceLabel": "Bluesky",
-      "adapter": "rss",
-      "kind": "post",
-      "publishedAt": "2026-11-21T04:20:00.000Z",
-      "tags": [],
-      "media": {
-        "engagement": {
-          "likes": 271,
-          "reposts": 4
-        }
-      },
-      "live": true
-    },
-    {
-      "id": "4bd89882179db77e881a",
-      "authorId": "molly-white",
-      "title": "not how i wanted my family to find out [contains quote post or other embedded content]",
-      "body": "not how i wanted my family to find out [contains quote post or other embedded content]",
-      "itemUri": "https://bsky.app/profile/molly.wiki/post/3n2saes4pn22f",
-      "sourceUri": "https://bsky.app/profile/molly.wiki/rss",
-      "sourceLabel": "Bluesky",
-      "adapter": "rss",
-      "kind": "post",
-      "publishedAt": "2026-11-21T04:13:00.000Z",
-      "tags": [],
-      "media": {
-        "engagement": {
-          "likes": 3404,
-          "reposts": 200
         }
       },
       "live": true
@@ -7299,8 +7655,8 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 2091,
-          "reposts": 354
+          "likes": 2095,
+          "reposts": 355
         }
       },
       "live": true
@@ -7484,7 +7840,7 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 3134,
+          "likes": 3133,
           "reposts": 636
         }
       },
@@ -7828,8 +8184,8 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 2599,
-          "reposts": 516
+          "likes": 2602,
+          "reposts": 517
         }
       },
       "live": true
@@ -8195,7 +8551,7 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 1952,
+          "likes": 1953,
           "reposts": 328
         }
       },
@@ -8843,26 +9199,6 @@
       "live": true
     },
     {
-      "id": "e3d38ef5260f67f855ae",
-      "authorId": "feed-aa05a9891c2f7138f9ea",
-      "title": "well I think we can say that hassan interview will set progressive policy back a bit,…",
-      "body": "well I think we can say that hassan interview will set progressive policy back a bit, absolutely nerd-mogged and had no rebuttal for the costs of single payer healthcare",
-      "itemUri": "https://bsky.app/profile/phillipcarter.dev/post/3n2bs2gdyp222",
-      "sourceUri": "https://bsky.app/profile/phillipcarter.dev/rss",
-      "sourceLabel": "Bluesky",
-      "adapter": "rss",
-      "kind": "post",
-      "publishedAt": "2026-11-14T15:14:00.000Z",
-      "tags": [],
-      "media": {
-        "engagement": {
-          "likes": 0,
-          "reposts": 0
-        }
-      },
-      "live": true
-    },
-    {
       "id": "22b1c89b05503c16b59b",
       "authorId": "fantano",
       "title": "2hollis - Pirouette ALBUM REVIEW",
@@ -8913,7 +9249,7 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 1554,
+          "likes": 1553,
           "reposts": 160
         }
       },
@@ -8933,7 +9269,7 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 7685,
+          "likes": 7684,
           "reposts": 671
         }
       },
@@ -9075,7 +9411,7 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 2058,
+          "likes": 2059,
           "reposts": 265
         }
       },
@@ -9173,7 +9509,7 @@
       "media": {
         "engagement": {
           "likes": 4498,
-          "reposts": 463
+          "reposts": 462
         }
       },
       "live": true
@@ -9193,7 +9529,7 @@
       "media": {
         "engagement": {
           "likes": 7744,
-          "reposts": 924
+          "reposts": 923
         }
       },
       "live": true
@@ -9269,28 +9605,9 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 2821,
+          "likes": 2822,
           "reposts": 383
         }
-      },
-      "live": true
-    },
-    {
-      "id": "29d4edba8e141695ee50",
-      "authorId": "murfalo",
-      "title": "murfalo pushed RNAGym",
-      "body": "murfalo pushed to fitness-vienna in MarksLab-DasLab/RNAGym · November 11, 2026 22:10 1 commit to fitness-vienna 04ce61e Clarify organization and naming in ViennaRNA compute_fitness",
-      "itemUri": "https://github.com/MarksLab-DasLab/RNAGym/compare/136fe9136c...04ce61e5de",
-      "sourceUri": "https://github.com/murfalo.atom",
-      "sourceLabel": "GitHub",
-      "adapter": "atom",
-      "kind": "code",
-      "publishedAt": "2026-11-11T22:10:14.000Z",
-      "tags": [
-        "GitHub"
-      ],
-      "media": {
-        "image": "https://avatars.githubusercontent.com/u/899362?s=30&v=4"
       },
       "live": true
     },
@@ -9835,25 +10152,6 @@
       "live": true
     },
     {
-      "id": "1f0d8ab6927508b1af7c",
-      "authorId": "murfalo",
-      "title": "murfalo deleted",
-      "body": "murfalo deleted branch refs/heads/clinical-benchmark in MarksLab-DasLab/RNAGym · November 9, 2026 22:01 MarksLab-DasLab/RNAGym Updated Nov 9",
-      "itemUri": "https://github.com/MarksLab-DasLab/RNAGym/compare/b5026b8d93...0000000000",
-      "sourceUri": "https://github.com/murfalo.atom",
-      "sourceLabel": "GitHub",
-      "adapter": "atom",
-      "kind": "code",
-      "publishedAt": "2026-11-09T22:01:59.000Z",
-      "tags": [
-        "GitHub"
-      ],
-      "media": {
-        "image": "https://avatars.githubusercontent.com/u/899362?s=30&v=4"
-      },
-      "live": true
-    },
-    {
       "id": "94ca2f37b5a8882f8be0",
       "authorId": "feed-dd501f2d361221654b88",
       "title": "The Singh Lab will be hiring a wet-lab technician ~Spring/Summer 2027! Our experiments…",
@@ -10042,7 +10340,7 @@
       "media": {
         "engagement": {
           "likes": 1603,
-          "reposts": 280
+          "reposts": 279
         }
       },
       "live": true
@@ -10608,7 +10906,7 @@
       "media": {
         "engagement": {
           "likes": 2650,
-          "reposts": 641
+          "reposts": 640
         }
       },
       "live": true
@@ -10835,7 +11133,7 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 6567,
+          "likes": 6568,
           "reposts": 1791
         }
       },
@@ -10973,8 +11271,8 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 2250,
-          "reposts": 420
+          "likes": 2251,
+          "reposts": 419
         }
       },
       "live": true
@@ -11130,7 +11428,7 @@
       "media": {
         "engagement": {
           "likes": 792,
-          "reposts": 205
+          "reposts": 204
         }
       },
       "live": true
@@ -11461,7 +11759,7 @@
       "media": {
         "engagement": {
           "likes": 1174,
-          "reposts": 321
+          "reposts": 320
         }
       },
       "live": true
@@ -11580,7 +11878,7 @@
       "media": {
         "engagement": {
           "likes": 691,
-          "reposts": 176
+          "reposts": 175
         }
       },
       "live": true
@@ -11699,8 +11997,8 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 9409,
-          "reposts": 2127
+          "likes": 9411,
+          "reposts": 2128
         }
       },
       "live": true
@@ -11720,7 +12018,7 @@
       "media": {
         "engagement": {
           "likes": 1125,
-          "reposts": 267
+          "reposts": 266
         }
       },
       "live": true
@@ -11878,7 +12176,7 @@
       "media": {
         "engagement": {
           "likes": 638,
-          "reposts": 183
+          "reposts": 182
         }
       },
       "live": true
@@ -12048,7 +12346,7 @@
       "media": {
         "engagement": {
           "likes": 1030,
-          "reposts": 265
+          "reposts": 264
         }
       },
       "live": true
@@ -12534,7 +12832,7 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 66,
+          "likes": 65,
           "reposts": 8
         }
       },
@@ -14117,7 +14415,7 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 1020,
+          "likes": 1019,
           "reposts": 58
         }
       },
@@ -14344,7 +14642,7 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 437,
+          "likes": 436,
           "reposts": 45
         }
       },
@@ -14508,7 +14806,7 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 6877,
+          "likes": 6876,
           "reposts": 1426
         }
       },
@@ -15812,9 +16110,9 @@
       "adapter": "openalex",
       "publishedAt": "2026-05-15T00:00:00.000Z",
       "tags": [
-        "Cell Image Analysis Techniques",
         "Single-cell and spatial transcriptomics",
-        "Cellular Mechanics and Interactions"
+        "Cell Image Analysis Techniques",
+        "Advanced Fluorescence Microscopy Techniques"
       ],
       "media": {
         "venue": "Cell Reports Methods"
@@ -21353,12 +21651,7 @@
       "kind": "post",
       "publishedAt": "2023-05-27T03:56:00.000Z",
       "tags": [],
-      "media": {
-        "engagement": {
-          "likes": 234,
-          "reposts": 5
-        }
-      },
+      "media": {},
       "live": true
     },
     {
@@ -21373,12 +21666,7 @@
       "kind": "post",
       "publishedAt": "2023-05-25T21:19:00.000Z",
       "tags": [],
-      "media": {
-        "engagement": {
-          "likes": 61,
-          "reposts": 5
-        }
-      },
+      "media": {},
       "live": true
     },
     {
@@ -21453,12 +21741,7 @@
       "kind": "post",
       "publishedAt": "2023-05-06T22:00:00.000Z",
       "tags": [],
-      "media": {
-        "engagement": {
-          "likes": 88,
-          "reposts": 18
-        }
-      },
+      "media": {},
       "live": true
     },
     {
@@ -21473,12 +21756,7 @@
       "kind": "post",
       "publishedAt": "2023-05-05T16:11:00.000Z",
       "tags": [],
-      "media": {
-        "engagement": {
-          "likes": 97,
-          "reposts": 6
-        }
-      },
+      "media": {},
       "live": true
     },
     {
@@ -21493,12 +21771,7 @@
       "kind": "post",
       "publishedAt": "2023-05-05T07:11:00.000Z",
       "tags": [],
-      "media": {
-        "engagement": {
-          "likes": 38,
-          "reposts": 1
-        }
-      },
+      "media": {},
       "live": true
     },
     {
@@ -21533,12 +21806,7 @@
       "kind": "post",
       "publishedAt": "2023-05-02T19:53:00.000Z",
       "tags": [],
-      "media": {
-        "engagement": {
-          "likes": 119,
-          "reposts": 7
-        }
-      },
+      "media": {},
       "live": true
     },
     {
@@ -21613,12 +21881,7 @@
       "kind": "post",
       "publishedAt": "2023-04-27T17:53:00.000Z",
       "tags": [],
-      "media": {
-        "engagement": {
-          "likes": 25,
-          "reposts": 3
-        }
-      },
+      "media": {},
       "live": true
     },
     {
@@ -21653,12 +21916,7 @@
       "kind": "post",
       "publishedAt": "2023-04-27T05:01:00.000Z",
       "tags": [],
-      "media": {
-        "engagement": {
-          "likes": 24,
-          "reposts": 1
-        }
-      },
+      "media": {},
       "live": true
     },
     {
@@ -21713,12 +21971,7 @@
       "kind": "post",
       "publishedAt": "2023-04-23T01:10:00.000Z",
       "tags": [],
-      "media": {
-        "engagement": {
-          "likes": 20,
-          "reposts": 1
-        }
-      },
+      "media": {},
       "live": true
     },
     {
@@ -21733,12 +21986,7 @@
       "kind": "post",
       "publishedAt": "2023-04-23T00:35:00.000Z",
       "tags": [],
-      "media": {
-        "engagement": {
-          "likes": 11,
-          "reposts": 2
-        }
-      },
+      "media": {},
       "live": true
     },
     {
@@ -21753,12 +22001,7 @@
       "kind": "post",
       "publishedAt": "2023-04-22T22:46:00.000Z",
       "tags": [],
-      "media": {
-        "engagement": {
-          "likes": 36,
-          "reposts": 3
-        }
-      },
+      "media": {},
       "live": true
     },
     {
@@ -21773,12 +22016,7 @@
       "kind": "post",
       "publishedAt": "2023-04-22T22:46:00.000Z",
       "tags": [],
-      "media": {
-        "engagement": {
-          "likes": 51,
-          "reposts": 3
-        }
-      },
+      "media": {},
       "live": true
     },
     {
@@ -24323,6 +24561,26 @@
         }
       ],
       "blueskyDid": "did:plc:awlk3fe4vlfogearqasxtlxs"
+    },
+    "feed-1d0293ea8f7213d08539": {
+      "id": "feed-1d0293ea8f7213d08539",
+      "name": "Don Moynihan",
+      "handle": "@donmoyn.bsky.social",
+      "siteUrl": "https://bsky.app/profile/donmoyn.bsky.social",
+      "bio": "Policy Professor, Ford School, University of Michigan. Irish immigrant. Administrative burdens guy. Free newsletter, Can We Still Govern?: https://donmoynihan.substack.com",
+      "avatar": "DM",
+      "color": "#1d0293",
+      "follows": [],
+      "followed": false,
+      "sources": [
+        {
+          "kind": "post",
+          "label": "Bluesky",
+          "uri": "https://bsky.app/profile/donmoyn.bsky.social/rss",
+          "adapter": "rss"
+        }
+      ],
+      "blueskyDid": "did:plc:2rrp7amblhg3xoly5n5huiqv"
     }
   },
   "edges": [
@@ -24522,6 +24780,12 @@
       "method": "seed"
     },
     {
+      "fromId": "murfalo",
+      "toId": "feed-5c39559b6669a47bb5b1",
+      "method": "bluesky",
+      "originUri": "https://public.api.bsky.app/xrpc/app.bsky.graph.getFollows?actor=murfalo.bsky.social&limit=40"
+    },
+    {
       "fromId": "feed-bccf395e03344f2cbc7d",
       "toId": "feed-156a4be7b970af7d5768",
       "method": "bluesky",
@@ -24538,12 +24802,6 @@
       "toId": "feed-8806a1542f83d82805ca",
       "method": "bluesky",
       "originUri": "https://public.api.bsky.app/xrpc/app.bsky.graph.getFollows?actor=apples.bsky.social&limit=10"
-    },
-    {
-      "fromId": "murfalo",
-      "toId": "feed-5c39559b6669a47bb5b1",
-      "method": "bluesky",
-      "originUri": "https://public.api.bsky.app/xrpc/app.bsky.graph.getFollows?actor=murfalo.bsky.social&limit=40"
     },
     {
       "fromId": "karpathy",
@@ -24619,12 +24877,6 @@
     },
     {
       "fromId": "tim-oreilly",
-      "toId": "karpathy",
-      "method": "bluesky",
-      "originUri": "https://public.api.bsky.app/xrpc/app.bsky.graph.getFollows?actor=timoreilly.bsky.social&limit=40"
-    },
-    {
-      "fromId": "tim-oreilly",
       "toId": "feed-0b64d005c8f16baa2db4",
       "method": "bluesky",
       "originUri": "https://public.api.bsky.app/xrpc/app.bsky.graph.getFollows?actor=timoreilly.bsky.social&limit=40"
@@ -24662,6 +24914,12 @@
     {
       "fromId": "tim-oreilly",
       "toId": "feed-977bbfcbf030daee748b",
+      "method": "bluesky",
+      "originUri": "https://public.api.bsky.app/xrpc/app.bsky.graph.getFollows?actor=timoreilly.bsky.social&limit=40"
+    },
+    {
+      "fromId": "tim-oreilly",
+      "toId": "feed-1d0293ea8f7213d08539",
       "method": "bluesky",
       "originUri": "https://public.api.bsky.app/xrpc/app.bsky.graph.getFollows?actor=timoreilly.bsky.social&limit=40"
     },
@@ -24924,49 +25182,49 @@
       "error": null
     },
     "bluesky murfalo https://public.api.bsky.app/xrpc/app.bsky.graph.getFollows?actor=murfalo.bsky.social": {
-      "startedMicros": 1795928831220872,
+      "startedMicros": 1795965571556952,
       "error": null,
       "limit": 10,
       "followsCount": 1
     },
     "bluesky tim-oreilly https://public.api.bsky.app/xrpc/app.bsky.graph.getFollows?actor=timoreilly.bsky.social": {
-      "startedMicros": 1795928833491514,
+      "startedMicros": 1795965571557130,
       "error": null,
       "limit": 10,
       "followsCount": 28
     },
     "bluesky simon-willison https://public.api.bsky.app/xrpc/app.bsky.graph.getFollows?actor=simonwillison.net": {
-      "startedMicros": 1795928834764961,
+      "startedMicros": 1795965571557145,
       "error": null,
       "limit": 10,
       "followsCount": 1486
     },
     "bluesky contrapoints https://public.api.bsky.app/xrpc/app.bsky.graph.getFollows?actor=contrapoints.bsky.social": {
-      "startedMicros": 1795928836584877,
+      "startedMicros": 1795965571557154,
       "error": null,
       "limit": 10,
       "followsCount": 134
     },
     "bluesky roxane-gay https://public.api.bsky.app/xrpc/app.bsky.graph.getFollows?actor=roxanegay.bsky.social": {
-      "startedMicros": 1795928838065513,
+      "startedMicros": 1795965571765567,
       "error": null,
       "limit": 10,
       "followsCount": 292
     },
     "bluesky trixie-mattel https://public.api.bsky.app/xrpc/app.bsky.graph.getFollows?actor=trixiemattel.bsky.social": {
-      "startedMicros": 1795928839311059,
+      "startedMicros": 1795965571822339,
       "error": null,
       "limit": 10,
       "followsCount": 2
     },
     "bluesky feed-5c39559b6669a47bb5b1 https://public.api.bsky.app/xrpc/app.bsky.graph.getFollows?actor=asapdiscovery.bsky.social": {
-      "startedMicros": 1795928839968418,
+      "startedMicros": 1795965571841010,
       "error": null,
       "limit": 10,
       "followsCount": 12
     },
     "bluesky karpathy https://public.api.bsky.app/xrpc/app.bsky.graph.getFollows?actor=karpathy.bsky.social": {
-      "startedMicros": 1795928832307522,
+      "startedMicros": 1795965571557109,
       "error": null,
       "limit": 10,
       "followsCount": 13
