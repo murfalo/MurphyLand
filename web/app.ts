@@ -1549,7 +1549,7 @@ export function bootReader({ brandName = 'Murphy land' } = {}) {
   function renderAboutPanel(): string {
     return `
       <div class="stack-md about-copy">
-        <p>The slopocalypse and its consequences have been a disaster for the human race. Murphy land is a small, statically hosted reader built on RSS and Atom that promotes joy and mental wellness by taking back control over your algorithm.</p>
+        <p>The slopocalypse and its consequences have been a disaster for the human race. Murphy land is a small, statically hosted reader built on RSS and Atom that takes back control over your algorithm.</p>
         <p>Murphy land is curated to my own tastes. Feel free to browse, or ask your agent to <a href="${GITHUB_URL}" target="_blank" rel="noopener noreferrer">fork &amp; customize your own feed</a> today!</p>
       </div>`;
   }
