@@ -6,7 +6,7 @@
 
 <p align="center">
   <strong>
-    Resist the slopocalypse using agents and RSS
+    Resist the slopocalypse
   </strong>
 </p>
 
