@@ -317,11 +317,11 @@ export function localDateKey(ts: number | Date = Date.now()): string {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 }
 
-export function formatEditionDate(dateStr: string, style: 'long' | 'med' = 'long'): string {
+export function formatEditionDate(dateStr: string, style: 'long' | 'med' | 'short' = 'long'): string {
   const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(dateStr ?? ''));
   if (!m) return dateLong.format(new Date());
   const d = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
-  return style === 'med' ? dateMed.format(d) : dateLong.format(d);
+  return style === 'short' ? dateShort.format(d) : style === 'med' ? dateMed.format(d) : dateLong.format(d);
 }
 
 export function editionTimeline(dates: unknown, fallbackDate = ''): string[] {
@@ -1058,7 +1058,10 @@ export function bootReader({ brandName = 'Murphy land' } = {}) {
     const latest = tl.at(-1) || state.todayDate;
     const shownDate = state.editionDate || latest;
     const dateEl = $('editionDate');
-    if (dateEl) { dateEl.textContent = formatEditionDate(shownDate); dateEl.dateTime = shownDate; }
+    if (dateEl) {
+      dateEl.innerHTML = `<span class="ed-long">${esc(formatEditionDate(shownDate, 'long'))}</span><span class="ed-short">${esc(formatEditionDate(shownDate, 'short'))}</span>`;
+      dateEl.dateTime = shownDate;
+    }
     const prevBtn = $('prevEditionBtn'), nextBtn = $('nextEditionBtn'), todayBtn = $('todayEditionBtn');
     const idx = tl.indexOf(shownDate);
     const hasPrev = idx > 0, hasNext = idx >= 0 && idx < tl.length - 1;
@@ -1224,6 +1227,11 @@ export function bootReader({ brandName = 'Murphy land' } = {}) {
     const endlessEl = $('endlessToggle') as HTMLInputElement | null;
     if (endlessEl) endlessEl.checked = state.mode === 'endless';
     hopPickerCtrl?.sync(); kindPickerCtrl?.sync(); posterPickerCtrl?.sync(); sortPickerCtrl?.sync();
+
+    const filterCount = (state.author ? 1 : 0) + (state.hop !== 'all' ? 1 : 0) + (state.kind !== 'all' ? 1 : 0) + (state.sort !== 'curated' ? 1 : 0);
+    const filtersBtn = $('filtersToggleBtn'), filtersLbl = $('filtersToggleLabel');
+    if (filtersBtn) filtersBtn.classList.toggle('is-active', filterCount > 0);
+    if (filtersLbl) filtersLbl.textContent = filterCount > 0 ? `Filters (${filterCount})` : 'Filters';
 
     const activeBar = $('activeFilterBar');
     if (activeBar) {
@@ -2097,6 +2105,13 @@ export function bootReader({ brandName = 'Murphy land' } = {}) {
       if (state.mode === 'edition' && state.items.length > PAGE_SIZE) return loadFeed();
       renderFeed();
     }));
+
+    $('filtersToggleBtn')?.addEventListener('click', () => {
+      const meta = $('feedMeta'), btn = $('filtersToggleBtn');
+      if (!meta || !btn) return;
+      const open = meta.classList.toggle('filters-open');
+      btn.setAttribute('aria-expanded', String(open));
+    });
 
     $('closeSheetBtn')?.addEventListener('click', closeSheet);
     $('sheetBackdrop')?.addEventListener('click', () => { closeSheet(); closeAdminModal(); });
