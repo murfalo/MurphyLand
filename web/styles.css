@@ -118,7 +118,6 @@ code { font: 0.84em var(--mono); background: var(--recess); padding: 0.08em 0.34
   padding: 13px 0 4px; font: 600 0.76rem/1.4 var(--font); color: var(--muted);
 }
 .edition-nav { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
-.ed-short { display: none; }
 .ed-arrow { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 6px; font: 700 0.78rem/1 var(--font); color: var(--muted); }
 .ed-arrow:hover:not(:disabled) { background: var(--hover); color: var(--b700); }
 .ed-arrow:disabled { opacity: 0.32; cursor: default; }
@@ -391,13 +390,7 @@ code { font: 0.84em var(--mono); background: var(--recess); padding: 0.08em 0.34
 .check-row { display: inline-flex; align-items: center; gap: 8px; font: 600 0.8rem/1.4 var(--font); color: var(--muted-ink); cursor: pointer; }
 .check-row input[type="checkbox"] { width: 15px; height: 15px; accent-color: var(--b700); }
 
-@media (max-width: 680px) {
-  .dateline { flex-wrap: nowrap; gap: 8px; }
-  .dateline-right { flex-wrap: nowrap; gap: 6px; }
-  .ed-long { display: none; }
-  .ed-short { display: inline; }
-  .nav { display: none; }
-  .nav-menu-btn { display: inline-flex; }
+@media (max-width: 780px) {
   .feed-meta { gap: 8px; }
   .feed-meta-left { flex-wrap: nowrap; gap: 8px; min-width: 0; }
   .filters-toggle { display: inline-flex; }
@@ -406,9 +399,22 @@ code { font: 0.84em var(--mono); background: var(--recess); padding: 0.08em 0.34
   .feed-filters .pick, .feed-filters .pick.is-poster { width: 100%; }
 }
 
+@media (max-width: 660px) {
+  .dateline { flex-wrap: nowrap; gap: 6px; }
+  .dateline-right { flex-wrap: nowrap; gap: 4px; }
+  .nav { display: none; }
+  .nav-menu-btn { display: inline-flex; }
+  .masthead { display: flex; flex-wrap: nowrap; justify-content: space-between; align-items: center; gap: 8px; padding: 12px 0 14px; }
+}
+
 @media (max-width: 600px) {
   .folio { padding: 0 14px 56px; }
-  .masthead { display: flex; flex-wrap: nowrap; justify-content: space-between; align-items: center; gap: 8px; padding: 12px 0 14px; }
+  .dateline { font-size: 0.71rem; }
+  .edition-nav { gap: 3px; }
+  .ed-arrow { width: 18px; height: 20px; }
+  .nav-menu-btn { height: 26px; padding: 0 7px; font-size: 0.72rem; gap: 4px; }
+  .icon-btn { width: 26px; height: 26px; }
+  .icon-btn svg { width: 15px; height: 15px; }
   .brand { gap: 8px; min-width: 0; }
   .brand-logo { width: 32px; height: 32px; }
   .masthead h1 { font-size: 1.48rem; white-space: nowrap; }
