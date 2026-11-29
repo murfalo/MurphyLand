@@ -6,9 +6,9 @@ import { join } from 'node:path';
 import type { AddressInfo } from 'node:net';
 import { createServer } from '../server.ts';
 import {
-  blueskyHandle, discoverFeedUrl, discoverPrimaryFeedFromBluesky, discoveryInputs, extractBioFeedCandidates,
+  applePodcastId, blueskyHandle, discoverFeedUrl, discoverPrimaryFeedFromBluesky, discoveryInputs, extractBioFeedCandidates,
   fetchSource, isPrivateIp, isPublicHost, matchDiscovery, normalizeFeed, parseGwernBlogIndex,
-  parseOpenAlex, parseScholar, parseTwitterInput, readDiscoveryList, resolveTwitterEntry, resolveYouTubeFeed
+  parseOpenAlex, parseScholar, parseTwitterInput, readDiscoveryList, resolveApplePodcastFeed, resolveTwitterEntry, resolveYouTubeFeed
 } from '../engine/fetch.ts';
 import { defaultSeed, handleDirectory } from '../engine/people.ts';
 import { cacheKey, computeGraph, createStore, provenance, refreshFeeds } from '../engine/refresh.ts';
@@ -461,4 +461,30 @@ test('joy & wellness recommender: formats, guards, prior-edition cooldown, impli
   const harvested = await discoverPrimaryFeedFromBluesky({ bio: 'Essayist', handle: 'writer.example.org' }, bioNet);
   assert.equal(harvested?.source.uri, 'https://writer.example.org/feed.xml');
   assert.equal(harvested?.siteUrl, 'https://writer.example.org/');
+
+  // Podcast RSS parsing, Apple Podcasts lookup, Pushkin-style HTML auto-discovery, and podcast ranking
+  assert.equal(applePodcastId('https://podcasts.apple.com/us/podcast/the-happiness-lab/id1474245040'), '1474245040');
+  const podRss = '<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd"><channel><title>Happy Pod</title><link>https://pod.example/</link>' +
+    '<itunes:image href="https://pod.example/show.jpg"/><item><title>Episode One</title><guid>ep-1</guid><pubDate>2026-11-28T08:00:00Z</pubDate>' +
+    '<description>Science of joy.</description><enclosure url="https://cdn.pod.example/ep1.mp3" type="audio/mpeg" length="12345"/><itunes:duration>2360</itunes:duration></item></channel></rss>';
+  const podNet = mockNet({
+    'https://show.example/podcast': '<html><body><a href="https://feeds.megaphone.fm/stale-404">RSS</a><a href="https://podcasts.apple.com/podcast/id1474245040">Apple</a></body></html>',
+    'https://itunes.apple.com/lookup?id=1474245040&entity=podcast': JSON.stringify({ results: [{ collectionName: 'Happy Pod', artistName: 'Host', feedUrl: 'https://cdn.pod.example/podcast.rss' }] }),
+    'https://cdn.pod.example/podcast.rss': podRss
+  });
+  const resolvedApple = await resolveApplePodcastFeed('https://podcasts.apple.com/podcast/id1474245040', podNet);
+  assert.equal(resolvedApple.feedUri, 'https://cdn.pod.example/podcast.rss');
+  const discoveredPod = await discoverFeedUrl('https://show.example/podcast', podNet);
+  assert.equal(discoveredPod.uri, 'https://cdn.pod.example/podcast.rss');
+  assert.equal(discoveredPod.kind, 'podcast');
+  const fetchedPod = await fetchSource({ uri: 'https://podcasts.apple.com/podcast/id1474245040', adapter: 'rss', kind: 'post', label: 'Podcast' }, 'the-happiness-lab', podNet);
+  assert.equal(fetchedPod.items[0].kind, 'podcast');
+  assert.equal(fetchedPod.items[0].media.audio, 'https://cdn.pod.example/ep1.mp3');
+  assert.equal(fetchedPod.items[0].media.duration, '2360');
+  assert.equal(fetchedPod.items[0].media.image, 'https://pod.example/show.jpg');
+  assert.equal(classifyFormat(fetchedPod.items[0]), 'podcast');
+  const podPriors = parseTaste('I like podcasts.');
+  assert.ok(podPriors['kind:podcast'] > 0 && podPriors['keyword:podcast'] === undefined);
+  const scoredPod = scoreItem(fetchedPod.items[0], graph, { priors: podPriors, weights: emptyWeights, now });
+  assert.ok(scoredPod.blame.factors.some(f => f.label === 'Podcast episode' && f.delta === 0.7));
 });

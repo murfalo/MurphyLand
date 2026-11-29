@@ -1,5 +1,6 @@
 {
-  "tasteText": "I like posts, papers, and reviews of films, albums, anime and books. Show me less routine activity, such as commit logs.",
+  "tasteText": "I like posts, papers, podcasts, and reviews of films, albums, anime and books. Show me less routine activity, such as commit logs.",
+  "tasteEdited": true,
   "discoveryPerFollow": 10,
   "votes": {
     "656a4dd88e55c61d9cf4": 1

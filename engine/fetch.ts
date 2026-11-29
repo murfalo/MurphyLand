@@ -8,7 +8,7 @@ import { handleDirectory } from './people.ts';
 import { attributes, blogrollLink, excerpt, parseFeed, parseOpml, plainText, webUrl, type ParsedFeed } from './xml.ts';
 
 export const rootDir = resolve(import.meta.dirname, '..');
-export const kinds = ['post', 'paper', 'film', 'music', 'anime', 'book', 'video', 'code'] as const;
+export const kinds = ['post', 'paper', 'film', 'music', 'anime', 'book', 'video', 'podcast', 'code'] as const;
 export const digest = (value: string): string => createHash('sha256').update(value).digest('hex').slice(0, 20);
 
 export interface FetchOptions {
@@ -24,7 +24,7 @@ export interface FetchOptions {
 
 const sourceKinds = new Map(Object.entries({
   Blog: 'post', AOTY: 'music', StoryGraph: 'book', Letterboxd: 'film', MyAnimeList: 'anime',
-  'Google Scholar': 'paper', PDB: 'paper', GitHub: 'code', Bluesky: 'post'
+  'Google Scholar': 'paper', PDB: 'paper', Podcast: 'podcast', GitHub: 'code', Bluesky: 'post'
 }).map(([name, kind]) => [name.toLowerCase(), kind]));
 
 /* ---------- SSRF protection ---------- */
@@ -176,8 +176,63 @@ const youtubeHost = (host: string) => /^(?:(?:www|m)\.)?youtube\.com$/i.test(hos
 const youtubeFeed = (id: string) => 'https://www.youtube.com/feeds/videos.xml?channel_id=' + id;
 const inputUrl = (input: unknown) => {
   const s = String(input).trim();
-  return webUrl(/^(?:(?:www|m)\.)?(?:youtube\.com|scholar\.google\.com)\//i.test(s) ? 'https://' + s : s);
+  return webUrl(/^(?:(?:www|m)\.)?(?:youtube\.com|scholar\.google\.com|podcasts\.apple\.com)\//i.test(s) ? 'https://' + s : s);
 };
+
+export function applePodcastId(input: unknown): string {
+  const s = String(input ?? '').trim();
+  if (!s) return '';
+  const url = webUrl(/^podcasts\.apple\.com\//i.test(s) ? 'https://' + s : s);
+  if (!url) return '';
+  const u = new URL(url);
+  if (!/^(?:podcasts|itunes)\.apple\.com$/i.test(u.hostname)) return '';
+  return /\/id(\d{5,15})(?:\/|$)/i.exec(u.pathname)?.[1] || '';
+}
+
+export async function resolveApplePodcastFeed(
+  input: string,
+  options: FetchOptions = {}
+): Promise<{ feedUri: string; title: string; artist: string; siteUrl: string }> {
+  const id = /^\d{5,15}$/.test(String(input).trim()) ? String(input).trim() : applePodcastId(input);
+  if (!id) throw new Error('Expected an Apple Podcasts URL with an id (for example podcasts.apple.com/podcast/id...)');
+  const lookupUrl = 'https://itunes.apple.com/lookup?id=' + encodeURIComponent(id) + '&entity=podcast';
+  const { text } = await documentAt(lookupUrl, { ...options, accept: 'application/json' });
+  let payload: any;
+  try { payload = JSON.parse(text); } catch { throw new Error('Apple Podcasts lookup returned unreadable JSON'); }
+  const match = (Array.isArray(payload?.results) ? payload.results : []).find((r: any) => webUrl(r?.feedUrl));
+  const feedUri = webUrl(match?.feedUrl);
+  if (!feedUri) throw new Error('No public RSS feed found for this Apple Podcast.');
+  return {
+    feedUri,
+    title: plainText(match?.collectionName || match?.trackName || ''),
+    artist: plainText(match?.artistName || ''),
+    siteUrl: webUrl(match?.collectionViewUrl) || 'https://podcasts.apple.com/podcast/id' + id
+  };
+}
+
+const PODCAST_FEED_RE = /(?:omnycontent\.com\/d\/playlist\/|feeds\.(?:megaphone\.fm|simplecast\.com|transistor\.fm|buzzsprout\.com|acast\.com|captivate\.fm|fireside\.fm|libsyn\.com|npr\.org|redcircle\.com|podiant\.co)\/|anchor\.fm\/s\/[^/]+\/podcast\/rss|\/podcast\.rss(?:[?#]|$)|\.rss(?:[?#]|$))/i;
+
+function podcastLinksInHtml(html: string, docUrl: string): { appleUrl: string; rssUrls: string[] } {
+  const markup = html.replace(/<!--[\s\S]*?-->|<(script|style)\b[^>]*>[\s\S]*?<\/\1\s*>/gi, '');
+  const base = webUrl(attributes(markup.match(/<base\b[^>]*>/i)?.[0] ?? '').href, docUrl) || docUrl;
+  let appleUrl = '';
+  const rssUrls: string[] = [];
+  const seenRss = new Set<string>();
+  for (const [tag] of markup.matchAll(/<a\b(?:[^>"']|"[^"]*"|'[^']*')*>/gi)) {
+    const href = webUrl(attributes(tag).href, base);
+    if (!href) continue;
+    if (!appleUrl && applePodcastId(href)) { appleUrl = href; continue; }
+    if (PODCAST_FEED_RE.test(href) && !seenRss.has(href)) {
+      seenRss.add(href);
+      rssUrls.push(href);
+    }
+  }
+  if (!appleUrl) {
+    const rawApple = /https?:\/\/podcasts\.apple\.com\/[^\s"'<>]+\/id\d{5,15}/i.exec(html)?.[0];
+    if (rawApple && applePodcastId(rawApple)) appleUrl = webUrl(rawApple);
+  }
+  return { appleUrl, rssUrls: rssUrls.slice(0, 3) };
+}
 
 export async function resolveYouTubeFeed(input: string, options: FetchOptions = {}): Promise<string> {
   const value = String(input).trim();
@@ -248,18 +303,45 @@ export async function discoverFeedUrl(input: string, options: FetchOptions = {})
   if (!uri) throw new Error('Enter an HTTP or HTTPS feed or site URL');
   const parsedUrl = new URL(uri);
   if (isScholar(parsedUrl) || openAlexAuthorId(parsedUrl) || isGwernIndex(parsedUrl)) return guessSource(uri);
+  if (applePodcastId(uri)) {
+    const resolved = await resolveApplePodcastFeed(uri, options);
+    const doc = await documentAt(resolved.feedUri, options);
+    const parsed = parseFeed(doc.text, doc.url);
+    return { uri: resolved.feedUri, adapter: parsed.adapter, kind: 'podcast', label: parsed.title || resolved.title || 'Podcast' };
+  }
   let document = await documentAt(uri, options);
   let sourceUri = uri;
   const prefix = document.text.slice(0, 8192);
   if (/<(?:!doctype\s+html|html|head|link)\b/i.test(prefix) && !/<(?:[\w.-]+:)?(?:rss|feed)\b/i.test(prefix)) {
     const alternate = alternateFeedLink(document.text, document.url);
-    if (!alternate) throw new Error('This page advertises no RSS or Atom feed. Supply a direct feed URL.');
-    sourceUri = alternate;
-    if (youtubeHost(new URL(sourceUri).hostname) || isScholar(new URL(sourceUri))) return guessSource(sourceUri);
-    document = await documentAt(sourceUri, options);
+    let resolvedDoc: { text: string; url: string } | null = null;
+    if (alternate) {
+      if (youtubeHost(new URL(alternate).hostname) || isScholar(new URL(alternate))) return guessSource(alternate);
+      try { resolvedDoc = await documentAt(alternate, options); sourceUri = alternate; } catch {}
+    }
+    if (!resolvedDoc) {
+      const { appleUrl, rssUrls } = podcastLinksInHtml(document.text, document.url);
+      if (appleUrl) {
+        try {
+          const resolved = await resolveApplePodcastFeed(appleUrl, options);
+          resolvedDoc = await documentAt(resolved.feedUri, options);
+          sourceUri = resolved.feedUri;
+        } catch {}
+      }
+      if (!resolvedDoc) {
+        for (const candidate of rssUrls) {
+          try { resolvedDoc = await documentAt(candidate, options); sourceUri = candidate; break; } catch {}
+        }
+      }
+    }
+    if (!resolvedDoc) throw new Error('This page advertises no RSS or Atom feed. Supply a direct feed URL.');
+    document = resolvedDoc;
   }
   const parsed = parseFeed(document.text, document.url);
-  return { uri: sourceUri, adapter: parsed.adapter, kind: 'post', label: parsed.adapter === 'ourspace' ? 'OurSpace XML' : parsed.title || new URL(sourceUri).hostname };
+  return {
+    uri: sourceUri, adapter: parsed.adapter, kind: parsed.isPodcast ? 'podcast' : 'post',
+    label: parsed.adapter === 'ourspace' ? 'OurSpace XML' : parsed.title || new URL(sourceUri).hostname
+  };
 }
 
 const identify = (authorId: string, key: string) => digest(authorId + '\n' + key);
@@ -270,7 +352,7 @@ export function normalizeFeed(parsed: ParsedFeed, source: Source, authorId: stri
     const { videoId } = entry;
     const youtube = typeof videoId === 'string' && /^[\w-]{1,64}$/.test(videoId);
     const sharedSiversLink = authorId === 'derek-sivers' && /\/d\/?$/.test(entry.link);
-    const itemUri = (sharedSiversLink && webUrl(entry.id)) || entry.link || (youtube ? 'https://www.youtube.com/watch?v=' + videoId : '');
+    const itemUri = (sharedSiversLink && webUrl(entry.id)) || entry.link || (youtube ? 'https://www.youtube.com/watch?v=' + videoId : '') || (entry.audio ? parsed.siteUrl || entry.audio : '');
     if (!itemUri) return [];
     const category = ourspace ? entry.categories.find(tag => sourceKinds.has(tag.toLowerCase())) : undefined;
     const rawBody = plainText((youtube && entry.mediaDescription) || entry.description || entry.content || entry.mediaDescription || entry.title);
@@ -278,10 +360,12 @@ export function normalizeFeed(parsed: ParsedFeed, source: Source, authorId: stri
     const body = commentsOnly ? '' : rawBody;
     const title = entry.title || excerpt(body || rawBody, 90) || 'Untitled entry';
     const bookNote = authorId === 'derek-sivers' && (/\/book(?:\/|$)/.test(new URL(itemUri).pathname) || /\bbook (?:notes?|review)\b/i.test([title, ...entry.categories].join(' ')));
-    const kind = (category && sourceKinds.get(category.toLowerCase())) || (bookNote && 'book') || source.kind || 'post';
+    const isPodcastItem = Boolean(entry.audio) && (!source.kind || source.kind === 'post');
+    const kind = (category && sourceKinds.get(category.toLowerCase())) || (bookNote && 'book') || (isPodcastItem && 'podcast') || source.kind || 'post';
     const media: RawItem['media'] = {};
-    const image = youtube ? 'https://i.ytimg.com/vi/' + videoId + '/hqdefault.jpg' : entry.image;
+    const image = youtube ? 'https://i.ytimg.com/vi/' + videoId + '/hqdefault.jpg' : (entry.image || (entry.audio ? parsed.logo : ''));
     if (image) media.image = image;
+    if (entry.audio) media.audio = entry.audio;
     if (entry.duration) media.duration = entry.duration;
     if (entry.rating) media.rating = entry.rating + '/5';
     if (commentsOnly && entry.comments !== itemUri) {
@@ -414,14 +498,39 @@ export async function fetchSource(source: Source, authorId: string, options: Fet
       document = await documentAt(feedUrl, options);
       effectiveAdapter = 'youtube';
       if (!effectiveKind || effectiveKind === 'post') effectiveKind = 'video';
+    } else if (applePodcastId(source.uri)) {
+      const resolved = await resolveApplePodcastFeed(source.uri, options);
+      document = await documentAt(resolved.feedUri, options);
+      if (!effectiveKind || effectiveKind === 'post') effectiveKind = 'podcast';
     }
   }
   document ??= await documentAt(source.uri, options);
   if (source.adapter === 'rss') {
-    const alt = alternateFeedLink(document.text, document.url);
-    if (alt) document = await documentAt(alt, options);
+    const prefix = document.text.slice(0, 8192);
+    if (/<(?:!doctype\s+html|html|head|link)\b/i.test(prefix) && !/<(?:[\w.-]+:)?(?:rss|feed)\b/i.test(prefix)) {
+      const alt = alternateFeedLink(document.text, document.url);
+      let nextDoc: { text: string; url: string } | null = null;
+      if (alt) { try { nextDoc = await documentAt(alt, options); } catch {} }
+      if (!nextDoc) {
+        const { appleUrl, rssUrls } = podcastLinksInHtml(document.text, document.url);
+        if (appleUrl) {
+          try {
+            const resolved = await resolveApplePodcastFeed(appleUrl, options);
+            nextDoc = await documentAt(resolved.feedUri, options);
+            if (!effectiveKind || effectiveKind === 'post') effectiveKind = 'podcast';
+          } catch {}
+        }
+        if (!nextDoc) {
+          for (const candidate of rssUrls) {
+            try { nextDoc = await documentAt(candidate, options); break; } catch {}
+          }
+        }
+      }
+      if (nextDoc) document = nextDoc;
+    }
   }
   const parsed = parseFeed(document.text, document.url);
+  if (parsed.isPodcast && (!effectiveKind || effectiveKind === 'post')) effectiveKind = 'podcast';
   const adapter = parsed.adapter === 'ourspace' || (options.detectAdapter && effectiveAdapter === 'rss') ? parsed.adapter : effectiveAdapter;
   const metadata = {
     adapter, title: parsed.title, siteUrl: parsed.siteUrl, ...(parsed.logo && { logo: parsed.logo }),

@@ -404,8 +404,8 @@ export function createEngine(options: EngineOptions = {}) {
       const uri = requiredString(body.uri, 'uri');
       if (body.name !== undefined && typeof body.name !== 'string') throw problem('name must be a string');
       if (body.handle !== undefined && typeof body.handle !== 'string') throw problem('handle must be a string');
-      const sourceHints = new Set(['auto', 'rss', 'atom', 'youtube', 'scholar', 'openalex', 'gwern', 'twitter', 'ourspace', 'bluesky', 'opml']);
-      const hintDefaults: Record<string, string> = { youtube: 'video', scholar: 'paper', openalex: 'paper' };
+      const sourceHints = new Set(['auto', 'rss', 'atom', 'youtube', 'podcast', 'scholar', 'openalex', 'gwern', 'twitter', 'ourspace', 'bluesky', 'opml']);
+      const hintDefaults: Record<string, string> = { youtube: 'video', podcast: 'podcast', scholar: 'paper', openalex: 'paper' };
       let normalizedKind: string | undefined;
       if (body.kind !== undefined) {
         if (typeof body.kind !== 'string') throw problem('Unknown item kind');

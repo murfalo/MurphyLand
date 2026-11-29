@@ -1,7 +1,7 @@
 // Pure TypeScript deduplication, ranking, taste parsing, vote model, provenance, and shared types.
 // Zero Node.js dependencies — shared directly by the Node engine and the browser static client.
 
-export type Kind = 'post' | 'paper' | 'film' | 'music' | 'anime' | 'book' | 'video' | 'code';
+export type Kind = 'post' | 'paper' | 'film' | 'music' | 'anime' | 'book' | 'video' | 'podcast' | 'code';
 export type Adapter = 'ourspace' | 'rss' | 'atom' | 'youtube' | 'scholar' | 'openalex' | 'gwern';
 export type Hop = 0 | 1 | 2;
 export type DiscoveryMethod = 'self' | 'ourspace' | 'bluesky' | 'opml' | 'seed';
@@ -43,10 +43,11 @@ export interface AlsoOnLink {
   adapter?: string;
 }
 
-export type ItemFormat = 'longform' | 'video' | 'short' | 'paper' | 'review' | 'micro';
+export type ItemFormat = 'longform' | 'video' | 'podcast' | 'short' | 'paper' | 'review' | 'micro';
 
 export interface ItemMedia {
   image?: string;
+  audio?: string;
   rating?: string;
   duration?: string;
   venue?: string;
@@ -452,7 +453,8 @@ const domains: Record<string, RegExp> = {
   post: /\b(?:posts?|blogs?|essays?|articles?|writing)\b/, paper: /\b(?:papers?|research|scholar|science|journals?)\b/,
   film: /\b(?:films?|movies?|cinema|letterboxd)\b/, music: /\b(?:music|albums?|records?|songs?|aoty)\b/,
   anime: /\b(?:anime|manga|sakuga|myanimelist)\b/, book: /\b(?:books?|novels?|reading|fiction|literature)\b/,
-  video: /\b(?:videos?|youtube|lectures?)\b/, code: /\b(?:code|coding|programming|software|github)\b/
+  video: /\b(?:videos?|youtube|lectures?)\b/, podcast: /\b(?:podcasts?|episodes?|audio shows?)\b/,
+  code: /\b(?:code|coding|programming|software|github)\b/
 };
 const markers = /(\b(?:don['’]t\s+(?:like|want)|do\s+not\s+(?:like|want)|no more|less|fewer|avoid|hide|dislike|skip|no|not|more|prefer|enjoy|love|(?:i|we|but)\s+like)\b|[.!?;\n]+)/gi;
 const negative = /^(?:don|do not|no\b|not\b|less|fewer|avoid|hide|dislike|skip)/;
@@ -468,7 +470,7 @@ const routinePatterns: Record<string, RegExp> = {
 const FORMAT_NOUNS = new Set([
   'post', 'blog', 'essay', 'article', 'writing', 'paper', 'research', 'scholar', 'journal',
   'film', 'movie', 'music', 'album', 'record', 'song', 'anime', 'manga', 'book', 'novel',
-  'reading', 'video', 'youtube', 'code', 'coding', 'review', 'log'
+  'reading', 'video', 'youtube', 'podcast', 'episode', 'code', 'coding', 'review', 'log'
 ]);
 
 export function parseTaste(tasteText = ''): Record<string, number> {
@@ -517,6 +519,7 @@ export function classifyFormat(item: RawItem): ItemFormat {
   }
   if (isSocialSyndication(item)) return 'micro';
   if (item.kind === 'paper' || item.adapter === 'openalex' || item.adapter === 'scholar') return 'paper';
+  if (item.kind === 'podcast' || Boolean(item.media?.audio)) return 'podcast';
   if (isYt) return 'video';
   if (item.kind === 'film' || item.kind === 'music' || item.kind === 'anime' || item.kind === 'book') return 'review';
   return 'longform';
@@ -805,6 +808,8 @@ export function scoreItem(
   const textLen = commentaryText.length;
   if (format === 'video') {
     add('Full video / essay', 0.75, 'quality');
+  } else if (format === 'podcast') {
+    add('Podcast episode', 0.7, 'quality');
   } else if (format === 'short') {
     add('Wellness · short-form guard', -0.9, 'wellness');
     wellnessFlagged = true;

@@ -1,5 +1,5 @@
 {
-  "lastRefreshedAt": "2026-11-29T15:52:07.416Z",
+  "lastRefreshedAt": "2026-11-29T16:14:45.636Z",
   "sources": {
     "murfalo https://murfalo.com/rss.xml": {
       "adapter": "ourspace",
@@ -2021,6 +2021,22 @@
       "startedMicros": 1795967526875048,
       "attemptedAt": "2026-11-29T15:52:06.875Z",
       "lastSuccessAt": "2026-11-29T15:52:07.416Z",
+      "status": "live",
+      "error": null
+    },
+    "the-happiness-lab https://www.omnycontent.com/d/playlist/e73c998e-6e60-432f-8610-ae210140c5b1/96c5c41e-0bc8-4661-b184-ae32006cd726/d623ef0b-3fee-4c26-b815-ae32006cd739/podcast.rss": {
+      "adapter": "rss",
+      "title": "The Happiness Lab with Dr. Laurie Santos",
+      "siteUrl": "https://www.pushkin.fm/",
+      "logo": "https://www.omnycontent.com/d/playlist/e73c998e-6e60-432f-8610-ae210140c5b1/96c5c41e-0bc8-4661-b184-ae32006cd726/d623ef0b-3fee-4c26-b815-ae32006cd739/image.jpg?t=1793649062&size=Large",
+      "identities": [],
+      "following": [],
+      "tasteText": "",
+      "uri": "https://www.omnycontent.com/d/playlist/e73c998e-6e60-432f-8610-ae210140c5b1/96c5c41e-0bc8-4661-b184-ae32006cd726/d623ef0b-3fee-4c26-b815-ae32006cd739/podcast.rss",
+      "authorId": "the-happiness-lab",
+      "startedMicros": 1795968885331869,
+      "attemptedAt": "2026-11-29T16:14:45.331Z",
+      "lastSuccessAt": "2026-11-29T16:14:45.636Z",
       "status": "live",
       "error": null
     }
@@ -9880,6 +9896,25 @@
       "live": true
     },
     {
+      "id": "8d2c0d21b43e9115400b",
+      "authorId": "the-happiness-lab",
+      "title": "What Surviving a Shark Attack Taught Ali Truwit About Resilience",
+      "body": "What if a sudden tragedy detonated all your future plans and the life you thought you were building? That's what happened to former Yale swimmer Ali Truwit. In this live conversation from the Museum of Science in Boston, Dr. Laurie speaks with Ali about how she rebuilt her life after a devastating shark attack, becoming a Paralympic…",
+      "itemUri": "https://omny.fm/shows/the-happiness-lab-with-dr-laurie-santos/what-surviving-a-shark-attack-taught-ali-truwit-about-resilience",
+      "sourceUri": "https://www.omnycontent.com/d/playlist/e73c998e-6e60-432f-8610-ae210140c5b1/96c5c41e-0bc8-4661-b184-ae32006cd726/d623ef0b-3fee-4c26-b815-ae32006cd739/podcast.rss",
+      "sourceLabel": "Podcast",
+      "adapter": "rss",
+      "kind": "podcast",
+      "publishedAt": "2026-11-23T08:00:00.000Z",
+      "tags": [],
+      "media": {
+        "image": "https://www.omnycontent.com/d/clips/e73c998e-6e60-432f-8610-ae210140c5b1/96c5c41e-0bc8-4661-b184-ae32006cd726/773a7a91-9ca9-4d10-8257-b50a01702976/image.jpg?t=1795386344&size=Large",
+        "audio": "https://pdrl.fm/e76c46/podtrac.com/pts/redirect.mp3/pscrb.fm/rss/p/tracking.swap.fm/track/SxlTEPDY7xDg35RXkASs/traffic.omny.fm/d/clips/e73c998e-6e60-432f-8610-ae210140c5b1/96c5c41e-0bc8-4661-b184-ae32006cd726/773a7a91-9ca9-4d10-8257-b50a01702976/audio.mp3?utm_source=Podcast&in_playlist=d623ef0b-3fee-4c26-b815-ae32006cd739",
+        "duration": "2360"
+      },
+      "live": true
+    },
+    {
       "id": "3aa088a0a3228b01e801",
       "authorId": "fantano",
       "title": "Fall Out Boy, IDK & Eminem, Jane Remover, King Gizzard | Weekly Track Roundup: 11/22/26",
@@ -13181,6 +13216,25 @@
       "live": true
     },
     {
+      "id": "9dc807aee99373df35f8",
+      "authorId": "the-happiness-lab",
+      "title": "How to Find Joy in an Imperfect Life with Dr. Kate Bowler",
+      "body": "We tend to think of joy as something we have to earn. Once we land that dream job, find the perfect partner, or get our lives in order, then we'll finally experience it. But life rarely goes according to plan. So what happens to our capacity for joy when things aren't going our way? In this live conversation from the Aspen Ideas…",
+      "itemUri": "https://omny.fm/shows/the-happiness-lab-with-dr-laurie-santos/how-to-find-joy-in-an-imperfect-life-with-dr-kate-bowler",
+      "sourceUri": "https://www.omnycontent.com/d/playlist/e73c998e-6e60-432f-8610-ae210140c5b1/96c5c41e-0bc8-4661-b184-ae32006cd726/d623ef0b-3fee-4c26-b815-ae32006cd739/podcast.rss",
+      "sourceLabel": "Podcast",
+      "adapter": "rss",
+      "kind": "podcast",
+      "publishedAt": "2026-11-16T08:00:00.000Z",
+      "tags": [],
+      "media": {
+        "image": "https://www.omnycontent.com/d/clips/e73c998e-6e60-432f-8610-ae210140c5b1/96c5c41e-0bc8-4661-b184-ae32006cd726/387cc5e9-fef5-42cf-9f82-b50301799091/image.jpg?t=1794783625&size=Large",
+        "audio": "https://pdrl.fm/e76c46/podtrac.com/pts/redirect.mp3/pscrb.fm/rss/p/tracking.swap.fm/track/SxlTEPDY7xDg35RXkASs/traffic.omny.fm/d/clips/e73c998e-6e60-432f-8610-ae210140c5b1/96c5c41e-0bc8-4661-b184-ae32006cd726/387cc5e9-fef5-42cf-9f82-b50301799091/audio.mp3?utm_source=Podcast&in_playlist=d623ef0b-3fee-4c26-b815-ae32006cd739",
+        "duration": "2131"
+      },
+      "live": true
+    },
+    {
       "id": "c19c46a9a9755e2e2a14",
       "authorId": "murfalo",
       "title": "murfalo created a branch",
@@ -14881,6 +14935,25 @@
       "live": true
     },
     {
+      "id": "32a506503c18ae0b6a01",
+      "authorId": "the-happiness-lab",
+      "title": "Are You Taking Fun Seriously Enough?",
+      "body": "Between work, family, and our never-ending to-do lists, finding time for fun can feel like a luxury. But what if having fun isn't just a nice bonus in life — what if it's essential to our happiness, our health, and even our ability to make the world a better place? In this live conversation from the Aspen Ideas Festival, Dr. Laurie is…",
+      "itemUri": "https://omny.fm/shows/the-happiness-lab-with-dr-laurie-santos/are-you-taking-fun-seriously-enough",
+      "sourceUri": "https://www.omnycontent.com/d/playlist/e73c998e-6e60-432f-8610-ae210140c5b1/96c5c41e-0bc8-4661-b184-ae32006cd726/d623ef0b-3fee-4c26-b815-ae32006cd739/podcast.rss",
+      "sourceLabel": "Podcast",
+      "adapter": "rss",
+      "kind": "podcast",
+      "publishedAt": "2026-11-09T08:00:00.000Z",
+      "tags": [],
+      "media": {
+        "image": "https://www.omnycontent.com/d/clips/e73c998e-6e60-432f-8610-ae210140c5b1/96c5c41e-0bc8-4661-b184-ae32006cd726/7b3e50dd-b6e2-4bd6-a9d5-b4fa011f058b/image.jpg?t=1793987437&size=Large",
+        "audio": "https://pdrl.fm/e76c46/podtrac.com/pts/redirect.mp3/pscrb.fm/rss/p/tracking.swap.fm/track/SxlTEPDY7xDg35RXkASs/traffic.omny.fm/d/clips/e73c998e-6e60-432f-8610-ae210140c5b1/96c5c41e-0bc8-4661-b184-ae32006cd726/7b3e50dd-b6e2-4bd6-a9d5-b4fa011f058b/audio.mp3?utm_source=Podcast&in_playlist=d623ef0b-3fee-4c26-b815-ae32006cd739",
+        "duration": "2369"
+      },
+      "live": true
+    },
+    {
       "id": "6a88c4c8d2760b78b31b",
       "authorId": "simon-willison",
       "title": "Hide your slop PR descriptions behind",
@@ -16360,6 +16433,25 @@
       "live": true
     },
     {
+      "id": "9eaf0ed8a9fdf52de3cc",
+      "authorId": "the-happiness-lab",
+      "title": "AI Is the New Social Media. Can We Protect Kids This Time?",
+      "body": "We’re still reckoning with the effects of social media on young people’s mental health. Now, with artificial intelligence rapidly becoming part of our everyday lives, we’re at risk of making the same mistakes all over again. In this live conversation from SXSW EDU, Dr. Laurie is joined by Bruce Reed — head of AI at Common Sense Media…",
+      "itemUri": "https://omny.fm/shows/the-happiness-lab-with-dr-laurie-santos/ai-is-the-new-social-media-can-we-protect-kids-this-time",
+      "sourceUri": "https://www.omnycontent.com/d/playlist/e73c998e-6e60-432f-8610-ae210140c5b1/96c5c41e-0bc8-4661-b184-ae32006cd726/d623ef0b-3fee-4c26-b815-ae32006cd739/podcast.rss",
+      "sourceLabel": "Podcast",
+      "adapter": "rss",
+      "kind": "podcast",
+      "publishedAt": "2026-11-02T08:00:00.000Z",
+      "tags": [],
+      "media": {
+        "image": "https://www.omnycontent.com/d/clips/e73c998e-6e60-432f-8610-ae210140c5b1/96c5c41e-0bc8-4661-b184-ae32006cd726/45ef5480-e8f2-45c2-ae8d-b4f5017a8880/image.jpg?t=1793649379&size=Large",
+        "audio": "https://pdrl.fm/e76c46/podtrac.com/pts/redirect.mp3/pscrb.fm/rss/p/tracking.swap.fm/track/SxlTEPDY7xDg35RXkASs/traffic.omny.fm/d/clips/e73c998e-6e60-432f-8610-ae210140c5b1/96c5c41e-0bc8-4661-b184-ae32006cd726/45ef5480-e8f2-45c2-ae8d-b4f5017a8880/audio.mp3?utm_source=Podcast&in_playlist=d623ef0b-3fee-4c26-b815-ae32006cd739",
+        "duration": "2626"
+      },
+      "live": true
+    },
+    {
       "id": "68e9209b4c52ce5c0691",
       "authorId": "feed-fdf26dbbec7a02ca79b1",
       "title": "Of course. And also WTF. [contains quote post or other embedded content]",
@@ -17386,6 +17478,25 @@
       "live": true
     },
     {
+      "id": "546937d07d47b203cebf",
+      "authorId": "the-happiness-lab",
+      "title": "The Unexpected Science of Cats and Happiness",
+      "body": "Cats have a reputation for being aloof, independent, and sometimes downright indifferent to their human companions. But what if we've been getting cats all wrong? In honor of National Cat Day, Dr. Laurie is joined by cat behavior expert Dr. Kristyn Vitale to explore the surprising science of our relationships with cats. They unpack what…",
+      "itemUri": "https://omny.fm/shows/the-happiness-lab-with-dr-laurie-santos/the-unexpected-science-of-cats-and-happiness",
+      "sourceUri": "https://www.omnycontent.com/d/playlist/e73c998e-6e60-432f-8610-ae210140c5b1/96c5c41e-0bc8-4661-b184-ae32006cd726/d623ef0b-3fee-4c26-b815-ae32006cd739/podcast.rss",
+      "sourceLabel": "Podcast",
+      "adapter": "rss",
+      "kind": "podcast",
+      "publishedAt": "2026-10-26T07:00:00.000Z",
+      "tags": [],
+      "media": {
+        "image": "https://www.omnycontent.com/d/clips/e73c998e-6e60-432f-8610-ae210140c5b1/96c5c41e-0bc8-4661-b184-ae32006cd726/77ed05dd-e575-40f9-8d7c-b4ee0164caa4/image.jpg?t=1793649355&size=Large",
+        "audio": "https://pdrl.fm/e76c46/podtrac.com/pts/redirect.mp3/pscrb.fm/rss/p/tracking.swap.fm/track/SxlTEPDY7xDg35RXkASs/traffic.omny.fm/d/clips/e73c998e-6e60-432f-8610-ae210140c5b1/96c5c41e-0bc8-4661-b184-ae32006cd726/77ed05dd-e575-40f9-8d7c-b4ee0164caa4/audio.mp3?utm_source=Podcast&in_playlist=d623ef0b-3fee-4c26-b815-ae32006cd739",
+        "duration": "2782"
+      },
+      "live": true
+    },
+    {
       "id": "5c3b38c8486475883e5d",
       "authorId": "feed-fdf26dbbec7a02ca79b1",
       "title": "My heart breaks thinking about what this beautiful, talented child learned that day.…",
@@ -18196,6 +18307,25 @@
       "live": true
     },
     {
+      "id": "230dbe0d96d9f22587fb",
+      "authorId": "the-happiness-lab",
+      "title": "Why Happiness Experts Still Struggle to Be Happy with Dr. Ethan Kross",
+      "body": "You might assume that people who study happiness for a living have it all figured out. But even happiness experts struggle to follow their own advice. They know the science behind feeling happier, managing difficult emotions, and building healthier habits — but putting that knowledge into practice is another story. Why is it so hard to…",
+      "itemUri": "https://omny.fm/shows/the-happiness-lab-with-dr-laurie-santos/why-happiness-experts-still-struggle-to-be-happy-with-dr-ethan-kross",
+      "sourceUri": "https://www.omnycontent.com/d/playlist/e73c998e-6e60-432f-8610-ae210140c5b1/96c5c41e-0bc8-4661-b184-ae32006cd726/d623ef0b-3fee-4c26-b815-ae32006cd739/podcast.rss",
+      "sourceLabel": "Podcast",
+      "adapter": "rss",
+      "kind": "podcast",
+      "publishedAt": "2026-10-19T07:00:00.000Z",
+      "tags": [],
+      "media": {
+        "image": "https://www.omnycontent.com/d/clips/e73c998e-6e60-432f-8610-ae210140c5b1/96c5c41e-0bc8-4661-b184-ae32006cd726/8cb1910d-ce4a-41cb-a219-b4e800146a2a/image.jpg?t=1793649328&size=Large",
+        "audio": "https://pdrl.fm/e76c46/podtrac.com/pts/redirect.mp3/pscrb.fm/rss/p/tracking.swap.fm/track/SxlTEPDY7xDg35RXkASs/traffic.omny.fm/d/clips/e73c998e-6e60-432f-8610-ae210140c5b1/96c5c41e-0bc8-4661-b184-ae32006cd726/8cb1910d-ce4a-41cb-a219-b4e800146a2a/audio.mp3?utm_source=Podcast&in_playlist=d623ef0b-3fee-4c26-b815-ae32006cd739",
+        "duration": "3167"
+      },
+      "live": true
+    },
+    {
       "id": "d71053105783bfa1ec0a",
       "authorId": "feed-1a8330c1a67eab7a4e15",
       "title": "pay them more. A lot more [contains quote post or other embedded content]",
@@ -18655,6 +18785,25 @@
       "live": true
     },
     {
+      "id": "ff3689f0fe78a2c12205",
+      "authorId": "the-happiness-lab",
+      "title": "What Gets Lost When We Text Instead of Talk with Dr. Nick Epley",
+      "body": "For most of human history, we only had one way to talk to one another: our voices. Today, we have more ways to communicate than ever before. We can text, call, send a video message, reach out over social media, et cetera. And we often choose whichever option seems easiest or least awkward. But research suggests that how we choose to…",
+      "itemUri": "https://omny.fm/shows/the-happiness-lab-with-dr-laurie-santos/what-gets-lost-when-we-text-instead-of-talk-with-dr-nick-epley",
+      "sourceUri": "https://www.omnycontent.com/d/playlist/e73c998e-6e60-432f-8610-ae210140c5b1/96c5c41e-0bc8-4661-b184-ae32006cd726/d623ef0b-3fee-4c26-b815-ae32006cd739/podcast.rss",
+      "sourceLabel": "Podcast",
+      "adapter": "rss",
+      "kind": "podcast",
+      "publishedAt": "2026-10-12T07:00:00.000Z",
+      "tags": [],
+      "media": {
+        "image": "https://www.omnycontent.com/d/clips/e73c998e-6e60-432f-8610-ae210140c5b1/96c5c41e-0bc8-4661-b184-ae32006cd726/fd14e389-8e82-48ae-b4fe-b4de00f1ef28/image.jpg?t=1793649290&size=Large",
+        "audio": "https://pdrl.fm/e76c46/podtrac.com/pts/redirect.mp3/pscrb.fm/rss/p/tracking.swap.fm/track/SxlTEPDY7xDg35RXkASs/traffic.omny.fm/d/clips/e73c998e-6e60-432f-8610-ae210140c5b1/96c5c41e-0bc8-4661-b184-ae32006cd726/fd14e389-8e82-48ae-b4fe-b4de00f1ef28/audio.mp3?utm_source=Podcast&in_playlist=d623ef0b-3fee-4c26-b815-ae32006cd739",
+        "duration": "2699"
+      },
+      "live": true
+    },
+    {
       "id": "8a1022f531708152d1c4",
       "authorId": "philosophy-tube",
       "title": "October Creator Diary",
@@ -18930,6 +19079,25 @@
       "live": true
     },
     {
+      "id": "dd2e3d74a6a20554c857",
+      "authorId": "the-happiness-lab",
+      "title": "Finding the Magic in Everyday Life with Thoreau and Eric Weiner",
+      "body": "As we move through our busy lives, it’s easy to stop noticing the tiny, beautiful things all around us. But rediscovering the sense of wonder we had as children might not only bring us more joy — it could also help us better navigate life’s hardest moments. Dr. Laurie explores that idea with traveling philosopher and former NPR…",
+      "itemUri": "https://omny.fm/shows/the-happiness-lab-with-dr-laurie-santos/finding-the-magic-in-everyday-life-with-thoreau-and-eric-weiner",
+      "sourceUri": "https://www.omnycontent.com/d/playlist/e73c998e-6e60-432f-8610-ae210140c5b1/96c5c41e-0bc8-4661-b184-ae32006cd726/d623ef0b-3fee-4c26-b815-ae32006cd739/podcast.rss",
+      "sourceLabel": "Podcast",
+      "adapter": "rss",
+      "kind": "podcast",
+      "publishedAt": "2026-10-05T04:01:00.000Z",
+      "tags": [],
+      "media": {
+        "image": "https://www.omnycontent.com/d/clips/e73c998e-6e60-432f-8610-ae210140c5b1/96c5c41e-0bc8-4661-b184-ae32006cd726/8ad77115-72d1-4faa-a4f1-b4d7013cf0aa/image.jpg?t=1790968617&size=Large",
+        "audio": "https://pdrl.fm/e76c46/podtrac.com/pts/redirect.mp3/pscrb.fm/rss/p/tracking.swap.fm/track/SxlTEPDY7xDg35RXkASs/traffic.omny.fm/d/clips/e73c998e-6e60-432f-8610-ae210140c5b1/96c5c41e-0bc8-4661-b184-ae32006cd726/8ad77115-72d1-4faa-a4f1-b4d7013cf0aa/audio.mp3?utm_source=Podcast&in_playlist=d623ef0b-3fee-4c26-b815-ae32006cd739",
+        "duration": "2029"
+      },
+      "live": true
+    },
+    {
       "id": "4b31ba55d6c21cccf730",
       "authorId": "feed-c810185bd2223656d8df",
       "title": "It’s a lesson they should have learned in 1787. [contains quote post or other embedded…",
@@ -19121,6 +19289,25 @@
       "live": true
     },
     {
+      "id": "5633cd223abee50c2c30",
+      "authorId": "the-happiness-lab",
+      "title": "Want More Joy? Try Taking Yourself Less Seriously with Comedian Chris Duffy",
+      "body": "When we’re exhausted, overworked, or just going through a difficult time, our instinct is often to put our heads down and simply focus on getting through it. But those serious moments may actually be when we benefit from a little silliness and absurdity the most. Laurie explores the science of humor with comedian Chris Duffy, host of…",
+      "itemUri": "https://omny.fm/shows/the-happiness-lab-with-dr-laurie-santos/want-more-joy-try-taking-yourself-less-seriously-with-comedian-chris-duffy",
+      "sourceUri": "https://www.omnycontent.com/d/playlist/e73c998e-6e60-432f-8610-ae210140c5b1/96c5c41e-0bc8-4661-b184-ae32006cd726/d623ef0b-3fee-4c26-b815-ae32006cd739/podcast.rss",
+      "sourceLabel": "Podcast",
+      "adapter": "rss",
+      "kind": "podcast",
+      "publishedAt": "2026-09-28T04:01:00.000Z",
+      "tags": [],
+      "media": {
+        "image": "https://www.omnycontent.com/d/clips/e73c998e-6e60-432f-8610-ae210140c5b1/96c5c41e-0bc8-4661-b184-ae32006cd726/99fdd902-538a-4102-a69c-b4d00172d2be/image.jpg?t=1790375781&size=Large",
+        "audio": "https://pdrl.fm/e76c46/podtrac.com/pts/redirect.mp3/pscrb.fm/rss/p/tracking.swap.fm/track/SxlTEPDY7xDg35RXkASs/traffic.omny.fm/d/clips/e73c998e-6e60-432f-8610-ae210140c5b1/96c5c41e-0bc8-4661-b184-ae32006cd726/99fdd902-538a-4102-a69c-b4d00172d2be/audio.mp3?utm_source=Podcast&in_playlist=d623ef0b-3fee-4c26-b815-ae32006cd739",
+        "duration": "2758"
+      },
+      "live": true
+    },
+    {
       "id": "d3e72a9a6deb21f2316a",
       "authorId": "roxane-gay",
       "title": "I wrote about the WNBA in its 30th year and the crossroads the league is at. Also there…",
@@ -19158,6 +19345,25 @@
       "tags": [],
       "media": {
         "image": "https://jvns.ca/images/pcb.png"
+      },
+      "live": true
+    },
+    {
+      "id": "17b6182c69cf3f4805ee",
+      "authorId": "the-happiness-lab",
+      "title": "Small Steps to Happiness: The Science of Mindful Living with Laurie Santos | From The One You Feed",
+      "body": "Today we're sharing author Eric Zimmer’s interview with Dr. Laurie on The One You Feed podcast. In this episode, Dr. Laurie Santos discusses the importance of taking small steps to happiness and the science of mindful living. She reminds us that happiness is not a destination, but a practice. By understanding the science behind…",
+      "itemUri": "https://omny.fm/shows/the-happiness-lab-with-dr-laurie-santos/small-steps-to-happiness-the-science-of-mindful-living-with-laurie-santos-from-the-one-you-feed",
+      "sourceUri": "https://www.omnycontent.com/d/playlist/e73c998e-6e60-432f-8610-ae210140c5b1/96c5c41e-0bc8-4661-b184-ae32006cd726/d623ef0b-3fee-4c26-b815-ae32006cd739/podcast.rss",
+      "sourceLabel": "Podcast",
+      "adapter": "rss",
+      "kind": "podcast",
+      "publishedAt": "2026-09-25T04:01:00.000Z",
+      "tags": [],
+      "media": {
+        "image": "https://www.omnycontent.com/d/clips/e73c998e-6e60-432f-8610-ae210140c5b1/96c5c41e-0bc8-4661-b184-ae32006cd726/e89fe992-b9ce-41c1-8c5a-b4cf011fa7a4/image.jpg?t=1793649268&size=Large",
+        "audio": "https://pdrl.fm/e76c46/podtrac.com/pts/redirect.mp3/pscrb.fm/rss/p/tracking.swap.fm/track/SxlTEPDY7xDg35RXkASs/traffic.omny.fm/d/clips/e73c998e-6e60-432f-8610-ae210140c5b1/96c5c41e-0bc8-4661-b184-ae32006cd726/e89fe992-b9ce-41c1-8c5a-b4cf011fa7a4/audio.mp3?utm_source=Podcast&in_playlist=d623ef0b-3fee-4c26-b815-ae32006cd739",
+        "duration": "4018"
       },
       "live": true
     },
@@ -19230,6 +19436,25 @@
           "hasExternal": true,
           "isQuote": false
         }
+      },
+      "live": true
+    },
+    {
+      "id": "c9fde2bd452a49689a22",
+      "authorId": "the-happiness-lab",
+      "title": "Why Smaller Goals Can Lead to Bigger Changes with Eric Zimmer",
+      "body": "Most of us are familiar with this frustrating pattern: you set a goal, start off strong, but then lose motivation and end up right back at square one. Why does it seem so hard to change — even when you have a plan in place? Turns out, you may be aiming too high, too soon. Laurie breaks down the science behind this pattern with Eric…",
+      "itemUri": "https://omny.fm/shows/the-happiness-lab-with-dr-laurie-santos/why-smaller-goals-can-lead-to-bigger-changes-with-eric-zimmer",
+      "sourceUri": "https://www.omnycontent.com/d/playlist/e73c998e-6e60-432f-8610-ae210140c5b1/96c5c41e-0bc8-4661-b184-ae32006cd726/d623ef0b-3fee-4c26-b815-ae32006cd739/podcast.rss",
+      "sourceLabel": "Podcast",
+      "adapter": "rss",
+      "kind": "podcast",
+      "publishedAt": "2026-09-21T04:01:00.000Z",
+      "tags": [],
+      "media": {
+        "image": "https://www.omnycontent.com/d/clips/e73c998e-6e60-432f-8610-ae210140c5b1/96c5c41e-0bc8-4661-b184-ae32006cd726/1bbc6e50-7b04-4877-8c69-b4c9013e0973/image.jpg?t=1789759396&size=Large",
+        "audio": "https://pdrl.fm/e76c46/podtrac.com/pts/redirect.mp3/pscrb.fm/rss/p/tracking.swap.fm/track/SxlTEPDY7xDg35RXkASs/traffic.omny.fm/d/clips/e73c998e-6e60-432f-8610-ae210140c5b1/96c5c41e-0bc8-4661-b184-ae32006cd726/1bbc6e50-7b04-4877-8c69-b4c9013e0973/audio.mp3?utm_source=Podcast&in_playlist=d623ef0b-3fee-4c26-b815-ae32006cd739",
+        "duration": "2874"
       },
       "live": true
     },
@@ -19431,6 +19656,25 @@
           "hasExternal": false,
           "isQuote": false
         }
+      },
+      "live": true
+    },
+    {
+      "id": "2132edda89ed3a1310f7",
+      "authorId": "the-happiness-lab",
+      "title": "A Neuroscientist’s Guide to Changing Your Brain with Dr. Richard Davidson",
+      "body": "Your brain is changing all the time, whether you realize it or not. Everything from your hobbies and chores to the media you consume can physically shape it. So how can you make sure it’s changing in ways that actually serve you? Laurie speaks with neuroscientist Dr. Richard Davidson, whose decades of work with the Dalai Lama helped…",
+      "itemUri": "https://omny.fm/shows/the-happiness-lab-with-dr-laurie-santos/a-neuroscientist-s-guide-to-changing-your-brain-with-dr-richard-davidson",
+      "sourceUri": "https://www.omnycontent.com/d/playlist/e73c998e-6e60-432f-8610-ae210140c5b1/96c5c41e-0bc8-4661-b184-ae32006cd726/d623ef0b-3fee-4c26-b815-ae32006cd739/podcast.rss",
+      "sourceLabel": "Podcast",
+      "adapter": "rss",
+      "kind": "podcast",
+      "publishedAt": "2026-09-14T04:00:00.000Z",
+      "tags": [],
+      "media": {
+        "image": "https://www.omnycontent.com/d/clips/e73c998e-6e60-432f-8610-ae210140c5b1/96c5c41e-0bc8-4661-b184-ae32006cd726/fc29517e-a701-4125-97fa-b4c2014cbfe4/image.jpg?t=1789158128&size=Large",
+        "audio": "https://pdrl.fm/e76c46/podtrac.com/pts/redirect.mp3/pscrb.fm/rss/p/tracking.swap.fm/track/SxlTEPDY7xDg35RXkASs/traffic.omny.fm/d/clips/e73c998e-6e60-432f-8610-ae210140c5b1/96c5c41e-0bc8-4661-b184-ae32006cd726/fc29517e-a701-4125-97fa-b4c2014cbfe4/audio.mp3?utm_source=Podcast&in_playlist=d623ef0b-3fee-4c26-b815-ae32006cd739",
+        "duration": "2183"
       },
       "live": true
     },
@@ -33587,6 +33831,11 @@
     {
       "fromId": "murfalo",
       "toId": "hacker-news",
+      "method": "seed"
+    },
+    {
+      "fromId": "murfalo",
+      "toId": "the-happiness-lab",
       "method": "seed"
     },
     {

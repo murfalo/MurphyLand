@@ -19,7 +19,7 @@ const SAFE_REL_RE = /^(?:\.\/|\/)(?![\\/])[^\s<>"'`\\]+$/;
 
 export const KINDS: ReadonlyArray<[string, string]> = [
   ['all', 'All'], ['post', 'Posts'], ['paper', 'Papers'], ['video', 'Videos'],
-  ['music', 'Music'], ['book', 'Books'], ['film', 'Films'], ['anime', 'Anime'], ['code', 'Code']
+  ['podcast', 'Podcasts'], ['music', 'Music'], ['book', 'Books'], ['film', 'Films'], ['anime', 'Anime'], ['code', 'Code']
 ];
 const KIND_LABEL: Record<string, string> = Object.fromEntries(KINDS);
 const VALID_KINDS = new Set(KINDS.map(([k]) => k).filter(k => k !== 'all'));
@@ -67,6 +67,9 @@ export function formatUriLabel(uri: unknown, maxLen = 36): string {
   if (/^scholar\.google\.com$/i.test(host) && parsed.pathname === '/citations') {
     const user = parsed.searchParams.get('user');
     if (user) return truncateLabel(`scholar.google.com/user/${user}`, maxLen);
+  }
+  if (/^(?:www\.)?omnycontent\.com$/i.test(host) && /\/podcast\.rss$/i.test(parsed.pathname)) {
+    return 'omnycontent.com/podcast.rss';
   }
 
   const raw = safe.replace(/^https?:\/\//i, '').replace(/^([^/?#]+)\/$/, '$1');
@@ -340,6 +343,28 @@ export function timeAgo(iso: string | null | undefined): string {
 }
 
 const signed = (n: unknown) => { const x = Number(n) || 0; return (x > 0 ? '+' : x < 0 ? '−' : '') + Math.abs(x).toFixed(2); };
+
+export function formatDurationLabel(raw: unknown): string {
+  const s = String(raw ?? '').trim();
+  if (!s) return '';
+  let secs = NaN;
+  if (/^\d+$/.test(s)) secs = Number(s);
+  else {
+    const colon = /^(?:(\d+):)?(\d{1,2}):(\d{2})$/.exec(s);
+    if (colon) secs = (Number(colon[1] || 0) * 3600) + (Number(colon[2]) * 60) + Number(colon[3]);
+    else {
+      const iso = /^PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?$/i.exec(s);
+      if (iso && (iso[1] || iso[2] || iso[3])) secs = (Number(iso[1] || 0) * 3600) + (Number(iso[2] || 0) * 60) + Number(iso[3] || 0);
+    }
+  }
+  if (!Number.isFinite(secs) || secs <= 0) return '';
+  const totalMin = Math.round(secs / 60);
+  if (totalMin < 1) return Math.round(secs) + 's';
+  if (totalMin < 60) return totalMin + 'm';
+  const h = Math.floor(totalMin / 60);
+  const m = totalMin % 60;
+  return m ? `${h}h ${m}m` : `${h}h`;
+}
 const initials = (name: unknown) => {
   const w = String(name ?? '').replace(/^@/, '').trim().split(/[\s._-]+/).filter(Boolean);
   return (w.length > 1 ? w[0][0] + w[1][0] : (w[0] || '?').slice(0, 2)).toUpperCase();
@@ -525,6 +550,9 @@ export function renderItemHtml(item: any, _index = 0, {
   const kindLabel = KIND_LABEL[item?.kind] || item?.kind || '';
   const venue = item?.media?.venue || '';
   const rating = item?.media?.rating || '';
+  const durationLabel = formatDurationLabel(item?.media?.duration);
+  const audioUrl = safeUrl(item?.media?.audio);
+  const hasAudio = audioUrl !== '#' && /^https?:\/\//i.test(audioUrl);
   const titleText = String(item?.title ?? '');
   const body = item?.body && item.body.trim() !== titleText.trim() ? item.body.trim() : '';
   const also = Array.isArray(item?.media?.alsoOn) ? item.media.alsoOn.filter((l: any) => safeUrl(l.itemUri) !== '#') : [];
@@ -553,6 +581,7 @@ export function renderItemHtml(item: any, _index = 0, {
         : null;
   const tagParts = [
     rating ? `<span class="meta-rating">${esc(rating)}</span>` : '',
+    durationLabel ? `<span class="meta-dur">${esc(durationLabel)}</span>` : '',
     kindLabel && kindLabel !== 'Posts' ? `<span class="meta-kind">${esc(kindLabel)}</span>` : '',
     hopMeta ? `<span class="meta-hop meta-hop-${hop}" title="${hopMeta.title}">${hopMeta.label}</span>` : ''
   ].filter(Boolean).join('');
@@ -584,6 +613,7 @@ export function renderItemHtml(item: any, _index = 0, {
             <h3 class="entry-title">${href !== '#' ? `<a href="${esc(href)}" target="_blank" rel="noopener noreferrer">${formattedTitle}</a>` : formattedTitle}</h3>
             ${venue ? `<p class="entry-venue">${esc(venue)}</p>` : ''}
             ${formattedBody ? `<p class="entry-body">${formattedBody}</p>` : ''}
+            ${hasAudio ? `<div class="entry-audio"><audio controls preload="none" src="${esc(audioUrl)}"></audio></div>` : ''}
           </div>
           ${thumbHtml}
         </div>
@@ -1381,7 +1411,7 @@ export function bootReader({ brandName = 'Murphy land' } = {}) {
       <form id="quickFollowForm" class="quick-form">
         <label class="field-lbl" for="quickFollowInput">Follow a person, organization, or feed</label>
         <div class="input-row">
-          <input id="quickFollowInput" type="text" placeholder="Site, RSS, YouTube, or @handle" required autocomplete="off" spellcheck="false">
+          <input id="quickFollowInput" type="text" placeholder="Site, RSS, YouTube, Apple Podcasts, or @handle" required autocomplete="off" spellcheck="false">
           <button type="submit" class="btn-solid" id="quickFollowBtn">Follow</button>
         </div>
         <p id="followMsg" class="form-msg" role="status"></p>
@@ -2099,6 +2129,19 @@ export function bootReader({ brandName = 'Murphy land' } = {}) {
     };
     document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') finishPendingDwell(); });
     window.addEventListener('focus', finishPendingDwell);
+
+    document.addEventListener('play', (e: Event) => {
+      const el = e.target as Element | null;
+      if (!el || el.tagName !== 'AUDIO' || !userSignals.enabled || state.editionDate) return;
+      const cardId = (el.closest('#feedList .entry[data-id]') as HTMLElement | null)?.dataset.id || '';
+      const item = state.items.find((i: any) => i.id === cardId);
+      if (!item) return;
+      const { hop } = resolveItemHop(item, { meId: state.me?.id || '', peopleById: state.peopleById });
+      const authorId = item.author?.id ?? item.authorId ?? '';
+      recordItemOpen(userSignals, cardId, featuresFor({ ...item, authorId, tags: item.tags ?? [] }, hop ?? 2));
+      recordItemDwell(userSignals, cardId, 95);
+      saveUserSignals(userSignals);
+    }, true);
 
     document.addEventListener('click', run((e: MouseEvent) => {
       const target = e.target as Element;

@@ -44,7 +44,7 @@ export interface Store {
 }
 
 export function defaultTaste(): string {
-  return 'I like posts, papers, and reviews of films, albums, anime and books. Show me less routine activity, such as commit logs.';
+  return 'I like posts, papers, podcasts, and reviews of films, albums, anime and books. Show me less routine activity, such as commit logs.';
 }
 
 const defaults = {

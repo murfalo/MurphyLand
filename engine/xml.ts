@@ -8,6 +8,7 @@ const namespaces = new Map<string, string>([
   [OURSPACE_NS, 'ourspace'], [LEGACY_OURSPACE_NS, 'ourspace'],
   ['http://www.w3.org/2005/Atom', 'atom'],
   ['http://search.yahoo.com/mrss/', 'media'], ['http://www.youtube.com/xml/schemas/2015', 'yt'],
+  ['http://www.itunes.com/dtds/podcast-1.0.dtd', 'itunes'],
   ['http://purl.org/rss/1.0/modules/content/', 'content'], ['http://purl.org/dc/elements/1.1/', 'dc']
 ]);
 
@@ -196,10 +197,10 @@ const rel = (n: XmlNode, value: string) => (n.attrs.rel ?? 'alternate').toLowerC
 
 function imageFrom(node: XmlNode, html: string): string {
   for (const parent of [node, ...children(node, 'media:group')]) {
-    for (const asset of children(parent, 'media:thumbnail', 'media:content', 'enclosure', 'atom:link')) {
+    for (const asset of children(parent, 'media:thumbnail', 'media:content', 'itunes:image', 'enclosure', 'atom:link')) {
       const a = asset.attrs;
-      const isImage = asset.name === 'media:thumbnail' || a.medium === 'image' || /^image\//i.test(a.type ?? '')
-        || (asset.name === 'media:content' && !a.type && !a.medium && !/\.(?:mp[34]|webm)(?:[?#]|$)/i.test(a.url ?? ''));
+      const isImage = asset.name === 'media:thumbnail' || asset.name === 'itunes:image' || a.medium === 'image' || /^image\//i.test(a.type ?? '')
+        || (asset.name === 'media:content' && !a.type && !a.medium && !/\.(?:mp[34]|m4a|aac|ogg|opus|wav|webm)(?:[?#]|$)/i.test(a.url ?? ''));
       if (isImage && (asset.name !== 'atom:link' || rel(asset, 'enclosure'))) {
         const url = webUrl(a.url ?? a.href, asset.base);
         if (url) return url;
@@ -209,6 +210,23 @@ function imageFrom(node: XmlNode, html: string): string {
   for (const [tag] of decodeEntities(html).matchAll(/<img\b(?:[^>"']|"[^"]*"|'[^']*')*>/gi)) {
     const url = webUrl(attributes(tag).src, node.base);
     if (url) return url;
+  }
+  return '';
+}
+
+function audioFrom(node: XmlNode): string {
+  for (const parent of [node, ...children(node, 'media:group')]) {
+    for (const asset of children(parent, 'enclosure', 'media:content', 'atom:link')) {
+      if (asset.name === 'atom:link' && !rel(asset, 'enclosure')) continue;
+      const a = asset.attrs;
+      const raw = a.url ?? a.href ?? '';
+      const isAudio = /^audio\//i.test(a.type ?? '') || a.medium === 'audio'
+        || /\.(?:mp3|m4a|aac|ogg|opus|wav)(?:[?#]|$)/i.test(raw);
+      if (isAudio) {
+        const url = webUrl(raw, asset.base);
+        if (url) return url;
+      }
+    }
   }
   return '';
 }
@@ -224,6 +242,7 @@ export interface ParsedEntry {
   publishedAt: string | null;
   categories: string[];
   image: string;
+  audio: string;
   videoId: string;
   duration: string;
   rating: string;
@@ -234,6 +253,7 @@ export interface ParsedFeed {
   title: string;
   siteUrl: string;
   logo: string;
+  isPodcast: boolean;
   following: string[];
   tasteText: string;
   identities: string[];
@@ -255,7 +275,7 @@ function parseEntry(node: XmlNode): ParsedEntry {
     description, content, mediaDescription,
     publishedAt: date === undefined ? null : new Date(date).toISOString(),
     categories: [...new Set(children(node, 'category', 'atom:category').map(n => n.attrs.term || plainText(inner(n))).filter(Boolean))],
-    image: imageFrom(node, description + ' ' + content), videoId: clean(node, 'yt:videoid'),
+    image: imageFrom(node, description + ' ' + content), audio: audioFrom(node), videoId: clean(node, 'yt:videoid'),
     duration: clean(node, 'itunes:duration') || child(group, 'media:content')?.attrs.duration || '',
     rating: clean(node, 'letterboxd:memberrating')
   };
@@ -293,14 +313,17 @@ export function parseFeed(xml: string, base = ''): ParsedFeed {
   const nsVals = Object.values(channel.ns);
   const ourspace = Boolean(taste || follows.length || nsVals.includes(OURSPACE_NS) || nsVals.includes(LEGACY_OURSPACE_NS));
   const siteUrl = href(links.find(n => rel(n, 'alternate'))) || href(child(channel, 'link')) || '';
+  const items = children(channel, 'item', 'entry', 'atom:entry').map(parseEntry);
+  const isPodcast = items.some(i => Boolean(i.audio)) || Boolean(child(channel, 'itunes:category', 'itunes:author', 'itunes:type'));
   return {
     adapter: ourspace ? 'ourspace' : atom ? 'atom' : 'rss',
     title: clean(channel, 'title', 'atom:title'), siteUrl,
     logo: channelLogo(channel, siteUrl),
+    isPodcast,
     following: [...new Set(follows.map(n => webUrl(decodeEntities(inner(n)), n.base)).filter(Boolean))],
     tasteText: decodeEntities(inner(taste)).trim(),
     identities: [...new Set(links.filter(n => rel(n, 'me')).map(href).filter(Boolean))],
-    items: children(channel, 'item', 'entry', 'atom:entry').map(parseEntry)
+    items
   };
 }
 

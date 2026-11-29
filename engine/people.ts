@@ -87,6 +87,11 @@ const direct: Person[] = [
   person('hacker-news', 'Hacker News', 'hackernews', 'https://news.ycombinator.com/', 'HN', '#e0661e',
     'Community-curated links on software, science, and startups from Y Combinator.', [
       feed('Hacker News', 'https://news.ycombinator.com/rss')
+    ], []),
+  person('the-happiness-lab', 'The Happiness Lab (Dr. Laurie Santos)', 'happinesslab',
+    'https://www.pushkin.fm/podcasts/the-happiness-lab-with-dr-laurie-santos', 'HL', '#d4862a',
+    'Science-backed strategies for happiness, resilience, and mental wellness from Yale professor Dr. Laurie Santos.', [
+      feed('Podcast', 'https://www.omnycontent.com/d/playlist/e73c998e-6e60-432f-8610-ae210140c5b1/96c5c41e-0bc8-4661-b184-ae32006cd726/d623ef0b-3fee-4c26-b815-ae32006cd739/podcast.rss', 'rss', 'podcast')
     ], [])
 ];
 

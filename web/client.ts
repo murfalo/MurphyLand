@@ -8,7 +8,7 @@ import {
 } from './rank.ts';
 
 const PRIORITY: Record<string, number> = { seed: 0, opml: 1, bluesky: 2, ourspace: 3 };
-const VALID_KINDS = new Set(['post', 'paper', 'film', 'music', 'anime', 'book', 'video', 'code']);
+const VALID_KINDS = new Set(['post', 'paper', 'film', 'music', 'anime', 'book', 'video', 'podcast', 'code']);
 
 function deepClone<T>(value: T): T {
   return typeof structuredClone === 'function' ? structuredClone(value) : JSON.parse(JSON.stringify(value));
@@ -68,6 +68,12 @@ function guessStaticSource(rawUri: string): Source {
       return { uri: 'https://www.youtube.com/feeds/videos.xml?channel_id=' + cid, kind: 'video', label: 'YouTube', adapter: 'youtube' };
     }
     if (u.searchParams.has('channel_id')) return { uri, kind: 'video', label: 'YouTube', adapter: 'youtube' };
+  }
+  if (/^(?:podcasts|itunes)\.apple\.com$/i.test(u.hostname) && /\/id\d{5,15}(?:\/|$)/i.test(u.pathname)) {
+    return { uri, kind: 'podcast', label: 'Podcast', adapter: 'rss' };
+  }
+  if (/(?:omnycontent\.com\/d\/playlist\/|feeds\.(?:megaphone\.fm|simplecast\.com|transistor\.fm|buzzsprout\.com|acast\.com|libsyn\.com)\/|\/podcast\.rss(?:[?#]|$))/i.test(uri)) {
+    return { uri, kind: 'podcast', label: 'Podcast', adapter: 'rss' };
   }
   if (/^bsky\.app$/i.test(u.hostname)) {
     const m = /^\/profile\/([^/]+)(?:\/rss)?\/?$/i.exec(u.pathname);

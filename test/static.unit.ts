@@ -9,7 +9,7 @@ import { defaultSeed } from '../engine/people.ts';
 import { createStore, refreshFeeds } from '../engine/refresh.ts';
 import { buildStaticSite, createEngine, runRefresh } from '../engine/service.ts';
 import {
-  buildClientOurSpaceXml, editionTimeline, filterPostersFzf, formatInlineText, formatUriLabel,
+  buildClientOurSpaceXml, editionTimeline, filterPostersFzf, formatDurationLabel, formatInlineText, formatUriLabel,
   highlightFuzzy, nextTheme, personPageUrl, pickLuckyConnection, renderItemHtml, renderWhyHtml,
   resolveTheme, safeUrl
 } from '../web/app.ts';
@@ -223,6 +223,10 @@ test('UI helpers enforce URL safety, compact links, fzf posters, Feeling Lucky, 
     assert.equal(safeUrl(bad, true), '#', bad);
   }
   assert.equal(safeUrl('./murfalo.png'), './murfalo.png');
+  assert.equal(formatDurationLabel('2360'), '39m');
+  assert.equal(formatDurationLabel('01:12:00'), '1h 12m');
+  assert.equal(formatDurationLabel('PT45M'), '45m');
+  assert.equal(formatUriLabel('https://www.omnycontent.com/d/playlist/a/b/c/podcast.rss'), 'omnycontent.com/podcast.rss');
   assert.equal(formatUriLabel('https://api.openalex.org/works?filter=author.id:A5053192926&per-page=15'), 'openalex.org/A5053192926');
   assert.ok(formatInlineText('Read https://example.com/a', { linkify: true }).includes('<a class="body-link"'));
 
@@ -325,10 +329,27 @@ test('UI helpers enforce URL safety, compact links, fzf posters, Feeling Lucky, 
   });
   assert.ok(!unknownHop.includes('meta-hop'));
 
+  // Podcast card renders Podcasts badge, formatted duration pill, and safe inline audio player (rejecting javascript: audio)
+  const podCard = renderItemHtml({
+    id: 'pod1', title: 'Joy Episode', body: 'How to build daily joy.', itemUri: 'https://omny.fm/shows/hl/ep1',
+    sourceUri: 'https://www.omnycontent.com/d/playlist/a/b/c/podcast.rss', sourceLabel: 'Podcast', kind: 'podcast',
+    publishedAt: '2026-11-28T08:00:00Z', vote: 0, score: 3.8,
+    media: { audio: 'https://cdn.example/ep1.mp3', duration: '2360' },
+    author: { id: 'the-happiness-lab', name: 'The Happiness Lab' }, blame: { hop: 1 }
+  });
+  assert.ok(podCard.includes('<span class="meta-dur">39m</span>'));
+  assert.ok(podCard.includes('<span class="meta-kind">Podcasts</span>'));
+  assert.ok(podCard.includes('<audio controls preload="none" src="https://cdn.example/ep1.mp3"></audio>'));
+  const badPodCard = renderItemHtml({
+    id: 'podBad', title: 'Bad Audio', itemUri: 'https://example.com/1', kind: 'podcast',
+    media: { audio: 'javascript:alert(1)' }, author: { id: 'a', name: 'A' }, blame: { hop: 1 }
+  });
+  assert.ok(!badPodCard.includes('<audio'));
+
   // Contracts: index.html CSP, single CSS file (no @import), defined CSS tokens and dark-theme value parity, SHA-pinned workflows
   const html = await readFile(new URL('../web/index.html', import.meta.url), 'utf8');
   const css = await readFile(new URL('../web/styles.css', import.meta.url), 'utf8');
-  assert.ok(html.includes('Murphy land') && html.includes('./theme.js') && html.includes("script-src 'self'"));
+  assert.ok(html.includes('Murphy land') && html.includes('./theme.js') && html.includes("script-src 'self'") && html.includes("media-src 'self' https:"));
   assert.ok(!css.includes('@import'));
 
   const lightCss = css.slice(0, css.indexOf('@media (prefers-color-scheme: dark)'));
