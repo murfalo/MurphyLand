@@ -87,8 +87,17 @@ test('static builder emits valid JS, strict CSP, and achieves exact parity with 
   const firstId = staticFeed.items[0].id;
   staticEngine.vote({ itemId: firstId, vote: 1 });
   assert.equal(staticEngine.getDiff().dirty, true);
+  // Voted items leave the curated feed on refresh, while remaining visible in chronological / poster views
+  const afterVoteCurated = await staticEngine.feed(new URLSearchParams({ sort: 'curated', limit: '20' }));
+  assert.ok(!afterVoteCurated.items.some(i => i.id === firstId));
+  const afterVoteChrono = await staticEngine.feed(new URLSearchParams({ sort: 'chronological', limit: '20' }));
+  assert.ok(afterVoteChrono.items.some(i => i.id === firstId && i.vote === 1));
+  const afterVoteAuthor = await staticEngine.feed(new URLSearchParams({ sort: 'curated', author: staticFeed.items[0].author.id, limit: '20' }));
+  assert.ok(afterVoteAuthor.items.some(i => i.id === firstId && i.vote === 1));
   staticEngine.vote({ itemId: firstId, vote: 0 });
   assert.equal(staticEngine.getDiff().dirty, false);
+  const afterUnvoteCurated = await staticEngine.feed(new URLSearchParams({ sort: 'curated', limit: '20' }));
+  assert.ok(afterUnvoteCurated.items.some(i => i.id === firstId));
 
   staticEngine.settings({ discoveryPerFollow: 25 });
   const diffLim = staticEngine.getDiff();

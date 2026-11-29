@@ -1932,6 +1932,10 @@ export function bootReader({ brandName = 'Murphy land' } = {}) {
     try {
       const res = await api('/api/vote', { itemId, vote: next });
       state.model = res.modelSummary || state.model;
+      if (!state.editionDate && state.sort === 'curated' && !state.author) {
+        if (prev === 0 && next !== 0) state.rawOffset = Math.max(0, state.rawOffset - 1);
+        else if (prev !== 0 && next === 0) state.rawOffset += 1;
+      }
       state.rerankDirty = state.sort === 'curated' && !state.editionDate;
       renderFeed();
     } catch (err) { item.vote = prev; renderFeed(); throw err; }
@@ -2020,6 +2024,7 @@ export function bootReader({ brandName = 'Murphy land' } = {}) {
   function filterOfflineItems(rawItems: any[]) {
     const filtered = dedupeItems(rawItems || []).filter((item: any) => {
       const { hop } = resolveItemHop(item, { meId: state.me?.id || '', peopleById: state.peopleById });
+      if (state.sort === 'curated' && !state.author && item.vote) return false;
       if (state.hop !== 'all' && String(hop) !== state.hop) return false;
       if (state.kind !== 'all' && item.kind !== state.kind) return false;
       if (state.author && item.author?.id !== state.author) return false;

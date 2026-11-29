@@ -488,7 +488,9 @@ export function createStaticEngine(
     const nowMs = currentNow();
     const priorEditions = bundle.priorEditions && typeof bundle.priorEditions === 'object' ? bundle.priorEditions : undefined;
     const visible = dedupeItems((bundle.items || []).filter((i: RawItem) => graph.people.get(i.authorId ?? '')?.hop != null));
+    const hideVoted = sort === 'curated' && (!author || author === 'all') && !query;
     const matches = visible.filter((item: RawItem) => {
+      if (hideVoted && draftState.votes[item.id]) return false;
       const p = graph.people.get(item.authorId ?? '')!;
       if (hop !== 'all' && Number(hop) !== p.hop) return false;
       if (!kindFilter.includes('all') && !kindFilter.includes(item.kind)) return false;

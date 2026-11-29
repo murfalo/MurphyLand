@@ -248,7 +248,9 @@ export function createEngine(options: EngineOptions = {}) {
     const now = currentNow();
     const priorEditions = priorEditionMap(dataDir, editionDateKey(now));
     const visible = dedupeItems(cache.items.filter(i => graph.people.get(i.authorId ?? '')?.hop != null));
+    const hideVoted = sort === 'curated' && (!author || author === 'all') && !query;
     const matches = visible.filter(item => {
+      if (hideVoted && state.votes[item.id]) return false;
       const p = graph.people.get(item.authorId ?? '')!;
       if (hop !== 'all' && Number(hop) !== p.hop) return false;
       if (!kindFilter.includes('all') && !kindFilter.includes(item.kind)) return false;
@@ -507,6 +509,7 @@ export function createEngine(options: EngineOptions = {}) {
     const priorEditions = priorEditionMap(dataDir, date);
     const visible = dedupeItems(cache.items.filter(i => {
       if (graph.people.get(i.authorId ?? '')?.hop == null) return false;
+      if (state.votes[i.id]) return false;
       if (isPast && i.publishedAt) {
         const t = Date.parse(i.publishedAt);
         if (Number.isFinite(t) && t > cutoffMs) return false;
