@@ -499,4 +499,22 @@ test('joy & wellness recommender: formats, guards, prior-edition cooldown, impli
   assert.ok(podPriors['kind:podcast'] > 0 && podPriors['keyword:podcast'] === undefined);
   const scoredPod = scoreItem(fetchedPod.items[0], graph, { priors: podPriors, weights: emptyWeights, now });
   assert.ok(scoredPod.blame.factors.some(f => f.label === 'Podcast episode' && f.delta === 0.7));
+
+  // Multi-source link aggregators (distinct external domains) get a gentler repeat ramp than single-voice authors,
+  // while still blocking back-to-back stacking and penalizing repeated target domains
+  const aggItems = [
+    mkItem({ id: 'hn-1', authorId: 'hacker-news', sourceLabel: 'Hacker News', itemUri: 'https://alpha.example/a', title: 'Alpha hardware design', body: '', publishedAt: '2026-11-29T11:50:00Z' }),
+    mkItem({ id: 'hn-2', authorId: 'hacker-news', sourceLabel: 'Hacker News', itemUri: 'https://beta.example/b', title: 'Beta compiler trick', body: '', publishedAt: '2026-11-29T11:45:00Z' }),
+    mkItem({ id: 'hn-3', authorId: 'hacker-news', sourceLabel: 'Hacker News', itemUri: 'https://gamma.example/c', title: 'Gamma graphics demo', body: '', publishedAt: '2026-11-29T11:40:00Z' }),
+    mkItem({ id: 'hn-4', authorId: 'hacker-news', sourceLabel: 'Hacker News', itemUri: 'https://delta.example/d', title: 'Delta kernel note', body: '', publishedAt: '2026-11-29T11:35:00Z' }),
+    mkItem({ id: 'hn-5', authorId: 'hacker-news', sourceLabel: 'Hacker News', itemUri: 'https://alpha.example/second', title: 'Second story on alpha domain', body: '', publishedAt: '2026-11-29T11:30:00Z' }),
+    mkItem({ id: 'solo-1', authorId: 'karpathy', itemUri: 'https://karpathy.example/1', title: 'Solo voice essay', body: 'A deep longform essay on neural network training.', publishedAt: '2026-11-29T10:00:00Z' }),
+    mkItem({ id: 'solo-2', authorId: 'gwern', itemUri: 'https://gwern.example/1', title: 'Second solo essay', body: 'A deep longform investigation of statistics and craft.', publishedAt: '2026-11-26T09:00:00Z' })
+  ].map(it => scoreItem(it, graph, { priors, weights: emptyWeights, now }));
+  const aggSlate = diversifyCurated(aggItems, { balanceKinds: false });
+  const hnSecond = aggSlate.find(i => i.author.id === 'hacker-news' && i.blame.factors.some(f => f.label.startsWith('Feed diversity · #2')));
+  assert.ok(hnSecond, 'aggregator keeps gentle #2 penalty');
+  assert.equal(hnSecond!.blame.factors.find(f => f.label.startsWith('Feed diversity · #2'))!.delta, -0.25);
+  const dupHost = aggSlate.find(i => i.id === 'hn-5')!;
+  assert.ok(dupHost.blame.factors.some(f => f.label === 'Domain diversity · #2 from alpha.example' && f.delta === -1.2));
 });

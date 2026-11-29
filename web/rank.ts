@@ -952,10 +952,25 @@ export function diversifyCurated(
     return { ...item, score, blame: { ...item.blame, factors } };
   };
 
+  // Detect multi-author link aggregators (e.g. Hacker News, Lobsters) whose items span many distinct external domains
+  const authorHostStats = new Map<string, { total: number; hosts: Set<string> }>();
+  for (const item of ranked) {
+    let rec = authorHostStats.get(item.author.id);
+    if (!rec) { rec = { total: 0, hosts: new Set() }; authorHostStats.set(item.author.id, rec); }
+    rec.total++;
+    const h = itemHost(item.itemUri);
+    if (h) rec.hosts.add(h);
+  }
+  const aggregators = new Set<string>();
+  for (const [id, rec] of authorHostStats) {
+    if (rec.hosts.size >= 4 && rec.hosts.size / rec.total >= 0.6) aggregators.add(id);
+  }
+
   // Pre-sort descending by base score and build top 80 greedily for rhythmic variety + MMR deduplication
   const pool = [...ranked].sort(byScore).map(item => ({
     item,
     format: classifyFormat(item),
+    host: itemHost(item.itemUri),
     tokens: titleTokenSet(item)
   }));
   const slateLimit = Math.min(80, pool.length);
@@ -966,6 +981,7 @@ export function diversifyCurated(
   const pickedVia: Array<string | null> = [];
   const recentTokens: Array<Set<string>> = [];
   const authorCounts = new Map<string, number>();
+  const hostCounts = new Map<string, number>();
   const kindCounts = new Map<string, number>();
   const viaCounts = new Map<string, number>();
   let microCount = 0;
@@ -987,11 +1003,24 @@ export function diversifyCurated(
       const extras: Factor[] = [];
       let adj = 0;
 
+      const isAgg = aggregators.has(item.author.id);
       const aCount = authorCounts.get(item.author.id) ?? 0;
       if (aCount >= 1) {
-        const pen = -Math.min(4.8, 1.55 * aCount + (item.author.id === prevAuthor ? 1.8 : 0));
+        const basePen = isAgg
+          ? (aCount === 1 ? 0.25 : aCount === 2 ? 0.55 : aCount === 3 ? 0.95 : 0.95 + 0.65 * (aCount - 3))
+          : 1.55 * aCount;
+        const adjPen = item.author.id === prevAuthor ? (isAgg ? 1.4 : 1.8) : 0;
+        const pen = -Math.min(isAgg ? 4.2 : 4.8, basePen + adjPen);
         extras.push({ label: 'Feed diversity · #' + (aCount + 1) + ' from ' + item.author.name, delta: rounded(pen), type: 'quality' });
         adj += pen;
+      }
+      if (isAgg && cand.host && !GENERIC_HOSTS.has(cand.host)) {
+        const hCount = hostCounts.get(cand.host) ?? 0;
+        if (hCount >= 1) {
+          const pen = -Math.min(2.4, 1.2 * hCount);
+          extras.push({ label: 'Domain diversity · #' + (hCount + 1) + ' from ' + cand.host, delta: rounded(pen), type: 'quality' });
+          adj += pen;
+        }
       }
 
       const via = item.blame?.hop === 2 ? item.blame.intermediaryId : null;
@@ -1057,6 +1086,7 @@ export function diversifyCurated(
     pickedVia.push(via);
     if (chosen.format === 'micro') microCount++;
     authorCounts.set(chosen.item.author.id, (authorCounts.get(chosen.item.author.id) ?? 0) + 1);
+    if (chosen.host && !GENERIC_HOSTS.has(chosen.host)) hostCounts.set(chosen.host, (hostCounts.get(chosen.host) ?? 0) + 1);
     kindCounts.set(chosen.item.kind, (kindCounts.get(chosen.item.kind) ?? 0) + 1);
     if (via) viaCounts.set(via, (viaCounts.get(via) ?? 0) + 1);
     recentTokens.push(chosen.tokens);
@@ -1067,8 +1097,9 @@ export function diversifyCurated(
   const tail = pool.map(({ item }) => {
     const aCount = authorCounts.get(item.author.id) ?? 0;
     authorCounts.set(item.author.id, aCount + 1);
+    const step = aggregators.has(item.author.id) ? 0.55 : 1.35;
     return aCount >= 1
-      ? addFactors(item, [{ label: 'Feed diversity · #' + (aCount + 1) + ' from ' + item.author.name, delta: rounded(-Math.min(4.5, 1.35 * aCount)), type: 'quality' }])
+      ? addFactors(item, [{ label: 'Feed diversity · #' + (aCount + 1) + ' from ' + item.author.name, delta: rounded(-Math.min(4.5, step * aCount)), type: 'quality' }])
       : item;
   }).sort(byScore);
 
