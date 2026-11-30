@@ -1,5 +1,5 @@
 {
-  "lastRefreshedAt": "2026-11-30T16:24:46.651Z",
+  "lastRefreshedAt": "2026-11-30T19:38:25.441Z",
   "sources": {
     "murfalo https://murfalo.com/rss.xml": {
       "adapter": "ourspace",
@@ -2053,6 +2053,21 @@
       "startedMicros": 1796055885460796,
       "attemptedAt": "2026-11-30T16:24:45.460Z",
       "lastSuccessAt": "2026-11-30T16:24:45.873Z",
+      "status": "live",
+      "error": null
+    },
+    "feed-aad453486d77d4ab https://leanprover-community.github.io/blog/rss.xml": {
+      "adapter": "rss",
+      "title": "Lean community blog",
+      "siteUrl": "https://leanprover-community.github.io/blog/",
+      "identities": [],
+      "following": [],
+      "tasteText": "",
+      "uri": "https://leanprover-community.github.io/blog/rss.xml",
+      "authorId": "feed-aad453486d77d4ab",
+      "startedMicros": 1796067505262296,
+      "attemptedAt": "2026-11-30T19:38:25.262Z",
+      "lastSuccessAt": "2026-11-30T19:38:25.441Z",
       "status": "live",
       "error": null
     }
@@ -10745,6 +10760,21 @@
           "isQuote": false
         }
       },
+      "live": true
+    },
+    {
+      "id": "cce35d68367aa9114d61",
+      "authorId": "feed-aad453486d77d4ab",
+      "title": "Lean verification of the Riemann Hypothesis",
+      "body": "Lean verification of the Riemann Hypothesis Joint statement by the Lean FRO and the Mathlib Initiative. On November 20, 2026, Levent Alpöge released a proof of the Riemann Hypothesis as a Lean library comprising 17 million lines of code. We have full confidence that Alpöge's proof of the Riemann Hypothesis is correct, and we…",
+      "itemUri": "https://leanprover-community.github.io/blog/posts/riemann-hypothesis/",
+      "sourceUri": "https://leanprover-community.github.io/blog/rss.xml",
+      "sourceLabel": "leanprover-community.github.io",
+      "adapter": "rss",
+      "kind": "post",
+      "publishedAt": "2026-11-21T13:55:00.000Z",
+      "tags": [],
+      "media": {},
       "live": true
     },
     {
@@ -23291,6 +23321,21 @@
       "live": true
     },
     {
+      "id": "e0124d5314a45d23f979",
+      "authorId": "feed-aad453486d77d4ab",
+      "title": "Our Experience at the Mathlib Reviewer Bootcamp 2026",
+      "body": "We are Hannah (she/her) and Rida (they/them), math graduate students at the University of Bonn and UPPA respectively. On 30th March 2026, we gathered with other Mathlib contributors for 4 days in Stockholm to take part in the first ever Mathlib Reviewer Bootcamp organized by Yaël Dillies and Andrew Yang with help from Michael Rothgang.…",
+      "itemUri": "https://leanprover-community.github.io/blog/posts/mathlib-reviewer-bootcamp/",
+      "sourceUri": "https://leanprover-community.github.io/blog/rss.xml",
+      "sourceLabel": "leanprover-community.github.io",
+      "adapter": "rss",
+      "kind": "post",
+      "publishedAt": "2026-04-25T12:47:00.000Z",
+      "tags": [],
+      "media": {},
+      "live": true
+    },
+    {
       "id": "92783c43f385cd94e24d",
       "authorId": "ethan-mollick",
       "title": "Sign of the future: GPT-5.5",
@@ -24681,6 +24726,21 @@
       "live": true
     },
     {
+      "id": "89ab009078703debc0ae",
+      "authorId": "feed-aad453486d77d4ab",
+      "title": "The Sphere Packing Project | Post 1 - The Story",
+      "body": "The Sphere Packing Project maintainers tell the story of the project, up to the recent autoformalisation. Read more… (10 min remaining to read)",
+      "itemUri": "https://leanprover-community.github.io/blog/posts/SpherePacking-1/",
+      "sourceUri": "https://leanprover-community.github.io/blog/rss.xml",
+      "sourceLabel": "leanprover-community.github.io",
+      "adapter": "rss",
+      "kind": "post",
+      "publishedAt": "2026-03-03T03:35:00.000Z",
+      "tags": [],
+      "media": {},
+      "live": true
+    },
+    {
       "id": "79059d240394194fad3a",
       "authorId": "contrapoints",
       "title": "The Department of War regretfully informs you your husband has died lethalitymaxxing in…",
@@ -24798,6 +24858,25 @@
           "isQuote": true
         }
       },
+      "live": true
+    },
+    {
+      "id": "74ba8548ec1fd8739fa8",
+      "authorId": "feed-aad453486d77d4ab",
+      "title": "Fantastic Simprocs and How to Write Them",
+      "body": "This is the final post in our simproc series. In our first two posts, we gave an informal introduction to the concept of a simproc, and a brief overview of the inner workings of the simp tactic. The aim of this final post is to build on this by demonstrating how Lean users can write their own simprocs. Read more… (12 min remaining to…",
+      "itemUri": "https://leanprover-community.github.io/blog/posts/simprocs-tutorial/",
+      "sourceUri": "https://leanprover-community.github.io/blog/rss.xml",
+      "sourceLabel": "leanprover-community.github.io",
+      "adapter": "rss",
+      "kind": "post",
+      "publishedAt": "2026-02-27T11:00:00.000Z",
+      "tags": [
+        "meta",
+        "simp",
+        "simproc"
+      ],
+      "media": {},
       "live": true
     },
     {
@@ -25359,6 +25438,21 @@
       "live": true
     },
     {
+      "id": "1fd792eb7e509e00b012",
+      "authorId": "feed-aad453486d77d4ab",
+      "title": "Tradeoffs of defining types as subobjects",
+      "body": "It often happens in formalisation that a type of interest is a subobject of another type of interest. For example, the unit circle in the complex plane is naturally a submonoid1. What is the best way of defining this unit circle on top of Complex? This blog post examines the pros and cons of the available designs. Read more… (3 min…",
+      "itemUri": "https://leanprover-community.github.io/blog/posts/tradeoff-of-defining-types-as-subobjects/",
+      "sourceUri": "https://leanprover-community.github.io/blog/rss.xml",
+      "sourceLabel": "leanprover-community.github.io",
+      "adapter": "rss",
+      "kind": "post",
+      "publishedAt": "2026-01-13T12:00:00.000Z",
+      "tags": [],
+      "media": {},
+      "live": true
+    },
+    {
       "id": "722daf123b96fe2b6995",
       "authorId": "julia-evans",
       "title": "A data model for Git (and other docs updates)",
@@ -25834,6 +25928,25 @@
       "kind": "post",
       "publishedAt": "2025-12-08T00:00:00.000Z",
       "tags": [],
+      "media": {},
+      "live": true
+    },
+    {
+      "id": "918898cc05357e923906",
+      "authorId": "feed-aad453486d77d4ab",
+      "title": "Simp, made simple.",
+      "body": "This is the second blog post in a series of three. In the first blog post, we introduced the notion of a simproc, which can be thought of as a form of \"modular\" simp lemma. In this sequel, we give a more detailed exposition of the inner workings of the simp tactic in preparation of our third post, where we will see how to write new…",
+      "itemUri": "https://leanprover-community.github.io/blog/posts/simp-made-simple/",
+      "sourceUri": "https://leanprover-community.github.io/blog/rss.xml",
+      "sourceLabel": "leanprover-community.github.io",
+      "adapter": "rss",
+      "kind": "post",
+      "publishedAt": "2025-12-02T11:00:00.000Z",
+      "tags": [
+        "meta",
+        "simp",
+        "simproc"
+      ],
       "media": {},
       "live": true
     },
@@ -27052,6 +27165,21 @@
       "live": true
     },
     {
+      "id": "9bd6a99faea8d74f2c52",
+      "authorId": "feed-aad453486d77d4ab",
+      "title": "Formalizing Class Field Theory",
+      "body": "This is a brief report on the CMI HIMR Summer School on Formalizing Class Field Theory, held at the Mathematical Institute, University of Oxford on 21–25 July, 2025. Read more… (3 min remaining to read)",
+      "itemUri": "https://leanprover-community.github.io/blog/posts/cmi-class-field-theory-workshop/",
+      "sourceUri": "https://leanprover-community.github.io/blog/rss.xml",
+      "sourceLabel": "leanprover-community.github.io",
+      "adapter": "rss",
+      "kind": "post",
+      "publishedAt": "2025-08-22T17:00:00.000Z",
+      "tags": [],
+      "media": {},
+      "live": true
+    },
+    {
       "id": "955566a7a870a995d8d9",
       "authorId": "hazel",
       "title": "this tomie movie hides a weird secret #tomie #junjiito #manga #anime #horrormovies",
@@ -27158,6 +27286,21 @@
       "adapter": "rss",
       "kind": "post",
       "publishedAt": "2025-08-04T16:11:00.000Z",
+      "tags": [],
+      "media": {},
+      "live": true
+    },
+    {
+      "id": "414ff13288b86bf98448",
+      "authorId": "feed-aad453486d77d4ab",
+      "title": "Simons Foundation Lean Workshop",
+      "body": "This is a report on the Simons Foundation's 2025 MPS (Mathematics and Physical Sciences) Workshop on Lean, held in New York City on June 16 - 25, 2025. Read more… (13 min remaining to read)",
+      "itemUri": "https://leanprover-community.github.io/blog/posts/simons-lean-workshop/",
+      "sourceUri": "https://leanprover-community.github.io/blog/rss.xml",
+      "sourceLabel": "leanprover-community.github.io",
+      "adapter": "rss",
+      "kind": "post",
+      "publishedAt": "2025-08-03T17:00:00.000Z",
       "tags": [],
       "media": {},
       "live": true
@@ -27606,6 +27749,39 @@
       "kind": "post",
       "publishedAt": "2025-06-25T14:30:00.000Z",
       "tags": [],
+      "media": {},
+      "live": true
+    },
+    {
+      "id": "e08bcfc16797c521f601",
+      "authorId": "feed-aad453486d77d4ab",
+      "title": "Searching for Theorems in Mathlib",
+      "body": "A post for beginners on the different ways to search for theorems in mathlib, inspired by this talk from Jireh Loreaux. Read more… (9 min remaining to read)",
+      "itemUri": "https://leanprover-community.github.io/blog/posts/searching-for-theorems-in-mathlib/",
+      "sourceUri": "https://leanprover-community.github.io/blog/rss.xml",
+      "sourceLabel": "leanprover-community.github.io",
+      "adapter": "rss",
+      "kind": "post",
+      "publishedAt": "2025-06-25T09:26:31.000Z",
+      "tags": [],
+      "media": {},
+      "live": true
+    },
+    {
+      "id": "b6f8491543671c6d689c",
+      "authorId": "feed-aad453486d77d4ab",
+      "title": "The correspondence between affine group schemes and Hopf algebras",
+      "body": "This February saw the birth of the Toric project, whose aim is to build the theory of toric varieties following Toric Varieties by Cox, Little and Schenck. We soon discovered that toric varieties contained tori, and that Mathlib didn't. This blog post is a double announcement: The unexpected prerequisite of algebraic tori was recently…",
+      "itemUri": "https://leanprover-community.github.io/blog/posts/affine-group-schemes-hopf-algebra/",
+      "sourceUri": "https://leanprover-community.github.io/blog/rss.xml",
+      "sourceLabel": "leanprover-community.github.io",
+      "adapter": "rss",
+      "kind": "post",
+      "publishedAt": "2025-06-24T16:40:00.000Z",
+      "tags": [
+        "algebraic geometry",
+        "Toric"
+      ],
       "media": {},
       "live": true
     },
@@ -34791,6 +34967,11 @@
     {
       "fromId": "trixie-mattel",
       "toId": "matt-baume",
+      "method": "seed"
+    },
+    {
+      "fromId": "murfalo",
+      "toId": "feed-aad453486d77d4ab",
       "method": "seed"
     },
     {
