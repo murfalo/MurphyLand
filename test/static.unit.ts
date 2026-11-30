@@ -15,9 +15,9 @@ import {
 } from '../web/app.ts';
 import {
   base64ToUtf8, clearAdminSession, clearUserSignals, commitStateToGitHub, createKonamiDetector, createStaticEngine,
-  diffStates, GITHUB_API_BASE, loadAdminSession, loadUserSignals, parseRepoSlug, parseYouTubeSubscriptionsCsv,
-  recordItemDwell, recordItemImpression, recordItemOpen, saveAdminSession, saveUserSignals, statesEqual,
-  utf8ToBase64, validateRepoConfig, verifyGitHubToken
+  diffStates, fetchLiveFeeds, GITHUB_API_BASE, loadAdminSession, loadLiveCache, loadUserSignals, parseLiveRssXml,
+  parseRepoSlug, parseYouTubeSubscriptionsCsv, recordItemDwell, recordItemImpression, recordItemOpen,
+  saveAdminSession, saveLiveCache, saveUserSignals, statesEqual, utf8ToBase64, validateRepoConfig, verifyGitHubToken
 } from '../web/client.ts';
 
 const execFileAsync = promisify(execFile);
@@ -469,4 +469,61 @@ test('private browser UserSignals, YouTube Takeout CSV importer, and static pers
   const cleared = clearUserSignals(mem, true);
   assert.deepEqual(cleared.items, {});
   assert.equal(Object.keys(loadUserSignals(mem).items).length, 0);
+
+  // Browser live feed fetcher: HN Firebase + Bluesky AppView + CORS RSS + ID adoption + silent skip on CORS error
+  const parsedXml = parseLiveRssXml(
+    '<rss version="2.0" xmlns:slash="http://purl.org/rss/1.0/modules/slash/"><channel><item><title><![CDATA[Fresh &amp; Live]]></title><link>https://tim.example/new</link><pubDate>Sun, 29 Nov 2026 11:30:00 GMT</pubDate><description>Live essay body.</description><slash:comments>9</slash:comments></item></channel></rss>',
+    { uri: 'https://tim.example/rss', kind: 'post', label: 'Blog', adapter: 'rss' },
+    'tim'
+  );
+  assert.equal(parsedXml.length, 1);
+  assert.equal(parsedXml[0].title, 'Fresh & Live');
+  assert.equal(parsedXml[0].media.engagement?.comments, 9);
+
+  const liveBundle = {
+    meId: 'murfalo',
+    defaultTaste: 'I like posts.',
+    baseState: { tasteText: 'I like posts.', discoveryPerFollow: 10, votes: {}, voteFeatures: {}, people: [], overrides: {} },
+    people: [
+      { id: 'murfalo', name: 'murfalo', handle: '@murfalo', bio: '', avatar: 'M', color: '#111', siteUrl: 'https://murfalo.com/', followed: true, follows: ['hn', 'tim'], sources: [] },
+      { id: 'hn', name: 'Hacker News', handle: '@hn', bio: '', avatar: 'HN', color: '#f60', siteUrl: 'https://news.ycombinator.com/', followed: true, follows: [], sources: [{ kind: 'post', label: 'Hacker News', uri: 'https://news.ycombinator.com/rss', adapter: 'rss' }] },
+      { id: 'tim', name: 'Tim', handle: '@tim', bio: '', avatar: 'T', color: '#222', siteUrl: 'https://tim.example/', followed: true, follows: [], sources: [
+        { kind: 'post', label: 'Bluesky', uri: 'https://bsky.app/profile/tim.example/rss', adapter: 'rss' },
+        { kind: 'post', label: 'Blog', uri: 'https://tim.example/rss', adapter: 'rss' }
+      ] }
+    ],
+    edges: [],
+    items: [
+      { id: 'bundle-hn-1', authorId: 'hn', title: 'Old HN Title', body: '', itemUri: 'https://story.example/1', sourceUri: 'https://news.ycombinator.com/rss', sourceLabel: 'Hacker News', adapter: 'rss', kind: 'post', publishedAt: '2026-11-29T10:00:00Z', tags: [], media: { engagement: { points: 50, comments: 10 } }, live: true }
+    ]
+  };
+  const liveEng = createStaticEngine(liveBundle, { now });
+  const mockLiveFetch = (async (u: string | URL | Request) => {
+    const url = String(u);
+    if (url.endsWith('/topstories.json')) return Response.json([101, 102]);
+    if (url.endsWith('/item/101.json')) return Response.json({ id: 101, type: 'story', title: 'Updated HN Story', url: 'https://story.example/1', time: Math.floor(now / 1000) - 3600, score: 312, descendants: 84 });
+    if (url.endsWith('/item/102.json')) return Response.json({ id: 102, type: 'story', title: 'Brand New HN Story', url: 'https://story.example/2', time: Math.floor(now / 1000) - 600, score: 140, descendants: 25 });
+    if (url.includes('app.bsky.feed.getAuthorFeed')) return Response.json({ feed: [{ post: { uri: 'at://did:plc:1/app.bsky.feed.post/abc123', record: { text: 'Live Bluesky post right now!', createdAt: '2026-11-29T11:55:00Z' }, likeCount: 44, repostCount: 5, replyCount: 3, quoteCount: 1 } }] });
+    if (url === 'https://tim.example/rss') throw new TypeError('CORS blocked');
+    return new Response('', { status: 404 });
+  }) as typeof fetch;
+
+  const liveCtx = liveEng.liveContext();
+  const fetched = await fetchLiveFeeds(liveCtx.graph, liveCtx.items, { fetchImpl: mockLiveFetch });
+  assert.equal(fetched.refreshedSources, 2); // HN + Bluesky succeeded; CORS-blocked blog skipped silently
+  const updatedHn = fetched.items.find(i => i.itemUri === 'https://story.example/1')!;
+  assert.equal(updatedHn.id, 'bundle-hn-1'); // adopts existing bundle ID!
+  assert.equal(updatedHn.media.engagement?.points, 312);
+  const mergeRes = liveEng.mergeLiveItems(fetched.items, fetched.fetchedAt);
+  assert.equal(mergeRes.updated, 1);
+  assert.equal(mergeRes.added, 2);
+  const liveFeed = await liveEng.feed(new URLSearchParams({ sort: 'chronological', limit: '10' }));
+  assert.equal(liveFeed.total, 3);
+  assert.equal(liveFeed.items.find(i => i.id === 'bundle-hn-1')?.media.engagement?.points, 312);
+  assert.ok(liveFeed.items.some(i => i.title === 'Brand New HN Story'));
+  assert.ok(liveFeed.items.some(i => i.title.includes('Live Bluesky post')));
+  // Voting on a brand-new live item works seamlessly
+  liveEng.vote({ itemId: liveFeed.items.find(i => i.title === 'Brand New HN Story')!.id, vote: 1 });
+  saveLiveCache({ fetchedAt: now, items: fetched.items, refreshedSources: fetched.refreshedSources }, mem);
+  assert.equal(loadLiveCache(mem)?.items.length, 3);
 });

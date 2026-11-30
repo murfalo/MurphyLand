@@ -2,8 +2,8 @@ name: Daily Build & Deploy
 
 on:
   schedule:
-    # 07:17 UTC = 2:17 AM EST / 3:17 AM EDT (always between 2 AM and 4 AM US Eastern)
-    - cron: '17 7 * * *'
+    # Refresh every 4 hours at :17 past the hour (YouTube, Substack, and non-CORS feeds)
+    - cron: '17 */4 * * *'
   push:
     branches: [main]
   workflow_dispatch:

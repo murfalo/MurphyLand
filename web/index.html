@@ -6,7 +6,7 @@
   <meta name="color-scheme" content="light dark">
   <meta name="referrer" content="no-referrer">
   <meta name="ourspace-mode" content="server">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' https: data:; media-src 'self' https:; connect-src 'self' https://api.github.com; object-src 'none'; base-uri 'self'; form-action 'self';">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' https: data:; media-src 'self' https:; connect-src 'self' https:; object-src 'none'; base-uri 'self'; form-action 'self';">
   <title>Murphy land</title>
   <link rel="icon" href="./favicon.ico" sizes="any">
   <link rel="apple-touch-icon" href="./murfalo.png">
@@ -70,6 +70,9 @@
             <span>Compact</span>
           </label>
           <p id="feedStatus" class="feed-status" role="status" aria-live="polite"></p>
+          <button type="button" id="liveRefreshBtn" class="refresh-btn" aria-label="Fetch live updates" title="Fetch live updates (HN, Bluesky, CORS RSS)">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.5 10a6.5 6.5 0 1 1-1.9-4.6L16.5 7"/><path d="M16.5 3.5V7H13"/></svg>
+          </button>
         </div>
 
         <button type="button" id="filtersToggleBtn" class="filters-toggle" aria-expanded="false" aria-controls="feedFilters">

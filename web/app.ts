@@ -4,8 +4,9 @@
 import { clampDiscoveryLimit, dedupeItems, DEFAULT_DISCOVERY_PER_FOLLOW, featuresFor, MAX_DISCOVERY_PER_FOLLOW, parseDiscoveryLimit } from './rank.ts';
 import {
   clearAdminSession, clearUserSignals, commitStateToGitHub, createKonamiDetector, createStaticEngine,
-  loadAdminSession, loadUserSignals, parseRepoSlug, parseYouTubeSubscriptionsCsv, recordItemDwell,
-  recordItemImpression, recordItemOpen, saveAdminSession, saveUserSignals, statesEqual, validateRepoConfig, verifyGitHubToken
+  fetchLiveFeeds, LIVE_CACHE_TTL_MS, loadAdminSession, loadLiveCache, loadUserSignals, parseRepoSlug,
+  parseYouTubeSubscriptionsCsv, recordItemDwell, recordItemImpression, recordItemOpen, saveAdminSession,
+  saveLiveCache, saveUserSignals, statesEqual, validateRepoConfig, verifyGitHubToken
 } from './client.ts';
 
 const STORAGE_KEY = 'ourspace.local.v2';
@@ -757,6 +758,10 @@ export function bootReader({ brandName = 'Murphy land' } = {}) {
           }
         });
         if (savedDraft?.committed && initialDraft) engine.markCommitted(initialDraft);
+        const cachedLive = loadLiveCache();
+        if (cachedLive && cachedLive.items.length && Date.now() - cachedLive.fetchedAt < 30 * 60_000) {
+          engine.mergeLiveItems(cachedLive.items, new Date(cachedLive.fetchedAt).toISOString());
+        }
         staticEngine = engine;
         return engine;
       })();
@@ -1105,6 +1110,8 @@ export function bootReader({ brandName = 'Murphy land' } = {}) {
     if (prevBtn) { prevBtn.disabled = !hasPrev; prevBtn.title = hasPrev ? `View ${formatEditionDate(tl[idx - 1], 'med')}` : 'No earlier editions yet'; }
     if (nextBtn) { nextBtn.disabled = !hasNext; nextBtn.title = hasNext ? `View ${formatEditionDate(tl[idx + 1], 'med')}` : 'Viewing the latest edition'; }
     if (todayBtn) todayBtn.hidden = state.editionDate === null;
+    const refreshBtn = $('liveRefreshBtn');
+    if (refreshBtn) refreshBtn.hidden = state.editionDate !== null;
   }
 
   function goToEdition(date: string | null) {
@@ -2095,6 +2102,46 @@ export function bootReader({ brandName = 'Murphy land' } = {}) {
     }
   }
 
+  let liveRefreshing = false;
+  async function refreshLiveFeeds({ force = false } = {}) {
+    if (liveRefreshing || state.editionDate) return;
+    const btn = $('liveRefreshBtn');
+    if (pageMode !== 'static') {
+      if (!force) return;
+      liveRefreshing = true;
+      if (btn) { btn.classList.add('is-spinning'); btn.disabled = true; }
+      try {
+        await api('/api/refresh', {});
+        await reloadAll();
+      } finally {
+        liveRefreshing = false;
+        if (btn) { btn.classList.remove('is-spinning'); btn.disabled = false; }
+      }
+      return;
+    }
+    const cached = loadLiveCache();
+    if (!force && cached && Date.now() - cached.fetchedAt < LIVE_CACHE_TTL_MS) return;
+    liveRefreshing = true;
+    if (btn) { btn.classList.add('is-spinning'); btn.disabled = true; }
+    try {
+      const engine = await ensureStaticEngine();
+      const { graph, items } = engine.liveContext();
+      const res = await fetchLiveFeeds(graph, items);
+      if (res.items.length) {
+        const merged = engine.mergeLiveItems(res.items, res.fetchedAt);
+        saveLiveCache({ fetchedAt: Date.now(), items: res.items, refreshedSources: res.refreshedSources });
+        if (btn) btn.title = `Live updated (${res.refreshedSources} sources · ${merged.added} new)`;
+        const canRepaintQuietly = typeof window === 'undefined' || (window.scrollY < 80 && state.openWhy.size === 0);
+        if (force || canRepaintQuietly) await loadFeed();
+      }
+    } catch {
+      // Live refresh is best-effort; cached bundle remains visible
+    } finally {
+      liveRefreshing = false;
+      if (btn) { btn.classList.remove('is-spinning'); btn.disabled = false; }
+    }
+  }
+
   const reloadAll = () => Promise.all([loadGraph(), loadFeed()]);
   const applyFilterChange = () => { state.statusError = ''; persistPrefs(); syncControls(); return loadFeed(); };
 
@@ -2150,6 +2197,8 @@ export function bootReader({ brandName = 'Murphy land' } = {}) {
       state.compact = (e.target as HTMLInputElement).checked;
       persistPrefs(); syncControls();
     });
+
+    $('liveRefreshBtn')?.addEventListener('click', run(() => refreshLiveFeeds({ force: true })));
 
     $('filtersToggleBtn')?.addEventListener('click', () => {
       const meta = $('feedMeta'), btn = $('filtersToggleBtn');
@@ -2255,7 +2304,11 @@ export function bootReader({ brandName = 'Murphy land' } = {}) {
   }
 
   applyTheme(); bindEvents(); syncControls();
-  run(async () => { await loadEditions(); await reloadAll(); })();
+  run(async () => {
+    await loadEditions();
+    await reloadAll();
+    if (pageMode === 'static' && !state.editionDate) void refreshLiveFeeds({ force: false });
+  })();
 }
 
 if (typeof document !== 'undefined') {

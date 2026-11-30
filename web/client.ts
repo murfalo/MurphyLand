@@ -2,7 +2,7 @@
 // Runs over prebuilt static JSON with zero backend; GitHub API pinned strictly to https://api.github.com.
 
 import {
-  clampDiscoveryLimit, dedupeItems, DEFAULT_DISCOVERY_PER_FOLLOW, diversifyCurated, featuresFor,
+  canonicalUrl, clampDiscoveryLimit, dedupeItems, DEFAULT_DISCOVERY_PER_FOLLOW, diversifyCurated, featuresFor,
   feedUri, MAX_DISCOVERY_PER_FOLLOW, modelSummary, newest, parseDiscoveryLimit, parseTaste, scoreItem, trainBandit,
   type DiscoveryMethod, type EditionSnapshot, type Graph, type ItemSignal, type Person, type PersonOverride, type RawItem, type Source, type State, type UserSignals, type Vote
 } from './rank.ts';
@@ -397,16 +397,60 @@ export function createStaticEngine(
   const basePeopleIds = new Set<string>((bundle.people || []).map((p: Person) => p.id));
   const currentNow = () => (typeof now === 'function' ? now() : now ?? Date.now());
   const activeSignals = () => (typeof getSignals === 'function' ? getSignals() : null);
+  const liveById = new Map<string, RawItem>();
+  let liveRefreshedAt: string | null = null;
+
+  function combinedItems(): RawItem[] {
+    const base: RawItem[] = bundle.items || [];
+    if (!liveById.size) return base;
+    const seen = new Set<string>();
+    const out: RawItem[] = [];
+    for (const item of base) {
+      const fresh = liveById.get(item.id);
+      if (fresh) {
+        seen.add(item.id);
+        out.push({
+          ...item, ...fresh,
+          media: {
+            ...(item.media || {}), ...(fresh.media || {}),
+            ...(item.media?.engagement || fresh.media?.engagement
+              ? { engagement: { ...(item.media?.engagement || {}), ...(fresh.media?.engagement || {}) } }
+              : {}),
+            ...(fresh.media?.alsoOn?.length ? { alsoOn: fresh.media.alsoOn } : item.media?.alsoOn?.length ? { alsoOn: item.media.alsoOn } : {})
+          }
+        });
+      } else {
+        out.push(item);
+      }
+    }
+    for (const [id, item] of liveById) {
+      if (!seen.has(id)) out.push(item);
+    }
+    return out;
+  }
+
+  function mergeLiveItems(items: RawItem[], refreshedAt?: string): { added: number; updated: number } {
+    const baseById = new Map<string, RawItem>((bundle.items || []).map((i: RawItem) => [i.id, i]));
+    let added = 0, updated = 0;
+    for (const item of items || []) {
+      if (!item?.id || !item?.authorId || !item?.itemUri) continue;
+      const existed = baseById.has(item.id) || liveById.has(item.id);
+      liveById.set(item.id, item);
+      if (existed) updated++; else added++;
+    }
+    if (refreshedAt) liveRefreshedAt = refreshedAt;
+    return { added, updated };
+  }
 
   function buildContext() {
     const nowMs = currentNow();
     const graph = computeStaticGraph(bundle, draftState);
     const featureSets = { ...draftState.voteFeatures };
     const signals = activeSignals();
-    for (const item of bundle.items || []) {
+    for (const item of combinedItems()) {
       const needFeat = draftState.votes[item.id] || (signals?.enabled !== false && signals?.items?.[item.id]);
       if (needFeat && !featureSets[item.id]) {
-        featureSets[item.id] = featuresFor(item, graph.people.get(item.authorId)?.hop ?? 2);
+        featureSets[item.id] = featuresFor(item, graph.people.get(item.authorId ?? '')?.hop ?? 2);
       }
     }
     const bandit = trainBandit(draftState.votes, featureSets, signals, nowMs);
@@ -487,7 +531,7 @@ export function createStaticEngine(
     const priors = parseTaste(draftState.tasteText);
     const nowMs = currentNow();
     const priorEditions = bundle.priorEditions && typeof bundle.priorEditions === 'object' ? bundle.priorEditions : undefined;
-    const visible = dedupeItems((bundle.items || []).filter((i: RawItem) => graph.people.get(i.authorId ?? '')?.hop != null));
+    const visible = dedupeItems(combinedItems().filter((i: RawItem) => graph.people.get(i.authorId ?? '')?.hop != null));
     const hideVoted = sort === 'curated' && (!author || author === 'all') && !query;
     const matches = visible.filter((item: RawItem) => {
       if (hideVoted && draftState.votes[item.id]) return false;
@@ -514,7 +558,7 @@ export function createStaticEngine(
     }
     return {
       items, total: matches.length, offset, limit, hasMore: offset + items.length < matches.length,
-      lastRefreshedAt: bundle.builtAt || null, tasteText: draftState.tasteText,
+      lastRefreshedAt: liveRefreshedAt || bundle.builtAt || null, tasteText: draftState.tasteText,
       stats: {
         totalItems: visible.length, liveItems: visible.filter(i => i.live).length,
         followingCount: (graph.me.follows ?? []).length,
@@ -527,7 +571,7 @@ export function createStaticEngine(
   function vote({ itemId, vote: value }: { itemId: string; vote: Vote }) {
     if (![1, -1, 0].includes(value)) throw new Error('Invalid vote value.');
     const { graph } = buildContext();
-    const liveItem = (bundle.items || []).find((i: RawItem) => i.id === itemId);
+    const liveItem = combinedItems().find((i: RawItem) => i.id === itemId);
     let archivedItem: any = null;
     if (!liveItem) {
       for (const snap of editionCache.values()) {
@@ -539,7 +583,7 @@ export function createStaticEngine(
     if (value === 0) { delete draftState.votes[itemId]; delete draftState.voteFeatures[itemId]; }
     else {
       draftState.votes[itemId] = value;
-      if (liveItem) draftState.voteFeatures[itemId] ??= featuresFor(liveItem, graph.people.get(liveItem.authorId)?.hop ?? 2);
+      if (liveItem) draftState.voteFeatures[itemId] ??= featuresFor(liveItem, graph.people.get(liveItem.authorId ?? '')?.hop ?? 2);
       else if (archivedItem) {
         const authorId = archivedItem.author?.id ?? archivedItem.authorId ?? '';
         const hop = archivedItem.blame?.hop ?? graph.people.get(authorId)?.hop ?? 2;
@@ -651,9 +695,11 @@ export function createStaticEngine(
 
   return {
     editions, graph: graphResponse, feed, vote, taste, settings, follow, unfollow, importTwitter,
+    mergeLiveItems,
+    liveContext: () => ({ graph: computeStaticGraph(bundle, draftState), items: combinedItems() }),
     exportState: () => deepClone(normalizeState(draftState, fallbackTaste)),
     exportBaseState: () => deepClone(normalizeState(baseState, fallbackTaste)),
-    ownItems: () => dedupeItems((bundle.items || []).filter((i: RawItem) => i.authorId === (bundle.meId || 'murfalo'))).sort(newest),
+    ownItems: () => dedupeItems(combinedItems().filter((i: RawItem) => i.authorId === (bundle.meId || 'murfalo'))).sort(newest),
     getDiff: () => {
       const baseGraph = computeStaticGraph(bundle, baseState);
       const draftGraph = computeStaticGraph(bundle, draftState);
@@ -665,6 +711,307 @@ export function createStaticEngine(
     },
     discardDraft: () => { draftState = deepClone(baseState); }
   };
+}
+
+/* ---------- Browser live feed refresh (HN Firebase + Bluesky AppView + CORS RSS/Atom) ---------- */
+
+export const LIVE_CACHE_KEY = 'murphyland.live.v1';
+export const LIVE_CACHE_TTL_MS = 5 * 60_000;
+
+export interface LiveCacheRecord {
+  fetchedAt: number;
+  items: RawItem[];
+  refreshedSources: number;
+}
+
+export function loadLiveCache(storage?: SignalStorage | null): LiveCacheRecord | null {
+  try {
+    const store = storage ?? (typeof localStorage !== 'undefined' ? localStorage : null);
+    if (!store) return null;
+    const raw = JSON.parse(store.getItem(LIVE_CACHE_KEY) || 'null');
+    if (!raw || typeof raw !== 'object' || !Number.isFinite(raw.fetchedAt) || !Array.isArray(raw.items)) return null;
+    return { fetchedAt: Number(raw.fetchedAt), items: raw.items, refreshedSources: Number(raw.refreshedSources) || 0 };
+  } catch { return null; }
+}
+
+export function saveLiveCache(record: LiveCacheRecord, storage?: SignalStorage | null) {
+  try {
+    const store = storage ?? (typeof localStorage !== 'undefined' ? localStorage : null);
+    if (!store) return;
+    const trimmed = [...(record.items || [])].sort(newest).slice(0, 250);
+    store.setItem(LIVE_CACHE_KEY, JSON.stringify({
+      fetchedAt: record.fetchedAt, refreshedSources: record.refreshedSources, items: trimmed
+    }));
+  } catch {}
+}
+
+async function fetchJsonWithTimeout(url: string, fetchImpl: typeof fetch, timeoutMs = 4000): Promise<any> {
+  const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+  const timer = ctrl ? setTimeout(() => ctrl.abort(), timeoutMs) : null;
+  try {
+    const res = await fetchImpl(url, { signal: ctrl?.signal, cache: 'no-store' });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    return await res.json();
+  } finally {
+    if (timer) clearTimeout(timer);
+  }
+}
+
+async function fetchTextWithTimeout(url: string, fetchImpl: typeof fetch, timeoutMs = 3500): Promise<string> {
+  const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+  const timer = ctrl ? setTimeout(() => ctrl.abort(), timeoutMs) : null;
+  try {
+    const res = await fetchImpl(url, { signal: ctrl?.signal, cache: 'no-store' });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    return await res.text();
+  } finally {
+    if (timer) clearTimeout(timer);
+  }
+}
+
+async function runPool<T>(items: T[], concurrency: number, fn: (item: T) => Promise<void>): Promise<void> {
+  let idx = 0;
+  const workers = Array.from({ length: Math.min(concurrency, items.length) }, async () => {
+    while (idx < items.length) {
+      const next = items[idx++];
+      try { await fn(next); } catch {}
+    }
+  });
+  await Promise.all(workers);
+}
+
+const CLIENT_ENTITIES: Record<string, string> = {
+  amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', mdash: '—', ndash: '–',
+  hellip: '…', lsquo: '‘', rsquo: '’', ldquo: '“', rdquo: '”'
+};
+
+function decodeClientText(raw: string): string {
+  let s = String(raw || '').replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1');
+  for (let i = 0; i < 3 && s.includes('&'); i++) {
+    s = s.replace(/&(#x[\da-f]+|#\d+|[a-z]+);/gi, (m, k: string) => {
+      if (k[0] !== '#') return Object.hasOwn(CLIENT_ENTITIES, k.toLowerCase()) ? CLIENT_ENTITIES[k.toLowerCase()] : m;
+      const n = k[1].toLowerCase() === 'x' ? parseInt(k.slice(2), 16) : Number(k.slice(1));
+      return n > 0 && n <= 0x10ffff ? String.fromCodePoint(n) : '';
+    });
+  }
+  return s
+    .replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi, ' ')
+    .replace(/<\/?(?:p|div|br|li|h[1-6]|blockquote)\b[^>]*>/gi, ' ')
+    .replace(/<[^>]+>/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function clipText(text: string, max = 340): string {
+  if (text.length <= max) return text;
+  const cut = text.slice(0, max - 1);
+  const ws = cut.search(/\s+\S*$/);
+  return (ws > 0 ? cut.slice(0, ws) : cut).trimEnd() + '…';
+}
+
+function xmlTagContent(block: string, tags: string[]): string {
+  for (const tag of tags) {
+    const escTag = tag.replace(':', '\\:');
+    const m = new RegExp(`<${escTag}(?:\\s[^>]*)?>([\\s\\S]*?)<\\/${escTag}>`, 'i').exec(block);
+    if (m?.[1]) return m[1];
+  }
+  return '';
+}
+
+function xmlAttr(tagStr: string, name: string): string {
+  const m = new RegExp(`\\b${name}\\s*=\\s*(?:"([^"]*)"|'([^']*)')`, 'i').exec(tagStr);
+  return m ? decodeClientText(m[1] ?? m[2] ?? '') : '';
+}
+
+export function parseLiveRssXml(xmlText: string, source: Source, authorId: string): RawItem[] {
+  const xml = String(xmlText || '');
+  if (!/<(?:rss|feed|rdf:rdf)\b/i.test(xml.slice(0, 4096))) return [];
+  const isAtom = /<feed\b/i.test(xml.slice(0, 4096));
+  const blocks = isAtom
+    ? [...xml.matchAll(/<entry\b[^>]*>([\s\S]*?)<\/entry>/gi)].map(m => m[1])
+    : [...xml.matchAll(/<item\b[^>]*>([\s\S]*?)<\/item>/gi)].map(m => m[1]);
+  const out: RawItem[] = [];
+  for (const block of blocks.slice(0, 12)) {
+    const title = decodeClientText(xmlTagContent(block, ['title', 'atom:title']));
+    let link = '';
+    if (isAtom) {
+      for (const m of block.matchAll(/<link\b[^>]*>/gi)) {
+        const rel = xmlAttr(m[0], 'rel') || 'alternate';
+        if (rel === 'alternate') { link = xmlAttr(m[0], 'href'); if (link) break; }
+      }
+    }
+    if (!link) link = decodeClientText(xmlTagContent(block, ['link']));
+    let itemUri = '';
+    try { itemUri = safeWebUrl(new URL(link, source.uri).href); } catch {}
+    const guid = decodeClientText(xmlTagContent(block, ['guid', 'id']));
+    if (!itemUri && guid) itemUri = safeWebUrl(guid);
+    if (!itemUri || !title) continue;
+
+    const rawDate = decodeClientText(xmlTagContent(block, ['pubDate', 'published', 'updated', 'dc:date']));
+    const parsedMs = rawDate ? Date.parse(rawDate) : NaN;
+    const publishedAt = Number.isFinite(parsedMs) ? new Date(parsedMs).toISOString() : null;
+    const rawBody = decodeClientText(xmlTagContent(block, ['description', 'summary', 'content:encoded', 'content']));
+    const body = rawBody && rawBody !== title ? clipText(rawBody) : '';
+
+    const media: RawItem['media'] = {};
+    for (const m of block.matchAll(/<(?:enclosure|media:content|media:thumbnail|itunes:image)\b[^>]*>/gi)) {
+      const url = safeWebUrl(xmlAttr(m[0], 'url') || xmlAttr(m[0], 'href'));
+      const type = xmlAttr(m[0], 'type');
+      if (!url) continue;
+      if (!media.audio && (/^audio\//i.test(type) || /\.(?:mp3|m4a|aac|ogg|opus|wav)(?:[?#]|$)/i.test(url))) media.audio = url;
+      else if (!media.image && (/^image\//i.test(type) || /^<(?:media:thumbnail|itunes:image)/i.test(m[0]))) media.image = url;
+    }
+    const dur = decodeClientText(xmlTagContent(block, ['itunes:duration']));
+    if (dur) media.duration = dur;
+    const comRaw = decodeClientText(xmlTagContent(block, ['slash:comments', 'thr:total']));
+    if (/^\d+$/.test(comRaw)) media.engagement = { comments: Number(comRaw) };
+    const kind = media.audio && (!source.kind || source.kind === 'post') ? 'podcast' : (source.kind || 'post');
+    out.push({
+      id: 'live-' + stableSlugHash(authorId + '\n' + (guid || itemUri)),
+      authorId, title, body, itemUri, sourceUri: source.uri, sourceLabel: source.label,
+      adapter: isAtom ? 'atom' : (source.adapter || 'rss'), kind, publishedAt, tags: [], media, live: true
+    });
+  }
+  return out;
+}
+
+export async function fetchLiveFeeds(
+  graph: Graph,
+  existingItems: RawItem[],
+  { fetchImpl = fetch, maxBskyHop2 = 12, maxRss = 16 }: { fetchImpl?: typeof fetch; maxBskyHop2?: number; maxRss?: number } = {}
+): Promise<{ items: RawItem[]; refreshedSources: number; fetchedAt: string }> {
+  const existingByKey = new Map<string, string>();
+  for (const item of existingItems || []) {
+    const canon = canonicalUrl(item.itemUri);
+    if (item.authorId && canon) existingByKey.set(item.authorId + '\n' + canon, item.id);
+  }
+  const adoptId = (item: RawItem): RawItem => {
+    const canon = canonicalUrl(item.itemUri);
+    const prevId = item.authorId && canon ? existingByKey.get(item.authorId + '\n' + canon) : undefined;
+    return prevId ? { ...item, id: prevId } : item;
+  };
+
+  const results: RawItem[] = [];
+  let refreshedSources = 0;
+
+  // Collect active targets from graph
+  let hnTarget: { authorId: string; source: Source } | null = null;
+  const bskyHop1: Array<{ authorId: string; handle: string; source: Source }> = [];
+  const bskyHop2: Array<{ authorId: string; handle: string; source: Source }> = [];
+  const rssTargets: Array<{ authorId: string; source: Source }> = [];
+  const seenBsky = new Set<string>();
+
+  for (const p of graph.people.values()) {
+    if (p.hop == null || p.muted) continue;
+    for (const s of p.sources || []) {
+      const uri = safeWebUrl(s.uri);
+      if (!uri) continue;
+      if (/^https?:\/\/news\.ycombinator\.com\/rss\/?$/i.test(uri) && !hnTarget) {
+        hnTarget = { authorId: p.id, source: s };
+        continue;
+      }
+      const bskyMatch = /^https:\/\/bsky\.app\/profile\/([^/?#]+)\/rss\/?$/i.exec(uri);
+      if (bskyMatch) {
+        const handle = bskyMatch[1].toLowerCase();
+        if (!seenBsky.has(handle) && p.hop !== 0) {
+          seenBsky.add(handle);
+          (p.hop === 1 ? bskyHop1 : bskyHop2).push({ authorId: p.id, handle, source: s });
+        }
+        continue;
+      }
+      if (p.hop <= 1 && (s.adapter === 'rss' || s.adapter === 'atom' || s.adapter === 'ourspace')) {
+        const host = new URL(uri).hostname.toLowerCase();
+        if (/(?:youtube\.com|github\.com|letterboxd\.com|myanimelist\.net|scholar\.google\.com|openalex\.org|gwern\.net)$/i.test(host)) continue;
+        rssTargets.push({ authorId: p.id, source: s });
+      }
+    }
+  }
+
+  const tasks: Array<() => Promise<void>> = [];
+
+  if (hnTarget) {
+    const target = hnTarget;
+    tasks.push(async () => {
+      const ids = await fetchJsonWithTimeout('https://hacker-news.firebaseio.com/v0/topstories.json', fetchImpl, 4000);
+      if (!Array.isArray(ids)) return;
+      let got = 0;
+      await runPool(ids.slice(0, 14), 6, async id => {
+        const d = await fetchJsonWithTimeout(`https://hacker-news.firebaseio.com/v0/item/${id}.json`, fetchImpl, 3500);
+        if (!d || d.type !== 'story' || !d.title) return;
+        const hnUrl = `https://news.ycombinator.com/item?id=${d.id}`;
+        const itemUri = safeWebUrl(d.url) || hnUrl;
+        const publishedAt = Number.isFinite(d.time) ? new Date(d.time * 1000).toISOString() : null;
+        const engagement: RawItem['media']['engagement'] = {};
+        if (Number.isFinite(d.score)) engagement.points = Math.round(d.score);
+        if (Number.isFinite(d.descendants)) engagement.comments = Math.round(d.descendants);
+        results.push(adoptId({
+          id: 'live-' + stableSlugHash(target.authorId + '\n' + hnUrl),
+          authorId: target.authorId, title: String(d.title).trim(), body: '', itemUri,
+          sourceUri: target.source.uri, sourceLabel: target.source.label || 'Hacker News',
+          adapter: 'rss', kind: 'post', publishedAt, tags: [],
+          media: { engagement, ...(itemUri !== hnUrl ? { alsoOn: [{ label: 'Hacker News', itemUri: hnUrl }] } : {}) },
+          live: true
+        }));
+        got++;
+      });
+      if (got > 0) refreshedSources++;
+    });
+  }
+
+  for (const target of [...bskyHop1, ...bskyHop2.slice(0, maxBskyHop2)]) {
+    tasks.push(async () => {
+      const url = 'https://public.api.bsky.app/xrpc/app.bsky.feed.getAuthorFeed?actor=' + encodeURIComponent(target.handle) + '&filter=posts_no_replies&limit=8';
+      const data = await fetchJsonWithTimeout(url, fetchImpl, 4000);
+      const feed = Array.isArray(data?.feed) ? data.feed : [];
+      let got = 0;
+      for (const entry of feed) {
+        if (entry?.reason) continue; // skip reposts
+        const post = entry?.post;
+        const rec = post?.record;
+        const text = String(rec?.text || '').trim();
+        const rkey = /\/app\.bsky\.feed\.post\/([^/?#]+)$/.exec(String(post?.uri || ''))?.[1];
+        if (!rkey || !text) continue;
+        const itemUri = `https://bsky.app/profile/${target.handle}/post/${rkey}`;
+        const publishedAt = rec?.createdAt && Number.isFinite(Date.parse(rec.createdAt)) ? new Date(Date.parse(rec.createdAt)).toISOString() : null;
+        const embedType = String(post?.embed?.$type || '');
+        const hasExternal = Boolean(embedType.includes('external') || post?.embed?.external?.uri || /https?:\/\/\S+/i.test(text));
+        const isQuote = Boolean(embedType.includes('record') && !embedType.includes('external'));
+        const image = safeWebUrl(post?.embed?.images?.[0]?.thumb || post?.embed?.external?.thumb || '');
+        const media: RawItem['media'] = {
+          ...(image ? { image } : {}),
+          engagement: {
+            likes: Number(post?.likeCount) || 0,
+            reposts: Number(post?.repostCount) || 0,
+            replies: Number(post?.replyCount) || 0,
+            quotes: Number(post?.quoteCount) || 0,
+            hasExternal,
+            isQuote
+          }
+        };
+        results.push(adoptId({
+          id: 'live-' + stableSlugHash(target.authorId + '\n' + itemUri),
+          authorId: target.authorId, title: clipText(text, 90), body: clipText(text, 340), itemUri,
+          sourceUri: target.source.uri, sourceLabel: target.source.label || 'Bluesky',
+          adapter: 'rss', kind: 'post', publishedAt, tags: [], media, live: true
+        }));
+        got++;
+      }
+      if (got > 0) refreshedSources++;
+    });
+  }
+
+  for (const target of rssTargets.slice(0, maxRss)) {
+    tasks.push(async () => {
+      const xml = await fetchTextWithTimeout(target.source.uri, fetchImpl, 3500);
+      const parsed = parseLiveRssXml(xml, target.source, target.authorId);
+      if (!parsed.length) return;
+      for (const item of parsed) results.push(adoptId(item));
+      refreshedSources++;
+    });
+  }
+
+  await runPool(tasks, 6, fn => fn());
+  return { items: results, refreshedSources, fetchedAt: new Date().toISOString() };
 }
 
 /* ---------- Private browser signals (localStorage only, never pushed to GitHub) ---------- */
