@@ -6,9 +6,10 @@ import { join } from 'node:path';
 import type { AddressInfo } from 'node:net';
 import { createServer } from '../server.ts';
 import {
-  applePodcastId, blueskyHandle, discoverFeedUrl, discoverPrimaryFeedFromBluesky, discoveryInputs, extractBioFeedCandidates,
-  fetchSource, isPrivateIp, isPublicHost, matchDiscovery, normalizeFeed, parseGwernBlogIndex,
-  parseOpenAlex, parseScholar, parseTwitterInput, readDiscoveryList, resolveApplePodcastFeed, resolveTwitterEntry, resolveYouTubeFeed
+  applePodcastId, blueskyHandle, discoverFeedUrl, discoverPrimaryFeedFromBluesky, discoveryInputs,
+  enrichHackerNewsEngagement, extractBioFeedCandidates, fetchSource, isPrivateIp, isPublicHost,
+  matchDiscovery, normalizeFeed, parseGwernBlogIndex, parseOpenAlex, parseScholar, parseTwitterInput,
+  readDiscoveryList, resolveApplePodcastFeed, resolveTwitterEntry, resolveYouTubeFeed
 } from '../engine/fetch.ts';
 import { defaultSeed, handleDirectory } from '../engine/people.ts';
 import { cacheKey, computeGraph, createStore, provenance, refreshFeeds } from '../engine/refresh.ts';
@@ -517,4 +518,31 @@ test('joy & wellness recommender: formats, guards, prior-edition cooldown, impli
   assert.equal(hnSecond!.blame.factors.find(f => f.label.startsWith('Feed diversity · #2'))!.delta, -0.25);
   const dupHost = aggSlate.find(i => i.id === 'hn-5')!;
   assert.ok(dupHost.blame.factors.some(f => f.label === 'Domain diversity · #2 from alpha.example' && f.delta === -1.2));
+
+  // Vote / comment / view / citation count extraction across YouTube, RSS slash:comments, Scholar, OpenAlex, and HN
+  const ytXml = '<feed xmlns="http://www.w3.org/2005/Atom" xmlns:yt="http://www.youtube.com/xml/schemas/2015" xmlns:media="http://search.yahoo.com/mrss/"><title>YT</title>' +
+    '<entry><yt:videoId>vid12345678</yt:videoId><title>Video</title><link rel="alternate" href="https://www.youtube.com/watch?v=vid12345678"/>' +
+    '<media:group><media:community><media:starRating count="71061" average="5.0"/><media:statistics views="3007536"/></media:community></media:group></entry></feed>';
+  const [ytItem] = normalizeFeed(parseFeed(ytXml), { uri: 'https://www.youtube.com/feeds/videos.xml?channel_id=UC1', kind: 'video', label: 'YouTube', adapter: 'youtube' }, 'karpathy');
+  assert.equal(ytItem.media.engagement?.views, 3007536);
+  assert.equal(ytItem.media.engagement?.likes, 71061);
+
+  const slashRss = '<rss version="2.0" xmlns:slash="http://purl.org/rss/1.0/modules/slash/"><channel><title>Blog</title><item><title>Post</title><link>https://b.example/1</link><slash:comments>27</slash:comments></item><item><title>Plain</title><link>https://b.example/2</link></item></channel></rss>';
+  const [slashItem, plainItem] = normalizeFeed(parseFeed(slashRss), { uri: 'https://b.example/rss', kind: 'post', label: 'Blog', adapter: 'rss' }, 'karpathy');
+  assert.equal(slashItem.media.engagement?.comments, 27);
+  assert.equal(slashItem.media.engagement?.views, undefined);
+  assert.equal(plainItem.media.engagement, undefined);
+
+  const [oaCited] = parseOpenAlex({
+    results: [{ id: 'https://openalex.org/W9', display_name: 'Cited Paper', doi: 'https://doi.org/10.1/c', publication_date: '2026-05-01', cited_by_count: 18, primary_location: { source: { display_name: 'Nature' } } }]
+  }, { uri: 'https://api.openalex.org/works?filter=author.id:A1', adapter: 'openalex', label: 'OpenAlex', kind: 'paper' }, 'david-baker');
+  assert.equal(oaCited.media.engagement?.citations, 18);
+
+  const [schCited] = parseScholar('<table><tr class="gsc_a_tr"><td><a class="gsc_a_at" href="/citations?citation_for_view=abc:1">Paper</a><div class="gs_gray">Auth</div><div class="gs_gray">Cell</div></td><td class="gsc_a_c"><a class="gsc_a_ac">42</a></td><td class="gsc_a_y">2025</td></tr></table>', { uri: 'https://scholar.google.com/citations?user=abc', adapter: 'scholar', label: 'Google Scholar', kind: 'paper' }, 'sci');
+  assert.equal(schCited.media.engagement?.citations, 42);
+
+  const hnItem = mkItem({ id: 'hn-api', authorId: 'hacker-news', media: { alsoOn: [{ label: 'Hacker News', itemUri: 'https://news.ycombinator.com/item?id=50693649' }] } });
+  await enrichHackerNewsEngagement([hnItem], mockNet({ 'https://hacker-news.firebaseio.com/v0/item/50693649.json': JSON.stringify({ score: 106, descendants: 49 }) }));
+  assert.equal(hnItem.media.engagement?.points, 106);
+  assert.equal(hnItem.media.engagement?.comments, 49);
 });

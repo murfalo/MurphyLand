@@ -45,13 +45,26 @@ export interface AlsoOnLink {
 
 export type ItemFormat = 'longform' | 'video' | 'podcast' | 'short' | 'paper' | 'review' | 'micro';
 
+export interface ItemEngagement {
+  likes?: number;
+  points?: number;
+  comments?: number;
+  views?: number;
+  reposts?: number;
+  replies?: number;
+  quotes?: number;
+  citations?: number;
+  hasExternal?: boolean;
+  isQuote?: boolean;
+}
+
 export interface ItemMedia {
   image?: string;
   audio?: string;
   rating?: string;
   duration?: string;
   venue?: string;
-  engagement?: { likes: number; reposts: number; replies?: number; quotes?: number; hasExternal?: boolean; isQuote?: boolean };
+  engagement?: ItemEngagement;
   alsoOn?: AlsoOnLink[];
 }
 
@@ -331,8 +344,18 @@ function mergeTwo<T extends RawItem>(primary: T, secondary: T): T {
     if (!seenTags.has(key)) { seenTags.add(key); tags.push(tag); }
   }
   const media: ItemMedia = { ...(primary.media ?? {}) };
-  for (const field of ['image', 'duration', 'rating', 'venue', 'engagement'] as const) {
+  for (const field of ['image', 'audio', 'duration', 'rating', 'venue'] as const) {
     if (!media[field] && secondary.media?.[field]) (media as Record<string, unknown>)[field] = secondary.media[field];
+  }
+  if (primary.media?.engagement || secondary.media?.engagement) {
+    const a = secondary.media?.engagement ?? {};
+    const b = primary.media?.engagement ?? {};
+    const mergedEng: ItemEngagement = { ...a, ...b };
+    for (const k of ['likes', 'points', 'comments', 'views', 'reposts', 'replies', 'quotes', 'citations'] as const) {
+      const av = a[k], bv = b[k];
+      if (typeof av === 'number' && typeof bv === 'number') mergedEng[k] = Math.max(av, bv);
+    }
+    media.engagement = mergedEng;
   }
   const primaryUrl = canonicalUrl(primary.itemUri);
   const links: AlsoOnLink[] = [

@@ -368,6 +368,13 @@ export function normalizeFeed(parsed: ParsedFeed, source: Source, authorId: stri
     if (entry.audio) media.audio = entry.audio;
     if (entry.duration) media.duration = entry.duration;
     if (entry.rating) media.rating = entry.rating + '/5';
+    if (entry.views !== undefined || entry.likes !== undefined || entry.commentsCount !== undefined) {
+      media.engagement = {
+        ...(entry.views !== undefined ? { views: entry.views } : {}),
+        ...(entry.likes !== undefined ? { likes: entry.likes } : {}),
+        ...(entry.commentsCount !== undefined ? { comments: entry.commentsCount } : {})
+      };
+    }
     if (commentsOnly && entry.comments !== itemUri) {
       const commentLabel = /news\.ycombinator\.com$/i.test(new URL(entry.comments).hostname) ? 'Hacker News' : 'Comments';
       media.alsoOn = [{ label: commentLabel, itemUri: entry.comments }];
@@ -404,10 +411,15 @@ export function parseScholar(html: string, source: Source, authorId: string): Ra
     const citation = new URL(itemUri).searchParams.get('citation_for_view') || itemUri;
     const title = plainText(paper.content);
     const venue = lines[1];
+    const citedNum = Number(plainText(elements(row.content, 'a').find(el => hasClass(el, 'gsc_a_ac'))?.content ?? ''));
+    const media: RawItem['media'] = {
+      ...(venue ? { venue } : {}),
+      ...(Number.isFinite(citedNum) && citedNum > 0 ? { engagement: { citations: Math.round(citedNum) } } : {})
+    };
     papers.push({
       id: identify(authorId, citation), authorId, kind: 'paper', title, body: excerpt(lines.filter(Boolean).join(' · ') || title),
       itemUri, sourceUri: source.uri, sourceLabel: source.label, adapter: 'scholar',
-      publishedAt: year ? year + '-01-01T00:00:00.000Z' : null, tags: ['Google Scholar'], media: venue ? { venue } : {}, live: true
+      publishedAt: year ? year + '-01-01T00:00:00.000Z' : null, tags: ['Google Scholar'], media, live: true
     });
   }
   if (!papers.length) throw new Error('Google Scholar returned no readable publication rows');
@@ -444,10 +456,15 @@ export function parseOpenAlex(jsonText: string | Record<string, unknown>, source
       ? w.publication_date + 'T00:00:00.000Z'
       : (w?.publication_year ? String(w.publication_year) + '-01-01T00:00:00.000Z' : null);
     const tags = (Array.isArray(w?.topics) ? w.topics : []).slice(0, 3).map((t: any) => t?.display_name).filter(Boolean);
+    const cited = Number(w?.cited_by_count);
+    const media: RawItem['media'] = {
+      ...(venue ? { venue } : {}),
+      ...(Number.isFinite(cited) && cited > 0 ? { engagement: { citations: Math.round(cited) } } : {})
+    };
     papers.push({
       id: identify(authorId, w.id || w.doi || itemUri), authorId, kind: 'paper', title, body,
       itemUri, sourceUri: source.uri, sourceLabel: source.label || 'OpenAlex', adapter: 'openalex',
-      publishedAt, tags: tags.length ? tags : ['OpenAlex'], media: venue ? { venue } : {}, live: true
+      publishedAt, tags: tags.length ? tags : ['OpenAlex'], media, live: true
     });
   }
   if (!papers.length) throw new Error('OpenAlex returned no readable publications');
@@ -536,7 +553,41 @@ export async function fetchSource(source: Source, authorId: string, options: Fet
     adapter, title: parsed.title, siteUrl: parsed.siteUrl, ...(parsed.logo && { logo: parsed.logo }),
     identities: parsed.identities, following: parsed.following, tasteText: parsed.tasteText
   };
-  return { items: normalizeFeed(parsed, { ...source, kind: effectiveKind, adapter }, authorId), metadata };
+  const items = normalizeFeed(parsed, { ...source, kind: effectiveKind, adapter }, authorId);
+  await enrichHackerNewsEngagement(items, options);
+  return { items, metadata };
+}
+
+function hackerNewsItemId(item: RawItem): string {
+  const candidates = [
+    ...(Array.isArray(item.media?.alsoOn) ? item.media.alsoOn.map(l => l.itemUri) : []),
+    item.itemUri
+  ];
+  for (const uri of candidates) {
+    const m = /^https?:\/\/news\.ycombinator\.com\/item\?id=(\d+)/i.exec(String(uri ?? ''));
+    if (m) return m[1];
+  }
+  return '';
+}
+
+export async function enrichHackerNewsEngagement(items: RawItem[], options: FetchOptions = {}): Promise<void> {
+  if (options.blueskyLookup === false) return;
+  const targets = items.map(item => ({ item, hnId: hackerNewsItemId(item) })).filter(t => t.hnId).slice(0, 15);
+  if (!targets.length) return;
+  const opts: FetchOptions = { ...options, accept: 'application/json', timeoutMs: Math.min(options.timeoutMs ?? 3000, 3000) };
+  await Promise.allSettled(targets.map(async ({ item, hnId }) => {
+    const { text } = await documentAt('https://hacker-news.firebaseio.com/v0/item/' + hnId + '.json', opts);
+    const data: any = JSON.parse(text);
+    const points = Number(data?.score);
+    const comments = Number(data?.descendants);
+    if (!Number.isFinite(points) && !Number.isFinite(comments)) return;
+    item.media ??= {};
+    item.media.engagement = {
+      ...(item.media.engagement ?? {}),
+      ...(Number.isFinite(points) && points >= 0 ? { points: Math.round(points) } : {}),
+      ...(Number.isFinite(comments) && comments >= 0 ? { comments: Math.round(comments) } : {})
+    };
+  }));
 }
 
 /* ---------- Live Bluesky & OPML discovery ---------- */

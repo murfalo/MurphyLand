@@ -9,6 +9,7 @@ const namespaces = new Map<string, string>([
   ['http://www.w3.org/2005/Atom', 'atom'],
   ['http://search.yahoo.com/mrss/', 'media'], ['http://www.youtube.com/xml/schemas/2015', 'yt'],
   ['http://www.itunes.com/dtds/podcast-1.0.dtd', 'itunes'],
+  ['http://purl.org/rss/1.0/modules/slash/', 'slash'], ['http://purl.org/syndication/thread/1.0', 'thr'],
   ['http://purl.org/rss/1.0/modules/content/', 'content'], ['http://purl.org/dc/elements/1.1/', 'dc']
 ]);
 
@@ -246,6 +247,9 @@ export interface ParsedEntry {
   videoId: string;
   duration: string;
   rating: string;
+  views?: number;
+  likes?: number;
+  commentsCount?: number;
 }
 
 export interface ParsedFeed {
@@ -270,6 +274,16 @@ function parseEntry(node: XmlNode): ParsedEntry {
   const comments = href(child(node, 'comments')) || '';
   const dates = ['pubdate', 'atom:published', 'published', 'dc:date', 'atom:updated', 'updated'];
   const date = dates.map(name => Date.parse(clean(node, name))).find(Number.isFinite);
+  const community = child(group, 'media:community') ?? child(node, 'media:community');
+  const parseCount = (raw?: string): number | undefined => {
+    const s = String(raw ?? '').trim();
+    if (!/^\d+$/.test(s)) return undefined;
+    const n = Number(s);
+    return Number.isSafeInteger(n) && n >= 0 ? n : undefined;
+  };
+  const views = parseCount(child(community, 'media:statistics')?.attrs.views);
+  const likes = parseCount(child(community, 'media:starrating')?.attrs.count);
+  const commentsCount = parseCount(clean(node, 'slash:comments', 'thr:total'));
   return {
     id, link, comments, title: clean(node, 'title', 'atom:title', 'media:title') || clean(group, 'media:title'),
     description, content, mediaDescription,
@@ -277,7 +291,10 @@ function parseEntry(node: XmlNode): ParsedEntry {
     categories: [...new Set(children(node, 'category', 'atom:category').map(n => n.attrs.term || plainText(inner(n))).filter(Boolean))],
     image: imageFrom(node, description + ' ' + content), audio: audioFrom(node), videoId: clean(node, 'yt:videoid'),
     duration: clean(node, 'itunes:duration') || child(group, 'media:content')?.attrs.duration || '',
-    rating: clean(node, 'letterboxd:memberrating')
+    rating: clean(node, 'letterboxd:memberrating'),
+    ...(views !== undefined ? { views } : {}),
+    ...(likes !== undefined ? { likes } : {}),
+    ...(commentsCount !== undefined ? { commentsCount } : {})
   };
 }
 

@@ -9,8 +9,8 @@ import { defaultSeed } from '../engine/people.ts';
 import { createStore, refreshFeeds } from '../engine/refresh.ts';
 import { buildStaticSite, createEngine, runRefresh } from '../engine/service.ts';
 import {
-  buildClientOurSpaceXml, editionTimeline, filterPostersFzf, formatDurationLabel, formatInlineText, formatUriLabel,
-  highlightFuzzy, nextTheme, personPageUrl, pickLuckyConnection, renderItemHtml, renderWhyHtml,
+  buildClientOurSpaceXml, editionTimeline, filterPostersFzf, formatCount, formatDurationLabel, formatInlineText,
+  formatUriLabel, highlightFuzzy, nextTheme, personPageUrl, pickLuckyConnection, renderItemHtml, renderWhyHtml,
   resolveTheme, safeUrl
 } from '../web/app.ts';
 import {
@@ -235,6 +235,10 @@ test('UI helpers enforce URL safety, compact links, fzf posters, Feeling Lucky, 
   assert.equal(formatDurationLabel('2360'), '39m');
   assert.equal(formatDurationLabel('01:12:00'), '1h 12m');
   assert.equal(formatDurationLabel('PT45M'), '45m');
+  assert.equal(formatCount(999), '999');
+  assert.equal(formatCount(1420), '1.4k');
+  assert.equal(formatCount(84200), '84k');
+  assert.equal(formatCount(3007536), '3M');
   assert.equal(formatUriLabel('https://www.omnycontent.com/d/playlist/a/b/c/podcast.rss'), 'omnycontent.com/podcast.rss');
   assert.equal(formatUriLabel('https://api.openalex.org/works?filter=author.id:A5053192926&per-page=15'), 'openalex.org/A5053192926');
   assert.ok(formatInlineText('Read https://example.com/a', { linkify: true }).includes('<a class="body-link"'));
@@ -355,10 +359,25 @@ test('UI helpers enforce URL safety, compact links, fzf posters, Feeling Lucky, 
   });
   assert.ok(!badPodCard.includes('<audio'));
 
+  // Engagement stats render compactly on cards (HN pts + linked comments without duplicate HN comments link, YouTube views/likes, citations)
+  const hnCard = renderItemHtml({
+    id: 'hn1', title: 'Domes', itemUri: 'https://domes.example/', kind: 'post',
+    media: { engagement: { points: 106, comments: 49 }, alsoOn: [{ label: 'Hacker News', itemUri: 'https://news.ycombinator.com/item?id=50693649' }] },
+    author: { id: 'hacker-news', name: 'Hacker News' }, blame: { hop: 1 }
+  });
+  assert.ok(hnCard.includes('106 pts') && hnCard.includes('49 comments ↗') && !hnCard.includes('HN comments'));
+  const ytCard = renderItemHtml({
+    id: 'yt1', title: 'Video Essay', itemUri: 'https://www.youtube.com/watch?v=abc', kind: 'video',
+    media: { engagement: { views: 3007536, likes: 71061 } },
+    author: { id: 'karpathy', name: 'Karpathy' }, blame: { hop: 1 }
+  });
+  assert.ok(ytCard.includes('3M views') && ytCard.includes('71k likes'));
+
   // Contracts: index.html CSP, single CSS file (no @import), defined CSS tokens and dark-theme value parity, SHA-pinned workflows
   const html = await readFile(new URL('../web/index.html', import.meta.url), 'utf8');
   const css = await readFile(new URL('../web/styles.css', import.meta.url), 'utf8');
-  assert.ok(html.includes('Murphy land') && html.includes('./theme.js') && html.includes("script-src 'self'") && html.includes("media-src 'self' https:"));
+  assert.ok(html.includes('Murphy land') && html.includes('./theme.js') && html.includes('id="compactToggle"') && html.includes("script-src 'self'") && html.includes("media-src 'self' https:"));
+  assert.ok(css.includes('.feed-list.is-compact'));
   assert.ok(!css.includes('@import'));
 
   const lightCss = css.slice(0, css.indexOf('@media (prefers-color-scheme: dark)'));

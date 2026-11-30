@@ -251,6 +251,16 @@ code { font: 0.84em var(--mono); background: var(--recess); padding: 0.08em 0.34
 
 .entry-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-top: 9px; font: 600 0.75rem/1 var(--font); color: var(--muted); }
 .entry-votes, .entry-links { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.entry-stats { font: 600 0.73rem/1.2 var(--font); color: var(--muted); white-space: nowrap; }
+.stat-link { color: var(--muted); }
+.stat-link:hover { color: var(--b700); text-decoration: underline; text-underline-offset: 0.2em; }
+.feed-list.is-compact .entry { padding: 8px 14px; }
+.feed-list.is-compact .entry-head { margin-bottom: 2px; }
+.feed-list.is-compact .entry-body, .feed-list.is-compact .entry-thumb, .feed-list.is-compact .entry-audio, .feed-list.is-compact .entry-venue { display: none; }
+.feed-list.is-compact .entry-title { font-size: 0.92rem; line-height: 1.3; }
+.feed-list.is-compact .entry-foot { margin-top: 5px; font-size: 0.72rem; }
+.feed-list.is-compact .vote-btn { width: 24px; height: 21px; }
+.feed-list.is-compact .vote-btn svg { width: 11px; height: 11px; }
 .vote-pair { display: inline-flex; align-items: center; border: 1px solid var(--line); border-radius: 7px; background: var(--surface); overflow: hidden; }
 .vote-btn { display: inline-grid; place-items: center; width: 28px; height: 24px; color: var(--muted-ink); }
 .vote-btn + .vote-btn { border-left: 1px solid var(--line-soft); }
@@ -390,7 +400,7 @@ code { font: 0.84em var(--mono); background: var(--recess); padding: 0.08em 0.34
 .check-row { display: inline-flex; align-items: center; gap: 8px; font: 600 0.8rem/1.4 var(--font); color: var(--muted-ink); cursor: pointer; }
 .check-row input[type="checkbox"] { width: 15px; height: 15px; accent-color: var(--b700); }
 
-@media (max-width: 780px) {
+@media (max-width: 840px) {
   .feed-meta { gap: 8px; }
   .feed-meta-left { flex-wrap: nowrap; gap: 8px; min-width: 0; }
   .filters-toggle { display: inline-flex; }
@@ -415,6 +425,9 @@ code { font: 0.84em var(--mono); background: var(--recess); padding: 0.08em 0.34
   .nav-menu-btn { height: 26px; padding: 0 7px; font-size: 0.72rem; gap: 4px; }
   .icon-btn { width: 26px; height: 26px; }
   .icon-btn svg { width: 15px; height: 15px; }
+  .endless-toggle { font-size: 0.73rem; gap: 4px; }
+  .feed-status { font-size: 0.71rem; }
+  .filters-toggle { height: 26px; padding: 0 8px; font-size: 0.72rem; }
   .brand { gap: 8px; min-width: 0; }
   .brand-logo { width: 32px; height: 32px; }
   .masthead h1 { font-size: 1.48rem; white-space: nowrap; }

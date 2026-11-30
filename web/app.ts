@@ -365,6 +365,15 @@ export function formatDurationLabel(raw: unknown): string {
   const m = totalMin % 60;
   return m ? `${h}h ${m}m` : `${h}h`;
 }
+
+export function formatCount(value: unknown): string {
+  const n = Number(value);
+  if (!Number.isFinite(n) || n < 0) return '';
+  if (n < 1000) return String(Math.round(n));
+  if (n < 10_000) return (n / 1000).toFixed(1).replace(/\.0$/, '') + 'k';
+  if (n < 1_000_000) return Math.round(n / 1000) + 'k';
+  return (n / 1_000_000).toFixed(1).replace(/\.0$/, '') + 'M';
+}
 const initials = (name: unknown) => {
   const w = String(name ?? '').replace(/^@/, '').trim().split(/[\s._-]+/).filter(Boolean);
   return (w.length > 1 ? w[0][0] + w[1][0] : (w[0] || '?').slice(0, 2)).toUpperCase();
@@ -375,7 +384,7 @@ const initials = (name: unknown) => {
 function defaultLocal() {
   return {
     notifications: { channel: 'browser', browserEnabled: false, agentCadence: 'daily', feedUrl: '' },
-    prefs: { mode: 'edition', sort: 'curated', hop: 'all', kind: 'all', author: '', theme: 'system' },
+    prefs: { mode: 'edition', compact: false, sort: 'curated', hop: 'all', kind: 'all', author: '', theme: 'system' },
     cache: null as any
   };
 }
@@ -586,8 +595,38 @@ export function renderItemHtml(item: any, _index = 0, {
     hopMeta ? `<span class="meta-hop meta-hop-${hop}" title="${hopMeta.title}">${hopMeta.label}</span>` : ''
   ].filter(Boolean).join('');
 
-  const alsoHtml = also.length
-    ? `<span class="also-links">${also.map((l: any) => {
+  const eng = item?.media?.engagement || {};
+  const hnLink = also.find((l: any) => /^https?:\/\/news\.ycombinator\.com\/item\?id=/i.test(safeUrl(l.itemUri)));
+  const statsParts: string[] = [];
+  const points = Number(eng.points);
+  const views = Number(eng.views);
+  const likes = Number(eng.likes);
+  const comments = Number(eng.comments);
+  const replies = Number(eng.replies);
+  const citations = Number(eng.citations);
+  if (Number.isFinite(points) && points > 0) statsParts.push(`${formatCount(points)} ${points === 1 ? 'pt' : 'pts'}`);
+  if (Number.isFinite(views) && views > 0) statsParts.push(`${formatCount(views)} views`);
+  if (Number.isFinite(likes) && likes > 0 && !(Number.isFinite(points) && points > 0)) {
+    statsParts.push(`${formatCount(likes)} ${likes === 1 ? 'like' : 'likes'}`);
+  }
+  let consumedHnLink = false;
+  if (Number.isFinite(comments) && comments > 0) {
+    const lbl = `${formatCount(comments)} ${comments === 1 ? 'comment' : 'comments'}`;
+    if (hnLink) {
+      statsParts.push(`<a class="stat-link" href="${esc(safeUrl(hnLink.itemUri))}" target="_blank" rel="noopener noreferrer">${lbl} ↗</a>`);
+      consumedHnLink = true;
+    } else {
+      statsParts.push(lbl);
+    }
+  } else if (Number.isFinite(replies) && replies > 0) {
+    statsParts.push(`${formatCount(replies)} ${replies === 1 ? 'reply' : 'replies'}`);
+  }
+  if (Number.isFinite(citations) && citations > 0) statsParts.push(`${formatCount(citations)} cited`);
+  const statsHtml = statsParts.length ? `<span class="entry-stats">${statsParts.join(' · ')}</span>` : '';
+
+  const remainingAlso = consumedHnLink ? also.filter((l: any) => l !== hnLink) : also;
+  const alsoHtml = remainingAlso.length
+    ? `<span class="also-links">${remainingAlso.map((l: any) => {
         const u = safeUrl(l.itemUri);
         const isHn = /^https?:\/\/news\.ycombinator\.com\/item\?id=/i.test(u);
         const isCom = isHn || /^comments$/i.test(String(l.label || '').trim());
@@ -625,7 +664,7 @@ export function renderItemHtml(item: any, _index = 0, {
             </div>
             <button type="button" class="why-btn${openWhy ? ' is-open' : ''}" data-act="why" aria-expanded="${openWhy}">Why · ${esc(signed(item?.score))}</button>
           </div>
-          ${alsoHtml ? `<div class="entry-links">${alsoHtml}</div>` : ''}
+          ${(statsHtml || alsoHtml) ? `<div class="entry-links">${statsHtml}${alsoHtml}</div>` : ''}
         </div>
         ${openWhy ? renderWhyHtml(item, { meId, displayName, peopleById }) : ''}
       </article>`;
@@ -649,6 +688,7 @@ export function bootReader({ brandName = 'Murphy land' } = {}) {
 
   const state: any = {
     mode: local.prefs.mode === 'endless' ? 'endless' : 'edition',
+    compact: Boolean(local.prefs.compact),
     sort: local.prefs.sort === 'chronological' ? 'chronological' : 'curated',
     hop: ['all', '0', '1', '2'].includes(local.prefs.hop) ? local.prefs.hop : 'all',
     kind: VALID_KINDS.has(local.prefs.kind) ? local.prefs.kind : 'all',
@@ -669,7 +709,7 @@ export function bootReader({ brandName = 'Murphy land' } = {}) {
   };
 
   const persistPrefs = () => {
-    local.prefs = { mode: state.mode, sort: state.sort, hop: state.hop, kind: state.kind, author: state.author, theme: state.theme };
+    local.prefs = { mode: state.mode, compact: Boolean(state.compact), sort: state.sort, hop: state.hop, kind: state.kind, author: state.author, theme: state.theme };
     saveLocal(local);
   };
 
@@ -1223,6 +1263,9 @@ export function bootReader({ brandName = 'Murphy land' } = {}) {
   function syncControls() {
     const endlessEl = $('endlessToggle') as HTMLInputElement | null;
     if (endlessEl) endlessEl.checked = state.mode === 'endless';
+    const compactEl = $('compactToggle') as HTMLInputElement | null;
+    if (compactEl) compactEl.checked = Boolean(state.compact);
+    $('feedList')?.classList.toggle('is-compact', Boolean(state.compact));
     hopPickerCtrl?.sync(); kindPickerCtrl?.sync(); posterPickerCtrl?.sync(); sortPickerCtrl?.sync();
 
     const filterCount = (state.author ? 1 : 0) + (state.hop !== 'all' ? 1 : 0) + (state.kind !== 'all' ? 1 : 0) + (state.sort !== 'curated' ? 1 : 0);
@@ -2102,6 +2145,11 @@ export function bootReader({ brandName = 'Murphy land' } = {}) {
       if (state.mode === 'edition' && state.items.length > PAGE_SIZE) return loadFeed();
       renderFeed();
     }));
+
+    $('compactToggle')?.addEventListener('change', (e: Event) => {
+      state.compact = (e.target as HTMLInputElement).checked;
+      persistPrefs(); syncControls();
+    });
 
     $('filtersToggleBtn')?.addEventListener('click', () => {
       const meta = $('feedMeta'), btn = $('filtersToggleBtn');
