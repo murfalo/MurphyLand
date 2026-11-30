@@ -800,6 +800,25 @@
           "adapter": "rss"
         }
       ]
+    },
+    {
+      "id": "feed-aad453486d77d4ab",
+      "name": "leanprover-community.github.io",
+      "handle": "@leanprover-community.github.io",
+      "bio": "Public feed from leanprover-community.github.io.",
+      "avatar": "L",
+      "color": "#aad453",
+      "siteUrl": "https://leanprover-community.github.io/",
+      "followed": false,
+      "follows": [],
+      "sources": [
+        {
+          "kind": "post",
+          "label": "leanprover-community.github.io",
+          "uri": "https://leanprover-community.github.io/blog/rss.xml",
+          "adapter": "rss"
+        }
+      ]
     }
   ],
   "overrides": {
@@ -812,6 +831,10 @@
     },
     "david-baker": {
       "followed": false
+    },
+    "feed-aad453486d77d4ab": {
+      "followed": true,
+      "muted": false
     }
   }
 }
