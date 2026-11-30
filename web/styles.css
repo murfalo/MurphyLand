@@ -119,7 +119,8 @@ html.is-booting .folio { opacity: 0; visibility: hidden; pointer-events: none; }
 .boot-splash.is-leaving { opacity: 0; pointer-events: none; }
 @keyframes splashPulse { 0%, 100% { transform: scale(1); opacity: 0.95; } 50% { transform: scale(1.045); opacity: 1; } }
 .boot-splash-logo { width: 112px; height: 112px; border-radius: 50%; object-fit: cover; border: 2px solid var(--line-soft); box-shadow: var(--pop); animation: splashPulse 1.5s ease-in-out infinite; }
-.boot-splash-brand { position: fixed; left: 0; right: 0; bottom: max(30px, env(safe-area-inset-bottom, 30px)); text-align: center; font: 800 1.08rem/1.2 var(--font); letter-spacing: -0.02em; color: var(--muted); }
+.boot-splash-brand { position: fixed; left: 0; right: 0; bottom: max(32px, env(safe-area-inset-bottom, 32px)); text-align: center; font: 800 clamp(1.55rem, 3.4vw, 1.9rem)/1.15 var(--font); letter-spacing: -0.02em; color: var(--g900); }
+.boot-splash-brand .ver { margin-left: 8px; font-size: 0.56em; font-weight: 700; letter-spacing: 0; color: var(--muted); }
 .boot-splash.is-leaving .boot-splash-logo { animation: none; transform: scale(1.06); transition: transform 0.24s ease-out; }
 
 /* Band 1: Dateline + nav + theme */

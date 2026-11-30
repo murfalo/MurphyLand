@@ -9,8 +9,8 @@ import { defaultSeed } from '../engine/people.ts';
 import { createStore, refreshFeeds } from '../engine/refresh.ts';
 import { buildStaticSite, createEngine, runRefresh } from '../engine/service.ts';
 import {
-  buildClientOurSpaceXml, editionTimeline, filterPostersFzf, formatCount, formatDurationLabel, formatInlineText,
-  formatUriLabel, highlightFuzzy, nextTheme, personPageUrl, pickLuckyConnection, renderFeedSpinner, renderItemHtml,
+  buildClientOurSpaceXml, buildLuckyPool, editionTimeline, filterPostersFzf, formatCount, formatDurationLabel, formatInlineText,
+  formatUriLabel, highlightFuzzy, nextTheme, personPageUrl, pickLuckyConnection, pickLuckyTarget, renderFeedSpinner, renderItemHtml,
   renderWhyHtml, resolveTheme, safeUrl
 } from '../web/app.ts';
 import {
@@ -19,6 +19,7 @@ import {
   parseRepoSlug, parseYouTubeSubscriptionsCsv, recordItemDwell, recordItemImpression, recordItemOpen,
   saveAdminSession, saveLiveCache, saveUserSignals, statesEqual, utf8ToBase64, validateRepoConfig, verifyGitHubToken
 } from '../web/client.ts';
+import { parseTaste, type Person, type ScoredItem } from '../web/rank.ts';
 
 const execFileAsync = promisify(execFile);
 
@@ -79,6 +80,11 @@ test('static builder emits valid JS, strict CSP, and achieves exact parity with 
     staticFeed.items.map(i => [i.id, i.score, i.blame.hop, i.blame.intermediaryId, i.blame.factors]),
     nodeFeed.items.map(i => [i.id, i.score, i.blame.hop, i.blame.intermediaryId, i.blame.factors])
   );
+  // Exact Feeling Lucky pool parity between Node engine and Static browser engine
+  assert.deepEqual(staticEngine.lucky(), nodeEngine.lucky());
+  assert.ok(staticEngine.lucky().candidates.some(c => c.bucket === 'blog' && c.url === 'https://tim.example/p1'));
+  assert.ok(staticEngine.lucky().candidates.some(c => c.bucket === 'creator' && c.authorId === 'molly-white'));
+  assert.ok(!staticEngine.lucky().candidates.some(c => c.url === 'https://me.example/p1')); // excludes hop 0
 
   // Archived edition + mutations + exact undo + discoveryPerFollow diff
   assert.equal((await staticEngine.feed(new URLSearchParams({ edition: '2026-11-28' }))).total, 3);
@@ -532,4 +538,125 @@ test('private browser UserSignals, YouTube Takeout CSV importer, and static pers
   liveEng.vote({ itemId: liveFeed.items.find(i => i.title === 'Brand New HN Story')!.id, vote: 1 });
   saveLiveCache({ fetchedAt: now, items: fetched.items, refreshedSources: fetched.refreshedSources }, mem);
   assert.equal(loadLiveCache(mem)?.items.length, 3);
+});
+
+test('taste-informed Feeling Lucky mixes YouTube videos, blogs, Bluesky posts, and creators with wellness guards and anti-repeat', () => {
+  const people: Person[] = [
+    { id: 'me', name: 'Me', handle: '@me', bio: '', avatar: 'M', color: '#111', siteUrl: 'https://me.example/', hop: 0, followed: true, muted: false, sources: [] },
+    { id: 'yt-creator', name: 'Film Essayist', handle: '@essay', bio: '', avatar: 'FE', color: '#222', siteUrl: 'https://youtube.com/@essay', hop: 1, followed: true, muted: false, sources: [] },
+    { id: 'blogger', name: 'Deep Blogger', handle: '@blog', bio: '', avatar: 'DB', color: '#333', siteUrl: 'https://blog.example/', hop: 1, followed: true, muted: false, sources: [] },
+    { id: 'bsky-user', name: 'Thoughtful Poster', handle: '@bsky', bio: '', avatar: 'TP', color: '#444', siteUrl: 'https://bsky.app/profile/tp.bsky.social', hop: 2, followed: false, muted: false, sources: [] },
+    { id: 'muted-user', name: 'Muted', handle: '@muted', bio: '', avatar: 'X', color: '#555', siteUrl: 'https://muted.example/', hop: 1, followed: true, muted: true, sources: [] }
+  ];
+
+  const mkScored = (over: Partial<ScoredItem> & { id: string; authorId: string; hop: 0 | 1 | 2; score: number }): ScoredItem => {
+    const p = people.find(x => x.id === over.authorId)!;
+    return {
+      id: over.id,
+      title: over.title ?? over.id,
+      body: over.body ?? 'Longform written summary with enough detail.',
+      itemUri: over.itemUri ?? `https://example.com/${over.id}`,
+      sourceUri: over.sourceUri ?? `https://example.com/${over.authorId}/rss`,
+      sourceLabel: over.sourceLabel ?? 'Blog',
+      adapter: over.adapter ?? 'rss',
+      kind: over.kind ?? 'post',
+      publishedAt: over.publishedAt ?? '2026-11-29T12:00:00Z',
+      tags: over.tags ?? [],
+      media: over.media ?? {},
+      author: { id: p.id, name: p.name, handle: p.handle, siteUrl: p.siteUrl, avatar: p.avatar, color: p.color, followed: Boolean(p.followed) },
+      vote: over.vote ?? 0,
+      score: over.score,
+      blame: {
+        hop: over.hop, summary: '', discoveryMethod: null, intermediaryId: null, sourceFeedUri: '', path: [],
+        factors: over.blame?.factors ?? [{ label: 'Direct follow', delta: over.score, type: 'graph' }]
+      }
+    };
+  };
+
+  const items: ScoredItem[] = [
+    mkScored({ id: 'self-post', authorId: 'me', hop: 0, score: 5, itemUri: 'https://me.example/own' }),
+    mkScored({ id: 'muted-post', authorId: 'muted-user', hop: 1, score: 5, itemUri: 'https://muted.example/p1' }),
+    mkScored({ id: 'downvoted-blog', authorId: 'blogger', hop: 1, score: 4, vote: -1, itemUri: 'https://blog.example/bad' }),
+    mkScored({
+      id: 'yt-high', authorId: 'yt-creator', hop: 1, score: 3.5, kind: 'film', adapter: 'youtube', sourceLabel: 'YouTube',
+      itemUri: 'https://www.youtube.com/watch?v=AAAAAAAAAAA',
+      blame: { hop: 1, summary: '', discoveryMethod: null, intermediaryId: null, sourceFeedUri: '', path: [], factors: [{ label: 'Taste for film', delta: 1.35, type: 'taste' }, { label: 'Full video', delta: 0.75, type: 'quality' }] }
+    }),
+    mkScored({
+      id: 'yt-low', authorId: 'yt-creator', hop: 1, score: 0.4, kind: 'video', adapter: 'youtube', sourceLabel: 'YouTube',
+      itemUri: 'https://www.youtube.com/watch?v=BBBBBBBBBBB',
+      blame: { hop: 1, summary: '', discoveryMethod: null, intermediaryId: null, sourceFeedUri: '', path: [], factors: [{ label: 'Freshness', delta: 0.4, type: 'recency' }] }
+    }),
+    mkScored({
+      id: 'yt-short', authorId: 'yt-creator', hop: 1, score: 3, kind: 'video', adapter: 'youtube', sourceLabel: 'YouTube',
+      itemUri: 'https://www.youtube.com/shorts/CCCCCCCCCCC'
+    }),
+    mkScored({
+      id: 'blog-substack', authorId: 'blogger', hop: 1, score: 3.2, kind: 'book', adapter: 'rss', sourceLabel: 'Substack',
+      itemUri: 'https://blog.example/essay-1',
+      blame: { hop: 1, summary: '', discoveryMethod: null, intermediaryId: null, sourceFeedUri: '', path: [], factors: [{ label: 'Taste for book', delta: 1.35, type: 'taste' }, { label: 'Substantive writing', delta: 0.45, type: 'quality' }] }
+    }),
+    mkScored({
+      id: 'bsky-clean', authorId: 'bsky-user', hop: 2, score: 2.2, kind: 'post', adapter: 'rss', sourceLabel: 'Bluesky',
+      sourceUri: 'https://bsky.app/profile/tp.bsky.social/rss',
+      itemUri: 'https://bsky.app/profile/tp.bsky.social/post/good1',
+      blame: { hop: 2, summary: '', discoveryMethod: 'bluesky', intermediaryId: 'blogger', sourceFeedUri: '', path: [], factors: [{ label: 'Shares a link', delta: 0.2, type: 'quality' }, { label: 'Taste keyword · science', delta: 0.9, type: 'taste' }] }
+    }),
+    mkScored({
+      id: 'bsky-outrage', authorId: 'bsky-user', hop: 2, score: 1.5, kind: 'post', adapter: 'rss', sourceLabel: 'Bluesky',
+      sourceUri: 'https://bsky.app/profile/tp.bsky.social/rss',
+      itemUri: 'https://bsky.app/profile/tp.bsky.social/post/bad1',
+      blame: { hop: 2, summary: '', discoveryMethod: 'bluesky', intermediaryId: 'blogger', sourceFeedUri: '', path: [], factors: [{ label: 'Wellness · outrage/FUD framing', delta: -0.55, type: 'wellness' }] }
+    })
+  ];
+
+  const pool = buildLuckyPool(items, people, parseTaste('I like film essays and science blogs.'));
+  const keys = new Set(pool.candidates.map(c => c.key));
+  assert.ok(keys.has('item:yt-high') && keys.has('item:yt-low'));
+  assert.ok(keys.has('item:blog-substack'));
+  assert.ok(keys.has('item:bsky-clean'));
+  assert.ok(keys.has('person:yt-creator') && keys.has('person:blogger') && keys.has('person:bsky-user'));
+  // Excludes self, muted, downvoted, Shorts, and wellness-flagged Bluesky posts
+  assert.ok(!keys.has('item:self-post') && !keys.has('person:me'));
+  assert.ok(!keys.has('item:muted-post') && !keys.has('person:muted-user'));
+  assert.ok(!keys.has('item:downvoted-blog'));
+  assert.ok(!keys.has('item:yt-short'));
+  assert.ok(!keys.has('item:bsky-outrage'));
+
+  // Taste-matched video gets substantially higher sampling weight than low-taste video
+  const ytHigh = pool.candidates.find(c => c.key === 'item:yt-high')!;
+  const ytLow = pool.candidates.find(c => c.key === 'item:yt-low')!;
+  assert.equal(ytHigh.bucket, 'video');
+  assert.ok(ytHigh.weight > ytLow.weight * 2);
+
+  // Negative taste prior for videos reduces video bucket weight
+  const noVideoPool = buildLuckyPool(items, people, parseTaste("I don't like YouTube videos."));
+  assert.ok(noVideoPool.bucketWeights.video < pool.bucketWeights.video * 0.5);
+
+  // Sampling hits all 4 buckets and respects anti-repeat exclusions
+  const seenBuckets = new Set<string>();
+  const recent: string[] = [];
+  let lastBucket: any = '';
+  let lastAuthor = '';
+  for (let i = 0; i < 6; i++) {
+    const pick = pickLuckyTarget(pool, {
+      excludeKeys: recent,
+      lastKey: recent.at(-1) || '',
+      lastBucket,
+      lastAuthorId: lastAuthor,
+      random: () => (i * 0.23) % 1
+    });
+    assert.ok(pick);
+    assert.ok(!recent.includes(pick.key));
+    recent.push(pick.key);
+    seenBuckets.add(pick.bucket);
+    lastBucket = pick.bucket;
+    lastAuthor = pick.authorId;
+  }
+  assert.ok(seenBuckets.has('video') && seenBuckets.has('blog') && seenBuckets.has('bluesky') && seenBuckets.has('creator'));
+
+  // Falls back cleanly to creator-only pool when no items exist
+  const creatorOnly = buildLuckyPool([], people);
+  const cPick = pickLuckyTarget(creatorOnly, { random: () => 0 });
+  assert.equal(cPick?.bucket, 'creator');
 });

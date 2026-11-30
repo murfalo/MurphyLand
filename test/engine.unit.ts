@@ -312,6 +312,12 @@ test('HTTP server serves stripped TypeScript web assets, security headers, API C
   const feed = await (await fetch(baseUrl + '/api/feed?sort=curated&limit=10')).json();
   assert.equal(feed.total, 2);
 
+  const lucky = await (await fetch(baseUrl + '/api/lucky')).json();
+  assert.ok(Array.isArray(lucky.candidates) && lucky.candidates.length >= 2);
+  assert.ok(lucky.candidates.some((c: any) => c.bucket === 'blog'));
+  assert.ok(lucky.candidates.some((c: any) => c.bucket === 'creator'));
+  assert.ok(!lucky.candidates.some((c: any) => c.hop === 0));
+
   const voted = await (await post('/api/vote', { itemId: feed.items[0].id, vote: 1 })).json();
   assert.equal(voted.modelSummary.upvotes, 1);
   const feedAfterVote = await (await fetch(baseUrl + '/api/feed?sort=curated&limit=10')).json();

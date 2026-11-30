@@ -4,9 +4,9 @@ import { stripTypeScriptTypes } from 'node:module';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import {
-  clampDiscoveryLimit, dedupeItems, DEFAULT_DISCOVERY_PER_FOLLOW, diversifyCurated, featuresFor,
+  buildLuckyPool, clampDiscoveryLimit, dedupeItems, DEFAULT_DISCOVERY_PER_FOLLOW, diversifyCurated, featuresFor,
   feedUri, MAX_DISCOVERY_PER_FOLLOW, modelSummary, newest, parseDiscoveryLimit, parseTaste, scoreItem, trainBandit,
-  type EditionSnapshot, type Person, type Source, type State, type Vote
+  type EditionSnapshot, type LuckyPool, type Person, type Source, type State, type Vote
 } from '../web/rank.ts';
 import {
   discoverFeedUrl, discoveryInputs, discoveryKey, feedPerson, kinds, parseTwitterInput,
@@ -172,6 +172,7 @@ export function createEngine(options: EngineOptions = {}) {
     key: string; version: number; ordered: any[]; total: number;
     lastRefreshedAt: string | null; tasteText: string; stats: any;
   } | null = null;
+  let luckyCache: { version: number; pool: LuckyPool } | null = null;
 
   function effectiveTaste(state: State, cache: ReturnType<Store['read']>, me: Person): string {
     if (state.tasteEdited || (state.tasteText !== manifesto && state.tasteText !== undefined)) return state.tasteText;
@@ -293,6 +294,24 @@ export function createEngine(options: EngineOptions = {}) {
       items, total: matches.length, offset, limit, hasMore: offset + items.length < matches.length,
       lastRefreshedAt: cache.lastRefreshedAt, tasteText: state.tasteText, stats
     };
+  }
+
+  function lucky(): LuckyPool {
+    if (luckyCache && luckyCache.version === feedVersion) return luckyCache.pool;
+    const ctx = context();
+    const { state, cache, graph } = ctx;
+    const { bandit, weights } = model(ctx);
+    const priors = parseTaste(state.tasteText);
+    const now = currentNow();
+    const priorEditions = priorEditionMap(dataDir, editionDateKey(now));
+    const visible = dedupeItems(cache.items.filter(i => {
+      const hop = graph.people.get(i.authorId ?? '')?.hop;
+      return hop === 1 || hop === 2;
+    }));
+    const scored = visible.map(i => scoreItem(i, graph, { priors, weights, bandit, now, priorEditions, vote: (state.votes[i.id] ?? 0) as Vote }));
+    const pool = buildLuckyPool(scored, graph.people.values(), priors);
+    luckyCache = { version: feedVersion, pool };
+    return pool;
   }
 
   async function vote({ itemId, vote: value }: { itemId?: string; vote?: Vote }) {
@@ -560,7 +579,7 @@ export function createEngine(options: EngineOptions = {}) {
   }
 
   return {
-    feed, graph: graphResponse, state: stateResponse, settings, vote, taste, follow, unfollow, importTwitter,
+    feed, lucky, graph: graphResponse, state: stateResponse, settings, vote, taste, follow, unfollow, importTwitter,
     xml, editions, edition, saveEdition,
     async refresh(body: { personId?: string; missingOnly?: boolean } = {}) {
       if (body.missingOnly === true && body.personId === undefined) {

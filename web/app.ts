@@ -1,7 +1,10 @@
 // Murphy land client UI: dual static-JSON + local-server reader, fzf poster picker,
 // daily editions, configurable 2nd-degree discovery in Follows, Taste, Notify, and Konami Admin Mode.
 
-import { clampDiscoveryLimit, dedupeItems, DEFAULT_DISCOVERY_PER_FOLLOW, featuresFor, MAX_DISCOVERY_PER_FOLLOW, parseDiscoveryLimit } from './rank.ts';
+import {
+  buildLuckyPool, clampDiscoveryLimit, dedupeItems, DEFAULT_DISCOVERY_PER_FOLLOW, featuresFor,
+  MAX_DISCOVERY_PER_FOLLOW, parseDiscoveryLimit, parseTaste, pickLuckyTarget, resolvePersonPageUrl
+} from './rank.ts';
 import {
   clearAdminSession, clearUserSignals, commitStateToGitHub, createKonamiDetector, createStaticEngine,
   fetchLiveFeeds, LIVE_CACHE_TTL_MS, loadAdminSession, loadLiveCache, loadUserSignals, parseRepoSlug,
@@ -138,43 +141,10 @@ export function formatInlineText(text: unknown, { linkify = false, maxLen = 34 }
 /* ---------- Feeling Lucky & Theme ---------- */
 
 export function personPageUrl(person: any): string {
-  const direct = safeUrl(person?.siteUrl);
-  if (/^https?:\/\//i.test(direct) && !/^https?:\/\/api\.openalex\.org\/?$/i.test(direct)) return direct;
-  for (const s of person?.sources || []) {
-    const u = safeUrl(s?.uri);
-    if (!/^https?:\/\//i.test(u)) continue;
-    try {
-      const parsed = new URL(u);
-      if (/^bsky\.app$/i.test(parsed.hostname)) {
-        const m = /^\/profile\/([^/]+)/i.exec(parsed.pathname);
-        if (m) return `https://bsky.app/profile/${encodeURIComponent(m[1])}`;
-      }
-      if (/^(?:www\.|m\.)?youtube\.com$/i.test(parsed.hostname) && parsed.searchParams.get('channel_id')) {
-        return `https://www.youtube.com/channel/${encodeURIComponent(parsed.searchParams.get('channel_id')!)}`;
-      }
-      if (/^api\.openalex\.org$/i.test(parsed.hostname)) {
-        const id = /author\.id:(A\d+)/i.exec(parsed.searchParams.get('filter') ?? '')?.[1];
-        if (id) return `https://openalex.org/authors/${id.toUpperCase()}`;
-      }
-      if (/^scholar\.google\.com$/i.test(parsed.hostname) && parsed.pathname === '/citations' && parsed.searchParams.get('user')) {
-        return `https://scholar.google.com/citations?user=${encodeURIComponent(parsed.searchParams.get('user')!)}`;
-      }
-      if (/^(?:www\.)?github\.com$/i.test(parsed.hostname)) {
-        const m = /^\/([^/]+)\.atom$/i.exec(parsed.pathname);
-        if (m) return `https://github.com/${encodeURIComponent(m[1])}`;
-      }
-      if (/^(?:www\.)?letterboxd\.com$/i.test(parsed.hostname)) {
-        const m = /^\/([^/]+)\/rss\/?$/i.exec(parsed.pathname);
-        if (m) return `https://letterboxd.com/${encodeURIComponent(m[1])}/`;
-      }
-      if (/^(?:www\.)?myanimelist\.net$/i.test(parsed.hostname) && parsed.searchParams.get('u')) {
-        return `https://myanimelist.net/profile/${encodeURIComponent(parsed.searchParams.get('u')!)}`;
-      }
-      return parsed.origin + '/';
-    } catch {}
-  }
-  return '';
+  return resolvePersonPageUrl(person);
 }
+
+export { buildLuckyPool, pickLuckyTarget };
 
 export function pickLuckyConnection(people: any[], { excludeId = '', random = Math.random } = {}) {
   const candidates = (Array.isArray(people) ? people : [])
@@ -715,7 +685,8 @@ export function bootReader({ brandName = 'Murphy land' } = {}) {
     rawOffset: 0, total: 0, hasMore: false, loading: false, loadingMore: false, seq: 0, offline: false,
     tasteText: '', me: null, people: [] as any[], peopleById: new Map<string, any>(), model: {},
     openWhy: new Set<string>(), sheetTab: 'follows', followsView: 'following', peopleFilter: '',
-    lastLuckyId: '', rerankDirty: false, resetArmed: false, resetTimer: 0, brokenImages: new Set<string>(),
+    lastLuckyId: '', lastLuckyBucket: '', lastLuckyAuthorId: '', recentLuckyKeys: [] as string[], luckyPool: null as any,
+    rerankDirty: false, resetArmed: false, resetTimer: 0, brokenImages: new Set<string>(),
     admin: loadAdminSession(), adminCommitting: false, adminConflict: false,
     adminMessage: '', adminMessageIsError: false, adminLastCommit: null, serverDirty: false
   };
@@ -795,6 +766,7 @@ export function bootReader({ brandName = 'Murphy land' } = {}) {
       const engine = await ensureStaticEngine();
       if (path === '/api/editions') return engine.editions();
       if (path === '/api/graph') return engine.graph();
+      if (path === '/api/lucky') return engine.lucky();
       if (path.startsWith('/api/feed')) return engine.feed(new URLSearchParams(path.includes('?') ? path.slice(path.indexOf('?') + 1) : ''));
       const mutations: Record<string, (b: any) => any> = {
         '/api/vote': b => engine.vote(b),
@@ -2085,9 +2057,31 @@ export function bootReader({ brandName = 'Murphy land' } = {}) {
   /* ---------- Actions & data loading ---------- */
 
   function triggerFeelingLucky() {
-    const pick = pickLuckyConnection(state.people, { excludeId: state.lastLuckyId });
-    if (!pick) { reportError('No 1st or 2nd degree connections loaded yet.'); return; }
-    state.lastLuckyId = pick.person.id;
+    const pool = (pageMode === 'static' && staticEngine)
+      ? staticEngine.lucky()
+      : (state.luckyPool?.candidates?.length
+          ? state.luckyPool
+          : buildLuckyPool(
+              state.items.length ? state.items : (local.cache?.feed?.items || []),
+              state.people,
+              parseTaste(state.tasteText)
+            ));
+    const pick = pickLuckyTarget(pool, {
+      excludeKeys: state.recentLuckyKeys,
+      lastKey: state.recentLuckyKeys.at(-1) || '',
+      lastBucket: state.lastLuckyBucket,
+      lastAuthorId: state.lastLuckyAuthorId
+    });
+    if (!pick) { reportError('No taste picks or connections loaded yet.'); return; }
+    state.recentLuckyKeys = [...state.recentLuckyKeys.filter((k: string) => k !== pick.key), pick.key].slice(-15);
+    state.lastLuckyId = pick.authorId || pick.key;
+    state.lastLuckyBucket = pick.bucket;
+    state.lastLuckyAuthorId = pick.authorId || '';
+    if (pick.itemId && userSignals.enabled) {
+      recordItemOpen(userSignals, pick.itemId);
+      saveUserSignals(userSignals);
+      pendingOpen = { id: pick.itemId, at: Date.now() };
+    }
     window.open(pick.url, '_blank', 'noopener,noreferrer');
   }
 
@@ -2095,6 +2089,7 @@ export function bootReader({ brandName = 'Murphy land' } = {}) {
     const res = await api('/api/taste', { tasteText: text });
     state.tasteText = typeof res.tasteText === 'string' ? res.tasteText : text;
     if (res.modelSummary) state.model = res.modelSummary;
+    if (pageMode !== 'static') void loadLuckyPool();
     if (state.sort === 'curated') await loadFeed();
   }
 
@@ -2111,6 +2106,7 @@ export function bootReader({ brandName = 'Murphy land' } = {}) {
         else if (prev !== 0 && next === 0) state.rawOffset += 1;
       }
       state.rerankDirty = state.sort === 'curated' && !state.editionDate;
+      if (pageMode !== 'static') void loadLuckyPool();
       if (!patchFeedItem(itemId)) renderFeed();
     } catch (err) { item.vote = prev; if (!patchFeedItem(itemId)) renderFeed(); throw err; }
   }
@@ -2307,7 +2303,34 @@ export function bootReader({ brandName = 'Murphy land' } = {}) {
     }
   }
 
-  const reloadAll = () => Promise.all([loadGraph(), loadFeed()]);
+  async function loadLuckyPool() {
+    if (pageMode === 'static') {
+      if (staticEngine) state.luckyPool = staticEngine.lucky();
+      return;
+    }
+    try {
+      const data = await api('/api/lucky');
+      if (data && Array.isArray(data.candidates)) {
+        state.luckyPool = data;
+        local.cache = { ...(local.cache || {}), lucky: data };
+        saveLocal(local);
+      }
+    } catch {
+      if (!state.luckyPool && local.cache?.lucky) state.luckyPool = local.cache.lucky;
+    }
+  }
+
+  function scheduleLuckyWarmup() {
+    if (pageMode === 'static') {
+      const warm = () => { if (staticEngine) state.luckyPool = staticEngine.lucky(); };
+      if (typeof (globalThis as any).requestIdleCallback === 'function') (globalThis as any).requestIdleCallback(warm, { timeout: 1500 });
+      else setTimeout(warm, 200);
+    } else {
+      void loadLuckyPool();
+    }
+  }
+
+  const reloadAll = () => Promise.all([loadGraph(), loadFeed()]).then(res => { scheduleLuckyWarmup(); return res; });
   const applyFilterChange = () => { state.statusError = ''; persistPrefs(); syncControls(); return loadFeed(); };
 
   function bindEvents() {

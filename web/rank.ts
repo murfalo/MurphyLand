@@ -1128,3 +1128,309 @@ export function diversifyCurated(
 
   return [...picked, ...tail];
 }
+
+/* ---------- Taste-informed Feeling Lucky ---------- */
+
+export type LuckyBucket = 'video' | 'blog' | 'bluesky' | 'creator' | 'other';
+
+export interface LuckyCandidate {
+  key: string;
+  bucket: LuckyBucket;
+  url: string;
+  score: number;
+  weight: number;
+  authorId: string;
+  authorName: string;
+  title: string;
+  itemId?: string;
+  hop?: Hop | null;
+}
+
+export interface LuckyPool {
+  bucketWeights: Record<LuckyBucket, number>;
+  candidates: LuckyCandidate[];
+}
+
+export interface PickLuckyOptions {
+  excludeKeys?: Iterable<string>;
+  lastKey?: string;
+  lastBucket?: LuckyBucket | '';
+  lastAuthorId?: string;
+  random?: () => number;
+}
+
+const LUCKY_BUCKET_ORDER: readonly LuckyBucket[] = ['video', 'blog', 'bluesky', 'creator', 'other'];
+
+function safeHttpUrl(raw: unknown): string {
+  const s = String(raw ?? '').trim();
+  if (!s || /[\x00-\x1f\x7f]/.test(s)) return '';
+  try {
+    const u = new URL(s);
+    return (u.protocol === 'http:' || u.protocol === 'https:') && !u.username && !u.password ? u.href : '';
+  } catch {
+    return '';
+  }
+}
+
+export function resolvePersonPageUrl(person: Partial<Person> | null | undefined): string {
+  const direct = safeHttpUrl(person?.siteUrl);
+  if (direct && !/^https?:\/\/api\.openalex\.org\/?$/i.test(direct)) return direct;
+  for (const s of person?.sources || []) {
+    const u = safeHttpUrl(s?.uri);
+    if (!u) continue;
+    try {
+      const parsed = new URL(u);
+      if (/^bsky\.app$/i.test(parsed.hostname)) {
+        const m = /^\/profile\/([^/]+)/i.exec(parsed.pathname);
+        if (m) return `https://bsky.app/profile/${encodeURIComponent(m[1])}`;
+      }
+      if (/^(?:www\.|m\.)?youtube\.com$/i.test(parsed.hostname) && parsed.searchParams.get('channel_id')) {
+        return `https://www.youtube.com/channel/${encodeURIComponent(parsed.searchParams.get('channel_id')!)}`;
+      }
+      if (/^api\.openalex\.org$/i.test(parsed.hostname)) {
+        const id = /author\.id:(A\d+)/i.exec(parsed.searchParams.get('filter') ?? '')?.[1];
+        if (id) return `https://openalex.org/authors/${id.toUpperCase()}`;
+      }
+      if (/^scholar\.google\.com$/i.test(parsed.hostname) && parsed.pathname === '/citations' && parsed.searchParams.get('user')) {
+        return `https://scholar.google.com/citations?user=${encodeURIComponent(parsed.searchParams.get('user')!)}`;
+      }
+      if (/^(?:www\.)?github\.com$/i.test(parsed.hostname)) {
+        const m = /^\/([^/]+)\.atom$/i.exec(parsed.pathname);
+        if (m) return `https://github.com/${encodeURIComponent(m[1])}`;
+      }
+      if (/^(?:www\.)?letterboxd\.com$/i.test(parsed.hostname)) {
+        const m = /^\/([^/]+)\/rss\/?$/i.exec(parsed.pathname);
+        if (m) return `https://letterboxd.com/${encodeURIComponent(m[1])}/`;
+      }
+      if (/^(?:www\.)?myanimelist\.net$/i.test(parsed.hostname) && parsed.searchParams.get('u')) {
+        return `https://myanimelist.net/profile/${encodeURIComponent(parsed.searchParams.get('u')!)}`;
+      }
+      return parsed.origin + '/';
+    } catch {}
+  }
+  return '';
+}
+
+export function classifyLuckyBucket(item: RawItem): Exclude<LuckyBucket, 'creator'> | null {
+  const format = classifyFormat(item);
+  if (format === 'short') return null;
+  if (format === 'video') return 'video';
+  if (format === 'micro') return 'bluesky';
+  if ((format === 'longform' && item.kind !== 'code') || format === 'review') return 'blog';
+  if (format === 'paper' || format === 'podcast') return 'other';
+  return null;
+}
+
+export function luckyItemScore(item: ScoredItem, bucket: Exclude<LuckyBucket, 'creator'>): { score: number; wellnessFlagged: boolean } {
+  const factors = item.blame?.factors;
+  if (!Array.isArray(factors) || !factors.length) {
+    return { score: Number.isFinite(item.score) ? item.score : 0, wellnessFlagged: false };
+  }
+  let score = 0;
+  let wellnessFlagged = false;
+  const recencyScale = bucket === 'bluesky' ? 0.5 : 0.35;
+  for (const f of factors) {
+    if (!f || !Number.isFinite(f.delta)) continue;
+    if (f.type === 'recency') score += f.delta * recencyScale;
+    else if (f.type === 'taste' || f.type === 'trained') score += f.delta * 1.25;
+    else score += f.delta;
+    if (f.type === 'wellness' && f.delta < 0 && String(f.label || '').startsWith('Wellness · ')) {
+      wellnessFlagged = true;
+    }
+  }
+  return { score: rounded(score), wellnessFlagged };
+}
+
+export function buildLuckyPool(
+  scoredItems: ScoredItem[],
+  people: Iterable<Person>,
+  priors: Record<string, number> = {}
+): LuckyPool {
+  const peopleList = [...(people || [])];
+  const peopleById = new Map<string, Person>(peopleList.map(p => [p.id, p]));
+  const authorAffinities = new Map<string, number[]>();
+
+  type RawEntry = { item: ScoredItem; url: string; score: number; wellnessFlagged: boolean; hop: Hop };
+  const byBucket: Record<Exclude<LuckyBucket, 'creator'>, RawEntry[]> = { video: [], blog: [], bluesky: [], other: [] };
+
+  for (const item of scoredItems || []) {
+    const authorId = item.author?.id ?? '';
+    const person = peopleById.get(authorId);
+    const hop = (item.blame?.hop ?? person?.hop ?? null) as Hop | null;
+    if ((hop !== 1 && hop !== 2) || person?.muted) continue;
+
+    // Track per-author taste affinity (including downvotes) so creator pages are taste-informed too
+    let affinity = item.vote === 1 ? 1.2 : item.vote === -1 ? -2.0 : 0;
+    for (const f of item.blame?.factors || []) {
+      if (f.type === 'taste' || f.type === 'trained' || f.type === 'quality') affinity += f.delta;
+    }
+    let affs = authorAffinities.get(authorId);
+    if (!affs) { affs = []; authorAffinities.set(authorId, affs); }
+    affs.push(affinity);
+
+    if (item.vote === -1) continue;
+    const url = safeHttpUrl(item.itemUri);
+    if (!url) continue;
+    const bucket = classifyLuckyBucket(item);
+    if (!bucket) continue;
+    const { score, wellnessFlagged } = luckyItemScore(item, bucket);
+    byBucket[bucket].push({ item, url, score, wellnessFlagged, hop });
+  }
+
+  const hasPrimaryItems = byBucket.video.length > 0 || byBucket.blog.length > 0 || byBucket.bluesky.length > 0;
+  const activeItemBuckets: Array<Exclude<LuckyBucket, 'creator'>> = hasPrimaryItems
+    ? ['video', 'blog', 'bluesky']
+    : ['other'];
+
+  const candidates: LuckyCandidate[] = [];
+  const itemTemp = 1.45;
+
+  for (const bucket of activeItemBuckets) {
+    let entries = byBucket[bucket];
+    if (!entries.length) continue;
+    if (bucket === 'bluesky') {
+      const clean = entries.filter(e => !e.wellnessFlagged);
+      if (clean.length) entries = clean;
+    }
+
+    const byAuthor = new Map<string, RawEntry[]>();
+    for (const entry of entries) {
+      const aid = entry.item.author?.id || '';
+      let list = byAuthor.get(aid);
+      if (!list) { list = []; byAuthor.set(aid, list); }
+      list.push(entry);
+    }
+
+    const capped: Array<RawEntry & { authorRank: number }> = [];
+    const capPerAuthor = bucket === 'bluesky' ? 4 : 5;
+    for (const list of byAuthor.values()) {
+      list.sort((a, b) => b.score - a.score || a.item.id.localeCompare(b.item.id));
+      for (let idx = 0; idx < Math.min(capPerAuthor, list.length); idx++) {
+        capped.push({ ...list[idx], authorRank: idx });
+      }
+    }
+
+    capped.sort((a, b) => b.score - a.score || a.item.id.localeCompare(b.item.id));
+    const sliced = capped.slice(0, bucket === 'bluesky' ? 120 : 80);
+    const maxScore = sliced[0]?.score ?? 0;
+
+    for (const entry of sliced) {
+      const w = Math.exp((entry.score - maxScore) / itemTemp) / (1 + 0.65 * entry.authorRank);
+      candidates.push({
+        key: 'item:' + entry.item.id,
+        bucket,
+        url: entry.url,
+        score: entry.score,
+        weight: Math.max(0.0001, Math.round(w * 10_000) / 10_000),
+        authorId: entry.item.author?.id || '',
+        authorName: entry.item.author?.name || '',
+        title: entry.item.title || '',
+        itemId: entry.item.id,
+        hop: entry.hop
+      });
+    }
+  }
+
+  // Taste-informed 1st & 2nd degree creator pages
+  const creatorRows: Array<{ person: Person; url: string; score: number }> = [];
+  for (const person of peopleList) {
+    if ((person.hop !== 1 && person.hop !== 2) || person.muted) continue;
+    const url = resolvePersonPageUrl(person);
+    if (!url) continue;
+    const affs = authorAffinities.get(person.id);
+    let tasteLift = 0;
+    if (affs?.length) {
+      const top = [...affs].sort((a, b) => b - a).slice(0, 2);
+      const mean = top.reduce((s, v) => s + v, 0) / top.length;
+      tasteLift = 0.35 * Math.max(-1.5, Math.min(2.0, mean));
+    }
+    const score = rounded((person.hop === 1 ? 0.35 : 0) + tasteLift);
+    creatorRows.push({ person, url, score });
+  }
+  creatorRows.sort((a, b) => b.score - a.score || a.person.id.localeCompare(b.person.id));
+  const maxCreatorScore = creatorRows[0]?.score ?? 0;
+  for (const row of creatorRows) {
+    const w = Math.exp((row.score - maxCreatorScore) / 1.8);
+    candidates.push({
+      key: 'person:' + row.person.id,
+      bucket: 'creator',
+      url: row.url,
+      score: row.score,
+      weight: Math.max(0.0001, Math.round(w * 10_000) / 10_000),
+      authorId: row.person.id,
+      authorName: row.person.name,
+      title: row.person.name,
+      hop: row.person.hop ?? null
+    });
+  }
+
+  const videoPrior = priors['kind:video'] ?? 0;
+  const postPrior = priors['kind:post'] ?? 0;
+  const bucketWeights: Record<LuckyBucket, number> = {
+    video: videoPrior < 0 ? 0.08 : videoPrior > 0 ? 0.34 : 0.30,
+    blog: postPrior < 0 ? 0.14 : 0.30,
+    bluesky: postPrior < 0 ? 0.10 : 0.22,
+    creator: 0.18,
+    other: 0.15
+  };
+
+  return { bucketWeights, candidates };
+}
+
+function drawWeighted<T>(entries: Array<{ item: T; weight: number }>, random: () => number): T | null {
+  if (!entries.length) return null;
+  let total = 0;
+  for (const e of entries) total += Math.max(0, e.weight);
+  if (total <= 0) return entries[0].item;
+  const roll = Math.min(1 - 1e-12, Math.max(0, random())) * total;
+  let acc = 0;
+  for (const e of entries) {
+    acc += Math.max(0, e.weight);
+    if (roll < acc) return e.item;
+  }
+  return entries[entries.length - 1].item;
+}
+
+export function pickLuckyTarget(
+  pool: LuckyPool | null | undefined,
+  { excludeKeys, lastKey = '', lastBucket = '', lastAuthorId = '', random = Math.random }: PickLuckyOptions = {}
+): LuckyCandidate | null {
+  const all = (pool?.candidates || []).filter(c => Boolean(safeHttpUrl(c?.url)));
+  if (!all.length) return null;
+
+  const excluded = new Set<string>(excludeKeys || []);
+  if (lastKey) excluded.add(lastKey);
+  let eligible = excluded.size ? all.filter(c => !excluded.has(c.key)) : all;
+  if (!eligible.length && lastKey) eligible = all.filter(c => c.key !== lastKey);
+  if (!eligible.length) eligible = all;
+
+  const grouped = new Map<LuckyBucket, LuckyCandidate[]>();
+  for (const c of eligible) {
+    let list = grouped.get(c.bucket);
+    if (!list) { list = []; grouped.set(c.bucket, list); }
+    list.push(c);
+  }
+
+  const activeBuckets = LUCKY_BUCKET_ORDER.filter(b => (grouped.get(b)?.length ?? 0) > 0);
+  if (!activeBuckets.length) return null;
+
+  const chosenBucket = drawWeighted(
+    activeBuckets.map(bucket => {
+      const base = Math.max(0.01, Number(pool?.bucketWeights?.[bucket]) || 0.2);
+      const damp = activeBuckets.length >= 2 && lastBucket && bucket === lastBucket ? 0.45 : 1;
+      return { item: bucket, weight: base * damp };
+    }),
+    random
+  );
+  if (!chosenBucket) return null;
+
+  const bucketItems = grouped.get(chosenBucket) || [];
+  const hasOtherAuthor = Boolean(lastAuthorId && bucketItems.some(c => c.authorId !== lastAuthorId));
+  return drawWeighted(
+    bucketItems.map(c => ({
+      item: c,
+      weight: Math.max(1e-6, Number(c.weight) || 1) * (hasOtherAuthor && c.authorId === lastAuthorId ? 0.35 : 1)
+    })),
+    random
+  );
+}

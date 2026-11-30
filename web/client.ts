@@ -2,9 +2,9 @@
 // Runs over prebuilt static JSON with zero backend; GitHub API pinned strictly to https://api.github.com.
 
 import {
-  canonicalUrl, clampDiscoveryLimit, dedupeItems, DEFAULT_DISCOVERY_PER_FOLLOW, diversifyCurated, featuresFor,
+  buildLuckyPool, canonicalUrl, clampDiscoveryLimit, dedupeItems, DEFAULT_DISCOVERY_PER_FOLLOW, diversifyCurated, featuresFor,
   feedUri, MAX_DISCOVERY_PER_FOLLOW, modelSummary, newest, parseDiscoveryLimit, parseTaste, scoreItem, trainBandit,
-  type DiscoveryMethod, type EditionSnapshot, type Graph, type ItemSignal, type Person, type PersonOverride, type RawItem, type Source, type State, type UserSignals, type Vote
+  type DiscoveryMethod, type EditionSnapshot, type Graph, type ItemSignal, type LuckyPool, type Person, type PersonOverride, type RawItem, type Source, type State, type UserSignals, type Vote
 } from './rank.ts';
 
 const PRIORITY: Record<string, number> = { seed: 0, opml: 1, bluesky: 2, ourspace: 3 };
@@ -434,6 +434,7 @@ export function createStaticEngine(
     key: string; version: number; ordered: any[]; total: number;
     lastRefreshedAt: string | null; tasteText: string; stats: any;
   } | null = null;
+  let luckyCache: { version: number; sigKey: string; pool: LuckyPool } | null = null;
 
   function mergeLiveItems(items: RawItem[], refreshedAt?: string): { added: number; updated: number } {
     const baseById = new Map<string, RawItem>((bundle.items || []).map((i: RawItem) => [i.id, i]));
@@ -586,6 +587,29 @@ export function createStaticEngine(
     };
   }
 
+  function lucky(): LuckyPool {
+    const signals = activeSignals();
+    const sigKey = signals?.enabled !== false ? '1' : '0';
+    if (luckyCache && luckyCache.version === feedVersion && luckyCache.sigKey === sigKey) return luckyCache.pool;
+
+    const { graph, bandit, weights } = buildContext();
+    const priors = parseTaste(draftState.tasteText);
+    const nowMs = currentNow();
+    const priorEditions = bundle.priorEditions && typeof bundle.priorEditions === 'object' ? bundle.priorEditions : undefined;
+    const visible = dedupeItems(combinedItems().filter((i: RawItem) => {
+      const hop = graph.people.get(i.authorId ?? '')?.hop;
+      return hop === 1 || hop === 2;
+    }));
+    const scored = visible.map((i: RawItem) => scoreItem(i, graph, {
+      priors, weights, bandit, now: nowMs, priorEditions, signals,
+      sessionStartMs: sessionStartMs ?? nowMs,
+      vote: (draftState.votes[i.id] ?? 0) as Vote
+    }));
+    const pool = buildLuckyPool(scored, graph.people.values(), priors);
+    luckyCache = { version: feedVersion, sigKey, pool };
+    return pool;
+  }
+
   function vote({ itemId, vote: value }: { itemId: string; vote: Vote }) {
     if (![1, -1, 0].includes(value)) throw new Error('Invalid vote value.');
     const { graph } = buildContext();
@@ -718,7 +742,7 @@ export function createStaticEngine(
   }
 
   return {
-    editions, graph: graphResponse, feed, vote, taste, settings, follow, unfollow, importTwitter,
+    editions, graph: graphResponse, feed, lucky, vote, taste, settings, follow, unfollow, importTwitter,
     mergeLiveItems,
     liveContext: () => ({ graph: computeStaticGraph(bundle, draftState), items: combinedItems() }),
     exportState: () => deepClone(normalizeState(draftState, fallbackTaste)),

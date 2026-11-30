@@ -112,12 +112,14 @@ export function createServer(options: EngineOptions & { webDir?: string } = {}) 
       if (post.has(path)) {
         if (req.method !== 'POST') throw problem('Use POST for this endpoint', 405);
         json(res, 200, await post.get(path)!(await requestBody(req)));
-      } else if (['/api/feed', '/api/graph', '/api/state', '/api/export/rss.xml', '/api/export/ourspace.xml'].includes(path)) {
+      } else if (['/api/feed', '/api/lucky', '/api/graph', '/api/state', '/api/export/rss.xml', '/api/export/ourspace.xml'].includes(path)) {
         if (req.method !== 'GET') throw problem('Use GET for this endpoint', 405);
         if (path === '/api/export/rss.xml' || path === '/api/export/ourspace.xml') {
           res.writeHead(200, { 'Content-Type': mime['.xml'] }).end(engine.xml());
         } else if (path === '/api/state') {
           json(res, 200, engine.state());
+        } else if (path === '/api/lucky') {
+          json(res, 200, engine.lucky());
         } else {
           json(res, 200, path === '/api/graph' ? engine.graph() : engine.feed(new URL(req.url ?? '/', 'http://localhost').searchParams));
         }
