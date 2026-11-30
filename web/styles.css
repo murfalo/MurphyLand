@@ -128,9 +128,10 @@ html.is-booting .folio { opacity: 0; visibility: hidden; pointer-events: none; }
   padding: 13px 0 4px; font: 600 0.76rem/1.4 var(--font); color: var(--muted);
 }
 .edition-nav { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
-.ed-arrow { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 6px; font: 700 0.78rem/1 var(--font); color: var(--muted); }
-.ed-arrow:hover:not(:disabled) { background: var(--hover); color: var(--b700); }
-.ed-arrow:disabled { opacity: 0.32; cursor: default; }
+.ed-arrow { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 999px; color: var(--label); flex: none; }
+.ed-arrow svg { width: 15px; height: 15px; display: block; }
+.ed-arrow:hover:not(:disabled) { background: var(--chip); color: var(--b700); }
+.ed-arrow:disabled { opacity: 0.28; cursor: default; }
 .ed-today { margin-left: 2px; padding: 2px 8px; border-radius: 999px; background: var(--chip); color: var(--b700); font: 700 0.7rem/1.3 var(--font); }
 .ed-today:hover { background: var(--chip-hover); }
 .dateline-right { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; }
@@ -455,7 +456,8 @@ html.is-booting .folio { opacity: 0; visibility: hidden; pointer-events: none; }
   .folio { padding: 0 14px 56px; }
   .dateline { font-size: 0.71rem; }
   .edition-nav { gap: 3px; }
-  .ed-arrow { width: 18px; height: 20px; }
+  .ed-arrow { width: 22px; height: 22px; }
+  .ed-arrow svg { width: 14px; height: 14px; }
   .nav-menu-btn { height: 26px; padding: 0 7px; font-size: 0.72rem; gap: 4px; }
   .icon-btn { width: 26px; height: 26px; }
   .icon-btn svg { width: 15px; height: 15px; }
