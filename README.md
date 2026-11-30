@@ -17,11 +17,13 @@
 
 The slopocalypse and its consequences have been a disaster for the human race. Addictive algorithms spoonfeed us brain rot at the whims of corporations and politicians. What if they spoonfed us things that bring us joy, connection, and new discoveries instead?
 
-Maintain a list of first-degree connections (say people, organizations, blogs, podcasts) and curate your own personalized feed. Use the default front end or customize it however you choose. The easiest way to get started is with a fork, an agent, and/or checking out the example curated to my personal tastes at [ml.murfalo.com](https://ml.murfalo.com).
+Maintain a list of first-degree connections (say people, organizations, blogs, podcasts) and curate your own personalized feed. Use the default front end or customize it however you choose. The easiest way to get started is with a fork, an agent, and/or checking out the example curated to my personal tastes at [ml.murfalo.com](https://ml.murfalo.com) (see also the [manifesto](https://murfalo.com/activity/ourspace/)).
 
 ## How it works
 
-A GitHub Action (`.github/workflows/daily.yml`) refreshes feeds once a day, saves a daily snapshot, builds `dist/`, and deploys to GitHub Pages.
+A GitHub Action (`.github/workflows/daily.yml`) refreshes feeds every 4 hours, saves a daily snapshot, builds `dist/`, and deploys to GitHub Pages. On page load and refresh, the browser also fetches live updates directly from Hacker News, Bluesky, and CORS-enabled RSS/Atom feeds.
+
+Any RSS/Atom feed works out of the box. Add `ourspace:following`, `ourspace:taste`, and optional `ourspace:logo` tags (under `xmlns:ourspace="https://github.com/murfalo/MurphyLand"`, as on [murfalo.com/rss.xml](https://murfalo.com/rss.xml)) to form a network of compatible feeds for 2nd-degree discovery and personalized ranking.
 
 Entering the Konami code (`↑ ↑ ↓ ↓ ← → ← → B A Enter`) opens admin mode, where you can paste a repo-scoped GitHub PAT (`Contents: Read and write` on this repo only) to commit edits to `data/state.json`.
 

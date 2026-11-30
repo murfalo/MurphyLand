@@ -544,9 +544,18 @@ export function renderWhyHtml(item: any, { meId = '', displayName = 'You', peopl
 const ARROW_UP = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 12.5V3.5M4 7.5 8 3.5l4 4"/></svg>';
 const ARROW_DOWN = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3.5v9M4 8.5l4 4 4-4"/></svg>';
 
+const SPINNER_SPOKES = Array.from({ length: 12 }, (_, i) =>
+  `<rect x="12.9" y="2.2" width="2.2" height="5.4" rx="1.1" transform="rotate(${i * 30} 14 14)" style="--spoke:${i}"/>`
+).join('');
+
+export function renderFeedSpinner({ label = 'Loading more posts', active = true, gradId = 'igSpinGrad' } = {}): string {
+  const id = esc(gradId);
+  return `<div class="feed-loader${active ? ' is-active' : ''}" role="status" aria-live="polite" aria-label="${esc(label)}"><svg class="ig-spinner" viewBox="0 0 28 28" aria-hidden="true"><defs><linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="2" y1="2" x2="26" y2="26"><stop offset="0%" class="ig-stop-a"/><stop offset="55%" class="ig-stop-b"/><stop offset="100%" class="ig-stop-c"/></linearGradient></defs><g fill="url(#${id})">${SPINNER_SPOKES}</g></svg><span class="sr-only">${esc(label)}</span></div>`;
+}
+
 export function renderItemHtml(item: any, _index = 0, {
   meId = '', localLogo = '', displayName = 'You', peopleById = new Map<string, any>(),
-  openWhy = false, brokenImages = new Set<string>()
+  openWhy = false, brokenImages = new Set<string>(), enterIndex = -1
 } = {}): string {
   const author = item?.author || {};
   const { isMe, hop } = resolveItemHop(item, { meId, peopleById });
@@ -642,8 +651,10 @@ export function renderItemHtml(item: any, _index = 0, {
     ? (href !== '#' ? `<a class="entry-thumb" href="${esc(href)}" target="_blank" rel="noopener noreferrer" tabindex="-1">${thumbInner}</a>` : `<span class="entry-thumb">${thumbInner}</span>`)
     : '';
 
+  const enterClass = enterIndex >= 0 ? ' is-entering' : '';
+  const enterStyle = enterIndex >= 0 ? ` style="--enter-i:${Math.min(enterIndex, 6)}"` : '';
   return `
-      <article class="entry${hasImg ? ' has-img' : ''}" data-id="${esc(item?.id)}">
+      <article class="entry${hasImg ? ' has-img' : ''}${enterClass}"${enterStyle} data-id="${esc(item?.id)}">
         <header class="entry-head">
           <div class="entry-meta">${metaParts}</div>
           ${tagParts ? `<div class="entry-tags">${tagParts}</div>` : ''}
@@ -1296,45 +1307,150 @@ export function bootReader({ brandName = 'Murphy land' } = {}) {
     }
   }
 
+  const MIN_APPEND_MS = 380;
+  const prefersReducedMotion = () =>
+    typeof window !== 'undefined' && Boolean(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches);
+
+  function itemRenderOpts(item: any, enterIndex = -1) {
+    return {
+      meId: state.me?.id || '', localLogo: ownLogo(), displayName: displayName(),
+      peopleById: state.peopleById, openWhy: state.openWhy.has(item.id),
+      brokenImages: state.brokenImages, enterIndex
+    };
+  }
+
+  function renderFeedStatus() {
+    const status = $('feedStatus');
+    if (!status) return;
+    if (state.statusError) { status.textContent = state.statusError; status.classList.add('is-error'); }
+    else {
+      status.classList.remove('is-error');
+      status.textContent = state.editionDate
+        ? `${state.items.length} of ${state.total} · ${formatEditionDate(state.editionDate, 'med')}`
+        : `${state.items.length} of ${state.total}` + (state.offline ? ' · Offline cache' : '');
+    }
+  }
+
+  let sentinelRaf = 0;
+  function renderFeedFooter() {
+    const footer = $('feedFooter');
+    if (!footer) return;
+    footer.hidden = !state.items.length;
+    if (!state.items.length) { if (io) io.disconnect(); return; }
+    if (state.mode === 'edition') {
+      if (io) io.disconnect();
+      if (!state.hasMore) {
+        footer.innerHTML = `<p class="end-note">All ${state.items.length} items shown.</p>`;
+      } else if (state.loadingMore) {
+        if (!footer.querySelector('.feed-loader')) {
+          footer.innerHTML = renderFeedSpinner({ label: 'Loading more posts', active: true, gradId: 'igSpinFooter' });
+        } else {
+          footer.querySelector('.feed-loader')?.classList.add('is-active');
+        }
+      } else {
+        footer.innerHTML = '<button type="button" class="btn-outline" id="loadMoreBtn">Load more</button>';
+        $('loadMoreBtn')?.addEventListener('click', run(() => loadFeed({ append: true })));
+      }
+      return;
+    }
+    if (!state.hasMore) {
+      if (io) io.disconnect();
+      footer.innerHTML = `<p class="end-note">End of feed (${state.items.length} items).</p>`;
+      return;
+    }
+    const canAutoScroll = 'IntersectionObserver' in window && !state.statusError;
+    if (canAutoScroll) {
+      const existingLoader = footer.querySelector('#scrollSentinel .feed-loader');
+      if (existingLoader) {
+        existingLoader.classList.toggle('is-active', Boolean(state.loadingMore));
+      } else {
+        footer.innerHTML = `<div id="scrollSentinel" class="scroll-sentinel">${renderFeedSpinner({ label: 'Loading more posts', active: Boolean(state.loadingMore), gradId: 'igSpinFooter' })}</div>`;
+      }
+      if (!state.loadingMore) {
+        cancelAnimationFrame(sentinelRaf);
+        sentinelRaf = requestAnimationFrame(() => observeSentinel());
+      } else if (io) {
+        io.disconnect();
+      }
+    } else {
+      if (io) io.disconnect();
+      footer.innerHTML = state.loadingMore
+        ? renderFeedSpinner({ label: 'Loading more posts', active: true, gradId: 'igSpinFooter' })
+        : `<button type="button" class="btn-outline" id="loadMoreBtn">${state.statusError ? 'Retry loading more' : 'Load more'}</button>`;
+      $('loadMoreBtn')?.addEventListener('click', run(() => loadFeed({ append: true })));
+    }
+  }
+
+  function patchFeedItem(itemId: string): boolean {
+    const listEl = $('feedList');
+    if (!listEl) return false;
+    const idx = state.items.findIndex((i: any) => i.id === itemId);
+    if (idx < 0) return false;
+    const existing = [...listEl.children].find((el: Element) => (el as HTMLElement).dataset?.id === itemId) as HTMLElement | undefined;
+    if (!existing) return false;
+    const tpl = document.createElement('template');
+    tpl.innerHTML = renderItemHtml(state.items[idx], idx, itemRenderOpts(state.items[idx])).trim();
+    const nextEl = tpl.content.firstElementChild as HTMLElement | null;
+    if (!nextEl) return false;
+    existing.replaceWith(nextEl);
+    impressionItems.set(state.items[idx].id, state.items[idx]);
+    observeCardImpression(nextEl);
+    return true;
+  }
+
+  function appendFeedItems(prevItems: any[]) {
+    const listEl = $('feedList');
+    if (!listEl) return;
+    const existingCards = [...listEl.children].filter((el: Element) => el.classList.contains('entry')) as HTMLElement[];
+    if (!existingCards.length || existingCards.length !== prevItems.length || state.items.length < prevItems.length) {
+      renderFeed();
+      return;
+    }
+    for (let i = 0; i < prevItems.length; i++) {
+      const nextItem = state.items[i];
+      if (nextItem !== prevItems[i]) {
+        const tpl = document.createElement('template');
+        tpl.innerHTML = renderItemHtml(nextItem, i, itemRenderOpts(nextItem)).trim();
+        const nextEl = tpl.content.firstElementChild as HTMLElement | null;
+        if (nextEl) {
+          existingCards[i].replaceWith(nextEl);
+          impressionItems.set(nextItem.id, nextItem);
+          observeCardImpression(nextEl);
+        }
+      }
+    }
+    const added = state.items.slice(prevItems.length);
+    if (added.length) {
+      const html = added.map((item: any, idx: number) =>
+        renderItemHtml(item, prevItems.length + idx, itemRenderOpts(item, idx))
+      ).join('');
+      const beforeCount = listEl.children.length;
+      listEl.insertAdjacentHTML('beforeend', html);
+      for (let i = beforeCount; i < listEl.children.length; i++) {
+        const card = listEl.children[i] as HTMLElement;
+        const item = added[i - beforeCount];
+        if (item) impressionItems.set(item.id, item);
+        observeCardImpression(card);
+      }
+    }
+    renderFeedStatus();
+    renderFeedFooter();
+  }
+
   function renderFeed() {
     const listEl = $('feedList');
     if (!listEl) return;
-    if (state.loading && !state.items.length) listEl.innerHTML = '<p class="feed-empty">Loading…</p>';
-    else if (!state.items.length) listEl.innerHTML = '<div class="feed-empty"><p>Nothing matches these filters.</p><button type="button" class="link-btn" data-act="clear-filters">Reset filters</button></div>';
-    else {
-      listEl.innerHTML = state.items.map((item: any, idx: number) => renderItemHtml(item, idx, {
-        meId: state.me?.id || '', localLogo: ownLogo(), displayName: displayName(),
-        peopleById: state.peopleById, openWhy: state.openWhy.has(item.id), brokenImages: state.brokenImages
-      })).join('');
+    if (state.loading && !state.items.length) {
+      listEl.innerHTML = `<div class="feed-empty-loader">${renderFeedSpinner({ label: 'Loading feed', active: true, gradId: 'igSpinInit' })}</div>`;
+    } else if (!state.items.length) {
+      listEl.innerHTML = '<div class="feed-empty"><p>Nothing matches these filters.</p><button type="button" class="link-btn" data-act="clear-filters">Reset filters</button></div>';
+    } else {
+      listEl.innerHTML = state.items.map((item: any, idx: number) =>
+        renderItemHtml(item, idx, itemRenderOpts(item))
+      ).join('');
     }
-
-    const status = $('feedStatus');
-    if (status) {
-      if (state.statusError) { status.textContent = state.statusError; status.classList.add('is-error'); }
-      else {
-        status.classList.remove('is-error');
-        status.textContent = state.editionDate
-          ? `${state.items.length} of ${state.total} · ${formatEditionDate(state.editionDate, 'med')}`
-          : `${state.items.length} of ${state.total}` + (state.offline ? ' · Offline cache' : '');
-      }
-    }
-
-    const footer = $('feedFooter');
-    if (footer) {
-      footer.hidden = !state.items.length;
-      if (state.mode === 'edition') {
-        if (io) io.disconnect();
-        footer.innerHTML = state.hasMore
-          ? '<button type="button" class="btn-outline" id="loadMoreBtn">Load more</button>'
-          : `<p class="end-note">All ${state.items.length} items shown.</p>`;
-      } else {
-        footer.innerHTML = state.hasMore
-          ? `<div id="scrollSentinel" aria-hidden="true"></div><button type="button" class="btn-outline" id="loadMoreBtn">${state.loadingMore ? 'Loading…' : 'Load more'}</button>`
-          : `<p class="end-note">End of feed (${state.items.length} items).</p>`;
-        observeSentinel();
-      }
-      $('loadMoreBtn')?.addEventListener('click', run(() => loadFeed({ append: true })));
-    }
+    renderFeedStatus();
+    renderFeedFooter();
     observeImpressions();
   }
 
@@ -1342,19 +1458,25 @@ export function bootReader({ brandName = 'Murphy land' } = {}) {
   function observeSentinel() {
     if (io) io.disconnect();
     const el = $('scrollSentinel');
-    if (!el || state.mode !== 'endless' || !state.hasMore || !('IntersectionObserver' in window)) return;
+    if (!el || state.mode !== 'endless' || !state.hasMore || state.loadingMore || state.loading || state.statusError || !('IntersectionObserver' in window)) return;
     io = new IntersectionObserver(entries => {
       if (entries.some(e => e.isIntersecting) && !state.loadingMore && !state.loading) run(() => loadFeed({ append: true }))();
-    }, { rootMargin: '260px' });
+    }, { rootMargin: '60px', threshold: 0.05 });
     io.observe(el);
   }
 
   let impIo: IntersectionObserver | null = null;
+  let impressionItems = new Map<string, any>();
   const impTimers = new Map<string, ReturnType<typeof setTimeout>>();
   let hasInteracted = false;
   function cancelImpressionTimers() {
     for (const t of impTimers.values()) clearTimeout(t);
     impTimers.clear();
+  }
+  function observeCardImpression(card: HTMLElement) {
+    if (!impIo || !userSignals.enabled || state.editionDate) return;
+    const id = card.dataset.id || '';
+    if (id && !sessionImpressed.has(id)) impIo.observe(card);
   }
   function observeImpressions() {
     if (impIo) { impIo.disconnect(); impIo = null; }
@@ -1362,7 +1484,7 @@ export function bootReader({ brandName = 'Murphy land' } = {}) {
     if (!userSignals.enabled || state.editionDate || !('IntersectionObserver' in window)) return;
     const listEl = $('feedList');
     if (!listEl) return;
-    const itemMap = new Map<string, any>(state.items.map((i: any) => [i.id, i]));
+    impressionItems = new Map<string, any>(state.items.map((i: any) => [i.id, i]));
     impIo = new IntersectionObserver(entries => {
       if (document.visibilityState !== 'visible' || !hasInteracted) return;
       for (const entry of entries) {
@@ -1373,7 +1495,7 @@ export function bootReader({ brandName = 'Murphy land' } = {}) {
             impTimers.set(id, setTimeout(() => {
               impTimers.delete(id);
               if (!userSignals.enabled || !hasInteracted || document.visibilityState !== 'visible' || sessionImpressed.has(id)) return;
-              const item = itemMap.get(id);
+              const item = impressionItems.get(id);
               if (!item) return;
               sessionImpressed.add(id);
               const { hop } = resolveItemHop(item, { meId: state.me?.id || '', peopleById: state.peopleById });
@@ -1390,8 +1512,7 @@ export function bootReader({ brandName = 'Murphy land' } = {}) {
       }
     }, { threshold: 0.65 });
     for (const card of listEl.querySelectorAll('.entry[data-id]')) {
-      const id = (card as HTMLElement).dataset.id || '';
-      if (id && !sessionImpressed.has(id)) impIo.observe(card);
+      observeCardImpression(card as HTMLElement);
     }
   }
 
@@ -1958,7 +2079,7 @@ export function bootReader({ brandName = 'Murphy land' } = {}) {
     const item = state.items.find((i: any) => i.id === itemId);
     if (!item) return;
     const prev = item.vote || 0, next = prev === value ? 0 : value;
-    item.vote = next; renderFeed();
+    item.vote = next; if (!patchFeedItem(itemId)) renderFeed();
     try {
       const res = await api('/api/vote', { itemId, vote: next });
       state.model = res.modelSummary || state.model;
@@ -1967,8 +2088,8 @@ export function bootReader({ brandName = 'Murphy land' } = {}) {
         else if (prev !== 0 && next === 0) state.rawOffset += 1;
       }
       state.rerankDirty = state.sort === 'curated' && !state.editionDate;
-      renderFeed();
-    } catch (err) { item.vote = prev; renderFeed(); throw err; }
+      if (!patchFeedItem(itemId)) renderFeed();
+    } catch (err) { item.vote = prev; if (!patchFeedItem(itemId)) renderFeed(); throw err; }
   }
 
   async function graphAction(action: string, personId: string) {
@@ -2066,10 +2187,21 @@ export function bootReader({ brandName = 'Murphy land' } = {}) {
   }
 
   async function loadFeed({ append = false } = {}) {
+    if (append && (state.loadingMore || state.loading || !state.hasMore)) return;
     const seq = ++state.seq;
     state.statusError = '';
-    if (append) state.loadingMore = true; else { state.loading = true; state.rerankDirty = false; }
-    renderFeed();
+    const prevItems = append ? state.items.slice() : [];
+    const startedAt = append ? Date.now() : 0;
+    if (append) {
+      state.loadingMore = true;
+      renderFeedStatus();
+      renderFeedFooter();
+    } else {
+      state.loading = true;
+      state.loadingMore = false;
+      state.rerankDirty = false;
+      renderFeed();
+    }
     const offset = append ? state.rawOffset : 0;
     const params = new URLSearchParams({ sort: state.sort, limit: String(PAGE_SIZE), offset: String(offset), hop: state.hop, kind: state.kind });
     if (state.author) params.set('author', state.author);
@@ -2077,6 +2209,11 @@ export function bootReader({ brandName = 'Murphy land' } = {}) {
     try {
       const data = await api('/api/feed?' + params.toString());
       if (seq !== state.seq) return;
+      if (append && !prefersReducedMotion()) {
+        const remaining = MIN_APPEND_MS - (Date.now() - startedAt);
+        if (remaining > 0) await new Promise(resolve => setTimeout(resolve, remaining));
+        if (seq !== state.seq) return;
+      }
       state.offline = false;
       const incoming = Array.isArray(data.items) ? data.items : [];
       state.rawOffset = offset + incoming.length;
@@ -2098,7 +2235,12 @@ export function bootReader({ brandName = 'Murphy land' } = {}) {
         state.rawOffset = state.items.length; state.total = matched.length; state.hasMore = state.items.length < matched.length;
       } else state.statusError = err.message;
     } finally {
-      if (seq === state.seq) { state.loading = false; state.loadingMore = false; renderFeed(); }
+      if (seq === state.seq) {
+        state.loading = false;
+        state.loadingMore = false;
+        if (append) appendFeedItems(prevItems);
+        else renderFeed();
+      }
     }
   }
 
@@ -2190,7 +2332,7 @@ export function bootReader({ brandName = 'Murphy land' } = {}) {
       state.mode = (e.target as HTMLInputElement).checked ? 'endless' : 'edition';
       persistPrefs(); syncControls();
       if (state.mode === 'edition' && state.items.length > PAGE_SIZE) return loadFeed();
-      renderFeed();
+      renderFeedFooter();
     }));
 
     $('compactToggle')?.addEventListener('change', (e: Event) => {
@@ -2278,7 +2420,10 @@ export function bootReader({ brandName = 'Murphy land' } = {}) {
       const entryId = (act.closest('[data-id]') as HTMLElement | null)?.dataset.id || '';
       const pid = act.dataset.pid || '';
       if (type === 'vote') return castVote(entryId, Number(act.dataset.v));
-      if (type === 'why') { if (state.openWhy.has(entryId)) state.openWhy.delete(entryId); else state.openWhy.add(entryId); renderFeed(); }
+      if (type === 'why') {
+        if (state.openWhy.has(entryId)) state.openWhy.delete(entryId); else state.openWhy.add(entryId);
+        if (!patchFeedItem(entryId)) renderFeed();
+      }
       else if (type === 'poster' || type === 'poster-close') { state.author = state.author === pid ? '' : pid; if (type === 'poster-close') closeSheet(); return applyFilterChange(); }
       else if (type === 'drop-filter') {
         if (act.dataset.key === 'author') state.author = '';
@@ -2289,6 +2434,13 @@ export function bootReader({ brandName = 'Murphy land' } = {}) {
       else if (['follow', 'unfollow', 'mute', 'unmute'].includes(type)) return graphAction(type, pid);
     }));
 
+    $('feedList')?.addEventListener('animationend', (e: AnimationEvent) => {
+      const card = e.target as HTMLElement | null;
+      if (card?.classList?.contains('is-entering')) {
+        card.classList.remove('is-entering');
+        card.style.removeProperty('--enter-i');
+      }
+    });
     document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeSheet(); closeAdminModal(); } });
     document.addEventListener('error', e => {
       const img = e.target;

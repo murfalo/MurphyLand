@@ -214,10 +214,12 @@ code { font: 0.84em var(--mono); background: var(--recess); padding: 0.08em 0.34
 .rerank-bar { display: flex; justify-content: space-between; align-items: center; padding: 8px 13px; margin: 0 0 10px; background: var(--chip); border: 1px solid var(--b200); border-radius: 8px; font: 600 0.8rem var(--font); color: var(--ink); }
 
 /* Feed sheet & cards */
-.feed-list { background: var(--card-bg); border: 1px solid var(--line-soft); border-radius: var(--r); overflow: hidden; backdrop-filter: blur(6px); }
+.feed-list { background: var(--card-bg); border: 1px solid var(--line-soft); border-radius: var(--r); overflow: hidden; backdrop-filter: blur(6px); overflow-anchor: auto; }
 .entry { padding: 13px 18px; border-bottom: 1px solid var(--row-line); transition: background-color 0.14s ease; }
 .entry:last-child { border-bottom: 0; }
 .entry:hover { background: var(--hover); }
+@keyframes entryIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+.entry.is-entering { animation: entryIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: calc(var(--enter-i, 0) * 28ms); }
 .entry-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 6px 12px; margin-bottom: 5px; }
 .entry-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; font: 600 0.76rem/1.3 var(--font); color: var(--muted); min-width: 0; }
 .entry-tags { display: inline-flex; align-items: center; gap: 7px; flex: none; }
@@ -305,8 +307,24 @@ code { font: 0.84em var(--mono); background: var(--recess); padding: 0.08em 0.34
 .why-act.is-danger { color: var(--warn); }
 
 .feed-empty { padding: 52px 16px; text-align: center; color: var(--muted); }
-.feed-footer { padding: 28px 0 8px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 10px; }
-.end-note { font: 600 0.8rem var(--font); color: var(--muted); }
+.feed-empty-loader { padding: 52px 16px; display: flex; justify-content: center; align-items: center; }
+.feed-footer { min-height: 76px; padding: 20px 0 8px; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; overflow-anchor: none; }
+.scroll-sentinel { display: flex; align-items: center; justify-content: center; min-height: 36px; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+.feed-loader { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; opacity: 0.42; transform: scale(0.92); transition: opacity 0.2s ease, transform 0.2s ease; }
+.feed-loader.is-active { opacity: 1; transform: scale(1); }
+.ig-spinner { width: 28px; height: 28px; display: block; overflow: visible; }
+.ig-stop-a { stop-color: var(--b700); }
+.ig-stop-b { stop-color: var(--b500); }
+.ig-stop-c { stop-color: var(--p500); }
+@keyframes igSpoke { 0% { opacity: 0.96; } 100% { opacity: 0.15; } }
+.ig-spinner rect { opacity: 0.34; }
+.feed-loader.is-active .ig-spinner rect { animation: igSpoke 0.84s linear infinite; animation-delay: calc((var(--spoke, 0) - 12) * 0.07s); }
+.end-note { font: 600 0.8rem var(--font); color: var(--muted); animation: entryIn 0.24s ease-out both; }
+@media (prefers-reduced-motion: reduce) {
+  .entry.is-entering, .end-note { animation: none; }
+  .feed-loader.is-active .ig-spinner rect { animation: none; opacity: 0.55; }
+}
 .colophon { margin-top: 36px; padding-top: 18px; border-top: 1px solid var(--line-soft); text-align: center; font: 600 0.86rem/1.5 var(--font); color: var(--muted); }
 .colophon em { font-style: italic; }
 .colophon-links { margin-top: 6px; font-size: 0.78rem; font-weight: 500; }

@@ -10,8 +10,8 @@ import { createStore, refreshFeeds } from '../engine/refresh.ts';
 import { buildStaticSite, createEngine, runRefresh } from '../engine/service.ts';
 import {
   buildClientOurSpaceXml, editionTimeline, filterPostersFzf, formatCount, formatDurationLabel, formatInlineText,
-  formatUriLabel, highlightFuzzy, nextTheme, personPageUrl, pickLuckyConnection, renderItemHtml, renderWhyHtml,
-  resolveTheme, safeUrl
+  formatUriLabel, highlightFuzzy, nextTheme, personPageUrl, pickLuckyConnection, renderFeedSpinner, renderItemHtml,
+  renderWhyHtml, resolveTheme, safeUrl
 } from '../web/app.ts';
 import {
   base64ToUtf8, clearAdminSession, clearUserSignals, commitStateToGitHub, createKonamiDetector, createStaticEngine,
@@ -307,9 +307,15 @@ test('UI helpers enforce URL safety, compact links, fzf posters, Feeling Lucky, 
   const mineCard = renderItemHtml({
     id: 'm0', title: 'Own Post', itemUri: 'https://murfalo.com/1', kind: 'post',
     author: { id: 'murfalo', name: 'murfalo' }, blame: { hop: 0 }
-  }, 0, { meId: 'murfalo', displayName: 'murfalo', openWhy: true });
+  }, 0, { meId: 'murfalo', displayName: 'murfalo', openWhy: true, enterIndex: 9 });
   assert.ok(mineCard.includes('class="meta-hop meta-hop-0"') && mineCard.includes('>Mine</span>'));
+  assert.ok(mineCard.includes('is-entering') && mineCard.includes('--enter-i:6'));
   assert.ok(!mineCard.includes('why-actions'));
+
+  const spinnerActive = renderFeedSpinner({ label: 'Loading more posts', active: true, gradId: 'igSpinFooter' });
+  const spinnerIdle = renderFeedSpinner({ active: false, gradId: 'igSpinFooter' });
+  assert.ok(spinnerActive.includes('feed-loader is-active') && (spinnerActive.match(/<rect /g) || []).length === 12);
+  assert.ok(spinnerActive.includes('gradientUnits="userSpaceOnUse"') && spinnerIdle.includes('class="feed-loader"'));
 
   const firstCard = renderItemHtml({
     id: 'm1', title: 'First Post', itemUri: 'https://simon.net/1', kind: 'post',
