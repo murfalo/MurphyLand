@@ -19,7 +19,7 @@ function person(
   return { id, name, handle: '@' + handle, bio, avatar, color, siteUrl, sources, follows };
 }
 
-const me = person('murfalo', 'murfalo', 'murfalo', 'https://murfalo.com/', './murfalo.png', '#bb4554',
+const me = person('murfalo', 'murfalo', 'murfalo', 'https://murfalo.com/', './murfalo.webp', '#bb4554',
   'Personal posts, records on repeat, books, and structural biology.', [
     feed('OurSpace XML', 'https://murfalo.com/rss.xml', 'ourspace'),
     feed('Letterboxd', 'https://letterboxd.com/murfalo/rss/', 'rss', 'film'),

@@ -12,7 +12,7 @@ import {
 const STORAGE_KEY = 'ourspace.local.v2';
 const DRAFT_STORAGE_KEY = 'ourspace.draft.v1';
 const PAGE_SIZE = 15;
-const DEFAULT_LOGO = './murfalo.png';
+const DEFAULT_LOGO = './murfalo.webp';
 const GITHUB_URL = 'https://github.com/murfalo/MurphyLand';
 const DEFAULT_REPO = { owner: 'murfalo', repo: 'MurphyLand', branch: 'main', statePath: 'data/state.json' };
 const DATA_IMAGE_RE = /^data:image\/(?:png|jpeg|webp|gif);base64,[a-z0-9+/=]+$/i;
