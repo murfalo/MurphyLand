@@ -450,7 +450,7 @@ export function buildClientOurSpaceXml({ name = 'MurphyLand', siteUrl = '', feed
     '  <channel>',
     `    <title>${xmlEsc(name)}</title>`,
     `    <link>${xmlEsc(safeLink)}</link>`,
-    `    <description>${xmlEsc(name + ' MurphyLand feed')}</description>`,
+    `    <description>${xmlEsc(name + ' OurSpace feed')}</description>`,
     tasteXml, followXml, itemXml, '  </channel>', '</rss>', ''
   ].filter(line => line !== '').join('\n');
 }
@@ -1178,13 +1178,14 @@ export function bootReader({ brandName = 'Murphy land' } = {}) {
       ul.style.fontSize = getComputedStyle(input).fontSize;
       const estW = Math.min(maxW, Math.max(ul.offsetWidth || 0, b.width, search ? 210 : b.width));
       ul.style.left = Math.max(12, Math.min(b.left, vw - estW - 12)) + 'px';
-      const belowSpace = vh - b.bottom - 14, aboveSpace = b.top - 14, h = Math.min(ul.scrollHeight || 260, 310);
+      const DROP_MAX_H = 400;
+      const belowSpace = vh - b.bottom - 14, aboveSpace = b.top - 14, h = Math.min(ul.scrollHeight || 260, DROP_MAX_H);
       if (belowSpace < Math.min(h, 160) && aboveSpace > belowSpace) {
         ul.style.top = Math.max(12, b.top - Math.min(h, aboveSpace) - 6) + 'px';
-        ul.style.maxHeight = Math.min(310, aboveSpace) + 'px';
+        ul.style.maxHeight = Math.min(DROP_MAX_H, aboveSpace) + 'px';
       } else {
         ul.style.top = (b.bottom + 6) + 'px';
-        ul.style.maxHeight = Math.min(310, Math.max(120, belowSpace)) + 'px';
+        ul.style.maxHeight = Math.min(DROP_MAX_H, Math.max(120, belowSpace)) + 'px';
       }
     };
     const updateActive = (scroll: boolean) => {
@@ -1307,7 +1308,8 @@ export function bootReader({ brandName = 'Murphy land' } = {}) {
     }
   }
 
-  const MIN_APPEND_MS = 380;
+  const MIN_EDITION_APPEND_MS = 220;
+  const MIN_BOOT_SPLASH_MS = 180;
   const prefersReducedMotion = () =>
     typeof window !== 'undefined' && Boolean(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches);
 
@@ -1349,7 +1351,10 @@ export function bootReader({ brandName = 'Murphy land' } = {}) {
         }
       } else {
         footer.innerHTML = '<button type="button" class="btn-outline" id="loadMoreBtn">Load more</button>';
-        $('loadMoreBtn')?.addEventListener('click', run(() => loadFeed({ append: true })));
+        $('loadMoreBtn')?.addEventListener('click', run((e: Event) => {
+          (e.currentTarget as HTMLElement | null)?.blur?.();
+          return loadFeed({ append: true });
+        }));
       }
       return;
     }
@@ -1368,7 +1373,10 @@ export function bootReader({ brandName = 'Murphy land' } = {}) {
       }
       if (!state.loadingMore) {
         cancelAnimationFrame(sentinelRaf);
-        sentinelRaf = requestAnimationFrame(() => observeSentinel());
+        sentinelRaf = requestAnimationFrame(() => {
+          observeSentinel();
+          maybePreloadMore();
+        });
       } else if (io) {
         io.disconnect();
       }
@@ -1406,6 +1414,9 @@ export function bootReader({ brandName = 'Murphy land' } = {}) {
       renderFeed();
       return;
     }
+    let anchorCard: HTMLElement | null = existingCards[existingCards.length - 1] || null;
+    const anchorTopBefore = anchorCard ? anchorCard.getBoundingClientRect().top : null;
+    let patchedAbove = false;
     for (let i = 0; i < prevItems.length; i++) {
       const nextItem = state.items[i];
       if (nextItem !== prevItems[i]) {
@@ -1414,6 +1425,8 @@ export function bootReader({ brandName = 'Murphy land' } = {}) {
         const nextEl = tpl.content.firstElementChild as HTMLElement | null;
         if (nextEl) {
           existingCards[i].replaceWith(nextEl);
+          if (existingCards[i] === anchorCard) anchorCard = nextEl;
+          patchedAbove = true;
           impressionItems.set(nextItem.id, nextItem);
           observeCardImpression(nextEl);
         }
@@ -1435,6 +1448,10 @@ export function bootReader({ brandName = 'Murphy land' } = {}) {
     }
     renderFeedStatus();
     renderFeedFooter();
+    if (patchedAbove && typeof window !== 'undefined' && anchorCard && anchorTopBefore !== null) {
+      const drift = anchorCard.getBoundingClientRect().top - anchorTopBefore;
+      if (Math.abs(drift) > 0.5) window.scrollBy({ top: drift, left: 0, behavior: 'instant' as ScrollBehavior });
+    }
   }
 
   function renderFeed() {
@@ -1454,6 +1471,12 @@ export function bootReader({ brandName = 'Murphy land' } = {}) {
     observeImpressions();
   }
 
+  function maybePreloadMore() {
+    if (typeof window === 'undefined' || state.mode !== 'endless' || !state.hasMore || state.loadingMore || state.loading || state.statusError) return;
+    const remaining = document.documentElement.scrollHeight - (window.scrollY + window.innerHeight);
+    if (remaining < 1600) void run(() => loadFeed({ append: true }))();
+  }
+
   let io: IntersectionObserver | null = null;
   function observeSentinel() {
     if (io) io.disconnect();
@@ -1461,7 +1484,7 @@ export function bootReader({ brandName = 'Murphy land' } = {}) {
     if (!el || state.mode !== 'endless' || !state.hasMore || state.loadingMore || state.loading || state.statusError || !('IntersectionObserver' in window)) return;
     io = new IntersectionObserver(entries => {
       if (entries.some(e => e.isIntersecting) && !state.loadingMore && !state.loading) run(() => loadFeed({ append: true }))();
-    }, { rootMargin: '60px', threshold: 0.05 });
+    }, { rootMargin: '1500px', threshold: 0 });
     io.observe(el);
   }
 
@@ -1567,7 +1590,7 @@ export function bootReader({ brandName = 'Murphy land' } = {}) {
 
   function renderFollowsPanel(): string {
     const feedUrl = local.notifications.feedUrl || state.me?.feedUri || 'https://yourdomain.com/rss.xml';
-    const followAgentPrompt = `Help me maintain my MurphyLand follows in ${feedUrl}. Find the public RSS/Atom, YouTube, Bluesky, or OpenAlex feeds for the people I want to follow and add them to my feed.`;
+    const followAgentPrompt = `Help me maintain my OurSpace follows in ${feedUrl}. Find the public RSS/Atom, YouTube, Bluesky, or OpenAlex feeds for the people I want to follow and add them under <ourspace:following>.`;
     const exportHref = pageMode === 'static' ? './rss.xml' : '/api/export/rss.xml';
     return `
       <form id="quickFollowForm" class="quick-form">
@@ -1681,7 +1704,7 @@ export function bootReader({ brandName = 'Murphy land' } = {}) {
   }
 
   const buildAgentDigestPrompt = (feedUrl: string, cadence: string) =>
-    `Hey agent, my MurphyLand feed is at ${feedUrl || state.me?.feedUri || 'https://yourdomain.com/rss.xml'}. Please check ${cadence === 'weekly' ? 'once a week' : 'once a day'} and send me a concise digest according to my tastes.`;
+    `Hey agent, my OurSpace feed is at ${feedUrl || state.me?.feedUri || 'https://yourdomain.com/rss.xml'}. Please check the feeds in <ourspace:following> ${cadence === 'weekly' ? 'once a week' : 'once a day'} and send me a concise digest ranked by <ourspace:taste>.`;
 
   function renderNotifyPanel(): string {
     const n = local.notifications;
@@ -2209,8 +2232,8 @@ export function bootReader({ brandName = 'Murphy land' } = {}) {
     try {
       const data = await api('/api/feed?' + params.toString());
       if (seq !== state.seq) return;
-      if (append && !prefersReducedMotion()) {
-        const remaining = MIN_APPEND_MS - (Date.now() - startedAt);
+      if (append && state.mode === 'edition' && !prefersReducedMotion()) {
+        const remaining = MIN_EDITION_APPEND_MS - (Date.now() - startedAt);
         if (remaining > 0) await new Promise(resolve => setTimeout(resolve, remaining));
         if (seq !== state.seq) return;
       }
@@ -2371,7 +2394,10 @@ export function bootReader({ brandName = 'Murphy land' } = {}) {
       hasInteracted = true;
       observeImpressions();
     };
-    window.addEventListener('scroll', () => { if (window.scrollY > 80) markInteracted(); }, { passive: true });
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 80) markInteracted();
+      maybePreloadMore();
+    }, { passive: true });
     document.addEventListener('pointerdown', markInteracted, { passive: true, once: true });
     document.addEventListener('visibilitychange', () => {
       if (document.visibilityState === 'visible') finishPendingDwell();
@@ -2446,7 +2472,19 @@ export function bootReader({ brandName = 'Murphy land' } = {}) {
       const img = e.target;
       if (!(img instanceof HTMLImageElement) || !img.dataset.fb) return;
       state.brokenImages.add(img.getAttribute('src') || '');
-      if (img.dataset.fb === 'media') img.closest('.entry-thumb')?.remove();
+      if (img.dataset.fb === 'media') {
+        const thumb = img.closest('.entry-thumb') as HTMLElement | null;
+        if (thumb) {
+          const card = thumb.closest('.entry') as HTMLElement | null;
+          const aboveViewport = Boolean(card && card.getBoundingClientRect().bottom < 0);
+          const beforeH = aboveViewport && card ? card.getBoundingClientRect().height : 0;
+          thumb.remove();
+          if (aboveViewport && card) {
+            const delta = card.getBoundingClientRect().height - beforeH;
+            if (Math.abs(delta) > 0.5) window.scrollBy({ top: delta, left: 0, behavior: 'instant' as ScrollBehavior });
+          }
+        }
+      }
       else {
         const span = document.createElement('span');
         span.textContent = initials(img.dataset.name || img.closest('.entry')?.querySelector('.byline-author')?.textContent || '?');
@@ -2455,10 +2493,36 @@ export function bootReader({ brandName = 'Murphy land' } = {}) {
     }, true);
   }
 
+  const bootStartedAt = Date.now();
+  const splashImg = $('bootSplash')?.querySelector('img') as HTMLImageElement | null;
+  if (splashImg) splashImg.src = ownLogo();
+  let splashDismissed = false;
+  function dismissBootSplash() {
+    if (splashDismissed) return;
+    splashDismissed = true;
+    const splash = $('bootSplash') as HTMLElement | null;
+    const reveal = () => {
+      document.documentElement.classList.remove('is-booting');
+      if (!splash) return;
+      if (prefersReducedMotion()) { splash.hidden = true; return; }
+      splash.classList.add('is-leaving');
+      const done = () => { splash.hidden = true; splash.classList.remove('is-leaving'); };
+      splash.addEventListener('transitionend', done, { once: true });
+      setTimeout(done, 320);
+    };
+    const remaining = prefersReducedMotion() ? 0 : Math.max(0, MIN_BOOT_SPLASH_MS - (Date.now() - bootStartedAt));
+    if (remaining > 0) setTimeout(() => requestAnimationFrame(reveal), remaining);
+    else requestAnimationFrame(reveal);
+  }
+
   applyTheme(); bindEvents(); syncControls();
   run(async () => {
-    await loadEditions();
-    await reloadAll();
+    try {
+      await loadEditions();
+      await reloadAll();
+    } finally {
+      dismissBootSplash();
+    }
     if (pageMode === 'static' && !state.editionDate) void refreshLiveFeeds({ force: false });
   })();
 }

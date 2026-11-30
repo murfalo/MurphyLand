@@ -167,6 +167,11 @@ export function createEngine(options: EngineOptions = {}) {
   const dataDir = store.dataDir ?? options.dataDir ?? defaultDataDir;
   const manifesto = defaultTaste();
   const currentNow = () => (typeof options.now === 'function' ? options.now() : options.now ?? Date.now());
+  let feedVersion = 0;
+  let feedCache: {
+    key: string; version: number; ordered: any[]; total: number;
+    lastRefreshedAt: string | null; tasteText: string; stats: any;
+  } | null = null;
 
   function effectiveTaste(state: State, cache: ReturnType<Store['read']>, me: Person): string {
     if (state.tasteEdited || (state.tasteText !== manifesto && state.tasteText !== undefined)) return state.tasteText;
@@ -241,6 +246,15 @@ export function createEngine(options: EngineOptions = {}) {
       };
     }
 
+    const cacheKeyStr = [sort, hop, kindFilter.join(','), author, query].join('\0');
+    if (offset > 0 && sort === 'curated' && feedCache && feedCache.key === cacheKeyStr && feedCache.version === feedVersion) {
+      const items = feedCache.ordered.slice(offset, offset + limit);
+      return {
+        items, total: feedCache.total, offset, limit, hasMore: offset + items.length < feedCache.total,
+        lastRefreshedAt: feedCache.lastRefreshedAt, tasteText: feedCache.tasteText, stats: feedCache.stats
+      };
+    }
+
     const ctx = context();
     const { state, cache, graph } = ctx;
     const { bandit, weights, summary } = model(ctx);
@@ -258,6 +272,12 @@ export function createEngine(options: EngineOptions = {}) {
       return !query || [item.title, item.body, item.sourceLabel, item.kind, item.media?.venue, p.name, p.handle, ...item.tags].join(' ').toLowerCase().includes(query);
     });
     const rank = (i: (typeof matches)[number]) => scoreItem(i, graph, { priors, weights, bandit, now, priorEditions, vote: (state.votes[i.id] ?? 0) as Vote });
+    const stats = {
+      totalItems: visible.length, liveItems: visible.filter(i => i.live).length,
+      followingCount: (graph.me.follows ?? []).length,
+      secondHopCount: [...graph.people.values()].filter(p => p.hop === 2).length,
+      upvotes: summary.upvotes, downvotes: summary.downvotes
+    };
     let items;
     if (sort === 'chronological') {
       items = matches.sort(newest).slice(offset, offset + limit).map(rank);
@@ -266,17 +286,12 @@ export function createEngine(options: EngineOptions = {}) {
       const ordered = (!author || author === 'all')
         ? diversifyCurated(scored, { balanceKinds: kindFilter.includes('all'), tieBreak: newest })
         : scored.sort((a, b) => b.score - a.score || newest(a, b));
+      feedCache = { key: cacheKeyStr, version: feedVersion, ordered, total: matches.length, lastRefreshedAt: cache.lastRefreshedAt, tasteText: state.tasteText, stats };
       items = ordered.slice(offset, offset + limit);
     }
     return {
       items, total: matches.length, offset, limit, hasMore: offset + items.length < matches.length,
-      lastRefreshedAt: cache.lastRefreshedAt, tasteText: state.tasteText,
-      stats: {
-        totalItems: visible.length, liveItems: visible.filter(i => i.live).length,
-        followingCount: (graph.me.follows ?? []).length,
-        secondHopCount: [...graph.people.values()].filter(p => p.hop === 2).length,
-        upvotes: summary.upvotes, downvotes: summary.downvotes
-      }
+      lastRefreshedAt: cache.lastRefreshedAt, tasteText: state.tasteText, stats
     };
   }
 
@@ -300,6 +315,7 @@ export function createEngine(options: EngineOptions = {}) {
         }
       }
     });
+    feedVersion++;
     return { ok: true, itemId: id, vote: value, modelSummary: model(context()).summary };
   }
 
@@ -318,6 +334,7 @@ export function createEngine(options: EngineOptions = {}) {
       if (body.resetVotes) { state.votes = {}; state.voteFeatures = {}; }
       if (parsedLimit !== null) state.discoveryPerFollow = parsedLimit;
     });
+    feedVersion++;
     const ctx = context();
     return {
       ok: true,
@@ -336,6 +353,7 @@ export function createEngine(options: EngineOptions = {}) {
     await store.change('state', state => {
       state.discoveryPerFollow = n;
     });
+    feedVersion++;
     return { ok: true, discoveryPerFollow: n };
   }
 
@@ -388,6 +406,7 @@ export function createEngine(options: EngineOptions = {}) {
       if (sourceUris.size) note = 'Fetched ' + fetchedCount + ' items.';
       if (result.errors.length) note += ' Follow saved. ' + result.errors.map(e => e.uri + ' — ' + e.error).join('. ');
     }
+    feedVersion++;
     return { person: publicPerson(context().graph.people.get(selection.id)!), fetchedCount, note, changed: selection.changed };
   }
 
@@ -439,6 +458,7 @@ export function createEngine(options: EngineOptions = {}) {
       if (action === 'unfollow') override.followed = false;
       else override.muted = action === 'mute';
     });
+    feedVersion++;
     return { ok: true, personId, action };
   }
 
@@ -544,10 +564,13 @@ export function createEngine(options: EngineOptions = {}) {
     xml, editions, edition, saveEdition,
     async refresh(body: { personId?: string; missingOnly?: boolean } = {}) {
       if (body.missingOnly === true && body.personId === undefined) {
-        return runRefresh({ store, missingOnly: true, fetchOptions: options });
+        const res = await runRefresh({ store, missingOnly: true, fetchOptions: options });
+        feedVersion++;
+        return res;
       }
       if (body.personId !== undefined) findPerson(context().graph, body.personId);
       const result = await refreshFeeds(store, { ...options, personId: body.personId });
+      feedVersion++;
       if (body.personId === undefined && result.liveItems > 0) {
         try { saveEdition(); } catch {}
       }

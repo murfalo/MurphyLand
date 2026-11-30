@@ -429,6 +429,12 @@ export function createStaticEngine(
     return out;
   }
 
+  let feedVersion = 0;
+  let feedCache: {
+    key: string; version: number; ordered: any[]; total: number;
+    lastRefreshedAt: string | null; tasteText: string; stats: any;
+  } | null = null;
+
   function mergeLiveItems(items: RawItem[], refreshedAt?: string): { added: number; updated: number } {
     const baseById = new Map<string, RawItem>((bundle.items || []).map((i: RawItem) => [i.id, i]));
     let added = 0, updated = 0;
@@ -439,6 +445,7 @@ export function createStaticEngine(
       if (existed) updated++; else added++;
     }
     if (refreshedAt) liveRefreshedAt = refreshedAt;
+    if (added || updated) feedVersion++;
     return { added, updated };
   }
 
@@ -527,6 +534,15 @@ export function createStaticEngine(
       };
     }
 
+    const cacheKey = [sort, hop, kindFilter.join(','), author, query].join('\0');
+    if (offset > 0 && sort === 'curated' && feedCache && feedCache.key === cacheKey && feedCache.version === feedVersion) {
+      const items = feedCache.ordered.slice(offset, offset + limit);
+      return {
+        items, total: feedCache.total, offset, limit, hasMore: offset + items.length < feedCache.total,
+        lastRefreshedAt: feedCache.lastRefreshedAt, tasteText: feedCache.tasteText, stats: feedCache.stats
+      };
+    }
+
     const { graph, bandit, weights, signals, summary } = buildContext();
     const priors = parseTaste(draftState.tasteText);
     const nowMs = currentNow();
@@ -546,6 +562,13 @@ export function createStaticEngine(
       sessionStartMs: sessionStartMs ?? nowMs,
       vote: (draftState.votes[i.id] ?? 0) as Vote
     });
+    const lastRefreshedAt = liveRefreshedAt || bundle.builtAt || null;
+    const stats = {
+      totalItems: visible.length, liveItems: visible.filter(i => i.live).length,
+      followingCount: (graph.me.follows ?? []).length,
+      secondHopCount: [...graph.people.values()].filter(p => p.hop === 2).length,
+      upvotes: summary.upvotes, downvotes: summary.downvotes
+    };
     let items;
     if (sort === 'chronological') {
       items = [...matches].sort(newest).slice(offset, offset + limit).map(rank);
@@ -554,17 +577,12 @@ export function createStaticEngine(
       const ordered = (!author || author === 'all')
         ? diversifyCurated(scored, { balanceKinds: kindFilter.includes('all'), tieBreak: newest })
         : scored.sort((a, b) => b.score - a.score || newest(a, b));
+      feedCache = { key: cacheKey, version: feedVersion, ordered, total: matches.length, lastRefreshedAt, tasteText: draftState.tasteText, stats };
       items = ordered.slice(offset, offset + limit);
     }
     return {
       items, total: matches.length, offset, limit, hasMore: offset + items.length < matches.length,
-      lastRefreshedAt: liveRefreshedAt || bundle.builtAt || null, tasteText: draftState.tasteText,
-      stats: {
-        totalItems: visible.length, liveItems: visible.filter(i => i.live).length,
-        followingCount: (graph.me.follows ?? []).length,
-        secondHopCount: [...graph.people.values()].filter(p => p.hop === 2).length,
-        upvotes: summary.upvotes, downvotes: summary.downvotes
-      }
+      lastRefreshedAt, tasteText: draftState.tasteText, stats
     };
   }
 
@@ -590,6 +608,7 @@ export function createStaticEngine(
         draftState.voteFeatures[itemId] ??= featuresFor({ ...archivedItem, authorId, tags: archivedItem.tags ?? [] }, hop);
       }
     }
+    feedVersion++;
     return { ok: true, itemId, vote: value, modelSummary: buildContext().summary };
   }
 
@@ -597,6 +616,7 @@ export function createStaticEngine(
     if (typeof tasteText === 'string') { draftState.tasteText = tasteText.trim(); draftState.tasteEdited = true; }
     if (resetVotes) { draftState.votes = {}; draftState.voteFeatures = {}; }
     if (discoveryPerFollow !== undefined) draftState.discoveryPerFollow = clampDiscoveryLimit(discoveryPerFollow);
+    feedVersion++;
     return { ok: true, tasteText: draftState.tasteText, discoveryPerFollow: clampDiscoveryLimit(draftState.discoveryPerFollow), modelSummary: buildContext().summary };
   }
 
@@ -606,6 +626,7 @@ export function createStaticEngine(
       throw new Error(`2nd-degree limit must be between 0 and ${MAX_DISCOVERY_PER_FOLLOW}.`);
     }
     draftState.discoveryPerFollow = n;
+    feedVersion++;
     return { ok: true, discoveryPerFollow: n };
   }
 
@@ -644,6 +665,7 @@ export function createStaticEngine(
       }
     } else throw new Error('Provide a person or feed URL to follow.');
     const updated = computeStaticGraph(bundle, draftState).people.get(target.id)!;
+    feedVersion++;
     return { ok: true, person: publicPerson(updated), fetchedCount: 0, note };
   }
 
@@ -657,6 +679,7 @@ export function createStaticEngine(
     const ov = draftState.overrides[target.id] ??= {};
     if (action === 'unfollow') ov.followed = false;
     else ov.muted = action === 'mute';
+    feedVersion++;
     return { ok: true, personId, action };
   }
 
@@ -690,6 +713,7 @@ export function createStaticEngine(
         notes.push(`Staged ${dirHit.name} — commit in Admin Mode to fetch posts.`);
       } else notes.push(`@${clean} not in built-in directory. Paste their direct RSS/Atom or YouTube URL.`);
     }
+    feedVersion++;
     return { ok: true, added, notes };
   }
 
@@ -708,8 +732,9 @@ export function createStaticEngine(
     markCommitted: (committedState?: any) => {
       baseState = normalizeState(committedState ?? draftState, fallbackTaste);
       draftState = deepClone(baseState);
+      feedVersion++;
     },
-    discardDraft: () => { draftState = deepClone(baseState); }
+    discardDraft: () => { draftState = deepClone(baseState); feedVersion++; }
   };
 }
 
