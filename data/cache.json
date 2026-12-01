@@ -1,5 +1,5 @@
 {
-  "lastRefreshedAt": "2026-12-01T08:35:33.782Z",
+  "lastRefreshedAt": "2026-12-01T12:38:26.958Z",
   "sources": {
     "murfalo https://murfalo.com/rss.xml": {
       "adapter": "ourspace",
@@ -47,9 +47,9 @@
       "tasteText": "I like posts, papers, and reviews of films, albums, anime and books. Show me less routine activity, such as commit logs.",
       "uri": "https://murfalo.com/rss.xml",
       "authorId": "murfalo",
-      "startedMicros": 1796114122398585,
-      "attemptedAt": "2026-12-01T08:35:22.398Z",
-      "lastSuccessAt": "2026-12-01T08:35:32.809Z",
+      "startedMicros": 1796128694092283,
+      "attemptedAt": "2026-12-01T12:38:14.092Z",
+      "lastSuccessAt": "2026-12-01T12:38:26.033Z",
       "status": "live",
       "error": null
     },
@@ -62,9 +62,9 @@
       "tasteText": "",
       "uri": "https://letterboxd.com/murfalo/rss/",
       "authorId": "murfalo",
-      "startedMicros": 1796114122402375,
-      "attemptedAt": "2026-12-01T08:35:22.402Z",
-      "lastSuccessAt": "2026-12-01T08:35:32.809Z",
+      "startedMicros": 1796128694095553,
+      "attemptedAt": "2026-12-01T12:38:14.095Z",
+      "lastSuccessAt": "2026-12-01T12:38:26.033Z",
       "status": "live",
       "error": null
     },
@@ -77,9 +77,9 @@
       "tasteText": "",
       "uri": "https://myanimelist.net/rss.php?type=rw&u=murfalo",
       "authorId": "murfalo",
-      "startedMicros": 1796114122402556,
-      "attemptedAt": "2026-12-01T08:35:22.402Z",
-      "lastSuccessAt": "2026-12-01T08:35:32.809Z",
+      "startedMicros": 1796128694095750,
+      "attemptedAt": "2026-12-01T12:38:14.095Z",
+      "lastSuccessAt": "2026-12-01T12:38:26.033Z",
       "status": "live",
       "error": null
     },
@@ -92,9 +92,9 @@
       "tasteText": "",
       "uri": "https://bsky.app/profile/murfalo.bsky.social/rss",
       "authorId": "murfalo",
-      "startedMicros": 1796114122402641,
-      "attemptedAt": "2026-12-01T08:35:22.402Z",
-      "lastSuccessAt": "2026-12-01T08:35:32.809Z",
+      "startedMicros": 1796128694095813,
+      "attemptedAt": "2026-12-01T12:38:14.095Z",
+      "lastSuccessAt": "2026-12-01T12:38:26.033Z",
       "status": "live",
       "error": null
     },
@@ -107,9 +107,9 @@
       "tasteText": "",
       "uri": "https://github.com/murfalo.atom",
       "authorId": "murfalo",
-      "startedMicros": 1796114122402674,
-      "attemptedAt": "2026-12-01T08:35:22.402Z",
-      "lastSuccessAt": "2026-12-01T08:35:32.809Z",
+      "startedMicros": 1796128694095835,
+      "attemptedAt": "2026-12-01T12:38:14.095Z",
+      "lastSuccessAt": "2026-12-01T12:38:26.033Z",
       "status": "live",
       "error": null
     },
@@ -122,9 +122,9 @@
       "tasteText": "",
       "uri": "https://karpathy.bearblog.dev/feed/",
       "authorId": "karpathy",
-      "startedMicros": 1796114122861827,
-      "attemptedAt": "2026-12-01T08:35:22.861Z",
-      "lastSuccessAt": "2026-12-01T08:35:32.809Z",
+      "startedMicros": 1796128694399442,
+      "attemptedAt": "2026-12-01T12:38:14.399Z",
+      "lastSuccessAt": "2026-12-01T12:38:26.033Z",
       "status": "live",
       "error": null
     },
@@ -137,9 +137,9 @@
       "tasteText": "",
       "uri": "https://www.youtube.com/feeds/videos.xml?channel_id=UCXUPKJO5MZQN11PqgIvyuvQ",
       "authorId": "karpathy",
-      "startedMicros": 1796114122866773,
-      "attemptedAt": "2026-12-01T08:35:22.866Z",
-      "lastSuccessAt": "2026-12-01T08:35:32.809Z",
+      "startedMicros": 1796128694556786,
+      "attemptedAt": "2026-12-01T12:38:14.556Z",
+      "lastSuccessAt": "2026-12-01T12:38:26.033Z",
       "status": "live",
       "error": null
     },
@@ -147,11 +147,11 @@
       "adapter": "scholar",
       "uri": "https://scholar.google.com/citations?user=l8WuQJgAAAAJ",
       "authorId": "karpathy",
-      "startedMicros": 1796114122875163,
-      "attemptedAt": "2026-12-01T08:35:22.875Z",
+      "startedMicros": 1796128694579772,
+      "attemptedAt": "2026-12-01T12:38:14.579Z",
       "lastSuccessAt": "2026-12-01T08:35:32.809Z",
-      "status": "live",
-      "error": null
+      "status": "cached",
+      "error": "HTTP 403 from scholar.google.com"
     },
     "tim-oreilly https://www.oreilly.com/radar/feed/": {
       "adapter": "rss",
@@ -162,9 +162,9 @@
       "tasteText": "",
       "uri": "https://www.oreilly.com/radar/feed/",
       "authorId": "tim-oreilly",
-      "startedMicros": 1796114123029514,
-      "attemptedAt": "2026-12-01T08:35:23.029Z",
-      "lastSuccessAt": "2026-12-01T08:35:32.809Z",
+      "startedMicros": 1796128694617599,
+      "attemptedAt": "2026-12-01T12:38:14.617Z",
+      "lastSuccessAt": "2026-12-01T12:38:26.033Z",
       "status": "live",
       "error": null,
       "logo": "https://www.oreilly.com/radar/wp-content/uploads/sites/3/2025/04/cropped-favicon_512x512-160x160.png"
@@ -178,9 +178,9 @@
       "tasteText": "",
       "uri": "https://bsky.app/profile/timoreilly.bsky.social/rss",
       "authorId": "tim-oreilly",
-      "startedMicros": 1796114123045678,
-      "attemptedAt": "2026-12-01T08:35:23.045Z",
-      "lastSuccessAt": "2026-12-01T08:35:32.809Z",
+      "startedMicros": 1796128694902106,
+      "attemptedAt": "2026-12-01T12:38:14.902Z",
+      "lastSuccessAt": "2026-12-01T12:38:26.033Z",
       "status": "live",
       "error": null
     },
@@ -193,9 +193,9 @@
       "tasteText": "",
       "uri": "https://simonwillison.net/atom/entries/",
       "authorId": "simon-willison",
-      "startedMicros": 1796114123097791,
-      "attemptedAt": "2026-12-01T08:35:23.097Z",
-      "lastSuccessAt": "2026-12-01T08:35:32.809Z",
+      "startedMicros": 1796128694940307,
+      "attemptedAt": "2026-12-01T12:38:14.940Z",
+      "lastSuccessAt": "2026-12-01T12:38:26.033Z",
       "status": "live",
       "error": null
     },
@@ -208,9 +208,9 @@
       "tasteText": "",
       "uri": "https://bsky.app/profile/simonwillison.net/rss",
       "authorId": "simon-willison",
-      "startedMicros": 1796114123170412,
-      "attemptedAt": "2026-12-01T08:35:23.170Z",
-      "lastSuccessAt": "2026-12-01T08:35:32.809Z",
+      "startedMicros": 1796128695029210,
+      "attemptedAt": "2026-12-01T12:38:15.029Z",
+      "lastSuccessAt": "2026-12-01T12:38:26.033Z",
       "status": "live",
       "error": null
     },
@@ -220,9 +220,9 @@
       "siteUrl": "https://gwern.net/",
       "uri": "https://gwern.net/blog/index.md",
       "authorId": "gwern",
-      "startedMicros": 1796114123214234,
-      "attemptedAt": "2026-12-01T08:35:23.214Z",
-      "lastSuccessAt": "2026-12-01T08:35:32.809Z",
+      "startedMicros": 1796128695066145,
+      "attemptedAt": "2026-12-01T12:38:15.066Z",
+      "lastSuccessAt": "2026-12-01T12:38:26.033Z",
       "status": "live",
       "error": null
     },
@@ -230,9 +230,9 @@
       "adapter": "openalex",
       "uri": "https://api.openalex.org/works?filter=author.id:A5053192926,type:article|preprint&sort=publication_date:desc&per-page=15",
       "authorId": "david-baker",
-      "startedMicros": 1796114123580662,
-      "attemptedAt": "2026-12-01T08:35:23.580Z",
-      "lastSuccessAt": "2026-12-01T08:35:32.809Z",
+      "startedMicros": 1796128695289661,
+      "attemptedAt": "2026-12-01T12:38:15.289Z",
+      "lastSuccessAt": "2026-12-01T12:38:26.033Z",
       "status": "live",
       "error": null
     },
@@ -245,9 +245,9 @@
       "tasteText": "",
       "uri": "https://thoughtforms.life/feed/",
       "authorId": "michael-levin",
-      "startedMicros": 1796114123586230,
-      "attemptedAt": "2026-12-01T08:35:23.586Z",
-      "lastSuccessAt": "2026-12-01T08:35:32.809Z",
+      "startedMicros": 1796128695502101,
+      "attemptedAt": "2026-12-01T12:38:15.502Z",
+      "lastSuccessAt": "2026-12-01T12:38:26.033Z",
       "status": "live",
       "error": null,
       "logo": "https://i0.wp.com/thoughtforms.life/wp-content/uploads/2023/08/Dr.-Michael-Levin-Site-Logo.png?fit=32%2C32&ssl=1"
@@ -261,9 +261,9 @@
       "tasteText": "",
       "uri": "https://www.youtube.com/feeds/videos.xml?channel_id=UCNvsIonJdJ5E4EXMa65VYpA",
       "authorId": "contrapoints",
-      "startedMicros": 1796114123640560,
-      "attemptedAt": "2026-12-01T08:35:23.640Z",
-      "lastSuccessAt": "2026-12-01T08:35:32.809Z",
+      "startedMicros": 1796128695507143,
+      "attemptedAt": "2026-12-01T12:38:15.507Z",
+      "lastSuccessAt": "2026-12-01T12:38:26.033Z",
       "status": "live",
       "error": null
     },
@@ -276,9 +276,9 @@
       "tasteText": "",
       "uri": "https://bsky.app/profile/contrapoints.bsky.social/rss",
       "authorId": "contrapoints",
-      "startedMicros": 1796114123719583,
-      "attemptedAt": "2026-12-01T08:35:23.719Z",
-      "lastSuccessAt": "2026-12-01T08:35:32.809Z",
+      "startedMicros": 1796128695628434,
+      "attemptedAt": "2026-12-01T12:38:15.628Z",
+      "lastSuccessAt": "2026-12-01T12:38:26.033Z",
       "status": "live",
       "error": null
     },
@@ -286,19 +286,19 @@
       "adapter": "scholar",
       "uri": "https://scholar.google.com/citations?user=spPztUEAAAAJ",
       "authorId": "carolyn-bertozzi",
-      "startedMicros": 1796114123726506,
-      "attemptedAt": "2026-12-01T08:35:23.726Z",
+      "startedMicros": 1796128695700896,
+      "attemptedAt": "2026-12-01T12:38:15.700Z",
       "lastSuccessAt": "2026-12-01T08:35:32.809Z",
-      "status": "live",
-      "error": null
+      "status": "cached",
+      "error": "HTTP 403 from scholar.google.com"
     },
     "debora-marks https://api.openalex.org/works?filter=author.id:A5022191527,type:article|preprint&sort=publication_date:desc&per-page=15": {
       "adapter": "openalex",
       "uri": "https://api.openalex.org/works?filter=author.id:A5022191527,type:article|preprint&sort=publication_date:desc&per-page=15",
       "authorId": "debora-marks",
-      "startedMicros": 1796114123828987,
-      "attemptedAt": "2026-12-01T08:35:23.828Z",
-      "lastSuccessAt": "2026-12-01T08:35:32.809Z",
+      "startedMicros": 1796128695760565,
+      "attemptedAt": "2026-12-01T12:38:15.760Z",
+      "lastSuccessAt": "2026-12-01T12:38:26.033Z",
       "status": "live",
       "error": null
     },
@@ -311,9 +311,9 @@
       "tasteText": "",
       "uri": "https://www.youtube.com/feeds/videos.xml?channel_id=UC2PA-AKmVpU6NKCGtZq_rKQ",
       "authorId": "philosophy-tube",
-      "startedMicros": 1796114123838453,
-      "attemptedAt": "2026-12-01T08:35:23.838Z",
-      "lastSuccessAt": "2026-12-01T08:35:32.809Z",
+      "startedMicros": 1796128696071887,
+      "attemptedAt": "2026-12-01T12:38:16.071Z",
+      "lastSuccessAt": "2026-12-01T12:38:26.033Z",
       "status": "live",
       "error": null
     },
@@ -326,8 +326,8 @@
       "tasteText": "",
       "uri": "https://hunterharris.substack.com/feed",
       "authorId": "hunter-harris",
-      "startedMicros": 1796114123847647,
-      "attemptedAt": "2026-12-01T08:35:23.847Z",
+      "startedMicros": 1796128696080667,
+      "attemptedAt": "2026-12-01T12:38:16.080Z",
       "lastSuccessAt": "2026-11-30T20:23:06.395Z",
       "status": "cached",
       "error": "HTTP 403 from hunterharris.substack.com",
@@ -342,8 +342,8 @@
       "tasteText": "",
       "uri": "https://audacity.substack.com/feed",
       "authorId": "roxane-gay",
-      "startedMicros": 1796114123890750,
-      "attemptedAt": "2026-12-01T08:35:23.890Z",
+      "startedMicros": 1796128696133101,
+      "attemptedAt": "2026-12-01T12:38:16.133Z",
       "lastSuccessAt": "2026-11-30T20:23:06.395Z",
       "status": "cached",
       "error": "HTTP 403 from audacity.substack.com",
@@ -358,9 +358,9 @@
       "tasteText": "",
       "uri": "https://bsky.app/profile/roxanegay.bsky.social/rss",
       "authorId": "roxane-gay",
-      "startedMicros": 1796114123892986,
-      "attemptedAt": "2026-12-01T08:35:23.892Z",
-      "lastSuccessAt": "2026-12-01T08:35:32.809Z",
+      "startedMicros": 1796128696143586,
+      "attemptedAt": "2026-12-01T12:38:16.143Z",
+      "lastSuccessAt": "2026-12-01T12:38:26.033Z",
       "status": "live",
       "error": null
     },
@@ -373,9 +373,9 @@
       "tasteText": "",
       "uri": "https://www.youtube.com/feeds/videos.xml?channel_id=UC0biFgrMdkv1hFAFLVePODQ",
       "authorId": "trixie-mattel",
-      "startedMicros": 1796114123970786,
-      "attemptedAt": "2026-12-01T08:35:23.970Z",
-      "lastSuccessAt": "2026-12-01T08:35:32.809Z",
+      "startedMicros": 1796128696173692,
+      "attemptedAt": "2026-12-01T12:38:16.173Z",
+      "lastSuccessAt": "2026-12-01T12:38:26.033Z",
       "status": "live",
       "error": null
     },
@@ -388,9 +388,9 @@
       "tasteText": "",
       "uri": "https://bsky.app/profile/trixiemattel.bsky.social/rss",
       "authorId": "trixie-mattel",
-      "startedMicros": 1796114124001239,
-      "attemptedAt": "2026-12-01T08:35:24.001Z",
-      "lastSuccessAt": "2026-12-01T08:35:32.809Z",
+      "startedMicros": 1796128696301875,
+      "attemptedAt": "2026-12-01T12:38:16.301Z",
+      "lastSuccessAt": "2026-12-01T12:38:26.033Z",
       "status": "live",
       "error": null
     },
@@ -403,9 +403,9 @@
       "tasteText": "",
       "uri": "https://lilianweng.github.io/index.xml",
       "authorId": "lilian-weng",
-      "startedMicros": 1796114124351578,
-      "attemptedAt": "2026-12-01T08:35:24.351Z",
-      "lastSuccessAt": "2026-12-01T08:35:32.809Z",
+      "startedMicros": 1796128696626955,
+      "attemptedAt": "2026-12-01T12:38:16.626Z",
+      "lastSuccessAt": "2026-12-01T12:38:26.033Z",
       "status": "live",
       "error": null
     },
@@ -418,9 +418,9 @@
       "tasteText": "",
       "uri": "https://www.oneusefulthing.org/feed",
       "authorId": "ethan-mollick",
-      "startedMicros": 1796114124438108,
-      "attemptedAt": "2026-12-01T08:35:24.438Z",
-      "lastSuccessAt": "2026-12-01T08:35:32.809Z",
+      "startedMicros": 1796128696679701,
+      "attemptedAt": "2026-12-01T12:38:16.679Z",
+      "lastSuccessAt": "2026-12-01T12:38:26.033Z",
       "status": "live",
       "error": null,
       "logo": "https://substackcdn.com/image/fetch/$s_!hyZZ!,w_256,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fbucketeer-e05bbc84-baa3-437e-9518-adb32be77984.s3.amazonaws.com%2Fpublic%2Fimages%2Fcd2ee4f7-3e71-42f0-92eb-4d3018127e08_1024x1024.png"
@@ -434,9 +434,9 @@
       "tasteText": "",
       "uri": "https://jvns.ca/atom.xml",
       "authorId": "julia-evans",
-      "startedMicros": 1796114124554341,
-      "attemptedAt": "2026-12-01T08:35:24.554Z",
-      "lastSuccessAt": "2026-12-01T08:35:32.809Z",
+      "startedMicros": 1796128696928147,
+      "attemptedAt": "2026-12-01T12:38:16.928Z",
+      "lastSuccessAt": "2026-12-01T12:38:26.033Z",
       "status": "live",
       "error": null
     },
@@ -449,9 +449,9 @@
       "tasteText": "",
       "uri": "https://maggieappleton.com/rss.xml",
       "authorId": "maggie-appleton",
-      "startedMicros": 1796114124597317,
-      "attemptedAt": "2026-12-01T08:35:24.597Z",
-      "lastSuccessAt": "2026-12-01T08:35:32.809Z",
+      "startedMicros": 1796128696931391,
+      "attemptedAt": "2026-12-01T12:38:16.931Z",
+      "lastSuccessAt": "2026-12-01T12:38:26.033Z",
       "status": "live",
       "error": null
     },
@@ -464,9 +464,9 @@
       "tasteText": "",
       "uri": "https://www.youtube.com/feeds/videos.xml?channel_id=UC7-E5xhZBZdW-8d7V80mzfg",
       "authorId": "jenny-nicholson",
-      "startedMicros": 1796114124783940,
-      "attemptedAt": "2026-12-01T08:35:24.783Z",
-      "lastSuccessAt": "2026-12-01T08:35:32.809Z",
+      "startedMicros": 1796128697155790,
+      "attemptedAt": "2026-12-01T12:38:17.155Z",
+      "lastSuccessAt": "2026-12-01T12:38:26.033Z",
       "status": "live",
       "error": null
     },
@@ -479,9 +479,9 @@
       "tasteText": "",
       "uri": "https://www.citationneeded.news/rss/",
       "authorId": "molly-white",
-      "startedMicros": 1796114124861384,
-      "attemptedAt": "2026-12-01T08:35:24.861Z",
-      "lastSuccessAt": "2026-12-01T08:35:32.809Z",
+      "startedMicros": 1796128697164484,
+      "attemptedAt": "2026-12-01T12:38:17.164Z",
+      "lastSuccessAt": "2026-12-01T12:38:26.033Z",
       "status": "live",
       "error": null,
       "logo": "https://www.citationneeded.news/favicon.png"
@@ -495,9 +495,9 @@
       "tasteText": "",
       "uri": "https://bsky.app/profile/molly.wiki/rss",
       "authorId": "molly-white",
-      "startedMicros": 1796114124910094,
-      "attemptedAt": "2026-12-01T08:35:24.910Z",
-      "lastSuccessAt": "2026-12-01T08:35:32.809Z",
+      "startedMicros": 1796128697166469,
+      "attemptedAt": "2026-12-01T12:38:17.166Z",
+      "lastSuccessAt": "2026-12-01T12:38:26.033Z",
       "status": "live",
       "error": null
     },
@@ -505,9 +505,9 @@
       "adapter": "openalex",
       "uri": "https://api.openalex.org/works?filter=author.id:A5008166270,type:article|preprint&sort=publication_date:desc&per-page=15",
       "authorId": "chris-sander",
-      "startedMicros": 1796114124933493,
-      "attemptedAt": "2026-12-01T08:35:24.933Z",
-      "lastSuccessAt": "2026-12-01T08:35:32.809Z",
+      "startedMicros": 1796128697286399,
+      "attemptedAt": "2026-12-01T12:38:17.286Z",
+      "lastSuccessAt": "2026-12-01T12:38:26.033Z",
       "status": "live",
       "error": null
     },
@@ -520,9 +520,9 @@
       "tasteText": "",
       "uri": "https://www.youtube.com/feeds/videos.xml?channel_id=UCt7fwAhXDy3oNFTAzF2o8Pw",
       "authorId": "fantano",
-      "startedMicros": 1796114124970942,
-      "attemptedAt": "2026-12-01T08:35:24.970Z",
-      "lastSuccessAt": "2026-12-01T08:35:32.809Z",
+      "startedMicros": 1796128697420030,
+      "attemptedAt": "2026-12-01T12:38:17.420Z",
+      "lastSuccessAt": "2026-12-01T12:38:26.033Z",
       "status": "live",
       "error": null
     },
@@ -535,9 +535,9 @@
       "tasteText": "",
       "uri": "https://www.youtube.com/feeds/videos.xml?channel_id=UCjNErCQgCndSOl6t33m1-nQ",
       "authorId": "hazel",
-      "startedMicros": 1796114125058730,
-      "attemptedAt": "2026-12-01T08:35:25.058Z",
-      "lastSuccessAt": "2026-12-01T08:35:32.809Z",
+      "startedMicros": 1796128697428616,
+      "attemptedAt": "2026-12-01T12:38:17.428Z",
+      "lastSuccessAt": "2026-12-01T12:38:26.033Z",
       "status": "live",
       "error": null
     },
@@ -550,9 +550,9 @@
       "tasteText": "",
       "uri": "https://www.youtube.com/feeds/videos.xml?channel_id=UCoOss5XiPpnLHGmLrBvNkJg",
       "authorId": "mina-le",
-      "startedMicros": 1796114125157645,
-      "attemptedAt": "2026-12-01T08:35:25.157Z",
-      "lastSuccessAt": "2026-12-01T08:35:32.809Z",
+      "startedMicros": 1796128697437308,
+      "attemptedAt": "2026-12-01T12:38:17.437Z",
+      "lastSuccessAt": "2026-12-01T12:38:26.033Z",
       "status": "live",
       "error": null
     },
@@ -565,9 +565,9 @@
       "tasteText": "",
       "uri": "https://www.youtube.com/feeds/videos.xml?channel_id=UC2ME6cK8jWnRSWyUdV0yWJw",
       "authorId": "alexander-avila",
-      "startedMicros": 1796114125161913,
-      "attemptedAt": "2026-12-01T08:35:25.161Z",
-      "lastSuccessAt": "2026-12-01T08:35:32.809Z",
+      "startedMicros": 1796128697483752,
+      "attemptedAt": "2026-12-01T12:38:17.483Z",
+      "lastSuccessAt": "2026-12-01T12:38:26.033Z",
       "status": "live",
       "error": null
     },
@@ -580,9 +580,9 @@
       "tasteText": "",
       "uri": "https://www.youtube.com/feeds/videos.xml?channel_id=UCnSFwk_mZPnUuh0m7Z6T-4g",
       "authorId": "matt-baume",
-      "startedMicros": 1796114125198723,
-      "attemptedAt": "2026-12-01T08:35:25.198Z",
-      "lastSuccessAt": "2026-12-01T08:35:32.809Z",
+      "startedMicros": 1796128697492755,
+      "attemptedAt": "2026-12-01T12:38:17.492Z",
+      "lastSuccessAt": "2026-12-01T12:38:26.033Z",
       "status": "live",
       "error": null
     },
@@ -595,9 +595,9 @@
       "tasteText": "",
       "uri": "https://bsky.app/profile/mattbaume.bsky.social/rss",
       "authorId": "matt-baume",
-      "startedMicros": 1796114125240364,
-      "attemptedAt": "2026-12-01T08:35:25.240Z",
-      "lastSuccessAt": "2026-12-01T08:35:32.809Z",
+      "startedMicros": 1796128697514749,
+      "attemptedAt": "2026-12-01T12:38:17.514Z",
+      "lastSuccessAt": "2026-12-01T12:38:26.033Z",
       "status": "live",
       "error": null
     },
@@ -610,9 +610,9 @@
       "tasteText": "",
       "uri": "https://bsky.app/profile/asapdiscovery.bsky.social/rss",
       "authorId": "feed-5c39559b6669a47bb5b1",
-      "startedMicros": 1796114125336810,
-      "attemptedAt": "2026-12-01T08:35:25.336Z",
-      "lastSuccessAt": "2026-12-01T08:35:32.809Z",
+      "startedMicros": 1796128697643403,
+      "attemptedAt": "2026-12-01T12:38:17.643Z",
+      "lastSuccessAt": "2026-12-01T12:38:26.033Z",
       "status": "live",
       "error": null
     },
@@ -625,9 +625,9 @@
       "tasteText": "",
       "uri": "https://bsky.app/profile/emollick.bsky.social/rss",
       "authorId": "ethan-mollick",
-      "startedMicros": 1796114124484794,
-      "attemptedAt": "2026-12-01T08:35:24.484Z",
-      "lastSuccessAt": "2026-12-01T08:35:32.809Z",
+      "startedMicros": 1796128696886900,
+      "attemptedAt": "2026-12-01T12:38:16.886Z",
+      "lastSuccessAt": "2026-12-01T12:38:26.033Z",
       "status": "live",
       "error": null
     },
@@ -640,9 +640,9 @@
       "tasteText": "",
       "uri": "https://bsky.app/profile/maggieappleton.com/rss",
       "authorId": "maggie-appleton",
-      "startedMicros": 1796114124758224,
-      "attemptedAt": "2026-12-01T08:35:24.758Z",
-      "lastSuccessAt": "2026-12-01T08:35:32.809Z",
+      "startedMicros": 1796128696934922,
+      "attemptedAt": "2026-12-01T12:38:16.934Z",
+      "lastSuccessAt": "2026-12-01T12:38:26.033Z",
       "status": "live",
       "error": null
     },
@@ -655,9 +655,9 @@
       "tasteText": "",
       "uri": "https://bsky.app/profile/kylestratis.com/rss",
       "authorId": "feed-0b64d005c8f16baa2db4",
-      "startedMicros": 1796114125341568,
-      "attemptedAt": "2026-12-01T08:35:25.341Z",
-      "lastSuccessAt": "2026-12-01T08:35:32.809Z",
+      "startedMicros": 1796128697712002,
+      "attemptedAt": "2026-12-01T12:38:17.712Z",
+      "lastSuccessAt": "2026-12-01T12:38:26.033Z",
       "status": "live",
       "error": null
     },
@@ -700,9 +700,9 @@
       "tasteText": "",
       "uri": "https://bsky.app/profile/adamserwer.bsky.social/rss",
       "authorId": "feed-d1d51ee1dc0252b934fa",
-      "startedMicros": 1796114125521372,
-      "attemptedAt": "2026-12-01T08:35:25.521Z",
-      "lastSuccessAt": "2026-12-01T08:35:32.809Z",
+      "startedMicros": 1796128697892635,
+      "attemptedAt": "2026-12-01T12:38:17.892Z",
+      "lastSuccessAt": "2026-12-01T12:38:26.033Z",
       "status": "live",
       "error": null
     },
@@ -715,9 +715,9 @@
       "tasteText": "",
       "uri": "https://bsky.app/profile/in-otter-news.bsky.social/rss",
       "authorId": "feed-d0e7c0bac8f086718b86",
-      "startedMicros": 1796114125699508,
-      "attemptedAt": "2026-12-01T08:35:25.699Z",
-      "lastSuccessAt": "2026-12-01T08:35:32.809Z",
+      "startedMicros": 1796128697949805,
+      "attemptedAt": "2026-12-01T12:38:17.949Z",
+      "lastSuccessAt": "2026-12-01T12:38:26.033Z",
       "status": "live",
       "error": null
     },
@@ -730,9 +730,9 @@
       "tasteText": "",
       "uri": "https://bsky.app/profile/strucci.bsky.social/rss",
       "authorId": "feed-dbbaf55aab03858fafb5",
-      "startedMicros": 1796114125724465,
-      "attemptedAt": "2026-12-01T08:35:25.724Z",
-      "lastSuccessAt": "2026-12-01T08:35:32.809Z",
+      "startedMicros": 1796128698070530,
+      "attemptedAt": "2026-12-01T12:38:18.070Z",
+      "lastSuccessAt": "2026-12-01T12:38:26.033Z",
       "status": "live",
       "error": null
     },
@@ -745,9 +745,9 @@
       "tasteText": "",
       "uri": "https://bsky.app/profile/www.zoeblade.com/rss",
       "authorId": "feed-d38d23a33eca7687da31",
-      "startedMicros": 1796114125795658,
-      "attemptedAt": "2026-12-01T08:35:25.795Z",
-      "lastSuccessAt": "2026-12-01T08:35:32.809Z",
+      "startedMicros": 1796128698358636,
+      "attemptedAt": "2026-12-01T12:38:18.358Z",
+      "lastSuccessAt": "2026-12-01T12:38:26.033Z",
       "status": "live",
       "error": null
     },
@@ -760,9 +760,9 @@
       "tasteText": "",
       "uri": "https://bsky.app/profile/calliekhouri.bsky.social/rss",
       "authorId": "feed-0eb1399c2de7bce00edc",
-      "startedMicros": 1796114125816594,
-      "attemptedAt": "2026-12-01T08:35:25.816Z",
-      "lastSuccessAt": "2026-12-01T08:35:32.809Z",
+      "startedMicros": 1796128698383418,
+      "attemptedAt": "2026-12-01T12:38:18.383Z",
+      "lastSuccessAt": "2026-12-01T12:38:26.033Z",
       "status": "live",
       "error": null
     },
@@ -775,9 +775,9 @@
       "tasteText": "",
       "uri": "https://bsky.app/profile/dansaltzstein.bsky.social/rss",
       "authorId": "feed-c001a93f5683f3f3480f",
-      "startedMicros": 1796114125986157,
-      "attemptedAt": "2026-12-01T08:35:25.986Z",
-      "lastSuccessAt": "2026-12-01T08:35:32.809Z",
+      "startedMicros": 1796128698393457,
+      "attemptedAt": "2026-12-01T12:38:18.393Z",
+      "lastSuccessAt": "2026-12-01T12:38:26.033Z",
       "status": "live",
       "error": null
     },
@@ -790,9 +790,9 @@
       "tasteText": "",
       "uri": "https://bsky.app/profile/miamckenzie.bsky.social/rss",
       "authorId": "feed-bbc6a2e97376ca309ada",
-      "startedMicros": 1796114126170540,
-      "attemptedAt": "2026-12-01T08:35:26.170Z",
-      "lastSuccessAt": "2026-12-01T08:35:32.809Z",
+      "startedMicros": 1796128698413777,
+      "attemptedAt": "2026-12-01T12:38:18.413Z",
+      "lastSuccessAt": "2026-12-01T12:38:26.033Z",
       "status": "live",
       "error": null
     },
@@ -805,9 +805,9 @@
       "tasteText": "",
       "uri": "https://bsky.app/profile/buffer.com/rss",
       "authorId": "feed-b56ef9c484ff61338d47",
-      "startedMicros": 1796114126233764,
-      "attemptedAt": "2026-12-01T08:35:26.233Z",
-      "lastSuccessAt": "2026-12-01T08:35:32.809Z",
+      "startedMicros": 1796128698523474,
+      "attemptedAt": "2026-12-01T12:38:18.523Z",
+      "lastSuccessAt": "2026-12-01T12:38:26.033Z",
       "status": "live",
       "error": null
     },
@@ -820,9 +820,9 @@
       "tasteText": "",
       "uri": "https://bsky.app/profile/bsky.app/rss",
       "authorId": "feed-d8a96537c8ea2d239bea",
-      "startedMicros": 1796114126274030,
-      "attemptedAt": "2026-12-01T08:35:26.274Z",
-      "lastSuccessAt": "2026-12-01T08:35:32.809Z",
+      "startedMicros": 1796128698821998,
+      "attemptedAt": "2026-12-01T12:38:18.821Z",
+      "lastSuccessAt": "2026-12-01T12:38:26.033Z",
       "status": "live",
       "error": null
     },
@@ -835,9 +835,9 @@
       "tasteText": "",
       "uri": "https://bsky.app/profile/polarishub.io/rss",
       "authorId": "feed-59954fe0502d76ac5ec8",
-      "startedMicros": 1796114126318154,
-      "attemptedAt": "2026-12-01T08:35:26.318Z",
-      "lastSuccessAt": "2026-12-01T08:35:32.809Z",
+      "startedMicros": 1796128698862253,
+      "attemptedAt": "2026-12-01T12:38:18.862Z",
+      "lastSuccessAt": "2026-12-01T12:38:26.033Z",
       "status": "live",
       "error": null
     },
@@ -850,9 +850,9 @@
       "tasteText": "",
       "uri": "https://bsky.app/profile/conscience-network.bsky.social/rss",
       "authorId": "feed-2873aace058fd489a322",
-      "startedMicros": 1796114126594668,
-      "attemptedAt": "2026-12-01T08:35:26.594Z",
-      "lastSuccessAt": "2026-12-01T08:35:32.809Z",
+      "startedMicros": 1796128698927012,
+      "attemptedAt": "2026-12-01T12:38:18.927Z",
+      "lastSuccessAt": "2026-12-01T12:38:26.033Z",
       "status": "live",
       "error": null
     },
@@ -865,9 +865,9 @@
       "tasteText": "",
       "uri": "https://bsky.app/profile/covid-moonshot.bsky.social/rss",
       "authorId": "feed-e791cd5fa9d8c53fbbdf",
-      "startedMicros": 1796114126689912,
-      "attemptedAt": "2026-12-01T08:35:26.689Z",
-      "lastSuccessAt": "2026-12-01T08:35:32.809Z",
+      "startedMicros": 1796128699078388,
+      "attemptedAt": "2026-12-01T12:38:19.078Z",
+      "lastSuccessAt": "2026-12-01T12:38:26.033Z",
       "status": "live",
       "error": null
     },
@@ -880,9 +880,9 @@
       "tasteText": "",
       "uri": "https://bsky.app/profile/apples.bsky.social/rss",
       "authorId": "feed-bccf395e03344f2cbc7d",
-      "startedMicros": 1796114125258547,
-      "attemptedAt": "2026-12-01T08:35:25.258Z",
-      "lastSuccessAt": "2026-12-01T08:35:32.809Z",
+      "startedMicros": 1796128697524592,
+      "attemptedAt": "2026-12-01T12:38:17.524Z",
+      "lastSuccessAt": "2026-12-01T12:38:26.033Z",
       "status": "live",
       "error": null
     },
@@ -940,9 +940,9 @@
       "tasteText": "",
       "uri": "https://bsky.app/profile/erikahall.bsky.social/rss",
       "authorId": "feed-7ad907f1c018fafc3ff6",
-      "startedMicros": 1796114126704814,
-      "attemptedAt": "2026-12-01T08:35:26.704Z",
-      "lastSuccessAt": "2026-12-01T08:35:32.809Z",
+      "startedMicros": 1796128699305759,
+      "attemptedAt": "2026-12-01T12:38:19.305Z",
+      "lastSuccessAt": "2026-12-01T12:38:26.033Z",
       "status": "live",
       "error": null
     },
@@ -955,9 +955,9 @@
       "tasteText": "",
       "uri": "https://news.ycombinator.com/rss",
       "authorId": "hacker-news",
-      "startedMicros": 1796114124054518,
-      "attemptedAt": "2026-12-01T08:35:24.054Z",
-      "lastSuccessAt": "2026-12-01T08:35:32.809Z",
+      "startedMicros": 1796128696486234,
+      "attemptedAt": "2026-12-01T12:38:16.486Z",
+      "lastSuccessAt": "2026-12-01T12:38:26.033Z",
       "status": "live",
       "error": null
     },
@@ -970,9 +970,9 @@
       "tasteText": "",
       "uri": "https://bsky.app/profile/karpathy.bsky.social/rss",
       "authorId": "karpathy",
-      "startedMicros": 1796114122962592,
-      "attemptedAt": "2026-12-01T08:35:22.962Z",
-      "lastSuccessAt": "2026-12-01T08:35:32.809Z",
+      "startedMicros": 1796128694604165,
+      "attemptedAt": "2026-12-01T12:38:14.604Z",
+      "lastSuccessAt": "2026-12-01T12:38:26.033Z",
       "status": "live",
       "error": null
     },
@@ -985,9 +985,9 @@
       "tasteText": "",
       "uri": "https://bsky.app/profile/mayor.nyc.gov/rss",
       "authorId": "feed-119eb1f409dec775c42d",
-      "startedMicros": 1796114126710859,
-      "attemptedAt": "2026-12-01T08:35:26.710Z",
-      "lastSuccessAt": "2026-12-01T08:35:32.809Z",
+      "startedMicros": 1796128699342717,
+      "attemptedAt": "2026-12-01T12:38:19.342Z",
+      "lastSuccessAt": "2026-12-01T12:38:26.033Z",
       "status": "live",
       "error": null
     },
@@ -1000,9 +1000,9 @@
       "tasteText": "",
       "uri": "https://bsky.app/profile/maxhodak.bsky.social/rss",
       "authorId": "feed-c1930c3ed710b3cfe453",
-      "startedMicros": 1796114127034447,
-      "attemptedAt": "2026-12-01T08:35:27.034Z",
-      "lastSuccessAt": "2026-12-01T08:35:32.809Z",
+      "startedMicros": 1796128699343939,
+      "attemptedAt": "2026-12-01T12:38:19.343Z",
+      "lastSuccessAt": "2026-12-01T12:38:26.033Z",
       "status": "live",
       "error": null
     },
@@ -1015,9 +1015,9 @@
       "tasteText": "",
       "uri": "https://bsky.app/profile/jasonbenn.com/rss",
       "authorId": "feed-0cf0390633f9dfd8f1bb",
-      "startedMicros": 1796114127072784,
-      "attemptedAt": "2026-12-01T08:35:27.072Z",
-      "lastSuccessAt": "2026-12-01T08:35:32.809Z",
+      "startedMicros": 1796128699448096,
+      "attemptedAt": "2026-12-01T12:38:19.448Z",
+      "lastSuccessAt": "2026-12-01T12:38:26.033Z",
       "status": "live",
       "error": null
     },
@@ -1030,9 +1030,9 @@
       "tasteText": "",
       "uri": "https://bsky.app/profile/eladgil.bsky.social/rss",
       "authorId": "feed-88519ce162a1108d6732",
-      "startedMicros": 1796114127095960,
-      "attemptedAt": "2026-12-01T08:35:27.095Z",
-      "lastSuccessAt": "2026-12-01T08:35:32.809Z",
+      "startedMicros": 1796128699485981,
+      "attemptedAt": "2026-12-01T12:38:19.485Z",
+      "lastSuccessAt": "2026-12-01T12:38:26.033Z",
       "status": "live",
       "error": null
     },
@@ -1045,9 +1045,9 @@
       "tasteText": "",
       "uri": "https://bsky.app/profile/emmz.bsky.social/rss",
       "authorId": "feed-ca938535cbab36fed1eb",
-      "startedMicros": 1796114127101568,
-      "attemptedAt": "2026-12-01T08:35:27.101Z",
-      "lastSuccessAt": "2026-12-01T08:35:32.809Z",
+      "startedMicros": 1796128699729794,
+      "attemptedAt": "2026-12-01T12:38:19.729Z",
+      "lastSuccessAt": "2026-12-01T12:38:26.033Z",
       "status": "live",
       "error": null
     },
@@ -1060,9 +1060,9 @@
       "tasteText": "",
       "uri": "https://bsky.app/profile/brettaylor.bsky.social/rss",
       "authorId": "feed-a4307985dc8a2e1202e6",
-      "startedMicros": 1796114127347608,
-      "attemptedAt": "2026-12-01T08:35:27.347Z",
-      "lastSuccessAt": "2026-12-01T08:35:32.809Z",
+      "startedMicros": 1796128699799157,
+      "attemptedAt": "2026-12-01T12:38:19.799Z",
+      "lastSuccessAt": "2026-12-01T12:38:26.033Z",
       "status": "live",
       "error": null
     },
@@ -1075,9 +1075,9 @@
       "tasteText": "",
       "uri": "https://bsky.app/profile/jeremyjordan.me/rss",
       "authorId": "feed-287224d2e7cf22525c44",
-      "startedMicros": 1796114127408517,
-      "attemptedAt": "2026-12-01T08:35:27.408Z",
-      "lastSuccessAt": "2026-12-01T08:35:32.809Z",
+      "startedMicros": 1796128699828055,
+      "attemptedAt": "2026-12-01T12:38:19.828Z",
+      "lastSuccessAt": "2026-12-01T12:38:26.033Z",
       "status": "live",
       "error": null
     },
@@ -1090,9 +1090,9 @@
       "tasteText": "",
       "uri": "https://bsky.app/profile/kipp.ly/rss",
       "authorId": "feed-765048f2728eca4142e4",
-      "startedMicros": 1796114127448366,
-      "attemptedAt": "2026-12-01T08:35:27.448Z",
-      "lastSuccessAt": "2026-12-01T08:35:32.809Z",
+      "startedMicros": 1796128699901880,
+      "attemptedAt": "2026-12-01T12:38:19.901Z",
+      "lastSuccessAt": "2026-12-01T12:38:26.033Z",
       "status": "live",
       "error": null
     },
@@ -1105,9 +1105,9 @@
       "tasteText": "",
       "uri": "https://bsky.app/profile/beff.bsky.social/rss",
       "authorId": "feed-b801cfc857e69d161420",
-      "startedMicros": 1796114127534516,
-      "attemptedAt": "2026-12-01T08:35:27.534Z",
-      "lastSuccessAt": "2026-12-01T08:35:32.809Z",
+      "startedMicros": 1796128700161768,
+      "attemptedAt": "2026-12-01T12:38:20.161Z",
+      "lastSuccessAt": "2026-12-01T12:38:26.033Z",
       "status": "live",
       "error": null
     },
@@ -1120,9 +1120,9 @@
       "tasteText": "",
       "uri": "https://bsky.app/profile/10x.bsky.social/rss",
       "authorId": "feed-4a409f092b0b2235d31e",
-      "startedMicros": 1796114127607978,
-      "attemptedAt": "2026-12-01T08:35:27.607Z",
-      "lastSuccessAt": "2026-12-01T08:35:32.809Z",
+      "startedMicros": 1796128700194385,
+      "attemptedAt": "2026-12-01T12:38:20.194Z",
+      "lastSuccessAt": "2026-12-01T12:38:26.033Z",
       "status": "live",
       "error": null
     },
@@ -1135,9 +1135,9 @@
       "tasteText": "",
       "uri": "https://bsky.app/profile/tszzl.bsky.social/rss",
       "authorId": "feed-9a9cf2cc718c748f960b",
-      "startedMicros": 1796114127731900,
-      "attemptedAt": "2026-12-01T08:35:27.731Z",
-      "lastSuccessAt": "2026-12-01T08:35:32.809Z",
+      "startedMicros": 1796128700240022,
+      "attemptedAt": "2026-12-01T12:38:20.240Z",
+      "lastSuccessAt": "2026-12-01T12:38:26.033Z",
       "status": "live",
       "error": null
     },
@@ -1150,9 +1150,9 @@
       "tasteText": "",
       "uri": "https://bsky.app/profile/stevenlevy.bsky.social/rss",
       "authorId": "feed-f94373b43735e9694edb",
-      "startedMicros": 1796114127777866,
-      "attemptedAt": "2026-12-01T08:35:27.777Z",
-      "lastSuccessAt": "2026-12-01T08:35:32.809Z",
+      "startedMicros": 1796128700312204,
+      "attemptedAt": "2026-12-01T12:38:20.312Z",
+      "lastSuccessAt": "2026-12-01T12:38:26.033Z",
       "status": "live",
       "error": null
     },
@@ -1165,9 +1165,9 @@
       "tasteText": "",
       "uri": "https://bsky.app/profile/ai-disclosures.bsky.social/rss",
       "authorId": "feed-332a620bd4e16cfc505a",
-      "startedMicros": 1796114127830688,
-      "attemptedAt": "2026-12-01T08:35:27.830Z",
-      "lastSuccessAt": "2026-12-01T08:35:32.809Z",
+      "startedMicros": 1796128700463026,
+      "attemptedAt": "2026-12-01T12:38:20.463Z",
+      "lastSuccessAt": "2026-12-01T12:38:26.033Z",
       "status": "live",
       "error": null
     },
@@ -1180,9 +1180,9 @@
       "tasteText": "",
       "uri": "https://bsky.app/profile/phillipcarter.dev/rss",
       "authorId": "feed-aa05a9891c2f7138f9ea",
-      "startedMicros": 1796114127945672,
-      "attemptedAt": "2026-12-01T08:35:27.945Z",
-      "lastSuccessAt": "2026-12-01T08:35:32.809Z",
+      "startedMicros": 1796128700579909,
+      "attemptedAt": "2026-12-01T12:38:20.579Z",
+      "lastSuccessAt": "2026-12-01T12:38:26.033Z",
       "status": "live",
       "error": null
     },
@@ -1195,9 +1195,9 @@
       "tasteText": "",
       "uri": "https://bsky.app/profile/mcuban.bsky.social/rss",
       "authorId": "feed-1a8330c1a67eab7a4e15",
-      "startedMicros": 1796114128087946,
-      "attemptedAt": "2026-12-01T08:35:28.087Z",
-      "lastSuccessAt": "2026-12-01T08:35:32.809Z",
+      "startedMicros": 1796128700725207,
+      "attemptedAt": "2026-12-01T12:38:20.725Z",
+      "lastSuccessAt": "2026-12-01T12:38:26.033Z",
       "status": "live",
       "error": null
     },
@@ -1210,9 +1210,9 @@
       "tasteText": "",
       "uri": "https://bsky.app/profile/noupside.bsky.social/rss",
       "authorId": "feed-24373c9db15043ed485a",
-      "startedMicros": 1796114128167840,
-      "attemptedAt": "2026-12-01T08:35:28.167Z",
-      "lastSuccessAt": "2026-12-01T08:35:32.809Z",
+      "startedMicros": 1796128700797196,
+      "attemptedAt": "2026-12-01T12:38:20.797Z",
+      "lastSuccessAt": "2026-12-01T12:38:26.033Z",
       "status": "live",
       "error": null
     },
@@ -1225,9 +1225,9 @@
       "tasteText": "",
       "uri": "https://bsky.app/profile/complexly.org/rss",
       "authorId": "feed-977bbfcbf030daee748b",
-      "startedMicros": 1796114128202429,
-      "attemptedAt": "2026-12-01T08:35:28.202Z",
-      "lastSuccessAt": "2026-12-01T08:35:32.809Z",
+      "startedMicros": 1796128700824419,
+      "attemptedAt": "2026-12-01T12:38:20.824Z",
+      "lastSuccessAt": "2026-12-01T12:38:26.033Z",
       "status": "live",
       "error": null
     },
@@ -1240,9 +1240,9 @@
       "tasteText": "",
       "uri": "https://bsky.app/profile/daralind.bsky.social/rss",
       "authorId": "feed-5b6a84fd8b57ccfbff20",
-      "startedMicros": 1796114128308828,
-      "attemptedAt": "2026-12-01T08:35:28.308Z",
-      "lastSuccessAt": "2026-12-01T08:35:32.809Z",
+      "startedMicros": 1796128701025241,
+      "attemptedAt": "2026-12-01T12:38:21.025Z",
+      "lastSuccessAt": "2026-12-01T12:38:26.033Z",
       "status": "live",
       "error": null
     },
@@ -1255,9 +1255,9 @@
       "tasteText": "",
       "uri": "https://bsky.app/profile/davidpierce.xyz/rss",
       "authorId": "feed-80cea1e5124e0285038c",
-      "startedMicros": 1796114128516157,
-      "attemptedAt": "2026-12-01T08:35:28.516Z",
-      "lastSuccessAt": "2026-12-01T08:35:32.809Z",
+      "startedMicros": 1796128701040370,
+      "attemptedAt": "2026-12-01T12:38:21.040Z",
+      "lastSuccessAt": "2026-12-01T12:38:26.033Z",
       "status": "live",
       "error": null
     },
@@ -1270,9 +1270,9 @@
       "tasteText": "",
       "uri": "https://bsky.app/profile/joshwcomeau.com/rss",
       "authorId": "feed-297ba50ebe72a44704a6",
-      "startedMicros": 1796114128529338,
-      "attemptedAt": "2026-12-01T08:35:28.529Z",
-      "lastSuccessAt": "2026-12-01T08:35:32.809Z",
+      "startedMicros": 1796128701184607,
+      "attemptedAt": "2026-12-01T12:38:21.184Z",
+      "lastSuccessAt": "2026-12-01T12:38:26.033Z",
       "status": "live",
       "error": null
     },
@@ -1285,9 +1285,9 @@
       "tasteText": "",
       "uri": "https://bsky.app/profile/seantcollins.com/rss",
       "authorId": "feed-ebff89b82a33f36b5fc4",
-      "startedMicros": 1796114128622171,
-      "attemptedAt": "2026-12-01T08:35:28.622Z",
-      "lastSuccessAt": "2026-12-01T08:35:32.809Z",
+      "startedMicros": 1796128701263204,
+      "attemptedAt": "2026-12-01T12:38:21.263Z",
+      "lastSuccessAt": "2026-12-01T12:38:26.033Z",
       "status": "live",
       "error": null
     },
@@ -1300,9 +1300,9 @@
       "tasteText": "",
       "uri": "https://bsky.app/profile/annierau.bsky.social/rss",
       "authorId": "feed-ae312bb15ee2955e1e48",
-      "startedMicros": 1796114128943402,
-      "attemptedAt": "2026-12-01T08:35:28.943Z",
-      "lastSuccessAt": "2026-12-01T08:35:32.809Z",
+      "startedMicros": 1796128701488301,
+      "attemptedAt": "2026-12-01T12:38:21.488Z",
+      "lastSuccessAt": "2026-12-01T12:38:26.033Z",
       "status": "live",
       "error": null
     },
@@ -1315,9 +1315,9 @@
       "tasteText": "",
       "uri": "https://bsky.app/profile/swtch.com/rss",
       "authorId": "feed-1175bcae751d405a86e2",
-      "startedMicros": 1796114128951900,
-      "attemptedAt": "2026-12-01T08:35:28.951Z",
-      "lastSuccessAt": "2026-12-01T08:35:32.809Z",
+      "startedMicros": 1796128701572464,
+      "attemptedAt": "2026-12-01T12:38:21.572Z",
+      "lastSuccessAt": "2026-12-01T12:38:26.033Z",
       "status": "live",
       "error": null
     },
@@ -1330,9 +1330,9 @@
       "tasteText": "",
       "uri": "https://bsky.app/profile/forrestbrazeal.bsky.social/rss",
       "authorId": "feed-f2bdff73deeeb4cf51da",
-      "startedMicros": 1796114128999183,
-      "attemptedAt": "2026-12-01T08:35:28.999Z",
-      "lastSuccessAt": "2026-12-01T08:35:32.809Z",
+      "startedMicros": 1796128701675008,
+      "attemptedAt": "2026-12-01T12:38:21.675Z",
+      "lastSuccessAt": "2026-12-01T12:38:26.033Z",
       "status": "live",
       "error": null
     },
@@ -1345,9 +1345,9 @@
       "tasteText": "",
       "uri": "https://bsky.app/profile/bobchipman.bsky.social/rss",
       "authorId": "feed-ed0582c7ae919fe4e962",
-      "startedMicros": 1796114129078506,
-      "attemptedAt": "2026-12-01T08:35:29.078Z",
-      "lastSuccessAt": "2026-12-01T08:35:32.809Z",
+      "startedMicros": 1796128701715160,
+      "attemptedAt": "2026-12-01T12:38:21.715Z",
+      "lastSuccessAt": "2026-12-01T12:38:26.033Z",
       "status": "live",
       "error": null
     },
@@ -1360,9 +1360,9 @@
       "tasteText": "",
       "uri": "https://bsky.app/profile/captaindisillusion.bsky.social/rss",
       "authorId": "feed-da7b9f881e8638ade977",
-      "startedMicros": 1796114129107481,
-      "attemptedAt": "2026-12-01T08:35:29.107Z",
-      "lastSuccessAt": "2026-12-01T08:35:32.809Z",
+      "startedMicros": 1796128701933476,
+      "attemptedAt": "2026-12-01T12:38:21.933Z",
+      "lastSuccessAt": "2026-12-01T12:38:26.033Z",
       "status": "live",
       "error": null
     },
@@ -1375,9 +1375,9 @@
       "tasteText": "",
       "uri": "https://bsky.app/profile/neilcic.com/rss",
       "authorId": "feed-3991721e84dc97b516a8",
-      "startedMicros": 1796114129335049,
-      "attemptedAt": "2026-12-01T08:35:29.335Z",
-      "lastSuccessAt": "2026-12-01T08:35:32.809Z",
+      "startedMicros": 1796128701996107,
+      "attemptedAt": "2026-12-01T12:38:21.996Z",
+      "lastSuccessAt": "2026-12-01T12:38:26.033Z",
       "status": "live",
       "error": null
     },
@@ -1390,9 +1390,9 @@
       "tasteText": "",
       "uri": "https://bsky.app/profile/boxelderdust.bsky.social/rss",
       "authorId": "feed-e24aa3b617bc98e9c281",
-      "startedMicros": 1796114129382719,
-      "attemptedAt": "2026-12-01T08:35:29.382Z",
-      "lastSuccessAt": "2026-12-01T08:35:32.809Z",
+      "startedMicros": 1796128702024242,
+      "attemptedAt": "2026-12-01T12:38:22.024Z",
+      "lastSuccessAt": "2026-12-01T12:38:26.033Z",
       "status": "live",
       "error": null
     },
@@ -1405,9 +1405,9 @@
       "tasteText": "",
       "uri": "https://bsky.app/profile/sslee.bsky.social/rss",
       "authorId": "feed-df96254c28c11820b453",
-      "startedMicros": 1796114129415164,
-      "attemptedAt": "2026-12-01T08:35:29.415Z",
-      "lastSuccessAt": "2026-12-01T08:35:32.809Z",
+      "startedMicros": 1796128702073081,
+      "attemptedAt": "2026-12-01T12:38:22.073Z",
+      "lastSuccessAt": "2026-12-01T12:38:26.033Z",
       "status": "live",
       "error": null
     },
@@ -1420,9 +1420,9 @@
       "tasteText": "",
       "uri": "https://bsky.app/profile/tadstoermer.bsky.social/rss",
       "authorId": "feed-c810185bd2223656d8df",
-      "startedMicros": 1796114129515376,
-      "attemptedAt": "2026-12-01T08:35:29.515Z",
-      "lastSuccessAt": "2026-12-01T08:35:32.809Z",
+      "startedMicros": 1796128702186922,
+      "attemptedAt": "2026-12-01T12:38:22.186Z",
+      "lastSuccessAt": "2026-12-01T12:38:26.033Z",
       "status": "live",
       "error": null
     },
@@ -1435,9 +1435,9 @@
       "tasteText": "",
       "uri": "https://bsky.app/profile/dhnexon.net/rss",
       "authorId": "feed-1b6b2ef510c6240813fd",
-      "startedMicros": 1796114129584906,
-      "attemptedAt": "2026-12-01T08:35:29.584Z",
-      "lastSuccessAt": "2026-12-01T08:35:32.809Z",
+      "startedMicros": 1796128702390311,
+      "attemptedAt": "2026-12-01T12:38:22.390Z",
+      "lastSuccessAt": "2026-12-01T12:38:26.033Z",
       "status": "live",
       "error": null
     },
@@ -1450,9 +1450,9 @@
       "tasteText": "",
       "uri": "https://bsky.app/profile/literaryhub.bsky.social/rss",
       "authorId": "feed-fafec58136867f190d5d",
-      "startedMicros": 1796114129827730,
-      "attemptedAt": "2026-12-01T08:35:29.827Z",
-      "lastSuccessAt": "2026-12-01T08:35:32.809Z",
+      "startedMicros": 1796128702476103,
+      "attemptedAt": "2026-12-01T12:38:22.476Z",
+      "lastSuccessAt": "2026-12-01T12:38:26.033Z",
       "status": "live",
       "error": null
     },
@@ -1465,9 +1465,9 @@
       "tasteText": "",
       "uri": "https://bsky.app/profile/electricliterature.com/rss",
       "authorId": "feed-555443b8553d5b9b0e48",
-      "startedMicros": 1796114129887420,
-      "attemptedAt": "2026-12-01T08:35:29.887Z",
-      "lastSuccessAt": "2026-12-01T08:35:32.809Z",
+      "startedMicros": 1796128702509868,
+      "attemptedAt": "2026-12-01T12:38:22.509Z",
+      "lastSuccessAt": "2026-12-01T12:38:26.033Z",
       "status": "live",
       "error": null
     },
@@ -1480,9 +1480,9 @@
       "tasteText": "",
       "uri": "https://bsky.app/profile/seamas.bsky.social/rss",
       "authorId": "feed-f4da9bca2f61f9993d5a",
-      "startedMicros": 1796114129906778,
-      "attemptedAt": "2026-12-01T08:35:29.906Z",
-      "lastSuccessAt": "2026-12-01T08:35:32.809Z",
+      "startedMicros": 1796128702706091,
+      "attemptedAt": "2026-12-01T12:38:22.706Z",
+      "lastSuccessAt": "2026-12-01T12:38:26.033Z",
       "status": "live",
       "error": null
     },
@@ -1495,9 +1495,9 @@
       "tasteText": "",
       "uri": "https://bsky.app/profile/kamalaharris.com/rss",
       "authorId": "feed-c05c58943e758042622d",
-      "startedMicros": 1796114130075382,
-      "attemptedAt": "2026-12-01T08:35:30.075Z",
-      "lastSuccessAt": "2026-12-01T08:35:32.809Z",
+      "startedMicros": 1796128702858038,
+      "attemptedAt": "2026-12-01T12:38:22.858Z",
+      "lastSuccessAt": "2026-12-01T12:38:26.033Z",
       "status": "live",
       "error": null
     },
@@ -1510,9 +1510,9 @@
       "tasteText": "",
       "uri": "https://bsky.app/profile/tressiemcphd.bsky.social/rss",
       "authorId": "feed-3dc6c6b3f97496c514d0",
-      "startedMicros": 1796114130210942,
-      "attemptedAt": "2026-12-01T08:35:30.210Z",
-      "lastSuccessAt": "2026-12-01T08:35:32.809Z",
+      "startedMicros": 1796128702907672,
+      "attemptedAt": "2026-12-01T12:38:22.907Z",
+      "lastSuccessAt": "2026-12-01T12:38:26.033Z",
       "status": "live",
       "error": null
     },
@@ -1525,9 +1525,9 @@
       "tasteText": "",
       "uri": "https://bsky.app/profile/manishakrishnan.bsky.social/rss",
       "authorId": "feed-fa8af2269792826a65aa",
-      "startedMicros": 1796114130266716,
-      "attemptedAt": "2026-12-01T08:35:30.266Z",
-      "lastSuccessAt": "2026-12-01T08:35:32.809Z",
+      "startedMicros": 1796128702912943,
+      "attemptedAt": "2026-12-01T12:38:22.912Z",
+      "lastSuccessAt": "2026-12-01T12:38:26.033Z",
       "status": "live",
       "error": null
     },
@@ -1540,9 +1540,9 @@
       "tasteText": "",
       "uri": "https://bsky.app/profile/petebuttigieg.bsky.social/rss",
       "authorId": "feed-db649762470d61ce3515",
-      "startedMicros": 1796114130378065,
-      "attemptedAt": "2026-12-01T08:35:30.378Z",
-      "lastSuccessAt": "2026-12-01T08:35:32.809Z",
+      "startedMicros": 1796128703230677,
+      "attemptedAt": "2026-12-01T12:38:23.230Z",
+      "lastSuccessAt": "2026-12-01T12:38:26.033Z",
       "status": "live",
       "error": null
     },
@@ -1555,9 +1555,9 @@
       "tasteText": "",
       "uri": "https://bsky.app/profile/fojardias.bsky.social/rss",
       "authorId": "feed-ad04543f66ad9ce59a60",
-      "startedMicros": 1796114130456553,
-      "attemptedAt": "2026-12-01T08:35:30.456Z",
-      "lastSuccessAt": "2026-12-01T08:35:32.809Z",
+      "startedMicros": 1796128703265562,
+      "attemptedAt": "2026-12-01T12:38:23.265Z",
+      "lastSuccessAt": "2026-12-01T12:38:26.033Z",
       "status": "live",
       "error": null
     },
@@ -1570,9 +1570,9 @@
       "tasteText": "",
       "uri": "https://bsky.app/profile/sukritsingh92.bsky.social/rss",
       "authorId": "feed-dd501f2d361221654b88",
-      "startedMicros": 1796114130650161,
-      "attemptedAt": "2026-12-01T08:35:30.650Z",
-      "lastSuccessAt": "2026-12-01T08:35:32.809Z",
+      "startedMicros": 1796128703358688,
+      "attemptedAt": "2026-12-01T12:38:23.358Z",
+      "lastSuccessAt": "2026-12-01T12:38:26.033Z",
       "status": "live",
       "error": null
     },
@@ -1585,9 +1585,9 @@
       "tasteText": "",
       "uri": "https://bsky.app/profile/foldingathome.org/rss",
       "authorId": "feed-f45647e9d6d84018d2e0",
-      "startedMicros": 1796114130673800,
-      "attemptedAt": "2026-12-01T08:35:30.673Z",
-      "lastSuccessAt": "2026-12-01T08:35:32.809Z",
+      "startedMicros": 1796128703361892,
+      "attemptedAt": "2026-12-01T12:38:23.361Z",
+      "lastSuccessAt": "2026-12-01T12:38:26.033Z",
       "status": "live",
       "error": null
     },
@@ -1600,9 +1600,9 @@
       "tasteText": "",
       "uri": "https://bsky.app/profile/jchodera.bsky.social/rss",
       "authorId": "feed-e61928640b77074986df",
-      "startedMicros": 1796114130763582,
-      "attemptedAt": "2026-12-01T08:35:30.763Z",
-      "lastSuccessAt": "2026-12-01T08:35:32.809Z",
+      "startedMicros": 1796128703676022,
+      "attemptedAt": "2026-12-01T12:38:23.676Z",
+      "lastSuccessAt": "2026-12-01T12:38:26.033Z",
       "status": "live",
       "error": null
     },
@@ -1615,9 +1615,9 @@
       "tasteText": "",
       "uri": "https://bsky.app/profile/medchemica.com/rss",
       "authorId": "feed-c3a320be4e052afd3c1b",
-      "startedMicros": 1796114131012260,
-      "attemptedAt": "2026-12-01T08:35:31.012Z",
-      "lastSuccessAt": "2026-12-01T08:35:32.809Z",
+      "startedMicros": 1796128703792015,
+      "attemptedAt": "2026-12-01T12:38:23.792Z",
+      "lastSuccessAt": "2026-12-01T12:38:26.033Z",
       "status": "live",
       "error": null
     },
@@ -1630,9 +1630,9 @@
       "tasteText": "",
       "uri": "https://bsky.app/profile/dndi.org/rss",
       "authorId": "feed-f78cdd892ddf2617575b",
-      "startedMicros": 1796114131072128,
-      "attemptedAt": "2026-12-01T08:35:31.072Z",
-      "lastSuccessAt": "2026-12-01T08:35:32.809Z",
+      "startedMicros": 1796128703864321,
+      "attemptedAt": "2026-12-01T12:38:23.864Z",
+      "lastSuccessAt": "2026-12-01T12:38:26.033Z",
       "status": "live",
       "error": null
     },
@@ -1645,9 +1645,9 @@
       "tasteText": "",
       "uri": "https://bsky.app/profile/griffen-ed.bsky.social/rss",
       "authorId": "feed-ac25be9073dca8adcebb",
-      "startedMicros": 1796114131187519,
-      "attemptedAt": "2026-12-01T08:35:31.187Z",
-      "lastSuccessAt": "2026-12-01T08:35:32.809Z",
+      "startedMicros": 1796128704144508,
+      "attemptedAt": "2026-12-01T12:38:24.144Z",
+      "lastSuccessAt": "2026-12-01T12:38:26.033Z",
       "status": "live",
       "error": null
     },
@@ -1660,9 +1660,9 @@
       "tasteText": "",
       "uri": "https://bsky.app/profile/donmoyn.bsky.social/rss",
       "authorId": "feed-1d0293ea8f7213d08539",
-      "startedMicros": 1796114131378901,
-      "attemptedAt": "2026-12-01T08:35:31.378Z",
-      "lastSuccessAt": "2026-12-01T08:35:32.809Z",
+      "startedMicros": 1796128704218245,
+      "attemptedAt": "2026-12-01T12:38:24.218Z",
+      "lastSuccessAt": "2026-12-01T12:38:26.033Z",
       "status": "live",
       "error": null
     },
@@ -1676,9 +1676,9 @@
       "tasteText": "",
       "uri": "https://www.jeremyjordan.me/rss/",
       "authorId": "feed-287224d2e7cf22525c44",
-      "startedMicros": 1796114127441501,
-      "attemptedAt": "2026-12-01T08:35:27.441Z",
-      "lastSuccessAt": "2026-12-01T08:35:32.809Z",
+      "startedMicros": 1796128699881386,
+      "attemptedAt": "2026-12-01T12:38:19.881Z",
+      "lastSuccessAt": "2026-12-01T12:38:26.033Z",
       "status": "live",
       "error": null
     },
@@ -1692,9 +1692,9 @@
       "tasteText": "",
       "uri": "https://kipp.ly/feed",
       "authorId": "feed-765048f2728eca4142e4",
-      "startedMicros": 1796114127473466,
-      "attemptedAt": "2026-12-01T08:35:27.473Z",
-      "lastSuccessAt": "2026-12-01T08:35:32.809Z",
+      "startedMicros": 1796128700112131,
+      "attemptedAt": "2026-12-01T12:38:20.112Z",
+      "lastSuccessAt": "2026-12-01T12:38:26.033Z",
       "status": "live",
       "error": null
     },
@@ -1707,9 +1707,9 @@
       "tasteText": "",
       "uri": "https://kylestratis.com/index.xml",
       "authorId": "feed-0b64d005c8f16baa2db4",
-      "startedMicros": 1796114125434696,
-      "attemptedAt": "2026-12-01T08:35:25.434Z",
-      "lastSuccessAt": "2026-12-01T08:35:32.809Z",
+      "startedMicros": 1796128697882802,
+      "attemptedAt": "2026-12-01T12:38:17.882Z",
+      "lastSuccessAt": "2026-12-01T12:38:26.033Z",
       "status": "live",
       "error": null
     },
@@ -1723,8 +1723,8 @@
       "tasteText": "",
       "uri": "https://asimovaddendum.substack.com/feed",
       "authorId": "feed-332a620bd4e16cfc505a",
-      "startedMicros": 1796114127894849,
-      "attemptedAt": "2026-12-01T08:35:27.894Z",
+      "startedMicros": 1796128700533034,
+      "attemptedAt": "2026-12-01T12:38:20.533Z",
       "lastSuccessAt": "2026-11-30T20:23:06.395Z",
       "status": "cached",
       "error": "HTTP 403 from asimovaddendum.substack.com"
@@ -1738,9 +1738,9 @@
       "tasteText": "",
       "uri": "https://phillipcarter.dev/rss.xml",
       "authorId": "feed-aa05a9891c2f7138f9ea",
-      "startedMicros": 1796114128005656,
-      "attemptedAt": "2026-12-01T08:35:28.005Z",
-      "lastSuccessAt": "2026-12-01T08:35:32.809Z",
+      "startedMicros": 1796128700623875,
+      "attemptedAt": "2026-12-01T12:38:20.623Z",
+      "lastSuccessAt": "2026-12-01T12:38:26.033Z",
       "status": "live",
       "error": null
     },
@@ -1754,9 +1754,9 @@
       "tasteText": "",
       "uri": "https://complexly.org/feed/",
       "authorId": "feed-977bbfcbf030daee748b",
-      "startedMicros": 1796114128252164,
-      "attemptedAt": "2026-12-01T08:35:28.252Z",
-      "lastSuccessAt": "2026-12-01T08:35:32.809Z",
+      "startedMicros": 1796128700885947,
+      "attemptedAt": "2026-12-01T12:38:20.885Z",
+      "lastSuccessAt": "2026-12-01T12:38:26.033Z",
       "status": "live",
       "error": null
     },
@@ -1770,8 +1770,8 @@
       "tasteText": "",
       "uri": "https://donmoynihan.substack.com/feed",
       "authorId": "feed-1d0293ea8f7213d08539",
-      "startedMicros": 1796114131472052,
-      "attemptedAt": "2026-12-01T08:35:31.472Z",
+      "startedMicros": 1796128704309519,
+      "attemptedAt": "2026-12-01T12:38:24.309Z",
       "lastSuccessAt": "2026-11-30T20:23:06.395Z",
       "status": "cached",
       "error": "HTTP 403 from donmoynihan.substack.com"
@@ -1785,9 +1785,9 @@
       "tasteText": "",
       "uri": "https://www.joshwcomeau.com/rss.xml",
       "authorId": "feed-297ba50ebe72a44704a6",
-      "startedMicros": 1796114128581258,
-      "attemptedAt": "2026-12-01T08:35:28.581Z",
-      "lastSuccessAt": "2026-12-01T08:35:32.809Z",
+      "startedMicros": 1796128701237900,
+      "attemptedAt": "2026-12-01T12:38:21.237Z",
+      "lastSuccessAt": "2026-12-01T12:38:26.033Z",
       "status": "live",
       "error": null
     },
@@ -1801,9 +1801,9 @@
       "tasteText": "",
       "uri": "https://seantcollins.com/feed/",
       "authorId": "feed-ebff89b82a33f36b5fc4",
-      "startedMicros": 1796114128822943,
-      "attemptedAt": "2026-12-01T08:35:28.822Z",
-      "lastSuccessAt": "2026-12-01T08:35:32.809Z",
+      "startedMicros": 1796128701462656,
+      "attemptedAt": "2026-12-01T12:38:21.462Z",
+      "lastSuccessAt": "2026-12-01T12:38:26.033Z",
       "status": "live",
       "error": null
     },
@@ -1816,9 +1816,9 @@
       "tasteText": "",
       "uri": "https://www.youtube.com/feeds/videos.xml?channel_id=UCEOXxzW2vU0P-0THehuIIeg",
       "authorId": "feed-da7b9f881e8638ade977",
-      "startedMicros": 1796114129307594,
-      "attemptedAt": "2026-12-01T08:35:29.307Z",
-      "lastSuccessAt": "2026-12-01T08:35:32.809Z",
+      "startedMicros": 1796128701994987,
+      "attemptedAt": "2026-12-01T12:38:21.994Z",
+      "lastSuccessAt": "2026-12-01T12:38:26.033Z",
       "status": "live",
       "error": null
     },
@@ -1832,9 +1832,9 @@
       "tasteText": "",
       "uri": "https://www.dhnexon.net/feed/",
       "authorId": "feed-1b6b2ef510c6240813fd",
-      "startedMicros": 1796114129698911,
-      "attemptedAt": "2026-12-01T08:35:29.698Z",
-      "lastSuccessAt": "2026-12-01T08:35:32.809Z",
+      "startedMicros": 1796128702408114,
+      "attemptedAt": "2026-12-01T12:38:22.408Z",
+      "lastSuccessAt": "2026-12-01T12:38:26.033Z",
       "status": "live",
       "error": null
     },
@@ -1848,9 +1848,9 @@
       "tasteText": "",
       "uri": "https://polarishub.io/blog/feed.xml",
       "authorId": "feed-59954fe0502d76ac5ec8",
-      "startedMicros": 1796114126458307,
-      "attemptedAt": "2026-12-01T08:35:26.458Z",
-      "lastSuccessAt": "2026-12-01T08:35:32.809Z",
+      "startedMicros": 1796128698911090,
+      "attemptedAt": "2026-12-01T12:38:18.911Z",
+      "lastSuccessAt": "2026-12-01T12:38:26.033Z",
       "status": "live",
       "error": null
     },
@@ -1863,9 +1863,9 @@
       "tasteText": "",
       "uri": "https://achira.ai/index.xml",
       "authorId": "feed-e61928640b77074986df",
-      "startedMicros": 1796114130899109,
-      "attemptedAt": "2026-12-01T08:35:30.899Z",
-      "lastSuccessAt": "2026-12-01T08:35:32.809Z",
+      "startedMicros": 1796128703691588,
+      "attemptedAt": "2026-12-01T12:38:23.691Z",
+      "lastSuccessAt": "2026-12-01T12:38:26.033Z",
       "status": "live",
       "error": null
     },
@@ -1879,9 +1879,9 @@
       "tasteText": "",
       "uri": "https://www.medchemica.com/feed/",
       "authorId": "feed-c3a320be4e052afd3c1b",
-      "startedMicros": 1796114131039622,
-      "attemptedAt": "2026-12-01T08:35:31.039Z",
-      "lastSuccessAt": "2026-12-01T08:35:32.809Z",
+      "startedMicros": 1796128703804012,
+      "attemptedAt": "2026-12-01T12:38:23.804Z",
+      "lastSuccessAt": "2026-12-01T12:38:26.033Z",
       "status": "live",
       "error": null
     },
@@ -1894,9 +1894,9 @@
       "tasteText": "",
       "uri": "https://bsky.app/profile/katereports.bsky.social/rss",
       "authorId": "feed-5d5f41fbe9578c54744d",
-      "startedMicros": 1796114131514384,
-      "attemptedAt": "2026-12-01T08:35:31.514Z",
-      "lastSuccessAt": "2026-12-01T08:35:32.809Z",
+      "startedMicros": 1796128704356374,
+      "attemptedAt": "2026-12-01T12:38:24.356Z",
+      "lastSuccessAt": "2026-12-01T12:38:26.033Z",
       "status": "live",
       "error": null
     },
@@ -1909,9 +1909,9 @@
       "tasteText": "",
       "uri": "https://bsky.app/profile/nicholasgrossman.bsky.social/rss",
       "authorId": "feed-4973796f53bd407e90d6",
-      "startedMicros": 1796114131537413,
-      "attemptedAt": "2026-12-01T08:35:31.537Z",
-      "lastSuccessAt": "2026-12-01T08:35:32.809Z",
+      "startedMicros": 1796128704572366,
+      "attemptedAt": "2026-12-01T12:38:24.572Z",
+      "lastSuccessAt": "2026-12-01T12:38:26.033Z",
       "status": "live",
       "error": null
     },
@@ -1924,9 +1924,9 @@
       "tasteText": "",
       "uri": "https://bsky.app/profile/alexwild.bsky.social/rss",
       "authorId": "feed-62716e394d11d0a0d1ad",
-      "startedMicros": 1796114131576535,
-      "attemptedAt": "2026-12-01T08:35:31.576Z",
-      "lastSuccessAt": "2026-12-01T08:35:32.809Z",
+      "startedMicros": 1796128704638428,
+      "attemptedAt": "2026-12-01T12:38:24.638Z",
+      "lastSuccessAt": "2026-12-01T12:38:26.033Z",
       "status": "live",
       "error": null
     },
@@ -1939,9 +1939,9 @@
       "tasteText": "",
       "uri": "https://bsky.app/profile/triangleblogblog.bsky.social/rss",
       "authorId": "feed-a16839c249073e8fb3d2",
-      "startedMicros": 1796114131853080,
-      "attemptedAt": "2026-12-01T08:35:31.853Z",
-      "lastSuccessAt": "2026-12-01T08:35:32.809Z",
+      "startedMicros": 1796128704699578,
+      "attemptedAt": "2026-12-01T12:38:24.699Z",
+      "lastSuccessAt": "2026-12-01T12:38:26.033Z",
       "status": "live",
       "error": null
     },
@@ -1954,9 +1954,9 @@
       "tasteText": "",
       "uri": "https://bsky.app/profile/meganalpert.bsky.social/rss",
       "authorId": "feed-fdf26dbbec7a02ca79b1",
-      "startedMicros": 1796114131897344,
-      "attemptedAt": "2026-12-01T08:35:31.897Z",
-      "lastSuccessAt": "2026-12-01T08:35:32.809Z",
+      "startedMicros": 1796128704790291,
+      "attemptedAt": "2026-12-01T12:38:24.790Z",
+      "lastSuccessAt": "2026-12-01T12:38:26.033Z",
       "status": "live",
       "error": null
     },
@@ -1969,9 +1969,9 @@
       "tasteText": "",
       "uri": "https://bsky.app/profile/404media.co/rss",
       "authorId": "feed-05b8573f48de0eb52f5d",
-      "startedMicros": 1796114131936937,
-      "attemptedAt": "2026-12-01T08:35:31.936Z",
-      "lastSuccessAt": "2026-12-01T08:35:32.809Z",
+      "startedMicros": 1796128705062070,
+      "attemptedAt": "2026-12-01T12:38:25.062Z",
+      "lastSuccessAt": "2026-12-01T12:38:26.033Z",
       "status": "live",
       "error": null
     },
@@ -1985,9 +1985,9 @@
       "tasteText": "",
       "uri": "https://www.404media.co/rss/",
       "authorId": "feed-05b8573f48de0eb52f5d",
-      "startedMicros": 1796114131992229,
-      "attemptedAt": "2026-12-01T08:35:31.992Z",
-      "lastSuccessAt": "2026-12-01T08:35:32.809Z",
+      "startedMicros": 1796128705077207,
+      "attemptedAt": "2026-12-01T12:38:25.077Z",
+      "lastSuccessAt": "2026-12-01T12:38:26.033Z",
       "status": "live",
       "error": null
     },
@@ -2000,9 +2000,9 @@
       "tasteText": "",
       "uri": "https://bsky.app/profile/noahshachtman.bsky.social/rss",
       "authorId": "feed-86f704e2d3ecf6b75b7f",
-      "startedMicros": 1796114132043438,
-      "attemptedAt": "2026-12-01T08:35:32.043Z",
-      "lastSuccessAt": "2026-12-01T08:35:32.809Z",
+      "startedMicros": 1796128705147383,
+      "attemptedAt": "2026-12-01T12:38:25.147Z",
+      "lastSuccessAt": "2026-12-01T12:38:26.033Z",
       "status": "live",
       "error": null
     },
@@ -2015,9 +2015,9 @@
       "tasteText": "",
       "uri": "https://bsky.app/profile/sifill.bsky.social/rss",
       "authorId": "feed-472413aae1125fa5b965",
-      "startedMicros": 1796114132281648,
-      "attemptedAt": "2026-12-01T08:35:32.281Z",
-      "lastSuccessAt": "2026-12-01T08:35:32.809Z",
+      "startedMicros": 1796128705170940,
+      "attemptedAt": "2026-12-01T12:38:25.170Z",
+      "lastSuccessAt": "2026-12-01T12:38:26.033Z",
       "status": "live",
       "error": null
     },
@@ -2030,9 +2030,9 @@
       "tasteText": "",
       "uri": "https://bsky.app/profile/renfro.bsky.social/rss",
       "authorId": "feed-77930e1ecb6587c53281",
-      "startedMicros": 1796114132325849,
-      "attemptedAt": "2026-12-01T08:35:32.325Z",
-      "lastSuccessAt": "2026-12-01T08:35:32.809Z",
+      "startedMicros": 1796128705281549,
+      "attemptedAt": "2026-12-01T12:38:25.281Z",
+      "lastSuccessAt": "2026-12-01T12:38:26.033Z",
       "status": "live",
       "error": null
     },
@@ -2045,9 +2045,9 @@
       "tasteText": "",
       "uri": "https://bsky.app/profile/colinwoodard.bsky.social/rss",
       "authorId": "feed-a15aa922d065501e54f7",
-      "startedMicros": 1796114132349764,
-      "attemptedAt": "2026-12-01T08:35:32.349Z",
-      "lastSuccessAt": "2026-12-01T08:35:32.809Z",
+      "startedMicros": 1796128705498875,
+      "attemptedAt": "2026-12-01T12:38:25.498Z",
+      "lastSuccessAt": "2026-12-01T12:38:26.033Z",
       "status": "live",
       "error": null
     },
@@ -2061,9 +2061,9 @@
       "tasteText": "",
       "uri": "https://www.omnycontent.com/d/playlist/e73c998e-6e60-432f-8610-ae210140c5b1/96c5c41e-0bc8-4661-b184-ae32006cd726/d623ef0b-3fee-4c26-b815-ae32006cd739/podcast.rss",
       "authorId": "the-happiness-lab",
-      "startedMicros": 1796114124278204,
-      "attemptedAt": "2026-12-01T08:35:24.278Z",
-      "lastSuccessAt": "2026-12-01T08:35:32.809Z",
+      "startedMicros": 1796128696591548,
+      "attemptedAt": "2026-12-01T12:38:16.591Z",
+      "lastSuccessAt": "2026-12-01T12:38:26.033Z",
       "status": "live",
       "error": null
     },
@@ -2076,9 +2076,9 @@
       "tasteText": "",
       "uri": "https://bsky.app/profile/karaswisher.bsky.social/rss",
       "authorId": "feed-f1e922ea7a4f442410c3",
-      "startedMicros": 1796114132353549,
-      "attemptedAt": "2026-12-01T08:35:32.353Z",
-      "lastSuccessAt": "2026-12-01T08:35:32.809Z",
+      "startedMicros": 1796128705558323,
+      "attemptedAt": "2026-12-01T12:38:25.558Z",
+      "lastSuccessAt": "2026-12-01T12:38:26.033Z",
       "status": "live",
       "error": null
     },
@@ -2091,14 +2091,313 @@
       "tasteText": "",
       "uri": "https://leanprover-community.github.io/blog/rss.xml",
       "authorId": "feed-aad453486d77d4ab",
-      "startedMicros": 1796114125286094,
-      "attemptedAt": "2026-12-01T08:35:25.286Z",
-      "lastSuccessAt": "2026-12-01T08:35:32.809Z",
+      "startedMicros": 1796128697587420,
+      "attemptedAt": "2026-12-01T12:38:17.587Z",
+      "lastSuccessAt": "2026-12-01T12:38:26.033Z",
       "status": "live",
       "error": null
     }
   },
   "items": [
+    {
+      "id": "92820a769e4551ec228a",
+      "authorId": "feed-62716e394d11d0a0d1ad",
+      "title": "Check out these amazing Acromyrmex versicolor desert leafcutter ant mounds. [contains…",
+      "body": "Check out these amazing Acromyrmex versicolor desert leafcutter ant mounds. [contains quote post or other embedded content]",
+      "itemUri": "https://bsky.app/profile/alexwild.bsky.social/post/3n3mavh3ymc2e",
+      "sourceUri": "https://bsky.app/profile/alexwild.bsky.social/rss",
+      "sourceLabel": "Bluesky",
+      "adapter": "rss",
+      "kind": "post",
+      "publishedAt": "2026-12-01T12:32:00.000Z",
+      "tags": [],
+      "media": {
+        "engagement": {
+          "likes": 2,
+          "reposts": 0,
+          "replies": 0,
+          "quotes": 0,
+          "hasExternal": false,
+          "isQuote": true
+        }
+      },
+      "live": true
+    },
+    {
+      "id": "44684137667a0c10207f",
+      "authorId": "feed-77930e1ecb6587c53281",
+      "title": "I love this dog, and I think he loves me.",
+      "body": "I love this dog, and I think he loves me.",
+      "itemUri": "https://bsky.app/profile/renfro.bsky.social/post/3n3ma7lp35s22",
+      "sourceUri": "https://bsky.app/profile/renfro.bsky.social/rss",
+      "sourceLabel": "Bluesky",
+      "adapter": "rss",
+      "kind": "post",
+      "publishedAt": "2026-12-01T12:19:00.000Z",
+      "tags": [],
+      "media": {
+        "engagement": {
+          "likes": 4,
+          "reposts": 0,
+          "replies": 1,
+          "quotes": 0,
+          "hasExternal": false,
+          "isQuote": false
+        }
+      },
+      "live": true
+    },
+    {
+      "id": "b02aac6e00d2c48650c6",
+      "authorId": "hacker-news",
+      "title": "Squashfs: Fix a lot of AI issues and AI style issues",
+      "body": "",
+      "itemUri": "https://lkml.iu.edu/hypermail/linux/kernel/2611.2/22806.html",
+      "sourceUri": "https://news.ycombinator.com/rss",
+      "sourceLabel": "Hacker News",
+      "adapter": "rss",
+      "kind": "post",
+      "publishedAt": "2026-12-01T12:13:00.000Z",
+      "tags": [],
+      "media": {
+        "alsoOn": [
+          {
+            "label": "Hacker News",
+            "itemUri": "https://news.ycombinator.com/item?id=50713966"
+          }
+        ],
+        "engagement": {
+          "points": 8,
+          "comments": 0
+        }
+      },
+      "live": true
+    },
+    {
+      "id": "95a68bc3a65a68620f6b",
+      "authorId": "tim-oreilly",
+      "title": "Radar Trends to Watch: December 2026",
+      "body": "Co-authored with Claude November had no shortage of noteworthy events, but a string of outages grabbed most of the attention. Problems hit the FAA, the NSA, Microsoft, Apple, several major banks, and no doubt many other institutions. While it’s difficult to rule out a coordinated hostile attack, it’s much more likely that the culprits…",
+      "itemUri": "https://www.oreilly.com/radar/radar-trends-to-watch-december-2026/",
+      "sourceUri": "https://www.oreilly.com/radar/feed/",
+      "sourceLabel": "O’Reilly Radar",
+      "adapter": "rss",
+      "kind": "post",
+      "publishedAt": "2026-12-01T11:54:12.000Z",
+      "tags": [
+        "Radar Trends",
+        "Commentary"
+      ],
+      "media": {
+        "image": "https://www.oreilly.com/radar/wp-content/uploads/sites/3/2023/06/radar-1400x950-1.png",
+        "engagement": {
+          "comments": 0
+        }
+      },
+      "live": true
+    },
+    {
+      "id": "22ec6f3c7b5544d6daee",
+      "authorId": "feed-d1d51ee1dc0252b934fa",
+      "title": "From last year but…",
+      "body": "From last year but https://www.theguardian.com/world/2025/nov/19/franco-continues-to-haunt-and-divide-spain",
+      "itemUri": "https://bsky.app/profile/adamserwer.bsky.social/post/3n3m6o2fgjk2m",
+      "sourceUri": "https://bsky.app/profile/adamserwer.bsky.social/rss",
+      "sourceLabel": "Bluesky",
+      "adapter": "rss",
+      "kind": "post",
+      "publishedAt": "2026-12-01T11:52:00.000Z",
+      "tags": [],
+      "media": {
+        "engagement": {
+          "likes": 81,
+          "reposts": 19,
+          "replies": 1,
+          "quotes": 2,
+          "hasExternal": true,
+          "isQuote": false
+        }
+      },
+      "live": true
+    },
+    {
+      "id": "3c70882af5aa4ecd76e7",
+      "authorId": "hacker-news",
+      "title": "Baggins End",
+      "body": "",
+      "itemUri": "https://www.bagginsend.net/",
+      "sourceUri": "https://news.ycombinator.com/rss",
+      "sourceLabel": "Hacker News",
+      "adapter": "rss",
+      "kind": "post",
+      "publishedAt": "2026-12-01T11:48:09.000Z",
+      "tags": [],
+      "media": {
+        "alsoOn": [
+          {
+            "label": "Hacker News",
+            "itemUri": "https://news.ycombinator.com/item?id=50713737"
+          }
+        ],
+        "engagement": {
+          "points": 11,
+          "comments": 4
+        }
+      },
+      "live": true
+    },
+    {
+      "id": "deceb81b6e0a35e309eb",
+      "authorId": "hacker-news",
+      "title": "Show HN: A GUI for polishing the text your coding agent writes",
+      "body": "",
+      "itemUri": "https://draftmux.raine.dev/",
+      "sourceUri": "https://news.ycombinator.com/rss",
+      "sourceLabel": "Hacker News",
+      "adapter": "rss",
+      "kind": "post",
+      "publishedAt": "2026-12-01T11:29:50.000Z",
+      "tags": [],
+      "media": {
+        "alsoOn": [
+          {
+            "label": "Hacker News",
+            "itemUri": "https://news.ycombinator.com/item?id=50713581"
+          }
+        ],
+        "engagement": {
+          "points": 22,
+          "comments": 7
+        }
+      },
+      "live": true
+    },
+    {
+      "id": "17535ed62445e33da838",
+      "authorId": "feed-f4da9bca2f61f9993d5a",
+      "title": "A reminder, because it's just occurred to me and always makes me laugh, that my dad has…",
+      "body": "A reminder, because it's just occurred to me and always makes me laugh, that my dad has only ever told me one joke in his entire life. It happened one day when he was pulling out of a parking spot in town. Adopting a wistful air while putting the car in reverse, he said: \"Ah, this takes me back\".",
+      "itemUri": "https://bsky.app/profile/seamas.bsky.social/post/3n3m56zvd722y",
+      "sourceUri": "https://bsky.app/profile/seamas.bsky.social/rss",
+      "sourceLabel": "Bluesky",
+      "adapter": "rss",
+      "kind": "post",
+      "publishedAt": "2026-12-01T11:25:00.000Z",
+      "tags": [],
+      "media": {
+        "engagement": {
+          "likes": 146,
+          "reposts": 10,
+          "replies": 4,
+          "quotes": 0,
+          "hasExternal": false,
+          "isQuote": false
+        }
+      },
+      "live": true
+    },
+    {
+      "id": "167741a5e19b67e03793",
+      "authorId": "hacker-news",
+      "title": "Goals don't work. Rely on your values",
+      "body": "",
+      "itemUri": "https://adam.ci/train/goals-do-not-work/",
+      "sourceUri": "https://news.ycombinator.com/rss",
+      "sourceLabel": "Hacker News",
+      "adapter": "rss",
+      "kind": "post",
+      "publishedAt": "2026-12-01T11:00:09.000Z",
+      "tags": [],
+      "media": {
+        "alsoOn": [
+          {
+            "label": "Hacker News",
+            "itemUri": "https://news.ycombinator.com/item?id=50713342"
+          }
+        ],
+        "engagement": {
+          "points": 27,
+          "comments": 5
+        }
+      },
+      "live": true
+    },
+    {
+      "id": "f3135b6cbcd9a3191539",
+      "authorId": "feed-d0e7c0bac8f086718b86",
+      "title": "It's a slow day, so Steve has challenged Brad to a game of 'Who can be the flattest'.",
+      "body": "It's a slow day, so Steve has challenged Brad to a game of 'Who can be the flattest'.",
+      "itemUri": "https://bsky.app/profile/in-otter-news.bsky.social/post/3n3lygnnbz72i",
+      "sourceUri": "https://bsky.app/profile/in-otter-news.bsky.social/rss",
+      "sourceLabel": "Bluesky",
+      "adapter": "rss",
+      "kind": "post",
+      "publishedAt": "2026-12-01T10:00:00.000Z",
+      "tags": [],
+      "media": {
+        "engagement": {
+          "likes": 267,
+          "reposts": 20,
+          "replies": 5,
+          "quotes": 4,
+          "hasExternal": false,
+          "isQuote": false
+        }
+      },
+      "live": true
+    },
+    {
+      "id": "ffd2416ef730647f5945",
+      "authorId": "hacker-news",
+      "title": "Hetzner Inference API",
+      "body": "",
+      "itemUri": "https://www.hetzner.com/ai/inference-api/",
+      "sourceUri": "https://news.ycombinator.com/rss",
+      "sourceLabel": "Hacker News",
+      "adapter": "rss",
+      "kind": "post",
+      "publishedAt": "2026-12-01T08:51:47.000Z",
+      "tags": [],
+      "media": {
+        "alsoOn": [
+          {
+            "label": "Hacker News",
+            "itemUri": "https://news.ycombinator.com/item?id=50712416"
+          }
+        ],
+        "engagement": {
+          "points": 259,
+          "comments": 95
+        }
+      },
+      "live": true
+    },
+    {
+      "id": "f5bf479e875cafc80046",
+      "authorId": "hacker-news",
+      "title": "Bob's Company",
+      "body": "",
+      "itemUri": "https://lucumr.pocoo.org/2026/11/28/bob/",
+      "sourceUri": "https://news.ycombinator.com/rss",
+      "sourceLabel": "Hacker News",
+      "adapter": "rss",
+      "kind": "post",
+      "publishedAt": "2026-12-01T08:46:34.000Z",
+      "tags": [],
+      "media": {
+        "alsoOn": [
+          {
+            "label": "Hacker News",
+            "itemUri": "https://news.ycombinator.com/item?id=50712373"
+          }
+        ],
+        "engagement": {
+          "points": 200,
+          "comments": 110
+        }
+      },
+      "live": true
+    },
     {
       "id": "80d3d654ed18fab218c7",
       "authorId": "feed-f78cdd892ddf2617575b",
@@ -2113,7 +2412,7 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 1,
+          "likes": 3,
           "reposts": 0,
           "replies": 0,
           "quotes": 0,
@@ -2137,38 +2436,12 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 17,
+          "likes": 24,
           "reposts": 0,
           "replies": 0,
           "quotes": 0,
           "hasExternal": false,
           "isQuote": true
-        }
-      },
-      "live": true
-    },
-    {
-      "id": "f05b77cc1606e38e9739",
-      "authorId": "hacker-news",
-      "title": "Pegasus spyware maker registers as a Canadian lobby",
-      "body": "",
-      "itemUri": "https://www.thespec.com/news/canada/former-ceo-of-israeli-spyware-company-seeking-ontario-contracts-for-his-new-firm/article_9586fdfa-0475-5008-b02c-4c14fbeec7d2.html",
-      "sourceUri": "https://news.ycombinator.com/rss",
-      "sourceLabel": "Hacker News",
-      "adapter": "rss",
-      "kind": "post",
-      "publishedAt": "2026-12-01T06:46:14.000Z",
-      "tags": [],
-      "media": {
-        "alsoOn": [
-          {
-            "label": "Hacker News",
-            "itemUri": "https://news.ycombinator.com/item?id=50711540"
-          }
-        ],
-        "engagement": {
-          "points": 39,
-          "comments": 7
         }
       },
       "live": true
@@ -2187,7 +2460,7 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 18,
+          "likes": 24,
           "reposts": 0,
           "replies": 2,
           "quotes": 0,
@@ -2211,7 +2484,7 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 16,
+          "likes": 22,
           "reposts": 0,
           "replies": 2,
           "quotes": 0,
@@ -2235,9 +2508,9 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 45,
-          "reposts": 5,
-          "replies": 2,
+          "likes": 48,
+          "reposts": 6,
+          "replies": 3,
           "quotes": 1,
           "hasExternal": false,
           "isQuote": false
@@ -2259,10 +2532,10 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 781,
-          "reposts": 33,
+          "likes": 906,
+          "reposts": 36,
           "replies": 33,
-          "quotes": 5,
+          "quotes": 6,
           "hasExternal": false,
           "isQuote": false
         }
@@ -2283,10 +2556,10 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 271,
-          "reposts": 17,
-          "replies": 10,
-          "quotes": 0,
+          "likes": 341,
+          "reposts": 20,
+          "replies": 11,
+          "quotes": 1,
           "hasExternal": false,
           "isQuote": false
         }
@@ -2307,9 +2580,9 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 187,
-          "reposts": 39,
-          "replies": 6,
+          "likes": 212,
+          "reposts": 44,
+          "replies": 7,
           "quotes": 3,
           "hasExternal": false,
           "isQuote": true
@@ -2331,7 +2604,7 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 201,
+          "likes": 216,
           "reposts": 3,
           "replies": 4,
           "quotes": 0,
@@ -2361,8 +2634,8 @@
           }
         ],
         "engagement": {
-          "points": 126,
-          "comments": 29
+          "points": 202,
+          "comments": 43
         }
       },
       "live": true
@@ -2382,8 +2655,8 @@
       "media": {
         "image": "https://i.ytimg.com/vi/eodqBzuS_HI/hqdefault.jpg",
         "engagement": {
-          "views": 19712,
-          "likes": 293
+          "views": 30010,
+          "likes": 395
         }
       },
       "live": true
@@ -2402,35 +2675,13 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 71,
-          "reposts": 9,
+          "likes": 87,
+          "reposts": 10,
           "replies": 2,
           "quotes": 1,
           "hasExternal": false,
           "isQuote": true
         }
-      },
-      "live": true
-    },
-    {
-      "id": "2156f7f14a085010f91d",
-      "authorId": "hacker-news",
-      "title": "Cause of FAA systems failure that grounded flights nationwide identified",
-      "body": "",
-      "itemUri": "https://www.local3news.com/regional-national/cause-of-faa-systems-failure-that-grounded-flights-nationwide-identified-contractor-says/article_194bc6e5-67cd-57e0-9cf9-ee66f381e067.html",
-      "sourceUri": "https://news.ycombinator.com/rss",
-      "sourceLabel": "Hacker News",
-      "adapter": "rss",
-      "kind": "post",
-      "publishedAt": "2026-12-01T02:45:29.000Z",
-      "tags": [],
-      "media": {
-        "alsoOn": [
-          {
-            "label": "Hacker News",
-            "itemUri": "https://news.ycombinator.com/item?id=50710127"
-          }
-        ]
       },
       "live": true
     },
@@ -2448,7 +2699,7 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 42,
+          "likes": 43,
           "reposts": 0,
           "replies": 16,
           "quotes": 0,
@@ -2472,9 +2723,9 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 17,
+          "likes": 21,
           "reposts": 1,
-          "replies": 2,
+          "replies": 3,
           "quotes": 0,
           "hasExternal": false,
           "isQuote": true
@@ -2520,7 +2771,7 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 29,
+          "likes": 35,
           "reposts": 0,
           "replies": 5,
           "quotes": 0,
@@ -2544,7 +2795,7 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 93,
+          "likes": 97,
           "reposts": 2,
           "replies": 1,
           "quotes": 0,
@@ -2568,9 +2819,9 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 13,
+          "likes": 14,
           "reposts": 1,
-          "replies": 3,
+          "replies": 5,
           "quotes": 0,
           "hasExternal": false,
           "isQuote": false
@@ -2616,9 +2867,9 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 247,
+          "likes": 255,
           "reposts": 13,
-          "replies": 4,
+          "replies": 5,
           "quotes": 3,
           "hasExternal": false,
           "isQuote": true
@@ -2662,8 +2913,8 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 14,
-          "reposts": 5,
+          "likes": 17,
+          "reposts": 7,
           "replies": 0,
           "quotes": 1,
           "hasExternal": true,
@@ -2686,8 +2937,8 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 147,
-          "reposts": 25,
+          "likes": 157,
+          "reposts": 28,
           "replies": 3,
           "quotes": 2,
           "hasExternal": false,
@@ -2716,8 +2967,8 @@
           }
         ],
         "engagement": {
-          "points": 140,
-          "comments": 85
+          "points": 205,
+          "comments": 118
         }
       },
       "live": true
@@ -2736,7 +2987,7 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 47,
+          "likes": 50,
           "reposts": 2,
           "replies": 3,
           "quotes": 0,
@@ -2760,7 +3011,7 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 84,
+          "likes": 89,
           "reposts": 10,
           "replies": 1,
           "quotes": 0,
@@ -2784,7 +3035,7 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 72,
+          "likes": 76,
           "reposts": 10,
           "replies": 0,
           "quotes": 0,
@@ -2812,11 +3063,7 @@
             "label": "Hacker News",
             "itemUri": "https://news.ycombinator.com/item?id=50708988"
           }
-        ],
-        "engagement": {
-          "points": 80,
-          "comments": 21
-        }
+        ]
       },
       "live": true
     },
@@ -2849,9 +3096,9 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 376,
-          "reposts": 43,
-          "replies": 44,
+          "likes": 397,
+          "reposts": 46,
+          "replies": 46,
           "quotes": 6,
           "hasExternal": false,
           "isQuote": true
@@ -2873,8 +3120,8 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 182,
-          "reposts": 66,
+          "likes": 185,
+          "reposts": 68,
           "replies": 2,
           "quotes": 1,
           "hasExternal": false,
@@ -2897,10 +3144,10 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 4901,
-          "reposts": 914,
-          "replies": 52,
-          "quotes": 36,
+          "likes": 5413,
+          "reposts": 997,
+          "replies": 54,
+          "quotes": 38,
           "hasExternal": true,
           "isQuote": false
         }
@@ -2921,8 +3168,8 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 63,
-          "reposts": 6,
+          "likes": 67,
+          "reposts": 7,
           "replies": 3,
           "quotes": 0,
           "hasExternal": false,
@@ -2951,8 +3198,8 @@
           }
         ],
         "engagement": {
-          "points": 206,
-          "comments": 56
+          "points": 274,
+          "comments": 64
         }
       },
       "live": true
@@ -2971,7 +3218,7 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 5,
+          "likes": 6,
           "reposts": 0,
           "replies": 0,
           "quotes": 0,
@@ -3019,7 +3266,7 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 40,
+          "likes": 41,
           "reposts": 4,
           "replies": 0,
           "quotes": 0,
@@ -3091,7 +3338,7 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 28,
+          "likes": 31,
           "reposts": 2,
           "replies": 3,
           "quotes": 0,
@@ -3130,7 +3377,7 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 41,
+          "likes": 42,
           "reposts": 4,
           "replies": 2,
           "quotes": 0,
@@ -3208,8 +3455,8 @@
           }
         ],
         "engagement": {
-          "points": 251,
-          "comments": 123
+          "points": 281,
+          "comments": 146
         }
       },
       "live": true
@@ -3239,58 +3486,6 @@
       "live": true
     },
     {
-      "id": "9421ab67c7bb714a943a",
-      "authorId": "hacker-news",
-      "title": "Best Buy Putting 4K UHD Discs Back on Store Shelves",
-      "body": "",
-      "itemUri": "https://www.mediaplaynews.com/the-odyssey-was-not-a-one-off-best-buy-putting-4k-uhd-discs-back-on-store-shelves/",
-      "sourceUri": "https://news.ycombinator.com/rss",
-      "sourceLabel": "Hacker News",
-      "adapter": "rss",
-      "kind": "post",
-      "publishedAt": "2026-11-30T22:58:26.000Z",
-      "tags": [],
-      "media": {
-        "alsoOn": [
-          {
-            "label": "Hacker News",
-            "itemUri": "https://news.ycombinator.com/item?id=50707866"
-          }
-        ],
-        "engagement": {
-          "points": 391,
-          "comments": 256
-        }
-      },
-      "live": true
-    },
-    {
-      "id": "1e52d4f79882103c2f16",
-      "authorId": "hacker-news",
-      "title": "Initial Assessment of Anthropic's Findings on Lattice Cryptography",
-      "body": "",
-      "itemUri": "https://cirg.org/statements/1/",
-      "sourceUri": "https://news.ycombinator.com/rss",
-      "sourceLabel": "Hacker News",
-      "adapter": "rss",
-      "kind": "post",
-      "publishedAt": "2026-11-30T22:55:32.000Z",
-      "tags": [],
-      "media": {
-        "alsoOn": [
-          {
-            "label": "Hacker News",
-            "itemUri": "https://news.ycombinator.com/item?id=50707834"
-          }
-        ],
-        "engagement": {
-          "points": 596,
-          "comments": 310
-        }
-      },
-      "live": true
-    },
-    {
       "id": "f2e161fa5edb4f79e838",
       "authorId": "feed-7ad907f1c018fafc3ff6",
       "title": "Negotiation is just another kind of conversation. If you need help being a better…",
@@ -3315,32 +3510,6 @@
       "live": true
     },
     {
-      "id": "2b22fb57b833a4f65bd1",
-      "authorId": "hacker-news",
-      "title": "Homomorphic encrypted Llama 3.1 8B at 1.7 tokens per second",
-      "body": "",
-      "itemUri": "https://bel.belfortlabs.com/",
-      "sourceUri": "https://news.ycombinator.com/rss",
-      "sourceLabel": "Hacker News",
-      "adapter": "rss",
-      "kind": "post",
-      "publishedAt": "2026-11-30T22:27:19.000Z",
-      "tags": [],
-      "media": {
-        "alsoOn": [
-          {
-            "label": "Hacker News",
-            "itemUri": "https://news.ycombinator.com/item?id=50707490"
-          }
-        ],
-        "engagement": {
-          "points": 159,
-          "comments": 64
-        }
-      },
-      "live": true
-    },
-    {
       "id": "ea40ac8deeca6ac25895",
       "authorId": "ethan-mollick",
       "title": "I wrote about the biggest gap in AI right now: it is primarily a single-player…",
@@ -3354,9 +3523,9 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 76,
-          "reposts": 11,
-          "replies": 4,
+          "likes": 87,
+          "reposts": 12,
+          "replies": 6,
           "quotes": 1,
           "hasExternal": true,
           "isQuote": false
@@ -3378,10 +3547,10 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 1374,
-          "reposts": 293,
+          "likes": 1540,
+          "reposts": 317,
           "replies": 17,
-          "quotes": 9,
+          "quotes": 10,
           "hasExternal": true,
           "isQuote": false
         }
@@ -3419,9 +3588,9 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 641,
-          "reposts": 51,
-          "replies": 38,
+          "likes": 704,
+          "reposts": 57,
+          "replies": 41,
           "quotes": 6,
           "hasExternal": false,
           "isQuote": false
@@ -3467,8 +3636,8 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 53,
-          "reposts": 14,
+          "likes": 60,
+          "reposts": 15,
           "replies": 4,
           "quotes": 1,
           "hasExternal": true,
@@ -3491,38 +3660,12 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 164,
+          "likes": 165,
           "reposts": 48,
           "replies": 14,
           "quotes": 3,
           "hasExternal": false,
           "isQuote": true
-        }
-      },
-      "live": true
-    },
-    {
-      "id": "fd0e1a0effccf5c745e8",
-      "authorId": "hacker-news",
-      "title": "Writing a paper is no longer a signal",
-      "body": "",
-      "itemUri": "https://lemire.me/blog/2026/11/30/writing-a-paper-is-no-longer-a-signal/",
-      "sourceUri": "https://news.ycombinator.com/rss",
-      "sourceLabel": "Hacker News",
-      "adapter": "rss",
-      "kind": "post",
-      "publishedAt": "2026-11-30T21:27:13.000Z",
-      "tags": [],
-      "media": {
-        "alsoOn": [
-          {
-            "label": "Hacker News",
-            "itemUri": "https://news.ycombinator.com/item?id=50706635"
-          }
-        ],
-        "engagement": {
-          "points": 215,
-          "comments": 196
         }
       },
       "live": true
@@ -3589,8 +3732,8 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 102,
-          "reposts": 12,
+          "likes": 109,
+          "reposts": 13,
           "replies": 5,
           "quotes": 0,
           "hasExternal": false,
@@ -3637,7 +3780,7 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 55,
+          "likes": 57,
           "reposts": 13,
           "replies": 5,
           "quotes": 0,
@@ -3705,8 +3848,8 @@
       "media": {
         "image": "https://i.ytimg.com/vi/ehA1wANDf_A/hqdefault.jpg",
         "engagement": {
-          "views": 227604,
-          "likes": 7581
+          "views": 252905,
+          "likes": 8167
         }
       },
       "live": true
@@ -3746,7 +3889,9 @@
       "adapter": "atom",
       "kind": "code",
       "publishedAt": "2026-11-30T19:38:18.000Z",
-      "tags": [],
+      "tags": [
+        "GitHub"
+      ],
       "media": {
         "image": "https://avatars.githubusercontent.com/u/899362?s=30&v=4"
       },
@@ -3781,8 +3926,8 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 185,
-          "reposts": 50,
+          "likes": 188,
+          "reposts": 52,
           "replies": 8,
           "quotes": 1,
           "hasExternal": true,
@@ -3844,7 +3989,7 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 34,
+          "likes": 35,
           "reposts": 3,
           "replies": 3,
           "quotes": 0,
@@ -3892,7 +4037,7 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 201,
+          "likes": 205,
           "reposts": 29,
           "replies": 6,
           "quotes": 1,
@@ -3916,9 +4061,9 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 90,
+          "likes": 93,
           "reposts": 20,
-          "replies": 19,
+          "replies": 20,
           "quotes": 0,
           "hasExternal": false,
           "isQuote": true
@@ -3940,9 +4085,9 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 427,
-          "reposts": 245,
-          "replies": 20,
+          "likes": 439,
+          "reposts": 251,
+          "replies": 21,
           "quotes": 23,
           "hasExternal": true,
           "isQuote": false
@@ -3988,7 +4133,7 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 103,
+          "likes": 105,
           "reposts": 23,
           "replies": 20,
           "quotes": 3,
@@ -4073,23 +4218,6 @@
       "live": true
     },
     {
-      "id": "5a34d2cfd6dde4d8f17e",
-      "authorId": "murfalo",
-      "title": "The slopocalypse and its consequences have been a disaster for the human race. Let's…",
-      "body": "The slopocalypse and its consequences have been a disaster for the human race. Let's bring back MySpace! https://murfalo.com/activity/ourspace",
-      "itemUri": "https://bsky.app/profile/murfalo.bsky.social/post/3n3kc5xqyps2f",
-      "sourceUri": "https://murfalo.com/rss.xml",
-      "sourceLabel": "Bluesky",
-      "adapter": "ourspace",
-      "kind": "post",
-      "publishedAt": "2026-11-30T17:49:00.000Z",
-      "tags": [
-        "Bluesky"
-      ],
-      "media": {},
-      "live": true
-    },
-    {
       "id": "565e1cbdab4f82ae67e4",
       "authorId": "matt-baume",
       "title": "Should you be searching for some pleasantly-priced gifts this holiday season, everything…",
@@ -4124,7 +4252,9 @@
       "adapter": "atom",
       "kind": "code",
       "publishedAt": "2026-11-30T17:47:33.000Z",
-      "tags": [],
+      "tags": [
+        "GitHub"
+      ],
       "media": {
         "image": "https://avatars.githubusercontent.com/u/899362?s=30&v=4"
       },
@@ -4141,7 +4271,9 @@
       "adapter": "atom",
       "kind": "code",
       "publishedAt": "2026-11-30T17:47:03.000Z",
-      "tags": [],
+      "tags": [
+        "GitHub"
+      ],
       "media": {
         "image": "https://avatars.githubusercontent.com/u/899362?s=30&v=4"
       },
@@ -4209,7 +4341,7 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 53,
+          "likes": 56,
           "reposts": 5,
           "replies": 11,
           "quotes": 1,
@@ -4326,7 +4458,7 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 53,
+          "likes": 54,
           "reposts": 4,
           "replies": 2,
           "quotes": 0,
@@ -4350,7 +4482,7 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 136,
+          "likes": 140,
           "reposts": 11,
           "replies": 11,
           "quotes": 4,
@@ -4439,7 +4571,7 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 16,
+          "likes": 17,
           "reposts": 2,
           "replies": 2,
           "quotes": 0,
@@ -4463,9 +4595,9 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 18,
+          "likes": 19,
           "reposts": 5,
-          "replies": 3,
+          "replies": 4,
           "quotes": 0,
           "hasExternal": false,
           "isQuote": false
@@ -4535,7 +4667,7 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 98,
+          "likes": 99,
           "reposts": 13,
           "replies": 4,
           "quotes": 2,
@@ -4647,7 +4779,7 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 54,
+          "likes": 55,
           "reposts": 1,
           "replies": 3,
           "quotes": 0,
@@ -4695,8 +4827,8 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 396,
-          "reposts": 115,
+          "likes": 397,
+          "reposts": 116,
           "replies": 3,
           "quotes": 0,
           "hasExternal": false,
@@ -4719,7 +4851,7 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 100,
+          "likes": 101,
           "reposts": 30,
           "replies": 5,
           "quotes": 3,
@@ -4762,7 +4894,7 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 742,
+          "likes": 744,
           "reposts": 205,
           "replies": 15,
           "quotes": 3,
@@ -4810,8 +4942,8 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 134,
-          "reposts": 39,
+          "likes": 137,
+          "reposts": 40,
           "replies": 3,
           "quotes": 2,
           "hasExternal": false,
@@ -4834,9 +4966,9 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 72,
+          "likes": 75,
           "reposts": 8,
-          "replies": 3,
+          "replies": 4,
           "quotes": 0,
           "hasExternal": false,
           "isQuote": true
@@ -4858,7 +4990,7 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 145,
+          "likes": 148,
           "reposts": 42,
           "replies": 15,
           "quotes": 3,
@@ -4882,8 +5014,8 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 39,
-          "reposts": 8,
+          "likes": 43,
+          "reposts": 9,
           "replies": 1,
           "quotes": 1,
           "hasExternal": false,
@@ -4906,8 +5038,8 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 363,
-          "reposts": 33,
+          "likes": 372,
+          "reposts": 34,
           "replies": 7,
           "quotes": 1,
           "hasExternal": false,
@@ -4980,9 +5112,9 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 299,
-          "reposts": 122,
-          "replies": 1,
+          "likes": 306,
+          "reposts": 125,
+          "replies": 2,
           "quotes": 4,
           "hasExternal": true,
           "isQuote": false
@@ -5071,9 +5203,9 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 396,
-          "reposts": 25,
-          "replies": 36,
+          "likes": 408,
+          "reposts": 26,
+          "replies": 37,
           "quotes": 3,
           "hasExternal": false,
           "isQuote": false
@@ -5167,9 +5299,9 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 399,
+          "likes": 409,
           "reposts": 47,
-          "replies": 8,
+          "replies": 9,
           "quotes": 4,
           "hasExternal": false,
           "isQuote": false
@@ -5191,8 +5323,8 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 401,
-          "reposts": 88,
+          "likes": 405,
+          "reposts": 90,
           "replies": 10,
           "quotes": 3,
           "hasExternal": false,
@@ -5237,16 +5369,7 @@
       "kind": "post",
       "publishedAt": "2026-11-30T12:27:00.000Z",
       "tags": [],
-      "media": {
-        "engagement": {
-          "likes": 1873,
-          "reposts": 632,
-          "replies": 40,
-          "quotes": 27,
-          "hasExternal": true,
-          "isQuote": false
-        }
-      },
+      "media": {},
       "live": true
     },
     {
@@ -5286,16 +5409,7 @@
       "kind": "post",
       "publishedAt": "2026-11-30T11:38:00.000Z",
       "tags": [],
-      "media": {
-        "engagement": {
-          "likes": 101,
-          "reposts": 3,
-          "replies": 32,
-          "quotes": 5,
-          "hasExternal": false,
-          "isQuote": false
-        }
-      },
+      "media": {},
       "live": true
     },
     {
@@ -5312,7 +5426,7 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 643,
+          "likes": 645,
           "reposts": 46,
           "replies": 11,
           "quotes": 4,
@@ -5403,7 +5517,7 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 105,
+          "likes": 106,
           "reposts": 22,
           "replies": 8,
           "quotes": 1,
@@ -5573,7 +5687,7 @@
       "id": "76d6c6cc9f6a24f213be",
       "authorId": "murfalo",
       "title": "murfalo starred BaaRai/ARTEX",
-      "body": "murfalo starred BaaRai/ARTEX · November 29, 2026 18:27 BaaRai/ARTEX ARTEX: AI autonomous penetration testing system. Self-hosted, model-agnostic, evidence-backed findings. Community continuation of Autumn-27/ARTEX, … Go 27.4k Updated Dec 1",
+      "body": "murfalo starred BaaRai/ARTEX · November 29, 2026 18:27 BaaRai/ARTEX ARTEX: AI autonomous penetration testing system. Self-hosted, model-agnostic, evidence-backed findings. Community continuation of Autumn-27/ARTEX, … Go 27.7k Updated Dec 1",
       "itemUri": "https://github.com/BaaRai/ARTEX",
       "sourceUri": "https://github.com/murfalo.atom",
       "sourceLabel": "GitHub",
@@ -5602,7 +5716,7 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 110,
+          "likes": 111,
           "reposts": 44,
           "replies": 23,
           "quotes": 20,
@@ -5737,7 +5851,7 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 82,
+          "likes": 83,
           "reposts": 6,
           "replies": 5,
           "quotes": 3,
@@ -5745,6 +5859,23 @@
           "isQuote": false
         }
       },
+      "live": true
+    },
+    {
+      "id": "cebf3d3a9fc0aa836f5d",
+      "authorId": "murfalo",
+      "title": "Liuyishou Hotpot Boston",
+      "body": "Rated 8.5 · Chinese · Chinatown, Boston, MA",
+      "itemUri": "https://www.google.com/maps/search/?api=1&query=Liuyishou+Hotpot+Boston&query_place_id=ChIJNV_xBgd744kRIn4AzdC3J8E",
+      "sourceUri": "https://murfalo.com/rss.xml",
+      "sourceLabel": "OurSpace XML",
+      "adapter": "ourspace",
+      "kind": "post",
+      "publishedAt": "2026-11-30T00:00:00.000Z",
+      "tags": [
+        "Beli"
+      ],
+      "media": {},
       "live": true
     },
     {
@@ -5922,8 +6053,8 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 1577,
-          "reposts": 241,
+          "likes": 1591,
+          "reposts": 244,
           "replies": 77,
           "quotes": 9,
           "hasExternal": false,
@@ -5970,7 +6101,7 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 222,
+          "likes": 223,
           "reposts": 47,
           "replies": 14,
           "quotes": 30,
@@ -6018,8 +6149,8 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 3554,
-          "reposts": 584,
+          "likes": 3556,
+          "reposts": 585,
           "replies": 29,
           "quotes": 27,
           "hasExternal": false,
@@ -6081,7 +6212,7 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 2380,
+          "likes": 2384,
           "reposts": 376,
           "replies": 21,
           "quotes": 7,
@@ -6410,7 +6541,7 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 348,
+          "likes": 349,
           "reposts": 15,
           "replies": 5,
           "quotes": 2,
@@ -6506,7 +6637,7 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 800,
+          "likes": 801,
           "reposts": 48,
           "replies": 26,
           "quotes": 4,
@@ -6593,10 +6724,10 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 975,
-          "reposts": 245,
-          "replies": 56,
-          "quotes": 10,
+          "likes": 983,
+          "reposts": 250,
+          "replies": 57,
+          "quotes": 11,
           "hasExternal": false,
           "isQuote": true
         }
@@ -6689,10 +6820,10 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 2725,
-          "reposts": 955,
+          "likes": 2726,
+          "reposts": 956,
           "replies": 172,
-          "quotes": 192,
+          "quotes": 193,
           "hasExternal": true,
           "isQuote": false
         }
@@ -6845,30 +6976,6 @@
       "live": true
     },
     {
-      "id": "23a617d0ba970c9081ca",
-      "authorId": "feed-d0e7c0bac8f086718b86",
-      "title": "Apparently Steve is putting on a big club night tonight. He claims to have booked a…",
-      "body": "Apparently Steve is putting on a big club night tonight. He claims to have booked a venue and printed flyers that say “Free entry if you bring Steve a pint.”",
-      "itemUri": "https://bsky.app/profile/in-otter-news.bsky.social/post/3n3fslx7fjs24",
-      "sourceUri": "https://bsky.app/profile/in-otter-news.bsky.social/rss",
-      "sourceLabel": "Bluesky",
-      "adapter": "rss",
-      "kind": "post",
-      "publishedAt": "2026-11-28T23:00:00.000Z",
-      "tags": [],
-      "media": {
-        "engagement": {
-          "likes": 299,
-          "reposts": 17,
-          "replies": 12,
-          "quotes": 3,
-          "hasExternal": false,
-          "isQuote": false
-        }
-      },
-      "live": true
-    },
-    {
       "id": "a3f4b12a38d9e1375ccd",
       "authorId": "feed-297ba50ebe72a44704a6",
       "title": "🎈✨ SUPER MEGA BLACK FRIDAY SALE THREAD ✨🎈 My top 10 favourite Black Friday 2026 deals…",
@@ -6930,7 +7037,7 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 3365,
+          "likes": 3366,
           "reposts": 498,
           "replies": 19,
           "quotes": 8,
@@ -6980,8 +7087,8 @@
       "media": {
         "image": "https://i.ytimg.com/vi/dOmNALMAil8/hqdefault.jpg",
         "engagement": {
-          "views": 114289,
-          "likes": 4614
+          "views": 115142,
+          "likes": 4633
         }
       },
       "live": true
@@ -7037,7 +7144,7 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 735,
+          "likes": 736,
           "reposts": 298,
           "replies": 28,
           "quotes": 14,
@@ -7061,7 +7168,7 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 754,
+          "likes": 755,
           "reposts": 190,
           "replies": 35,
           "quotes": 11,
@@ -7086,8 +7193,8 @@
       "media": {
         "image": "https://i.ytimg.com/vi/4pfhXpts7g4/hqdefault.jpg",
         "engagement": {
-          "views": 435985,
-          "likes": 14263
+          "views": 442434,
+          "likes": 14414
         }
       },
       "live": true
@@ -7106,8 +7213,8 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 7967,
-          "reposts": 507,
+          "likes": 7970,
+          "reposts": 508,
           "replies": 31,
           "quotes": 6,
           "hasExternal": false,
@@ -7295,7 +7402,7 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 2029,
+          "likes": 2030,
           "reposts": 652,
           "replies": 24,
           "quotes": 13,
@@ -7638,7 +7745,7 @@
         "engagement": {
           "likes": 102,
           "reposts": 9,
-          "replies": 9,
+          "replies": 10,
           "quotes": 5,
           "hasExternal": false,
           "isQuote": false
@@ -8013,8 +8120,8 @@
       "media": {
         "image": "https://i.ytimg.com/vi/Rajou1mpHBw/hqdefault.jpg",
         "engagement": {
-          "views": 103342,
-          "likes": 4381
+          "views": 104330,
+          "likes": 4408
         }
       },
       "live": true
@@ -8033,8 +8140,8 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 6657,
-          "reposts": 1455,
+          "likes": 6659,
+          "reposts": 1456,
           "replies": 64,
           "quotes": 32,
           "hasExternal": false,
@@ -8354,8 +8461,8 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 2743,
-          "reposts": 384,
+          "likes": 2746,
+          "reposts": 387,
           "replies": 23,
           "quotes": 10,
           "hasExternal": false,
@@ -8451,7 +8558,7 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 2581,
+          "likes": 2582,
           "reposts": 406,
           "replies": 104,
           "quotes": 24,
@@ -8478,30 +8585,6 @@
           "likes": 60,
           "reposts": 7,
           "replies": 6,
-          "quotes": 0,
-          "hasExternal": false,
-          "isQuote": true
-        }
-      },
-      "live": true
-    },
-    {
-      "id": "b34f09be057589c9af77",
-      "authorId": "feed-62716e394d11d0a0d1ad",
-      "title": "Ruling class wealth is tied to forcing regular Americans into a life of debt. Debt for…",
-      "body": "Ruling class wealth is tied to forcing regular Americans into a life of debt. Debt for college. Debt for houses. Debt for food. Debt for cars. Every penny earned gets squeezed out of us in interest payments. If we aren't subjugated into buying overpriced shit cars, the rich get less rich. Thus: [contains quote post or other embedded…",
-      "itemUri": "https://bsky.app/profile/alexwild.bsky.social/post/3n3ahksft4s2f",
-      "sourceUri": "https://bsky.app/profile/alexwild.bsky.social/rss",
-      "sourceLabel": "Bluesky",
-      "adapter": "rss",
-      "kind": "post",
-      "publishedAt": "2026-11-26T19:59:00.000Z",
-      "tags": [],
-      "media": {
-        "engagement": {
-          "likes": 25,
-          "reposts": 2,
-          "replies": 2,
           "quotes": 0,
           "hasExternal": false,
           "isQuote": true
@@ -8785,16 +8868,7 @@
       "kind": "post",
       "publishedAt": "2026-11-26T10:10:00.000Z",
       "tags": [],
-      "media": {
-        "engagement": {
-          "likes": 78,
-          "reposts": 16,
-          "replies": 3,
-          "quotes": 1,
-          "hasExternal": false,
-          "isQuote": true
-        }
-      },
+      "media": {},
       "live": true
     },
     {
@@ -8809,16 +8883,7 @@
       "kind": "post",
       "publishedAt": "2026-11-26T09:11:00.000Z",
       "tags": [],
-      "media": {
-        "engagement": {
-          "likes": 434,
-          "reposts": 39,
-          "replies": 13,
-          "quotes": 3,
-          "hasExternal": false,
-          "isQuote": false
-        }
-      },
+      "media": {},
       "live": true
     },
     {
@@ -8836,8 +8901,8 @@
       "media": {
         "image": "https://i.ytimg.com/vi/_UwAwTU2LYM/hqdefault.jpg",
         "engagement": {
-          "views": 97702,
-          "likes": 966
+          "views": 98018,
+          "likes": 970
         }
       },
       "live": true
@@ -8880,8 +8945,8 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 4280,
-          "reposts": 777,
+          "likes": 4283,
+          "reposts": 778,
           "replies": 63,
           "quotes": 54,
           "hasExternal": false,
@@ -9110,7 +9175,7 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 219,
+          "likes": 220,
           "reposts": 76,
           "replies": 7,
           "quotes": 5,
@@ -9361,16 +9426,7 @@
       "kind": "post",
       "publishedAt": "2026-11-25T16:49:00.000Z",
       "tags": [],
-      "media": {
-        "engagement": {
-          "likes": 36,
-          "reposts": 8,
-          "replies": 2,
-          "quotes": 1,
-          "hasExternal": false,
-          "isQuote": true
-        }
-      },
+      "media": {},
       "live": true
     },
     {
@@ -9526,7 +9582,7 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 4526,
+          "likes": 4527,
           "reposts": 473,
           "replies": 143,
           "quotes": 46,
@@ -9881,23 +9937,6 @@
       "live": true
     },
     {
-      "id": "8e371b42c219be572376",
-      "authorId": "murfalo",
-      "title": "Arwa Yemeni Coffee",
-      "body": "Rated 9.2 · Coffee Shop · Coolidge Corner South Side, Brookline, MA",
-      "itemUri": "https://www.google.com/maps/search/?api=1&query=Arwa+Yemeni+Coffee&query_place_id=ChIJycS-EgB544kRyiqCrB5o9-o",
-      "sourceUri": "https://murfalo.com/rss.xml",
-      "sourceLabel": "OurSpace XML",
-      "adapter": "ourspace",
-      "kind": "post",
-      "publishedAt": "2026-11-25T00:00:00.000Z",
-      "tags": [
-        "Beli"
-      ],
-      "media": {},
-      "live": true
-    },
-    {
       "id": "03180efebd5c04cdba1f",
       "authorId": "simon-willison",
       "title": "To accompany the video from my recent talk at @aiDotEngineer, here's an expanded version…",
@@ -9964,8 +10003,8 @@
       "media": {
         "image": "https://i.ytimg.com/vi/emw8gR_5HPA/hqdefault.jpg",
         "engagement": {
-          "views": 173207,
-          "likes": 2594
+          "views": 174100,
+          "likes": 2601
         }
       },
       "live": true
@@ -10097,7 +10136,7 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 944,
+          "likes": 945,
           "reposts": 153,
           "replies": 22,
           "quotes": 6,
@@ -10539,7 +10578,7 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 1514,
+          "likes": 1515,
           "reposts": 619,
           "replies": 79,
           "quotes": 29,
@@ -10588,7 +10627,7 @@
       "media": {
         "image": "https://i.ytimg.com/vi/EhCtDveJFOg/hqdefault.jpg",
         "engagement": {
-          "views": 47686,
+          "views": 47826,
           "likes": 324
         }
       },
@@ -10664,21 +10703,6 @@
       "live": true
     },
     {
-      "id": "8fb7e431bda6462e9f07",
-      "authorId": "feed-f4da9bca2f61f9993d5a",
-      "title": "Redknapp Rule! h/t @daraor.bsky.social [contains quote post or other embedded content]",
-      "body": "Redknapp Rule! h/t @daraor.bsky.social [contains quote post or other embedded content]",
-      "itemUri": "https://bsky.app/profile/seamas.bsky.social/post/3n2yyotiln22a",
-      "sourceUri": "https://bsky.app/profile/seamas.bsky.social/rss",
-      "sourceLabel": "Bluesky",
-      "adapter": "rss",
-      "kind": "post",
-      "publishedAt": "2026-11-23T20:44:00.000Z",
-      "tags": [],
-      "media": {},
-      "live": true
-    },
-    {
       "id": "7ad37fd71ec645584f47",
       "authorId": "trixie-mattel",
       "title": "Trixie Reacts to the HOTTEST TOYS of the 2026 Holiday Season!",
@@ -10693,8 +10717,8 @@
       "media": {
         "image": "https://i.ytimg.com/vi/WjtEAck6x90/hqdefault.jpg",
         "engagement": {
-          "views": 925078,
-          "likes": 24216
+          "views": 927339,
+          "likes": 24259
         }
       },
       "live": true
@@ -10730,7 +10754,7 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 2145,
+          "likes": 2146,
           "reposts": 495,
           "replies": 114,
           "quotes": 38,
@@ -10754,7 +10778,7 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 728,
+          "likes": 729,
           "reposts": 188,
           "replies": 9,
           "quotes": 7,
@@ -10779,8 +10803,8 @@
       "media": {
         "image": "https://i.ytimg.com/vi/gOkCbPkFV2c/hqdefault.jpg",
         "engagement": {
-          "views": 232471,
-          "likes": 3214
+          "views": 233339,
+          "likes": 3229
         }
       },
       "live": true
@@ -11113,7 +11137,7 @@
       "media": {
         "image": "https://i.ytimg.com/vi/_YCjSjoOCQc/hqdefault.jpg",
         "engagement": {
-          "views": 109996,
+          "views": 110195,
           "likes": 976
         }
       },
@@ -11997,8 +12021,8 @@
       "media": {
         "image": "https://i.ytimg.com/vi/q5Muse2Oyso/hqdefault.jpg",
         "engagement": {
-          "views": 90681,
-          "likes": 835
+          "views": 90826,
+          "likes": 837
         }
       },
       "live": true
@@ -12073,21 +12097,6 @@
           "isQuote": false
         }
       },
-      "live": true
-    },
-    {
-      "id": "9ab665a909861e34517b",
-      "authorId": "feed-297ba50ebe72a44704a6",
-      "title": "I forgot to mention - I have an easy-to-purchase bundle of my CSS/React course, but if…",
-      "body": "I forgot to mention - I have an easy-to-purchase bundle of my CSS/React course, but if you'd like a different combo, shoot an email to support@joshwcomeau.com and I can generate an invoice for you. 😄 • 50% off any two courses • 64% off all three (US$599 total) [contains quote post or other embedded content]",
-      "itemUri": "https://bsky.app/profile/joshwcomeau.com/post/3n2ouikqjcc2z",
-      "sourceUri": "https://bsky.app/profile/joshwcomeau.com/rss",
-      "sourceLabel": "Bluesky",
-      "adapter": "rss",
-      "kind": "post",
-      "publishedAt": "2026-11-19T20:02:00.000Z",
-      "tags": [],
-      "media": {},
       "live": true
     },
     {
@@ -12176,7 +12185,7 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 2895,
+          "likes": 2896,
           "reposts": 378,
           "replies": 794,
           "quotes": 1178,
@@ -12249,8 +12258,8 @@
       "media": {
         "image": "https://i.ytimg.com/vi/9G54TKG8F4I/hqdefault.jpg",
         "engagement": {
-          "views": 634310,
-          "likes": 22096
+          "views": 635655,
+          "likes": 22125
         }
       },
       "live": true
@@ -12396,8 +12405,8 @@
       "media": {
         "image": "https://i.ytimg.com/vi/KSDL7S2AUMI/hqdefault.jpg",
         "engagement": {
-          "views": 46265,
-          "likes": 3970
+          "views": 46291,
+          "likes": 3973
         }
       },
       "live": true
@@ -12485,8 +12494,8 @@
       "media": {
         "image": "https://i.ytimg.com/vi/9R2ZsRz6VyE/hqdefault.jpg",
         "engagement": {
-          "views": 117383,
-          "likes": 3913
+          "views": 117573,
+          "likes": 3920
         }
       },
       "live": true
@@ -12602,8 +12611,8 @@
       "media": {
         "image": "https://i.ytimg.com/vi/kC6YyCppiyY/hqdefault.jpg",
         "engagement": {
-          "views": 171022,
-          "likes": 2353
+          "views": 171214,
+          "likes": 2356
         }
       },
       "live": true
@@ -12623,8 +12632,8 @@
       "media": {
         "image": "https://i.ytimg.com/vi/zkbL3uRtq00/hqdefault.jpg",
         "engagement": {
-          "views": 28509,
-          "likes": 1739
+          "views": 28536,
+          "likes": 1742
         }
       },
       "live": true
@@ -13115,8 +13124,8 @@
       "media": {
         "image": "https://i.ytimg.com/vi/pETU8PAaJYM/hqdefault.jpg",
         "engagement": {
-          "views": 564683,
-          "likes": 43773
+          "views": 564952,
+          "likes": 43784
         }
       },
       "live": true
@@ -13208,8 +13217,8 @@
       "media": {
         "image": "https://i.ytimg.com/vi/p5yChF6yeII/hqdefault.jpg",
         "engagement": {
-          "views": 317511,
-          "likes": 3425
+          "views": 317698,
+          "likes": 3426
         }
       },
       "live": true
@@ -13229,8 +13238,8 @@
       "media": {
         "image": "https://i.ytimg.com/vi/cz3o4u6wjl0/hqdefault.jpg",
         "engagement": {
-          "views": 1845553,
-          "likes": 7032
+          "views": 1889320,
+          "likes": 7211
         }
       },
       "live": true
@@ -13272,29 +13281,6 @@
           "quotes": 0,
           "hasExternal": true,
           "isQuote": false
-        }
-      },
-      "live": true
-    },
-    {
-      "id": "a406cc1f8f4247ff7785",
-      "authorId": "tim-oreilly",
-      "title": "The Value of Human Expertise in The Software Factory",
-      "body": "“Any sufficiently advanced technology is indistinguishable from magic.” – Arthur C. Clarke Most developers now write less code by hand. Gergely Orosz recently posted that modern software engineering is no longer done without LLMs and will no longer be done without them. Some miss writing code, while others question how much of the code…",
-      "itemUri": "https://www.oreilly.com/radar/the-value-of-human-expertise-in-the-software-factory/",
-      "sourceUri": "https://www.oreilly.com/radar/feed/",
-      "sourceLabel": "O’Reilly Radar",
-      "adapter": "rss",
-      "kind": "post",
-      "publishedAt": "2026-11-17T16:55:03.000Z",
-      "tags": [
-        "AI & ML",
-        "Commentary"
-      ],
-      "media": {
-        "image": "https://www.oreilly.com/radar/wp-content/uploads/sites/3/2026/11/The-value-of-human-expertise-in-the-software-factory-image-created-with-Gemini-scaled.jpeg",
-        "engagement": {
-          "comments": 0
         }
       },
       "live": true
@@ -13577,30 +13563,6 @@
       "live": true
     },
     {
-      "id": "97354302c8d2689ea5e2",
-      "authorId": "feed-77930e1ecb6587c53281",
-      "title": "I think Gumbo might be tired.",
-      "body": "I think Gumbo might be tired.",
-      "itemUri": "https://bsky.app/profile/renfro.bsky.social/post/3n2hv7szams2q",
-      "sourceUri": "https://bsky.app/profile/renfro.bsky.social/rss",
-      "sourceLabel": "Bluesky",
-      "adapter": "rss",
-      "kind": "post",
-      "publishedAt": "2026-11-17T01:27:00.000Z",
-      "tags": [],
-      "media": {
-        "engagement": {
-          "likes": 22,
-          "reposts": 0,
-          "replies": 2,
-          "quotes": 0,
-          "hasExternal": false,
-          "isQuote": false
-        }
-      },
-      "live": true
-    },
-    {
       "id": "981a3333ca6182532d9a",
       "authorId": "feed-0b64d005c8f16baa2db4",
       "title": "It’s wild how the turns have tabled since my youth [contains quote post or other…",
@@ -13649,6 +13611,21 @@
       "live": true
     },
     {
+      "id": "c4929add0008e454c7e6",
+      "authorId": "murfalo",
+      "title": "Spy x Family Season 4 - TV",
+      "body": "Plan to Watch - 0 of ? episodes",
+      "itemUri": "https://myanimelist.net/anime/65350/Spy_x_Family_Season_4",
+      "sourceUri": "https://myanimelist.net/rss.php?type=rw&u=murfalo",
+      "sourceLabel": "MyAnimeList",
+      "adapter": "rss",
+      "kind": "anime",
+      "publishedAt": "2026-11-16T23:01:49.000Z",
+      "tags": [],
+      "media": {},
+      "live": true
+    },
+    {
       "id": "164d251a9e1b7e7f21a4",
       "authorId": "tim-oreilly",
       "title": "I love this post. It's a practical account of what I think of as the race to develop the…",
@@ -13687,8 +13664,8 @@
       "media": {
         "image": "https://i.ytimg.com/vi/RHvaprxQTtg/hqdefault.jpg",
         "engagement": {
-          "views": 211111,
-          "likes": 13285
+          "views": 211233,
+          "likes": 13291
         }
       },
       "live": true
@@ -13732,7 +13709,7 @@
       "media": {
         "image": "https://i.ytimg.com/vi/1kXXkUaN-ek/hqdefault.jpg",
         "engagement": {
-          "views": 114291,
+          "views": 114390,
           "likes": 1588
         }
       },
@@ -13798,7 +13775,7 @@
       "media": {
         "image": "https://i.ytimg.com/vi/Kj7T72TMvcs/hqdefault.jpg",
         "engagement": {
-          "views": 526074,
+          "views": 526613,
           "likes": 13174
         }
       },
@@ -14128,8 +14105,8 @@
       "media": {
         "image": "https://i.ytimg.com/vi/6BWzUyeO_Fs/hqdefault.jpg",
         "engagement": {
-          "views": 202243,
-          "likes": 3255
+          "views": 202455,
+          "likes": 3260
         }
       },
       "live": true
@@ -14221,8 +14198,8 @@
       "media": {
         "image": "https://i.ytimg.com/vi/O18SRrPldTc/hqdefault.jpg",
         "engagement": {
-          "views": 267681,
-          "likes": 8398
+          "views": 268000,
+          "likes": 8402
         }
       },
       "live": true
@@ -14367,7 +14344,7 @@
       "media": {
         "image": "https://i.ytimg.com/vi/7iWhoWlMsWs/hqdefault.jpg",
         "engagement": {
-          "views": 59895,
+          "views": 59921,
           "likes": 444
         }
       },
@@ -14501,7 +14478,7 @@
       "media": {
         "image": "https://i.ytimg.com/vi/8MJbed-ii6Q/hqdefault.jpg",
         "engagement": {
-          "views": 38087,
+          "views": 38105,
           "likes": 1620
         }
       },
@@ -14836,7 +14813,7 @@
       "media": {
         "image": "https://i.ytimg.com/vi/fq64HqYF_mI/hqdefault.jpg",
         "engagement": {
-          "views": 40381,
+          "views": 40404,
           "likes": 2125
         }
       },
@@ -14942,10 +14919,10 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 117,
+          "likes": 119,
           "reposts": 7,
           "replies": 11,
-          "quotes": 6,
+          "quotes": 7,
           "hasExternal": false,
           "isQuote": false
         }
@@ -14991,7 +14968,7 @@
       "media": {
         "image": "https://i.ytimg.com/vi/gcd6dNcZR5Y/hqdefault.jpg",
         "engagement": {
-          "views": 214151,
+          "views": 214221,
           "likes": 15246
         }
       },
@@ -15108,7 +15085,7 @@
       "media": {
         "image": "https://i.ytimg.com/vi/nVSrghku_YY/hqdefault.jpg",
         "engagement": {
-          "views": 34127,
+          "views": 34135,
           "likes": 1575
         }
       },
@@ -15344,8 +15321,8 @@
       "media": {
         "image": "https://i.ytimg.com/vi/tFJXAhfDHE8/hqdefault.jpg",
         "engagement": {
-          "views": 342565,
-          "likes": 9430
+          "views": 342763,
+          "likes": 9434
         }
       },
       "live": true
@@ -16277,8 +16254,8 @@
       "media": {
         "image": "https://i.ytimg.com/vi/5FPhTEtfHYk/hqdefault.jpg",
         "engagement": {
-          "views": 233935,
-          "likes": 7381
+          "views": 234137,
+          "likes": 7383
         }
       },
       "live": true
@@ -16935,8 +16912,8 @@
       "media": {
         "image": "https://i.ytimg.com/vi/kZZeP4L3RXc/hqdefault.jpg",
         "engagement": {
-          "views": 1098673,
-          "likes": 24452
+          "views": 1099325,
+          "likes": 24455
         }
       },
       "live": true
@@ -17087,8 +17064,8 @@
       "media": {
         "image": "https://i.ytimg.com/vi/fbiIYX8aE-s/hqdefault.jpg",
         "engagement": {
-          "views": 64897,
-          "likes": 5977
+          "views": 64913,
+          "likes": 5978
         }
       },
       "live": true
@@ -17207,7 +17184,7 @@
       "media": {
         "image": "https://i.ytimg.com/vi/YUntlOp3AB0/hqdefault.jpg",
         "engagement": {
-          "views": 63028,
+          "views": 63057,
           "likes": 1718
         }
       },
@@ -17228,8 +17205,8 @@
       "media": {
         "image": "https://i.ytimg.com/vi/UjB3g3VPmZ0/hqdefault.jpg",
         "engagement": {
-          "views": 866080,
-          "likes": 22937
+          "views": 866773,
+          "likes": 22958
         }
       },
       "live": true
@@ -17283,7 +17260,7 @@
       "media": {
         "image": "https://i.ytimg.com/vi/XX69kIn7T1g/hqdefault.jpg",
         "engagement": {
-          "views": 296796,
+          "views": 296858,
           "likes": 14837
         }
       },
@@ -17838,8 +17815,8 @@
       "media": {
         "image": "https://i.ytimg.com/vi/tl5KLK6ZRLI/hqdefault.jpg",
         "engagement": {
-          "views": 668886,
-          "likes": 9555
+          "views": 669278,
+          "likes": 9560
         }
       },
       "live": true
@@ -18119,7 +18096,7 @@
       "media": {
         "image": "https://i.ytimg.com/vi/ImyszexwxPU/hqdefault.jpg",
         "engagement": {
-          "views": 158333,
+          "views": 158435,
           "likes": 4517
         }
       },
@@ -18771,7 +18748,7 @@
       "media": {
         "image": "https://i.ytimg.com/vi/d40qrqNy8xE/hqdefault.jpg",
         "engagement": {
-          "views": 31435,
+          "views": 31437,
           "likes": 820
         }
       },
@@ -18890,7 +18867,7 @@
       "media": {
         "image": "https://i.ytimg.com/vi/H1RdEGMtAWs/hqdefault.jpg",
         "engagement": {
-          "views": 12063469,
+          "views": 12063474,
           "likes": 5373
         }
       },
@@ -19032,7 +19009,7 @@
       "media": {
         "image": "https://i.ytimg.com/vi/5TCJeWErf0E/hqdefault.jpg",
         "engagement": {
-          "views": 175383,
+          "views": 175384,
           "likes": 6558
         }
       },
@@ -19119,7 +19096,7 @@
       "media": {
         "image": "https://i.ytimg.com/vi/F0DNFiig8ls/hqdefault.jpg",
         "engagement": {
-          "views": 324495,
+          "views": 324496,
           "likes": 18821
         }
       },
@@ -19188,7 +19165,7 @@
       "media": {
         "image": "https://i.ytimg.com/vi/P_UxIo3pN-A/hqdefault.jpg",
         "engagement": {
-          "views": 198771,
+          "views": 198792,
           "likes": 10476
         }
       },
@@ -19299,7 +19276,7 @@
       "media": {
         "image": "https://i.ytimg.com/vi/GiqJZuP9vE4/hqdefault.jpg",
         "engagement": {
-          "views": 25886,
+          "views": 25890,
           "likes": 1525
         }
       },
@@ -19621,8 +19598,8 @@
       "media": {
         "image": "https://i.ytimg.com/vi/o0KJjR5sKQQ/hqdefault.jpg",
         "engagement": {
-          "views": 150180,
-          "likes": 4664
+          "views": 150201,
+          "likes": 4665
         }
       },
       "live": true
@@ -19701,7 +19678,7 @@
         "image": "https://i.ytimg.com/vi/GEtTGljkXTQ/hqdefault.jpg",
         "engagement": {
           "views": 35601,
-          "likes": 2529
+          "likes": 2530
         }
       },
       "live": true
@@ -19981,8 +19958,8 @@
       "media": {
         "image": "https://i.ytimg.com/vi/RTPd8FqVxS8/hqdefault.jpg",
         "engagement": {
-          "views": 210705,
-          "likes": 6595
+          "views": 210719,
+          "likes": 6596
         }
       },
       "live": true
@@ -20546,8 +20523,8 @@
       "media": {
         "image": "https://i.ytimg.com/vi/SpURPplcFhs/hqdefault.jpg",
         "engagement": {
-          "views": 217560,
-          "likes": 6930
+          "views": 217563,
+          "likes": 6931
         }
       },
       "live": true
@@ -20989,7 +20966,7 @@
       "media": {
         "image": "https://i.ytimg.com/vi/l4xlPTZag68/hqdefault.jpg",
         "engagement": {
-          "views": 197540,
+          "views": 197562,
           "likes": 5802
         }
       },
@@ -21129,8 +21106,8 @@
       "media": {
         "image": "https://i.ytimg.com/vi/g5o-OpVUHF0/hqdefault.jpg",
         "engagement": {
-          "views": 260420,
-          "likes": 11146
+          "views": 260458,
+          "likes": 11148
         }
       },
       "live": true
@@ -21209,7 +21186,7 @@
       "media": {
         "image": "https://i.ytimg.com/vi/x_FIkbIXT1o/hqdefault.jpg",
         "engagement": {
-          "views": 27092,
+          "views": 27093,
           "likes": 1473
         }
       },
@@ -21274,7 +21251,7 @@
       "media": {
         "image": "https://i.ytimg.com/vi/_PzV5525_dY/hqdefault.jpg",
         "engagement": {
-          "views": 36679,
+          "views": 36682,
           "likes": 1496
         }
       },
@@ -21319,7 +21296,7 @@
       "media": {
         "image": "https://i.ytimg.com/vi/IfHhojqNlmg/hqdefault.jpg",
         "engagement": {
-          "views": 96232,
+          "views": 96253,
           "likes": 4635
         }
       },
@@ -21388,7 +21365,7 @@
       "media": {
         "image": "https://i.ytimg.com/vi/J9p_sLio2aQ/hqdefault.jpg",
         "engagement": {
-          "views": 17259,
+          "views": 17261,
           "likes": 1449
         }
       },
@@ -21788,8 +21765,8 @@
       "media": {
         "image": "https://i.ytimg.com/vi/CVqG6wHUY6M/hqdefault.jpg",
         "engagement": {
-          "views": 290731,
-          "likes": 17856
+          "views": 290757,
+          "likes": 17857
         }
       },
       "live": true
@@ -22383,7 +22360,7 @@
       "media": {
         "image": "https://i.ytimg.com/vi/SeGIm9ahSxA/hqdefault.jpg",
         "engagement": {
-          "views": 717560,
+          "views": 717575,
           "likes": 31574
         }
       },
@@ -22511,7 +22488,7 @@
       "media": {
         "image": "https://i.ytimg.com/vi/m4F2ozwvybw/hqdefault.jpg",
         "engagement": {
-          "views": 156116,
+          "views": 156128,
           "likes": 6275
         }
       },
@@ -22904,7 +22881,7 @@
       "media": {
         "image": "https://i.ytimg.com/vi/m9PR5MOmuiU/hqdefault.jpg",
         "engagement": {
-          "views": 263096,
+          "views": 263101,
           "likes": 14838
         }
       },
@@ -23014,8 +22991,8 @@
       "media": {
         "image": "https://i.ytimg.com/vi/uox4OMC50-4/hqdefault.jpg",
         "engagement": {
-          "views": 848761,
-          "likes": 37687
+          "views": 848831,
+          "likes": 37689
         }
       },
       "live": true
@@ -24348,8 +24325,8 @@
       "media": {
         "image": "https://i.ytimg.com/vi/-Gq1P2aaDqM/hqdefault.jpg",
         "engagement": {
-          "views": 2742577,
-          "likes": 105300
+          "views": 2743032,
+          "likes": 105302
         }
       },
       "live": true
@@ -24737,8 +24714,8 @@
       "media": {
         "image": "https://i.ytimg.com/vi/uiGIbdrQjbI/hqdefault.jpg",
         "engagement": {
-          "views": 2130316,
-          "likes": 88200
+          "views": 2130453,
+          "likes": 88202
         }
       },
       "live": true
@@ -25363,8 +25340,8 @@
       "media": {
         "image": "https://i.ytimg.com/vi/sXsna0KXU2Q/hqdefault.jpg",
         "engagement": {
-          "views": 26930,
-          "likes": 2324
+          "views": 26945,
+          "likes": 2325
         }
       },
       "live": true
@@ -25459,25 +25436,10 @@
       "media": {
         "image": "https://i.ytimg.com/vi/9etjAosHGzA/hqdefault.jpg",
         "engagement": {
-          "views": 1245089,
-          "likes": 46419
+          "views": 1245342,
+          "likes": 46420
         }
       },
-      "live": true
-    },
-    {
-      "id": "5bcc85447deb39ca293d",
-      "authorId": "feed-f4da9bca2f61f9993d5a",
-      "title": "I have something I call The Harry Redknapp Rule, which goes thus: if someone is caught,…",
-      "body": "I have something I call The Harry Redknapp Rule, which goes thus: if someone is caught, by fluke, doing something wildly, intricately illegal - in Redknapp's case, placing dodgy cash in a Monaco bank account in his dog's name - then it is vanishingly unlikely that this is their first such crime. [contains quote post or other embedded…",
-      "itemUri": "https://bsky.app/profile/seamas.bsky.social/post/3mdzvtsbcls2o",
-      "sourceUri": "https://bsky.app/profile/seamas.bsky.social/rss",
-      "sourceLabel": "Bluesky",
-      "adapter": "rss",
-      "kind": "post",
-      "publishedAt": "2026-02-04T12:46:00.000Z",
-      "tags": [],
-      "media": {},
       "live": true
     },
     {
@@ -25571,6 +25533,21 @@
           "isQuote": true
         }
       },
+      "live": true
+    },
+    {
+      "id": "f3ced64a2ecb3bddaca3",
+      "authorId": "feed-f4da9bca2f61f9993d5a",
+      "title": "During the massive storms last year I was in the Yellow House in Rathfarnham, and some…",
+      "body": "During the massive storms last year I was in the Yellow House in Rathfarnham, and some salty old dog at the bar told the barman that the wind was that strong \"it'd tear a fiver from a Cavan man's hand\". [contains quote post or other embedded content]",
+      "itemUri": "https://bsky.app/profile/seamas.bsky.social/post/3md3yzbn5bk24",
+      "sourceUri": "https://bsky.app/profile/seamas.bsky.social/rss",
+      "sourceLabel": "Bluesky",
+      "adapter": "rss",
+      "kind": "post",
+      "publishedAt": "2026-01-23T15:23:00.000Z",
+      "tags": [],
+      "media": {},
       "live": true
     },
     {
@@ -26071,7 +26048,7 @@
       "media": {
         "image": "https://i.ytimg.com/vi/pqz7dXXSAYs/hqdefault.jpg",
         "engagement": {
-          "views": 58355,
+          "views": 58359,
           "likes": 3719
         }
       },
@@ -26222,6 +26199,21 @@
       "live": true
     },
     {
+      "id": "b174309c85da9fdafffc",
+      "authorId": "feed-f4da9bca2f61f9993d5a",
+      "title": "As Christmas draws near, I can confirm that one very good gift would be my excellent and…",
+      "body": "As Christmas draws near, I can confirm that one very good gift would be my excellent and award-winning memoir, Did Ye Hear Mammy Died, which is much, much funnier than its title makes it sound. Here's a little taste, featuring the joys of Christmas with ten siblings. BUY HERE: mammybook.com",
+      "itemUri": "https://bsky.app/profile/seamas.bsky.social/post/3m75wxtbolk22",
+      "sourceUri": "https://bsky.app/profile/seamas.bsky.social/rss",
+      "sourceLabel": "Bluesky",
+      "adapter": "rss",
+      "kind": "post",
+      "publishedAt": "2025-12-04T12:11:00.000Z",
+      "tags": [],
+      "media": {},
+      "live": true
+    },
+    {
       "id": "918898cc05357e923906",
       "authorId": "feed-aad453486d77d4ab",
       "title": "Simp, made simple.",
@@ -26270,7 +26262,7 @@
       "media": {
         "image": "https://i.ytimg.com/vi/n9IXq5MwG5Q/hqdefault.jpg",
         "engagement": {
-          "views": 248955,
+          "views": 248973,
           "likes": 12101
         }
       },
@@ -26332,7 +26324,7 @@
       "media": {
         "image": "https://i.ytimg.com/vi/8PKetxTU7H8/hqdefault.jpg",
         "engagement": {
-          "views": 8361,
+          "views": 8365,
           "likes": 759
         }
       },
@@ -26626,7 +26618,7 @@
       "media": {
         "image": "https://i.ytimg.com/vi/de5DRFErsQw/hqdefault.jpg",
         "engagement": {
-          "views": 89585,
+          "views": 89601,
           "likes": 5348
         }
       },
@@ -26742,7 +26734,7 @@
       "media": {
         "image": "https://i.ytimg.com/vi/2hU9jiUTFLo/hqdefault.jpg",
         "engagement": {
-          "views": 341705,
+          "views": 341739,
           "likes": 13068
         }
       },
@@ -27052,7 +27044,7 @@
       "media": {
         "image": "https://i.ytimg.com/vi/ZtGKiiNfai8/hqdefault.jpg",
         "engagement": {
-          "views": 141960,
+          "views": 141969,
           "likes": 7884
         }
       },
@@ -27127,7 +27119,7 @@
       "media": {
         "image": "https://i.ytimg.com/vi/N2lh-r7poLo/hqdefault.jpg",
         "engagement": {
-          "views": 856330,
+          "views": 856368,
           "likes": 30357
         }
       },
@@ -27385,7 +27377,7 @@
       "media": {
         "image": "https://i.ytimg.com/vi/ZhtkT0IeavA/hqdefault.jpg",
         "engagement": {
-          "views": 522473,
+          "views": 522493,
           "likes": 27127
         }
       },
@@ -27484,7 +27476,7 @@
       "media": {
         "image": "https://i.ytimg.com/vi/8LCiLlXsHO4/hqdefault.jpg",
         "engagement": {
-          "views": 33898,
+          "views": 33901,
           "likes": 4105
         }
       },
@@ -27544,7 +27536,7 @@
       "media": {
         "image": "https://i.ytimg.com/vi/NkN2W5ZI3iQ/hqdefault.jpg",
         "engagement": {
-          "views": 136767,
+          "views": 136791,
           "likes": 10304
         }
       },
@@ -27651,7 +27643,7 @@
       "media": {
         "image": "https://i.ytimg.com/vi/bOzHhHgmKK4/hqdefault.jpg",
         "engagement": {
-          "views": 327299,
+          "views": 327306,
           "likes": 15644
         }
       },
@@ -27788,7 +27780,7 @@
       "media": {
         "image": "https://i.ytimg.com/vi/grn3X4IMx54/hqdefault.jpg",
         "engagement": {
-          "views": 400134,
+          "views": 400146,
           "likes": 26533
         }
       },
@@ -27929,7 +27921,7 @@
       "media": {
         "image": "https://i.ytimg.com/vi/jMxoWlosA4o/hqdefault.jpg",
         "engagement": {
-          "views": 149399,
+          "views": 149408,
           "likes": 8759
         }
       },
@@ -28004,8 +27996,8 @@
       "media": {
         "image": "https://i.ytimg.com/vi/olhu9UhFGl4/hqdefault.jpg",
         "engagement": {
-          "views": 644637,
-          "likes": 27960
+          "views": 644952,
+          "likes": 27962
         }
       },
       "live": true
@@ -28501,7 +28493,7 @@
       "media": {
         "image": "https://i.ytimg.com/vi/xDLxFGXuPEc/hqdefault.jpg",
         "engagement": {
-          "views": 1434959,
+          "views": 1435011,
           "likes": 102973
         }
       },
@@ -28626,7 +28618,7 @@
       "media": {
         "image": "https://i.ytimg.com/vi/QRULqxKgBeM/hqdefault.jpg",
         "engagement": {
-          "views": 71640,
+          "views": 71646,
           "likes": 6215
         }
       },
@@ -28662,8 +28654,8 @@
       "media": {
         "image": "https://i.ytimg.com/vi/lRq0pESKJgg/hqdefault.jpg",
         "engagement": {
-          "views": 292376,
-          "likes": 11401
+          "views": 292409,
+          "likes": 11402
         }
       },
       "live": true
@@ -29116,8 +29108,8 @@
       "media": {
         "image": "https://i.ytimg.com/vi/a89ZjvJSakE/hqdefault.jpg",
         "engagement": {
-          "views": 404848,
-          "likes": 21685
+          "views": 404942,
+          "likes": 21688
         }
       },
       "live": true
@@ -29137,8 +29129,8 @@
       "media": {
         "image": "https://i.ytimg.com/vi/teqkK0RLNkI/hqdefault.jpg",
         "engagement": {
-          "views": 5275744,
-          "likes": 181731
+          "views": 5275997,
+          "likes": 181734
         }
       },
       "live": true
@@ -29364,8 +29356,8 @@
       "media": {
         "image": "https://i.ytimg.com/vi/EWvNQjAaOHw/hqdefault.jpg",
         "engagement": {
-          "views": 3012579,
-          "likes": 71111
+          "views": 3013253,
+          "likes": 71112
         }
       },
       "live": true
@@ -29644,8 +29636,8 @@
       "media": {
         "image": "https://i.ytimg.com/vi/7xTGNNLPyMI/hqdefault.jpg",
         "engagement": {
-          "views": 11246808,
-          "likes": 144979
+          "views": 11252835,
+          "likes": 144995
         }
       },
       "live": true
@@ -29886,7 +29878,7 @@
       "media": {
         "image": "https://i.ytimg.com/vi/aGDSt5XF02I/hqdefault.jpg",
         "engagement": {
-          "views": 494626,
+          "views": 494634,
           "likes": 43553
         }
       },
@@ -29931,8 +29923,8 @@
       "media": {
         "image": "https://i.ytimg.com/vi/2yCjO-wRxyM/hqdefault.jpg",
         "engagement": {
-          "views": 1305252,
-          "likes": 96902
+          "views": 1305278,
+          "likes": 96903
         }
       },
       "live": true
@@ -30153,7 +30145,7 @@
       "media": {
         "image": "https://i.ytimg.com/vi/iyg-p-NZx8w/hqdefault.jpg",
         "engagement": {
-          "views": 821983,
+          "views": 821998,
           "likes": 54600
         }
       },
@@ -30382,7 +30374,7 @@
       "media": {
         "image": "https://i.ytimg.com/vi/2rIVNb91Too/hqdefault.jpg",
         "engagement": {
-          "views": 19757,
+          "views": 19758,
           "likes": 961
         }
       },
@@ -30420,7 +30412,7 @@
       "media": {
         "image": "https://i.ytimg.com/vi/iGLFLjd5oGo/hqdefault.jpg",
         "engagement": {
-          "views": 26763,
+          "views": 26764,
           "likes": 2108
         }
       },
@@ -30462,7 +30454,7 @@
       "media": {
         "image": "https://i.ytimg.com/vi/akOSeXLtIWo/hqdefault.jpg",
         "engagement": {
-          "views": 400109,
+          "views": 400173,
           "likes": 19643
         }
       },
@@ -30528,7 +30520,7 @@
       "media": {
         "image": "https://i.ytimg.com/vi/oVWsbpdDxTg/hqdefault.jpg",
         "engagement": {
-          "views": 1979090,
+          "views": 1979102,
           "likes": 161623
         }
       },
@@ -30564,8 +30556,8 @@
       "media": {
         "image": "https://i.ytimg.com/vi/l8pRSuU81PU/hqdefault.jpg",
         "engagement": {
-          "views": 1255234,
-          "likes": 33156
+          "views": 1255428,
+          "likes": 33158
         }
       },
       "live": true
@@ -30602,8 +30594,8 @@
       "media": {
         "image": "https://i.ytimg.com/vi/T0CpOYZZZW4/hqdefault.jpg",
         "engagement": {
-          "views": 18012688,
-          "likes": 364558
+          "views": 18014124,
+          "likes": 364561
         }
       },
       "live": true
@@ -30683,8 +30675,8 @@
       "media": {
         "image": "https://i.ytimg.com/vi/bqloPw5wp48/hqdefault.jpg",
         "engagement": {
-          "views": 6798617,
-          "likes": 198944
+          "views": 6798847,
+          "likes": 198947
         }
       },
       "live": true
@@ -30704,8 +30696,8 @@
       "media": {
         "image": "https://i.ytimg.com/vi/zduSFxRajkE/hqdefault.jpg",
         "engagement": {
-          "views": 1284791,
-          "likes": 30004
+          "views": 1285036,
+          "likes": 30007
         }
       },
       "live": true
@@ -30797,7 +30789,7 @@
       "media": {
         "image": "https://i.ytimg.com/vi/28S47EE_opA/hqdefault.jpg",
         "engagement": {
-          "views": 1292531,
+          "views": 1292546,
           "likes": 77491
         }
       },
@@ -30865,8 +30857,8 @@
       "media": {
         "image": "https://i.ytimg.com/vi/zjkBMFhNj_g/hqdefault.jpg",
         "engagement": {
-          "views": 4450253,
-          "likes": 106674
+          "views": 4451169,
+          "likes": 106686
         }
       },
       "live": true
@@ -30886,7 +30878,7 @@
       "media": {
         "image": "https://i.ytimg.com/vi/XQgYQ-ILHEE/hqdefault.jpg",
         "engagement": {
-          "views": 283404,
+          "views": 283406,
           "likes": 25882
         }
       },
@@ -30922,7 +30914,7 @@
       "media": {
         "image": "https://i.ytimg.com/vi/XXAy5FAmZ34/hqdefault.jpg",
         "engagement": {
-          "views": 805690,
+          "views": 805701,
           "likes": 59345
         }
       },
@@ -30943,8 +30935,8 @@
       "media": {
         "image": "https://i.ytimg.com/vi/1xhhql_gpDY/hqdefault.jpg",
         "engagement": {
-          "views": 505992,
-          "likes": 25836
+          "views": 506032,
+          "likes": 25835
         }
       },
       "live": true
@@ -30964,7 +30956,7 @@
       "media": {
         "image": "https://i.ytimg.com/vi/HcG_n_yQM0k/hqdefault.jpg",
         "engagement": {
-          "views": 5210829,
+          "views": 5210849,
           "likes": 305595
         }
       },
@@ -30985,7 +30977,7 @@
       "media": {
         "image": "https://i.ytimg.com/vi/96YimpRHQHs/hqdefault.jpg",
         "engagement": {
-          "views": 308413,
+          "views": 308433,
           "likes": 18007
         }
       },
@@ -31006,7 +30998,7 @@
       "media": {
         "image": "https://i.ytimg.com/vi/SHx4xVhfS3w/hqdefault.jpg",
         "engagement": {
-          "views": 1562043,
+          "views": 1562087,
           "likes": 144531
         }
       },
@@ -31372,8 +31364,8 @@
       "media": {
         "image": "https://i.ytimg.com/vi/j6tbG6b6xRg/hqdefault.jpg",
         "engagement": {
-          "views": 2458433,
-          "likes": 204811
+          "views": 2458458,
+          "likes": 204810
         }
       },
       "live": true
@@ -31945,8 +31937,8 @@
       "media": {
         "image": "https://i.ytimg.com/vi/EmT0i0xG6zg/hqdefault.jpg",
         "engagement": {
-          "views": 6432747,
-          "likes": 230189
+          "views": 6432880,
+          "likes": 230191
         }
       },
       "live": true
@@ -32359,8 +32351,8 @@
       "media": {
         "image": "https://i.ytimg.com/vi/kCc8FmEb1nY/hqdefault.jpg",
         "engagement": {
-          "views": 8460356,
-          "likes": 173879
+          "views": 8461670,
+          "likes": 173896
         }
       },
       "live": true
@@ -32443,8 +32435,8 @@
       "media": {
         "image": "https://i.ytimg.com/vi/t3YJ5hKiMQ0/hqdefault.jpg",
         "engagement": {
-          "views": 309773,
-          "likes": 5045
+          "views": 309814,
+          "likes": 5046
         }
       },
       "live": true
@@ -32483,8 +32475,8 @@
       "media": {
         "image": "https://i.ytimg.com/vi/L9OhTB5eBqQ/hqdefault.jpg",
         "engagement": {
-          "views": 16510629,
-          "likes": 187110
+          "views": 16511645,
+          "likes": 187114
         }
       },
       "live": true
@@ -32504,7 +32496,7 @@
       "media": {
         "image": "https://i.ytimg.com/vi/q8SA3rM6ckI/hqdefault.jpg",
         "engagement": {
-          "views": 396261,
+          "views": 396299,
           "likes": 6211
         }
       },
@@ -32525,8 +32517,8 @@
       "media": {
         "image": "https://i.ytimg.com/vi/P6sfmUTpUmc/hqdefault.jpg",
         "engagement": {
-          "views": 579190,
-          "likes": 9376
+          "views": 579260,
+          "likes": 9377
         }
       },
       "live": true
@@ -32546,8 +32538,8 @@
       "media": {
         "image": "https://i.ytimg.com/vi/TCH_1BHY58I/hqdefault.jpg",
         "engagement": {
-          "views": 623848,
-          "likes": 10035
+          "views": 623931,
+          "likes": 10038
         }
       },
       "live": true
@@ -32567,8 +32559,8 @@
       "media": {
         "image": "https://i.ytimg.com/vi/PaCmpygFfXo/hqdefault.jpg",
         "engagement": {
-          "views": 1347130,
-          "likes": 21420
+          "views": 1347326,
+          "likes": 21424
         }
       },
       "live": true
@@ -32645,8 +32637,8 @@
       "media": {
         "image": "https://i.ytimg.com/vi/ZK4gM7RC1M0/hqdefault.jpg",
         "engagement": {
-          "views": 6111219,
-          "likes": 159756
+          "views": 6111408,
+          "likes": 159758
         }
       },
       "live": true
@@ -32666,7 +32658,7 @@
       "media": {
         "image": "https://i.ytimg.com/vi/RTRT794IQBg/hqdefault.jpg",
         "engagement": {
-          "views": 3188274,
+          "views": 3188309,
           "likes": 158003
         }
       },
@@ -32687,8 +32679,8 @@
       "media": {
         "image": "https://i.ytimg.com/vi/8quWUSZCW5g/hqdefault.jpg",
         "engagement": {
-          "views": 8790769,
-          "likes": 195121
+          "views": 8791503,
+          "likes": 195122
         }
       },
       "live": true
@@ -32708,7 +32700,7 @@
       "media": {
         "image": "https://i.ytimg.com/vi/aPhrTOg1RUk/hqdefault.jpg",
         "engagement": {
-          "views": 6651855,
+          "views": 6651896,
           "likes": 244291
         }
       },
@@ -32729,7 +32721,7 @@
       "media": {
         "image": "https://i.ytimg.com/vi/BZz-zGwTY4A/hqdefault.jpg",
         "engagement": {
-          "views": 625592,
+          "views": 625605,
           "likes": 34375
         }
       },
@@ -32750,7 +32742,7 @@
       "media": {
         "image": "https://i.ytimg.com/vi/7gDKbT_l2us/hqdefault.jpg",
         "engagement": {
-          "views": 7887126,
+          "views": 7887261,
           "likes": 300974
         }
       },
@@ -32771,7 +32763,7 @@
       "media": {
         "image": "https://i.ytimg.com/vi/p4AdFD3E2ok/hqdefault.jpg",
         "engagement": {
-          "views": 15712482,
+          "views": 15713072,
           "likes": 252461
         }
       },
@@ -32811,8 +32803,8 @@
       "media": {
         "image": "https://i.ytimg.com/vi/YHbtaWr6lj8/hqdefault.jpg",
         "engagement": {
-          "views": 4026217,
-          "likes": 140611
+          "views": 4026449,
+          "likes": 140613
         }
       },
       "live": true
@@ -32832,7 +32824,7 @@
       "media": {
         "image": "https://i.ytimg.com/vi/t3Vah8sUFgI/hqdefault.jpg",
         "engagement": {
-          "views": 1977375,
+          "views": 1977379,
           "likes": 133705
         }
       },
@@ -32853,7 +32845,7 @@
       "media": {
         "image": "https://i.ytimg.com/vi/smQsfNw_7V4/hqdefault.jpg",
         "engagement": {
-          "views": 3325840,
+          "views": 3325841,
           "likes": 149374
         }
       },
@@ -32893,7 +32885,7 @@
       "media": {
         "image": "https://i.ytimg.com/vi/-CRXUeTmNtE/hqdefault.jpg",
         "engagement": {
-          "views": 1440918,
+          "views": 1440932,
           "likes": 86112
         }
       },
@@ -32914,8 +32906,8 @@
       "media": {
         "image": "https://i.ytimg.com/vi/4fVOF2PiHnc/hqdefault.jpg",
         "engagement": {
-          "views": 7090990,
-          "likes": 195174
+          "views": 7091367,
+          "likes": 195176
         }
       },
       "live": true
@@ -32935,7 +32927,7 @@
       "media": {
         "image": "https://i.ytimg.com/vi/B-8zmGr0geQ/hqdefault.jpg",
         "engagement": {
-          "views": 4865879,
+          "views": 4866124,
           "likes": 119141
         }
       },
@@ -32956,7 +32948,7 @@
       "media": {
         "image": "https://i.ytimg.com/vi/vRBsaJPkt2Q/hqdefault.jpg",
         "engagement": {
-          "views": 5042747,
+          "views": 5042798,
           "likes": 203080
         }
       },
@@ -32977,7 +32969,7 @@
       "media": {
         "image": "https://i.ytimg.com/vi/7AGvXqviRys/hqdefault.jpg",
         "engagement": {
-          "views": 3437157,
+          "views": 3437325,
           "likes": 47805
         }
       },
@@ -35835,49 +35827,49 @@
       "error": null
     },
     "bluesky murfalo https://public.api.bsky.app/xrpc/app.bsky.graph.getFollows?actor=murfalo.bsky.social": {
-      "startedMicros": 1796114132858323,
+      "startedMicros": 1796128706074003,
       "error": null,
       "limit": 10,
       "followsCount": 2
     },
     "bluesky tim-oreilly https://public.api.bsky.app/xrpc/app.bsky.graph.getFollows?actor=timoreilly.bsky.social": {
-      "startedMicros": 1796114132858498,
+      "startedMicros": 1796128706074189,
       "error": null,
       "limit": 10,
       "followsCount": 28
     },
     "bluesky simon-willison https://public.api.bsky.app/xrpc/app.bsky.graph.getFollows?actor=simonwillison.net": {
-      "startedMicros": 1796114132858511,
+      "startedMicros": 1796128706074195,
       "error": null,
       "limit": 10,
       "followsCount": 1486
     },
     "bluesky contrapoints https://public.api.bsky.app/xrpc/app.bsky.graph.getFollows?actor=contrapoints.bsky.social": {
-      "startedMicros": 1796114132858530,
+      "startedMicros": 1796128706074211,
       "error": null,
       "limit": 10,
       "followsCount": 134
     },
     "bluesky roxane-gay https://public.api.bsky.app/xrpc/app.bsky.graph.getFollows?actor=roxanegay.bsky.social": {
-      "startedMicros": 1796114133076837,
+      "startedMicros": 1796128706200081,
       "error": null,
       "limit": 10,
       "followsCount": 292
     },
     "bluesky trixie-mattel https://public.api.bsky.app/xrpc/app.bsky.graph.getFollows?actor=trixiemattel.bsky.social": {
-      "startedMicros": 1796114133086820,
+      "startedMicros": 1796128706206347,
       "error": null,
       "limit": 10,
       "followsCount": 2
     },
     "bluesky feed-5c39559b6669a47bb5b1 https://public.api.bsky.app/xrpc/app.bsky.graph.getFollows?actor=asapdiscovery.bsky.social": {
-      "startedMicros": 1796114133184297,
+      "startedMicros": 1796128706264605,
       "error": null,
       "limit": 10,
       "followsCount": 12
     },
     "bluesky karpathy https://public.api.bsky.app/xrpc/app.bsky.graph.getFollows?actor=karpathy.bsky.social": {
-      "startedMicros": 1796114132858478,
+      "startedMicros": 1796128706074174,
       "error": null,
       "limit": 10,
       "followsCount": 13
@@ -36127,7 +36119,7 @@
       "error": null
     },
     "bluesky feed-3dc6c6b3f97496c514d0 https://public.api.bsky.app/xrpc/app.bsky.graph.getFollows?actor=tressiemcphd.bsky.social": {
-      "startedMicros": 1796114133231142,
+      "startedMicros": 1796128706268070,
       "error": null,
       "limit": 10,
       "followsCount": 185
