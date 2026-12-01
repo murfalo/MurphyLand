@@ -23,7 +23,7 @@ Maintain a list of first-degree connections (say people, organizations, blogs, p
 
 A GitHub Action (`.github/workflows/daily.yml`) refreshes feeds every 4 hours, saves a daily snapshot, builds `dist/`, and deploys to GitHub Pages. On page load and refresh, the browser also fetches live updates directly from Hacker News, Bluesky, and CORS-enabled RSS/Atom feeds.
 
-Any RSS/Atom feed works out of the box. Add `ourspace:following`, `ourspace:taste`, and optional `ourspace:logo` tags (under `xmlns:ourspace="https://github.com/murfalo/MurphyLand"`, as on [murfalo.com/rss.xml](https://murfalo.com/rss.xml)) to form a network of compatible feeds for 2nd-degree discovery and personalized ranking.
+Any RSS/Atom feed works out of the box. Add `ourspace:following`, `ourspace:taste`, and optional `ourspace:logo` tags (under `xmlns:ourspace="https://github.com/murfalo/MurphyLand"`, as on [murfalo.com/rss.xml](https://murfalo.com/rss.xml)) to form a network of compatible feeds for 2nd-degree discovery and personalized ranking. Works solo today, and the more people publish their follows and tastes in RSS, the richer everyone's discovery graph gets.
 
 Entering the Konami code (`↑ ↑ ↓ ↓ ← → ← → B A Enter`) opens admin mode, where you can paste a repo-scoped GitHub PAT (`Contents: Read and write` on this repo only) to commit edits to `data/state.json`.
 
