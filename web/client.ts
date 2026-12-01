@@ -974,6 +974,7 @@ export async function fetchLiveFeeds(
   const bskyHop2: Array<{ authorId: string; handle: string; source: Source }> = [];
   const rssTargets: Array<{ authorId: string; source: Source }> = [];
   const seenBsky = new Set<string>();
+  const seenRss = new Set<string>();
 
   for (const p of graph.people.values()) {
     if (p.hop == null || p.muted) continue;
@@ -994,8 +995,10 @@ export async function fetchLiveFeeds(
         continue;
       }
       if (p.hop <= 1 && (s.adapter === 'rss' || s.adapter === 'atom' || s.adapter === 'ourspace')) {
+        if (seenRss.has(uri)) continue;
         const host = new URL(uri).hostname.toLowerCase();
-        if (/(?:youtube\.com|github\.com|letterboxd\.com|myanimelist\.net|scholar\.google\.com|openalex\.org|gwern\.net)$/i.test(host)) continue;
+        if (/(?:^|\.)(?:youtube\.com|github\.com|letterboxd\.com|myanimelist\.net|scholar\.google\.com|openalex\.org|gwern\.net|substack\.com|bearblog\.dev|oreilly\.com|thoughtforms\.life)$/i.test(host)) continue;
+        seenRss.add(uri);
         rssTargets.push({ authorId: p.id, source: s });
       }
     }
