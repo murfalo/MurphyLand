@@ -506,8 +506,29 @@ const FORMAT_NOUNS = new Set([
   'reading', 'video', 'youtube', 'podcast', 'episode', 'code', 'coding', 'review', 'log'
 ]);
 
+const TOPIC_EXPANSIONS: Record<string, readonly string[]> = {
+  politic: ['political', 'politician', 'trump', 'biden', 'gop', 'republican', 'democrat', 'democratic', 'senate', 'senator', 'congress', 'congressional', 'election', 'president', 'presidential', 'tariff', 'lawmaker', 'governor', 'partisan', 'legislation', 'geopolitic', 'geopolitical', 'maga', 'voter', 'ballot', 'filibuster', 'lobbying', 'diplomacy'],
+  political: ['politic', 'politician', 'trump', 'biden', 'gop', 'republican', 'democrat', 'democratic', 'senate', 'senator', 'congress', 'election', 'president', 'presidential', 'tariff', 'lawmaker', 'governor', 'partisan', 'legislation', 'geopolitic', 'maga'],
+  crypto: ['cryptocurrency', 'bitcoin', 'btc', 'ethereum', 'blockchain', 'web3', 'nft', 'memecoin', 'stablecoin', 'solana', 'coinbase', 'binance', 'defi', 'altcoin', 'dogecoin', 'polymarket'],
+  cryptocurrency: ['crypto', 'bitcoin', 'btc', 'ethereum', 'blockchain', 'web3', 'nft', 'memecoin', 'stablecoin', 'solana', 'coinbase', 'binance', 'defi'],
+  ai: ['llm', 'chatgpt', 'openai', 'anthropic', 'claude', 'gpt', 'genai', 'neural', 'transformer', 'agentic', 'deepmind'],
+  biology: ['biotech', 'protein', 'genome', 'genomic', 'molecular', 'dna', 'rna', 'enzyme', 'kinase', 'cellular', 'biochemistry', 'pharma', 'clinical', 'therapeutics', 'neuroscience', 'genetics', 'peptide', 'antibody', 'hydrolase'],
+  biotech: ['biology', 'protein', 'genome', 'genomic', 'molecular', 'enzyme', 'kinase', 'pharma', 'clinical', 'therapeutics', 'drug', 'peptide', 'antibody'],
+  math: ['mathematics', 'theorem', 'proof', 'lean', 'mathlib', 'algebra', 'calculus', 'topology', 'geometry', 'combinatorics', 'probability', 'statistics', 'statistical', 'equation'],
+  security: ['cybersecurity', 'malware', 'vulnerability', 'exploit', 'ransomware', 'spyware', 'phishing', 'infosec', 'cryptography', 'encryption', 'surveillance', 'backdoor'],
+  software: ['compiler', 'linux', 'kernel', 'database', 'sqlite', 'postgres', 'rust', 'typescript', 'python', 'javascript', 'wasm', 'browser', 'debugger', 'algorithm', 'distributed', 'kubernetes'],
+  programming: ['compiler', 'linux', 'kernel', 'database', 'sqlite', 'postgres', 'rust', 'typescript', 'python', 'javascript', 'wasm', 'debugger', 'algorithm'],
+  system: ['compiler', 'linux', 'kernel', 'database', 'distributed', 'network', 'hardware', 'browser', 'runtime', 'concurrency'],
+  science: ['physics', 'chemistry', 'biology', 'astronomy', 'neuroscience', 'quantum', 'preprint', 'hypothesis', 'experiment'],
+  drama: ['gossip', 'scandal', 'feud', 'celebrity', 'tabloid', 'influencer', 'paparazzi'],
+  gossip: ['drama', 'scandal', 'feud', 'celebrity', 'tabloid', 'influencer', 'paparazzi'],
+  sport: ['nfl', 'nba', 'mlb', 'nhl', 'fifa', 'soccer', 'football', 'basketball', 'baseball', 'playoff', 'quarterback', 'championship'],
+  finance: ['stock', 'nasdaq', 'hedge', 'earnings', 'ipo', 'valuation', 'recession', 'inflation', 'dividend']
+};
+
 export function parseTaste(tasteText = ''): Record<string, number> {
   const priors: Record<string, number> = Object.create(null);
+  const explicitKeys = new Set<string>();
   let sign = 1;
   let negKwWeight = -2.4;
   const parts = String(tasteText ?? '').toLowerCase().split(markers);
@@ -527,7 +548,20 @@ export function parseTaste(tasteText = ''): Record<string, number> {
     }
     for (const token of words(clause)) {
       const s = singular(token);
-      if (!FORMAT_NOUNS.has(s)) priors['keyword:' + s] = sign > 0 ? 0.45 : negKwWeight;
+      const baseWeight = sign > 0 ? 0.45 : negKwWeight;
+      if (!FORMAT_NOUNS.has(s)) {
+        const key = 'keyword:' + s;
+        priors[key] = baseWeight;
+        explicitKeys.add(key);
+      }
+      const related = TOPIC_EXPANSIONS[s];
+      if (related) {
+        const expWeight = rounded(baseWeight * (sign > 0 ? 0.75 : 0.85));
+        for (const term of related) {
+          const rKey = 'keyword:' + singular(term);
+          if (!explicitKeys.has(rKey)) priors[rKey] = expWeight;
+        }
+      }
     }
     if (/\b(?:routine|commits?|commit logs?|push(?:ed|es)?|pull requests?|branch activity)\b/.test(clause)) {
       for (const phrase of Object.keys(routinePatterns)) priors['keyword:' + phrase] = sign * 2.1;

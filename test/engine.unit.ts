@@ -159,9 +159,9 @@ test('ranker parses taste clauses, trains + undoes votes exactly, scores consens
   assert.ok(priors['kind:paper'] > 0 && priors['kind:film'] > 0);
   assert.ok(priors['keyword:commit'] < 0 && priors['keyword:crypto'] < 0);
 
-  // Explicit "avoid" vetoes outweigh freshness and match hyphenated title tokens
-  const avoidPriors = parseTaste('I like essays and AI. Avoid crypto and trump.');
-  assert.ok(avoidPriors['keyword:crypto'] <= -2 && avoidPriors['keyword:trump'] <= -2);
+  // Explicit "avoid" vetoes outweigh freshness, expand common topics (politics -> trump), and match hyphenated title tokens
+  const avoidPriors = parseTaste('I like essays, biology, and AI. Avoid politics and crypto.');
+  assert.ok(avoidPriors['keyword:crypto'] <= -2 && avoidPriors['keyword:trump'] <= -2 && avoidPriors['keyword:protein'] > 0 && avoidPriors['keyword:llm'] > 0);
   const vetoGraph = computeGraph(defaultSeed(), {}, { sources: {}, items: [] });
   const vetoNow = Date.parse('2026-11-28T12:00:00Z');
   const avoidedPost = scoreItem({
