@@ -1720,8 +1720,8 @@ export function bootReader({ brandName = 'Murphy land' } = {}) {
   function renderAboutPanel(): string {
     return `
       <div class="stack-md about-copy">
-        <p>The slopocalypse and its consequences have been a disaster for the human race. Murphy land is a small, statically hosted reader built on RSS and Atom that takes back control over your algorithm.</p>
-        <p>Murphy land is curated to my own tastes. Feel free to browse, or ask your agent to <a href="${GITHUB_URL}" target="_blank" rel="noopener noreferrer">fork &amp; customize your own feed</a> today!</p>
+        <p>The slopocalypse and its consequences have been a disaster for the human race. But there's never been a better time to take back control over our algorithms.</p>
+        <p>Murphy land is a small, statically hosted reader built on RSS and Atom that uses OPML blogrolls, Bluesky follow lists, and <a href="https://murfalo.com/activity/ourspace/" target="_blank" rel="noopener noreferrer">OurSpace</a> RSS tags (<code>ourspace:following</code> &amp; <code>ourspace:taste</code>) to curate content and creators according to my own tastes. Feel free to browse, or ask your agent to <a href="${GITHUB_URL}" target="_blank" rel="noopener noreferrer">fork &amp; customize your own feed</a> today!</p>
       </div>`;
   }
 
