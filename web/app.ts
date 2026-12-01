@@ -356,7 +356,7 @@ const initials = (name: unknown) => {
 function defaultLocal() {
   return {
     notifications: { channel: 'browser', browserEnabled: false, agentCadence: 'daily', feedUrl: '' },
-    prefs: { mode: 'edition', compact: false, sort: 'curated', hop: 'all', kind: 'all', author: '', theme: 'system' },
+    prefs: { mode: 'edition', compact: true, sort: 'curated', hop: 'all', kind: 'all', author: '', theme: 'system' },
     cache: null as any
   };
 }
@@ -690,7 +690,7 @@ export function bootReader({ brandName = 'Murphy land' } = {}) {
 
   const state: any = {
     mode: local.prefs.mode === 'endless' ? 'endless' : 'edition',
-    compact: Boolean(local.prefs.compact),
+    compact: local.prefs.compact !== false,
     sort: local.prefs.sort === 'chronological' ? 'chronological' : 'curated',
     hop: ['all', '0', '1', '2'].includes(local.prefs.hop) ? local.prefs.hop : 'all',
     kind: VALID_KINDS.has(local.prefs.kind) ? local.prefs.kind : 'all',
