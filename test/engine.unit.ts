@@ -159,6 +159,27 @@ test('ranker parses taste clauses, trains + undoes votes exactly, scores consens
   assert.ok(priors['kind:paper'] > 0 && priors['kind:film'] > 0);
   assert.ok(priors['keyword:commit'] < 0 && priors['keyword:crypto'] < 0);
 
+  // Explicit "avoid" vetoes outweigh freshness and match hyphenated title tokens
+  const avoidPriors = parseTaste('I like essays and AI. Avoid crypto and trump.');
+  assert.ok(avoidPriors['keyword:crypto'] <= -2 && avoidPriors['keyword:trump'] <= -2);
+  const vetoGraph = computeGraph(defaultSeed(), {}, { sources: {}, items: [] });
+  const vetoNow = Date.parse('2026-11-28T12:00:00Z');
+  const avoidedPost = scoreItem({
+    id: 'av1', authorId: 'karpathy', title: 'Another Trump-linked crypto company',
+    body: 'Longform analysis mentioning AI and blockchain markets in detail with substantive commentary.',
+    itemUri: 'https://k/crypto', sourceUri: 'https://k/rss', sourceLabel: 'Blog', adapter: 'rss', kind: 'post',
+    publishedAt: '2026-11-28T11:00:00Z', tags: [], media: {}
+  }, vetoGraph, { priors: avoidPriors, weights: new Map(), now: vetoNow });
+  const cleanPost = scoreItem({
+    id: 'cl1', authorId: 'karpathy', title: 'Notes on neural scaling',
+    body: 'Longform analysis of training dynamics and open benchmarks with substantive commentary.',
+    itemUri: 'https://k/clean', sourceUri: 'https://k/rss', sourceLabel: 'Blog', adapter: 'rss', kind: 'post',
+    publishedAt: '2026-11-27T11:00:00Z', tags: [], media: {}
+  }, vetoGraph, { priors: avoidPriors, weights: new Map(), now: vetoNow });
+  assert.ok(avoidedPost.blame.factors.some(f => f.label === 'Avoided keyword · trump' && f.delta <= -3));
+  assert.ok(avoidedPost.blame.factors.some(f => f.label === 'Avoided keyword · crypto' && f.delta <= -1.5));
+  assert.ok(avoidedPost.score < cleanPost.score - 3);
+
   const f1 = featuresFor({ id: '1', authorId: 'a', title: 'Protein design', body: '', itemUri: 'https://a/1', sourceUri: 'https://a/rss', sourceLabel: 'A', adapter: 'rss', kind: 'paper', publishedAt: null, tags: [], media: {} }, 1);
   const f2 = featuresFor({ id: '2', authorId: 'b', title: 'Release v1.2', body: '', itemUri: 'https://b/1', sourceUri: 'https://b/rss', sourceLabel: 'B', adapter: 'rss', kind: 'code', publishedAt: null, tags: [], media: {} }, 2);
   const w1 = trainModel({ '1': 1 }, { '1': f1, '2': f2 });

@@ -467,9 +467,18 @@ const stopwords = new Set(('a an the and or but as at by for from in into of on 
   'not now one so some such their them then there they this through was we were what when which who will ' +
   'would you your our my me us show less like love prefer want see very such activity routine please http https www com').split(/\s+/));
 
-const words = (text: unknown): string[] =>
-  (String(text ?? '').toLowerCase().match(/[\p{L}][\p{L}\p{N}-]*/gu) ?? [])
-    .filter(w => w.length > 1 && w.length < 50 && !stopwords.has(w));
+const words = (text: unknown): string[] => {
+  const out: string[] = [];
+  for (const raw of String(text ?? '').toLowerCase().match(/[\p{L}][\p{L}\p{N}-]*/gu) ?? []) {
+    if (raw.length > 1 && raw.length < 50 && !stopwords.has(raw)) out.push(raw);
+    if (raw.includes('-')) {
+      for (const part of raw.split('-')) {
+        if (part.length > 1 && part.length < 50 && !stopwords.has(part)) out.push(part);
+      }
+    }
+  }
+  return out;
+};
 const singular = (w: string): string => (w.endsWith('s') && !/(?:ss|us|is)$/.test(w) ? w.slice(0, -1) : w);
 
 const domains: Record<string, RegExp> = {
@@ -481,6 +490,7 @@ const domains: Record<string, RegExp> = {
 };
 const markers = /(\b(?:don['’]t\s+(?:like|want)|do\s+not\s+(?:like|want)|no more|less|fewer|avoid|hide|dislike|skip|no|not|more|prefer|enjoy|love|(?:i|we|but)\s+like)\b|[.!?;\n]+)/gi;
 const negative = /^(?:don|do not|no\b|not\b|less|fewer|avoid|hide|dislike|skip)/;
+const softNegative = /^(?:less|fewer)\b/;
 const routinePatterns: Record<string, RegExp> = {
   'commit': /\b(?:commits?|committed|commit logs?)\b/i,
   'pushed to': /\bpush(?:ed|es) (?:to |[\w./-]+)/i,
@@ -499,16 +509,25 @@ const FORMAT_NOUNS = new Set([
 export function parseTaste(tasteText = ''): Record<string, number> {
   const priors: Record<string, number> = Object.create(null);
   let sign = 1;
+  let negKwWeight = -2.4;
   const parts = String(tasteText ?? '').toLowerCase().split(markers);
   for (let i = 0; i < parts.length; i++) {
     const clause = parts[i];
-    if (i % 2) { sign = negative.test(clause) ? -1 : 1; continue; }
+    if (i % 2) {
+      if (negative.test(clause)) {
+        sign = -1;
+        negKwWeight = softNegative.test(clause) ? -1.5 : -2.4;
+      } else {
+        sign = 1;
+      }
+      continue;
+    }
     for (const [kind, pattern] of Object.entries(domains)) {
-      if (pattern.test(clause)) priors['kind:' + kind] = sign * 1.35;
+      if (pattern.test(clause)) priors['kind:' + kind] = sign * (sign < 0 ? 1.85 : 1.35);
     }
     for (const token of words(clause)) {
       const s = singular(token);
-      if (!FORMAT_NOUNS.has(s)) priors['keyword:' + s] = sign * 0.45;
+      if (!FORMAT_NOUNS.has(s)) priors['keyword:' + s] = sign > 0 ? 0.45 : negKwWeight;
     }
     if (/\b(?:routine|commits?|commit logs?|push(?:ed|es)?|pull requests?|branch activity)\b/.test(clause)) {
       for (const phrase of Object.keys(routinePatterns)) priors['keyword:' + phrase] = sign * 2.1;
@@ -810,15 +829,29 @@ export function scoreItem(
   }
   const routine = Object.entries(routinePatterns).find(([phrase, pattern]) => priors['keyword:' + phrase] && pattern.test(content));
   if (routine) add('Routine activity · ' + routine[0], priors['keyword:' + routine[0]], 'taste');
-  let kwTotal = 0;
+  const titleWords = new Set(words([item.title, ...(item.tags ?? [])].join(' ')).map(singular));
+  let kwPosTotal = 0;
+  let kwNegTotal = 0;
   for (const word of new Set(words(content).map(singular))) {
-    const weight = priors['keyword:' + word];
-    if (!weight || Object.hasOwn(routinePatterns, word)) continue;
-    const next = Math.max(-1.6, Math.min(1.6, kwTotal + weight));
-    const applied = next - kwTotal;
-    if (Math.abs(applied) >= 0.01) {
-      add('Taste keyword · ' + word, applied, 'taste');
-      kwTotal = next;
+    const baseWeight = priors['keyword:' + word];
+    if (!baseWeight || Object.hasOwn(routinePatterns, word)) continue;
+    const inTitle = titleWords.has(word);
+    if (baseWeight > 0) {
+      const w = inTitle ? baseWeight * 1.35 : baseWeight;
+      const next = Math.min(2.0, kwPosTotal + w);
+      const applied = next - kwPosTotal;
+      if (applied >= 0.01) {
+        add('Taste keyword · ' + word, applied, 'taste');
+        kwPosTotal = next;
+      }
+    } else {
+      const w = inTitle ? baseWeight * 1.5 : baseWeight;
+      const next = Math.max(-5.5, kwNegTotal + w);
+      const applied = next - kwNegTotal;
+      if (applied <= -0.01) {
+        add('Avoided keyword · ' + word, applied, 'taste');
+        kwNegTotal = next;
+      }
     }
   }
 
@@ -932,7 +965,7 @@ export function scoreItem(
 
   // 7. Bounded LinUCB-style novelty bonus for fresh, high-craft, under-explored voices
   if (
-    !wellnessFlagged && cooldown === 0 && hop !== 0 && !isWireHeadline &&
+    !wellnessFlagged && cooldown === 0 && kwNegTotal === 0 && hop !== 0 && !isWireHeadline &&
     format !== 'micro' && format !== 'short' && item.kind !== 'code' &&
     ageDays !== null && ageDays <= 7
   ) {
