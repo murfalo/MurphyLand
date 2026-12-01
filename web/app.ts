@@ -1,6 +1,7 @@
 // Murphy land client UI: dual static-JSON + local-server reader, fzf poster picker,
 // daily editions, configurable 2nd-degree discovery in Follows, Taste, Notify, and Konami Admin Mode.
 
+import { decodeModel2VecBinary } from './embed.ts';
 import {
   buildLuckyPool, clampDiscoveryLimit, dedupeItems, DEFAULT_DISCOVERY_PER_FOLLOW, featuresFor,
   MAX_DISCOVERY_PER_FOLLOW, parseDiscoveryLimit, parseTaste, pickLuckyTarget, resolvePersonPageUrl
@@ -654,6 +655,25 @@ export function renderItemHtml(item: any, _index = 0, {
 
 /* ---------- Main reader controller ---------- */
 
+const PREV_SHOWN_KEY = 'murphyland.prevShown.v1';
+
+function nextFeedSeed(): number {
+  return 1 + Math.floor(Math.random() * 1_000_000_000);
+}
+
+function loadPrevShown(): string[] {
+  try {
+    const raw = JSON.parse(sessionStorage.getItem(PREV_SHOWN_KEY) || '[]');
+    return Array.isArray(raw) ? raw.filter((s: unknown): s is string => typeof s === 'string' && s.length > 0).slice(0, 15) : [];
+  } catch { return []; }
+}
+
+function savePrevShown(ids: string[]) {
+  try {
+    sessionStorage.setItem(PREV_SHOWN_KEY, JSON.stringify(ids.slice(0, 15)));
+  } catch {}
+}
+
 export function bootReader({ brandName = 'Murphy land' } = {}) {
   const $ = (id: string) => document.getElementById(id) as any;
   const local = loadLocal();
@@ -683,9 +703,10 @@ export function bootReader({ brandName = 'Murphy land' } = {}) {
     statusError: '',
     items: [] as any[],
     rawOffset: 0, total: 0, hasMore: false, loading: false, loadingMore: false, seq: 0, offline: false,
-    tasteText: '', me: null, people: [] as any[], peopleById: new Map<string, any>(), model: {},
+    tasteText: '', me: null, people: [] as any[], peopleById: new Map<string, any>(), model: {}, semanticModel: null as string | null,
     openWhy: new Set<string>(), sheetTab: 'follows', followsView: 'following', peopleFilter: '',
     lastLuckyId: '', lastLuckyBucket: '', lastLuckyAuthorId: '', recentLuckyKeys: [] as string[], luckyPool: null as any,
+    feedSeed: nextFeedSeed(), prevShownIds: loadPrevShown(),
     rerankDirty: false, resetArmed: false, resetTimer: 0, brokenImages: new Set<string>(),
     admin: loadAdminSession(), adminCommitting: false, adminConflict: false,
     adminMessage: '', adminMessageIsError: false, adminLastCommit: null, serverDirty: false
@@ -706,6 +727,10 @@ export function bootReader({ brandName = 'Murphy land' } = {}) {
     if (staticEngine) return staticEngine;
     if (!staticInitPromise) {
       staticInitPromise = (async () => {
+        const modelFetch = fetch('./data/m2v.bin')
+          .then(r => (r.ok ? r.arrayBuffer() : null))
+          .then(buf => (buf ? decodeModel2VecBinary(buf) : null))
+          .catch(() => null);
         const res = await fetch('./data/bundle.json', { cache: 'no-cache' });
         if (!res.ok) throw new Error('Could not load feed bundle.');
         const bundle = await res.json();
@@ -728,10 +753,16 @@ export function bootReader({ brandName = 'Murphy land' } = {}) {
           if (savedDraft.committed && bundleCaughtUp) saveDraftStorage(null);
           else initialDraft = savedDraft.state;
         }
+        // Wait briefly for blink-8M so cached/fast connections get semantic ranking on first paint
+        const quickModel = await Promise.race([
+          modelFetch,
+          new Promise<null>(resolve => setTimeout(() => resolve(null), 500))
+        ]);
         const engine = createStaticEngine(bundle, {
           initialDraft,
           getSignals: () => userSignals,
           sessionStartMs,
+          semanticModel: quickModel,
           fetchEdition: async date => {
             if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) throw new Error('Invalid edition date.');
             const r = await fetch(`./data/editions/${date}.json`, { cache: 'no-cache' });
@@ -739,6 +770,18 @@ export function bootReader({ brandName = 'Murphy land' } = {}) {
             return r.json();
           }
         });
+        if (quickModel) state.semanticModel = 'blink-8M';
+        else {
+          void modelFetch.then(lateModel => {
+            if (!lateModel) return;
+            engine.setSemanticModel(lateModel);
+            state.semanticModel = 'blink-8M';
+            if (typeof window === 'undefined' || (window.scrollY < 80 && state.openWhy.size === 0 && !state.editionDate)) {
+              void loadFeed();
+            }
+            if (!$('sheet')?.hidden && state.sheetTab === 'taste') renderSheet();
+          });
+        }
         if (savedDraft?.committed && initialDraft) engine.markCommitted(initialDraft);
         const cachedLive = loadLiveCache();
         if (cachedLive && cachedLive.items.length && Date.now() - cachedLive.fetchedAt < 30 * 60_000) {
@@ -1663,6 +1706,7 @@ export function bootReader({ brandName = 'Murphy land' } = {}) {
             <button type="button" id="sheetRerankBtn" class="link-btn">Re-rank now</button>
           </div>` : ''}
         <div class="weights-grid"><div><h5>More of</h5>${weightsHtml(pos)}</div><div><h5>Less of</h5>${weightsHtml(neg)}</div></div>
+        ${state.semanticModel ? `<p class="hint">Semantic ranking: <code>${esc(state.semanticModel)}</code> (256-D Model2Vec, runs locally)</p>` : ''}
         <label class="check-row">
           <input type="checkbox" id="signalsEnabledCheck" ${userSignals.enabled ? 'checked' : ''}>
           <span>Learn from opens, read time &amp; plays (private to this browser)</span>
@@ -2141,9 +2185,18 @@ export function bootReader({ brandName = 'Murphy land' } = {}) {
     flashButton(triggerEl, 'Exported');
   }
 
+  function rotateFeedWindow() {
+    if (state.items.length && !state.editionDate && state.sort === 'curated' && !state.author) {
+      state.prevShownIds = state.items.slice(0, PAGE_SIZE).map((i: any) => i.id).filter(Boolean);
+      savePrevShown(state.prevShownIds);
+    }
+    state.feedSeed = nextFeedSeed();
+  }
+
   function resetHome() {
     closeSheet(); closeAdminModal();
     for (const p of [...openPickers]) p.close();
+    rotateFeedWindow();
     state.mode = 'edition'; state.sort = 'curated'; state.hop = 'all'; state.kind = 'all'; state.author = '';
     state.editionDate = null; state.openWhy.clear(); state.rerankDirty = false; state.statusError = '';
     persistPrefs(); syncEditionUrl(); renderEditionNav(); syncControls();
@@ -2174,6 +2227,7 @@ export function bootReader({ brandName = 'Murphy land' } = {}) {
       state.tasteText = data.me?.tasteText ?? state.tasteText;
       state.discoveryPerFollow = clampDiscoveryLimit(data.settings?.discoveryPerFollow, state.discoveryPerFollow);
       state.model = data.modelSummary || {};
+      if (data.semanticModel !== undefined) state.semanticModel = data.semanticModel || null;
       local.cache = { ...(local.cache || {}), graph: data };
       saveLocal(local);
     } catch {
@@ -2225,6 +2279,10 @@ export function bootReader({ brandName = 'Murphy land' } = {}) {
     const params = new URLSearchParams({ sort: state.sort, limit: String(PAGE_SIZE), offset: String(offset), hop: state.hop, kind: state.kind });
     if (state.author) params.set('author', state.author);
     if (state.editionDate) params.set('edition', state.editionDate);
+    else if (state.sort === 'curated' && !state.author) {
+      if (state.feedSeed) params.set('seed', String(state.feedSeed));
+      if (state.prevShownIds.length) params.set('seen', state.prevShownIds.join(','));
+    }
     try {
       const data = await api('/api/feed?' + params.toString());
       if (seq !== state.seq) return;
@@ -2241,6 +2299,9 @@ export function bootReader({ brandName = 'Murphy land' } = {}) {
       state.hasMore = Boolean(data.hasMore);
       if (!state.editionDate && typeof data.tasteText === 'string') state.tasteText = data.tasteText;
       if (!state.editionDate && state.hop === 'all' && state.kind === 'all' && !state.author) {
+        if (!append && state.sort === 'curated' && state.items.length) {
+          savePrevShown(state.items.slice(0, PAGE_SIZE).map((i: any) => i.id).filter(Boolean));
+        }
         const cachedItems = dedupeItems([...(append ? (local.cache?.feed?.items || []) : []), ...state.items]).slice(0, 120);
         local.cache = { ...(local.cache || {}), feed: { ...data, items: cachedItems } };
         saveLocal(local);
@@ -2272,6 +2333,7 @@ export function bootReader({ brandName = 'Murphy land' } = {}) {
       liveRefreshing = true;
       if (btn) { btn.classList.add('is-spinning'); btn.disabled = true; }
       try {
+        rotateFeedWindow();
         await api('/api/refresh', {});
         await reloadAll();
       } finally {
@@ -2284,7 +2346,9 @@ export function bootReader({ brandName = 'Murphy land' } = {}) {
     if (!force && cached && Date.now() - cached.fetchedAt < LIVE_CACHE_TTL_MS) return;
     liveRefreshing = true;
     if (btn) { btn.classList.add('is-spinning'); btn.disabled = true; }
+    let refreshedFeed = false;
     try {
+      if (force) rotateFeedWindow();
       const engine = await ensureStaticEngine();
       const { graph, items } = engine.liveContext();
       const res = await fetchLiveFeeds(graph, items);
@@ -2293,11 +2357,12 @@ export function bootReader({ brandName = 'Murphy land' } = {}) {
         saveLiveCache({ fetchedAt: Date.now(), items: res.items, refreshedSources: res.refreshedSources });
         if (btn) btn.title = `Live updated (${res.refreshedSources} sources · ${merged.added} new)`;
         const canRepaintQuietly = typeof window === 'undefined' || (window.scrollY < 80 && state.openWhy.size === 0);
-        if (force || canRepaintQuietly) await loadFeed();
+        if (force || canRepaintQuietly) { await loadFeed(); refreshedFeed = true; }
       }
     } catch {
       // Live refresh is best-effort; cached bundle remains visible
     } finally {
+      if (force && !refreshedFeed) await loadFeed();
       liveRefreshing = false;
       if (btn) { btn.classList.remove('is-spinning'); btn.disabled = false; }
     }

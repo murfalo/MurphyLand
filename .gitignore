@@ -4,3 +4,4 @@ node_modules/
 *.tmp
 .murphyland-*.lock
 .ourspace-*.lock
+data/m2v.bin

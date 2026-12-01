@@ -38,6 +38,13 @@ jobs:
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
         with:
           node-version: 24
+      - name: Cache Model2Vec weights
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        with:
+          path: data/m2v.bin
+          key: m2v-blink-8m-q4-v1
+      - name: Ensure Model2Vec weights
+        run: npm run fetch-model
       - name: Refresh feeds
         env:
           EVENT_NAME: ${{ github.event_name }}
@@ -84,6 +91,13 @@ jobs:
           node-version: 24
       - name: Run unit tests
         run: npm test
+      - name: Cache Model2Vec weights
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        with:
+          path: data/m2v.bin
+          key: m2v-blink-8m-q4-v1
+      - name: Ensure Model2Vec weights
+        run: npm run fetch-model
       - name: Build static site
         run: npm run build
       - name: Upload Pages artifact

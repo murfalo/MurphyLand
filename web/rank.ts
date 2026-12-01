@@ -1,5 +1,6 @@
 // Pure TypeScript deduplication, ranking, taste parsing, vote model, provenance, and shared types.
 // Zero Node.js dependencies — shared directly by the Node engine and the browser static client.
+import { cosineSim, getOrEmbedItem, type SemanticContext } from './embed.ts';
 
 export type Kind = 'post' | 'paper' | 'film' | 'music' | 'anime' | 'book' | 'video' | 'podcast' | 'code';
 export type Adapter = 'ourspace' | 'rss' | 'atom' | 'youtube' | 'scholar' | 'openalex' | 'gwern';
@@ -764,15 +765,18 @@ function uppercaseRatio(text: string): number {
   return upper / letters.length;
 }
 
-function dailyRipple(itemId: string, now: number): number {
-  const day = Math.floor(now / 86_400_000);
-  const key = day + ':' + itemId;
+function seededRipple(key: string, amplitude: number): number {
   let h = 2166136261;
   for (let i = 0; i < key.length; i++) {
     h ^= key.charCodeAt(i);
     h = Math.imul(h, 16777619);
   }
-  return (((h >>> 0) % 2001) / 1000 - 1) * 0.08;
+  return (((h >>> 0) % 2001) / 1000 - 1) * amplitude;
+}
+
+function dailyRipple(itemId: string, now: number): number {
+  const day = Math.floor(now / 86_400_000);
+  return seededRipple(day + ':' + itemId, 0.08);
 }
 
 function formatAgeLabel(ageHours: number): string {
@@ -791,12 +795,15 @@ export interface ScoreOptions {
   priorEditions?: Record<string, number>;
   signals?: UserSignals | null;
   sessionStartMs?: number;
+  semantic?: SemanticContext | null;
+  shuffleSeed?: number;
+  recentShown?: ReadonlySet<string> | null;
 }
 
 export function scoreItem(
   item: RawItem,
   graph: Graph,
-  { priors, weights, bandit, vote = 0, now = Date.now(), priorEditions, signals, sessionStartMs = now }: ScoreOptions
+  { priors, weights, bandit, vote = 0, now = Date.now(), priorEditions, signals, sessionStartMs = now, semantic = null, shuffleSeed = 0, recentShown = null }: ScoreOptions
 ): ScoredItem {
   const p = graph.people.get(item.authorId ?? '')!;
   const hop = (p.hop ?? 2) as Hop;
@@ -836,6 +843,11 @@ export function scoreItem(
     const stale = ageDays > 45 ? -Math.min(2.2, 0.015 * (ageDays - 45)) : 0;
     const net = fresh + stale;
     add((net < 0 ? 'Older paper · ' : 'Freshness · ') + formatAgeLabel(ageHours), net, 'recency');
+  } else if (format === 'video') {
+    const fresh = 2.25 * 2 ** (-ageHours / 168);
+    const stale = ageDays > 30 ? -Math.min(1.6, 0.025 * (ageDays - 30)) : 0;
+    const net = fresh + stale;
+    add((net < 0 ? 'Older video · ' : 'Freshness · ') + formatAgeLabel(ageHours), net, 'recency');
   } else {
     const fresh = 2.35 * 2 ** (-ageHours / 54);
     const stale = ageDays > 14 ? -Math.min(1.8, 0.08 * (ageDays - 14)) : 0;
@@ -853,13 +865,16 @@ export function scoreItem(
     .trim();
   const hasLinkInText = Boolean(item.media?.engagement?.hasExternal) || /https?:\/\/\S+/i.test(content);
   const isWireHeadline = item.sourceLabel === 'Hacker News' && (!item.body || item.body.trim().length < 20);
-  const kindPrior = priors['kind:' + item.kind];
+  const rawKindPrior = priors['kind:' + item.kind];
+  const videoFormatPrior = format === 'video' ? priors['kind:video'] : undefined;
+  const kindPrior = rawKindPrior ?? videoFormatPrior;
+  const kindPriorLabel = rawKindPrior !== undefined ? item.kind : 'video';
   if (kindPrior) {
     let scale = 1;
     if (format === 'micro' && item.kind === 'post' && kindPrior > 0) scale = (hasLinkInText && commentaryText.length >= 45) ? 0.65 : 0.25;
     else if (format === 'short' && kindPrior > 0) scale = 0.2;
     else if (isWireHeadline && kindPrior > 0) scale = 0.75;
-    add('Taste for ' + item.kind, kindPrior * scale, 'taste');
+    add('Taste for ' + kindPriorLabel, kindPrior * scale, 'taste');
   }
   const routine = Object.entries(routinePatterns).find(([phrase, pattern]) => priors['keyword:' + phrase] && pattern.test(content));
   if (routine) add('Routine activity · ' + routine[0], priors['keyword:' + routine[0]], 'taste');
@@ -886,6 +901,37 @@ export function scoreItem(
         add('Avoided keyword · ' + word, applied, 'taste');
         kwNegTotal = next;
       }
+    }
+  }
+
+  // 3b. Semantic Model2Vec taste matching (in-browser / local blink-8M embeddings)
+  let semanticAvoided = false;
+  const semVecEntry = semantic ? getOrEmbedItem(semantic.model, item, semantic.itemVectors) : null;
+  if (semantic && semVecEntry) {
+    let bestPosPhrase = '';
+    let bestPosSim = 0;
+    for (const phrase of semantic.positivePhrases) {
+      const sim = Math.max(cosineSim(semVecEntry.vec, phrase.vec), cosineSim(semVecEntry.titleVec, phrase.vec) * 0.92);
+      if (sim > bestPosSim) { bestPosSim = sim; bestPosPhrase = phrase.text; }
+    }
+    if (bestPosSim > 0.15) {
+      add('Semantic taste · ' + bestPosPhrase, Math.min(1.45, (bestPosSim - 0.15) * 4.6), 'taste');
+    }
+
+    let worstNegPhrase = '';
+    let worstNegDelta = 0;
+    for (const phrase of semantic.negativePhrases) {
+      const sim = Math.max(cosineSim(semVecEntry.vec, phrase.vec), cosineSim(semVecEntry.titleVec, phrase.vec) * 0.92);
+      if (sim > 0.16) {
+        const delta = phrase.strong
+          ? -Math.min(4.2, (sim - 0.16) * 14.5)
+          : -Math.min(2.6, (sim - 0.16) * 9.5);
+        if (delta < worstNegDelta) { worstNegDelta = delta; worstNegPhrase = phrase.text; }
+      }
+    }
+    if (worstNegDelta <= -0.08) {
+      add('Semantic avoid · ' + worstNegPhrase, worstNegDelta, 'taste');
+      semanticAvoided = true;
     }
   }
 
@@ -979,6 +1025,10 @@ export function scoreItem(
       }
     }
   }
+  if (recentShown?.has(item.id) && -1.45 < cooldown) {
+    cooldown = -1.45;
+    cooldownLabel = 'Shown on last view';
+  }
   if (cooldown < 0) add(cooldownLabel, cooldown, 'wellness');
 
   // 6. Contextual bandit personalization (explicit votes + private reading signals)
@@ -997,9 +1047,39 @@ export function scoreItem(
     }
   }
 
+  // 6b. Multi-interest semantic similarity to upvoted/read & downvoted items
+  if (semantic && semVecEntry) {
+    if (semantic.positiveExamples.length) {
+      let top1 = -1, top2 = -1;
+      for (const ex of semantic.positiveExamples) {
+        if (ex.id === item.id) continue;
+        const s = cosineSim(semVecEntry.vec, ex.vec) * ex.weight;
+        if (s > top1) { top2 = top1; top1 = s; }
+        else if (s > top2) top2 = s;
+      }
+      const posSim = top2 > -1 ? (top1 + top2) / 2 : top1;
+      if (posSim > 0.34) {
+        add('Semantic match · similar to likes', Math.min(1.45, (posSim - 0.34) * 5.0), 'trained');
+      }
+    }
+    if (semantic.negativeExamples.length) {
+      let top1 = -1, top2 = -1;
+      for (const ex of semantic.negativeExamples) {
+        if (ex.id === item.id) continue;
+        const s = cosineSim(semVecEntry.vec, ex.vec) * ex.weight;
+        if (s > top1) { top2 = top1; top1 = s; }
+        else if (s > top2) top2 = s;
+      }
+      const negSim = top2 > -1 ? (top1 + top2) / 2 : top1;
+      if (negSim > 0.36) {
+        add('Semantic match · similar to dislikes', -Math.min(1.85, (negSim - 0.36) * 6.0), 'trained');
+      }
+    }
+  }
+
   // 7. Bounded LinUCB-style novelty bonus for fresh, high-craft, under-explored voices
   if (
-    !wellnessFlagged && cooldown === 0 && kwNegTotal === 0 && hop !== 0 && !isWireHeadline &&
+    !wellnessFlagged && cooldown === 0 && kwNegTotal === 0 && !semanticAvoided && hop !== 0 && !isWireHeadline &&
     format !== 'micro' && format !== 'short' && item.kind !== 'code' &&
     ageDays !== null && ageDays <= 7
   ) {
@@ -1008,9 +1088,16 @@ export function scoreItem(
     if (ucb >= 0.14) add('Discovery · fresh voice', ucb, 'quality');
   }
 
-  // Tiny deterministic daily tie-break ripple so equally good items gently rotate day-to-day
-  const ripple = dailyRipple(item.id, now);
-  if (Math.abs(ripple) >= 0.02) add('Daily variety', ripple, 'quality');
+  // Deterministic daily tie-break (or bounded session exploration jitter when refreshing)
+  if (shuffleSeed > 0) {
+    const jitter = seededRipple('s' + shuffleSeed + ':' + item.id, 0.95);
+    const allowPositive = !wellnessFlagged && kwNegTotal === 0 && !semanticAvoided;
+    const applied = jitter > 0 && !allowPositive ? 0 : jitter;
+    if (Math.abs(applied) >= 0.02) add('Session variety', applied, 'quality');
+  } else {
+    const ripple = dailyRipple(item.id, now);
+    if (Math.abs(ripple) >= 0.02) add('Daily variety', ripple, 'quality');
+  }
 
   const score = factors.reduce((cents, f) => cents + Math.round(f.delta * 100), 0) / 100;
   const { id, name, handle, siteUrl, avatar, color, followed } = p;
@@ -1075,6 +1162,7 @@ export function diversifyCurated(
   const kindCounts = new Map<string, number>();
   const viaCounts = new Map<string, number>();
   let microCount = 0;
+  let videoCount = 0;
 
   for (let slot = 0; slot < slateLimit; slot++) {
     let bestIdx = 0;
@@ -1128,6 +1216,18 @@ export function diversifyCurated(
           extras.push({ label: 'Wellness pacing · deeper reads first', delta: rounded(pen), type: 'wellness' });
           adj += pen;
         }
+        const videoTarget = Math.floor((slot + 3) / 6);
+        if (cand.format === 'video' && videoCount < videoTarget && slot > 0 && prevFormat !== 'video' && aCount === 0 && item.score >= 0.4) {
+          const blocked = item.blame.factors.some(f =>
+            (f.type === 'taste' && f.delta < 0) ||
+            (f.type === 'wellness' && f.delta < 0 && String(f.label || '').startsWith('Wellness · '))
+          );
+          if (!blocked) {
+            const lift = 1.05;
+            extras.push({ label: 'Feed variety · video break', delta: lift, type: 'quality' });
+            adj += lift;
+          }
+        }
         const kCount = kindCounts.get(item.kind) ?? 0;
         const kindAllowance = 3 + Math.floor(slot / 4);
         if (kCount >= kindAllowance) {
@@ -1175,6 +1275,7 @@ export function diversifyCurated(
     const via = chosen.item.blame?.hop === 2 ? chosen.item.blame.intermediaryId : null;
     pickedVia.push(via);
     if (chosen.format === 'micro') microCount++;
+    if (chosen.format === 'video') videoCount++;
     authorCounts.set(chosen.item.author.id, (authorCounts.get(chosen.item.author.id) ?? 0) + 1);
     if (chosen.host && !GENERIC_HOSTS.has(chosen.host)) hostCounts.set(chosen.host, (hostCounts.get(chosen.host) ?? 0) + 1);
     kindCounts.set(chosen.item.kind, (kindCounts.get(chosen.item.kind) ?? 0) + 1);

@@ -19,7 +19,8 @@ import {
   parseRepoSlug, parseYouTubeSubscriptionsCsv, recordItemDwell, recordItemImpression, recordItemOpen,
   saveAdminSession, saveLiveCache, saveUserSignals, statesEqual, utf8ToBase64, validateRepoConfig, verifyGitHubToken
 } from '../web/client.ts';
-import { parseTaste, type Person, type ScoredItem } from '../web/rank.ts';
+import { buildSemanticContext, cosineSim, decodeModel2VecBinary, encodeModel2VecBinary, extractTastePhrases } from '../web/embed.ts';
+import { parseTaste, scoreItem, type Person, type ScoredItem } from '../web/rank.ts';
 
 const execFileAsync = promisify(execFile);
 
@@ -56,7 +57,7 @@ test('static builder emits valid JS, strict CSP, and achieves exact parity with 
   assert.deepEqual(built.editions, ['2026-11-27', '2026-11-28']);
 
   // Verify every emitted JS file parses cleanly as valid JS
-  for (const jsFile of ['app.js', 'rank.js', 'client.js', 'theme.js']) {
+  for (const jsFile of ['app.js', 'rank.js', 'client.js', 'embed.js', 'theme.js']) {
     await execFileAsync(process.execPath, ['--check', join(outDir, jsFile)]);
   }
   const builtHtml = await readFile(join(outDir, 'index.html'), 'utf8');
@@ -659,4 +660,69 @@ test('taste-informed Feeling Lucky mixes YouTube videos, blogs, Bluesky posts, a
   const creatorOnly = buildLuckyPool([], people);
   const cPick = pickLuckyTarget(creatorOnly, { random: () => 0 });
   assert.equal(cPick?.bucket, 'creator');
+});
+
+test('Model2Vec int4/int8 binary codec, WordPiece tokenizer, semantic taste avoidance, and multi-interest vote matching', () => {
+  // Synthetic 4-D semantic space: dim0=politics, dim1=biology, dim2=ai, dim3=music
+  const tokens = ['[PAD]', '[UNK]', 'politics', 'trump', 'senate', 'biology', 'protein', 'enzyme', 'ai', 'llm', 'music', 'album', '##s', 'general'];
+  const dim = 4;
+  const f32 = new Float32Array(tokens.length * dim);
+  const set = (tok: string, v: [number, number, number, number]) => {
+    const idx = tokens.indexOf(tok);
+    for (let j = 0; j < dim; j++) f32[idx * dim + j] = v[j];
+  };
+  set('politics', [1, 0, 0, 0]);
+  set('trump', [0.95, 0, 0, 0]);
+  set('senate', [0.9, 0, 0, 0]);
+  set('biology', [0, 1, 0, 0]);
+  set('protein', [0, 0.95, 0, 0]);
+  set('enzyme', [0, 0.9, 0, 0]);
+  set('ai', [0, 0, 1, 0]);
+  set('llm', [0, 0, 0.95, 0]);
+  set('music', [0, 0, 0, 1]);
+  set('album', [0, 0, 0, 0.95]);
+  set('##s', [0.01, 0.01, 0.01, 0.01]);
+  set('general', [0.1, 0.1, 0.1, 0.1]);
+
+  for (const bits of [4, 8] as const) {
+    const bin = encodeModel2VecBinary(tokens, f32, dim, bits);
+    const model = decodeModel2VecBinary(bin);
+    assert.equal(model.dim, 4);
+    assert.equal(model.vocabSize, tokens.length);
+    assert.equal(model.bits, bits);
+    // WordPiece subword split ("proteins" -> "protein" + "##s")
+    assert.equal(model.tokenize('proteins').length, 2);
+    assert.ok(cosineSim(model.embed('politics'), model.embed('trump senate')) > 0.95);
+    assert.ok(cosineSim(model.embed('biology'), model.embed('protein enzyme')) > 0.95);
+    assert.ok(cosineSim(model.embed('politics'), model.embed('protein enzyme')) < 0.1);
+  }
+
+  const phrases = extractTastePhrases('I like technical essays, biology, and AI. Avoid politics and drama.');
+  assert.deepEqual(phrases.positive, ['technical essays', 'biology', 'AI']);
+  assert.deepEqual(phrases.negative.map(n => [n.text, n.strong]), [['politics', true], ['drama', true]]);
+
+  const model = decodeModel2VecBinary(encodeModel2VecBinary(tokens, f32, dim, 4));
+  const people: Person[] = [
+    { id: 'me', name: 'Me', handle: '@me', bio: '', avatar: 'M', color: '#111', siteUrl: 'https://me.example/', hop: 0, followed: true, muted: false, sources: [] },
+    { id: 'a1', name: 'Author', handle: '@a', bio: '', avatar: 'A', color: '#222', siteUrl: 'https://a.example/', hop: 1, followed: true, muted: false, sources: [] }
+  ];
+  const graph = { me: people[0], people: new Map(people.map(p => [p.id, p])) };
+  const now = Date.parse('2026-12-01T12:00:00Z');
+  const rawItems = [
+    { id: 'liked-music', authorId: 'a1', title: 'Album breakdown', body: 'album music', itemUri: 'https://a.example/m1', sourceUri: 'https://a.example/rss', sourceLabel: 'Blog', adapter: 'rss', kind: 'post', publishedAt: '2026-12-01T08:00:00Z', tags: [], media: {} },
+    { id: 'new-music', authorId: 'a1', title: 'New album', body: 'music album', itemUri: 'https://a.example/m2', sourceUri: 'https://a.example/rss', sourceLabel: 'Blog', adapter: 'rss', kind: 'post', publishedAt: '2026-12-01T09:00:00Z', tags: [], media: {} },
+    { id: 'pol-post', authorId: 'a1', title: 'Trump senate update', body: 'senate trump', itemUri: 'https://a.example/p1', sourceUri: 'https://a.example/rss', sourceLabel: 'Blog', adapter: 'rss', kind: 'post', publishedAt: '2026-12-01T11:00:00Z', tags: [], media: {} },
+    { id: 'bio-post', authorId: 'a1', title: 'Enzyme design', body: 'protein enzyme', itemUri: 'https://a.example/b1', sourceUri: 'https://a.example/rss', sourceLabel: 'Blog', adapter: 'rss', kind: 'post', publishedAt: '2026-12-01T09:00:00Z', tags: [], media: {} }
+  ];
+  const tasteText = 'I like biology. Avoid politics.';
+  const sem = buildSemanticContext(model, rawItems, { tasteText, votes: { 'liked-music': 1 } });
+  const priors = parseTaste(tasteText);
+  const scoredPol = scoreItem(rawItems[2], graph, { priors, weights: new Map(), now, semantic: sem });
+  const scoredBio = scoreItem(rawItems[3], graph, { priors, weights: new Map(), now, semantic: sem });
+  const scoredMusic = scoreItem(rawItems[1], graph, { priors, weights: new Map(), now, semantic: sem });
+
+  assert.ok(scoredPol.blame.factors.some(f => f.label === 'Semantic avoid · politics' && f.delta <= -3));
+  assert.ok(scoredBio.blame.factors.some(f => f.label === 'Semantic taste · biology' && f.delta >= 1));
+  assert.ok(scoredMusic.blame.factors.some(f => f.label === 'Semantic match · similar to likes' && f.delta >= 1));
+  assert.ok(scoredBio.score > scoredPol.score + 4);
 });

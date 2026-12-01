@@ -1,8 +1,10 @@
 // Engine service, CLI runner (--refresh / --build / --snapshot), and zero-dep static site builder.
+import { existsSync } from 'node:fs';
 import { cp, mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { stripTypeScriptTypes } from 'node:module';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { buildSemanticContext, type SemanticModel, type SemanticVectorEntry } from '../web/embed.ts';
 import {
   buildLuckyPool, clampDiscoveryLimit, dedupeItems, DEFAULT_DISCOVERY_PER_FOLLOW, diversifyCurated, featuresFor,
   feedUri, MAX_DISCOVERY_PER_FOLLOW, modelSummary, newest, parseDiscoveryLimit, parseTaste, scoreItem, trainBandit,
@@ -12,6 +14,7 @@ import {
   discoverFeedUrl, discoveryInputs, discoveryKey, feedPerson, kinds, parseTwitterInput,
   resolveTwitterEntry, rootDir, type FetchOptions
 } from './fetch.ts';
+import { loadLocalModel2Vec } from './model2vec.ts';
 import { handleDirectory } from './people.ts';
 import {
   cacheKey, computeGraph, createStore, defaultDataDir, defaultTaste, editionDateKey, findArchivedItem,
@@ -143,6 +146,7 @@ export interface EngineOptions extends FetchOptions {
   dataDir?: string;
   seedGraph?: { people: Person[] };
   now?: number | (() => number);
+  semanticModel?: SemanticModel | null;
 }
 
 function priorEditionMap(dataDir: string, beforeDate: string): Record<string, number> {
@@ -167,6 +171,8 @@ export function createEngine(options: EngineOptions = {}) {
   const dataDir = store.dataDir ?? options.dataDir ?? defaultDataDir;
   const manifesto = defaultTaste();
   const currentNow = () => (typeof options.now === 'function' ? options.now() : options.now ?? Date.now());
+  const activeSemanticModel = options.semanticModel !== undefined ? options.semanticModel : loadLocalModel2Vec(dataDir);
+  const semanticVecCache = new Map<string, SemanticVectorEntry>();
   let feedVersion = 0;
   let feedCache: {
     key: string; version: number; ordered: any[]; total: number;
@@ -205,7 +211,8 @@ export function createEngine(options: EngineOptions = {}) {
       me: { id: me.id, name: me.name, feedUri: feedUri(me), tasteText: ctx.state.tasteText },
       settings: { discoveryPerFollow: clampDiscoveryLimit(ctx.state.discoveryPerFollow) },
       people: [...people.values()].map(publicPerson),
-      modelSummary: model(ctx).summary
+      modelSummary: model(ctx).summary,
+      semanticModel: activeSemanticModel ? 'blink-8M' : null
     };
   }
 
@@ -220,6 +227,10 @@ export function createEngine(options: EngineOptions = {}) {
     const author = (params.get('author') || '').trim().replace(/^@/, '').toLowerCase();
     const query = (params.get('q') || '').trim().toLowerCase();
     const editionParam = (params.get('edition') || '').trim();
+    const rawSeed = Number(params.get('seed') || 0);
+    const shuffleSeed = Number.isInteger(rawSeed) && rawSeed > 0 ? rawSeed : 0;
+    const seenList = (params.get('seen') || '').split(',').map(s => s.trim()).filter(Boolean).slice(0, 24);
+    const recentShown = seenList.length ? new Set(seenList) : null;
 
     if (editionParam) {
       if (!isValidEditionDate(editionParam)) throw problem('Invalid edition date');
@@ -247,7 +258,7 @@ export function createEngine(options: EngineOptions = {}) {
       };
     }
 
-    const cacheKeyStr = [sort, hop, kindFilter.join(','), author, query].join('\0');
+    const cacheKeyStr = [sort, hop, kindFilter.join(','), author, query, String(shuffleSeed), seenList.join(',')].join('\0');
     if (offset > 0 && sort === 'curated' && feedCache && feedCache.key === cacheKeyStr && feedCache.version === feedVersion) {
       const items = feedCache.ordered.slice(offset, offset + limit);
       return {
@@ -272,7 +283,15 @@ export function createEngine(options: EngineOptions = {}) {
       if (author && author !== 'all' && ![p.id, p.handle.replace(/^@/, '')].some(s => s.toLowerCase() === author)) return false;
       return !query || [item.title, item.body, item.sourceLabel, item.kind, item.media?.venue, p.name, p.handle, ...item.tags].join(' ').toLowerCase().includes(query);
     });
-    const rank = (i: (typeof matches)[number]) => scoreItem(i, graph, { priors, weights, bandit, now, priorEditions, vote: (state.votes[i.id] ?? 0) as Vote });
+    const semantic = buildSemanticContext(activeSemanticModel, visible, {
+      tasteText: state.tasteText, votes: state.votes, cache: semanticVecCache
+    });
+    const rank = (i: (typeof matches)[number]) => scoreItem(i, graph, {
+      priors, weights, bandit, now, priorEditions, semantic,
+      shuffleSeed: sort === 'curated' && (!author || author === 'all') ? shuffleSeed : 0,
+      recentShown: sort === 'curated' && (!author || author === 'all') ? recentShown : null,
+      vote: (state.votes[i.id] ?? 0) as Vote
+    });
     const stats = {
       totalItems: visible.length, liveItems: visible.filter(i => i.live).length,
       followingCount: (graph.me.follows ?? []).length,
@@ -304,11 +323,15 @@ export function createEngine(options: EngineOptions = {}) {
     const priors = parseTaste(state.tasteText);
     const now = currentNow();
     const priorEditions = priorEditionMap(dataDir, editionDateKey(now));
-    const visible = dedupeItems(cache.items.filter(i => {
+    const allVisible = dedupeItems(cache.items.filter(i => graph.people.get(i.authorId ?? '')?.hop != null));
+    const semantic = buildSemanticContext(activeSemanticModel, allVisible, {
+      tasteText: state.tasteText, votes: state.votes, cache: semanticVecCache
+    });
+    const visible = allVisible.filter(i => {
       const hop = graph.people.get(i.authorId ?? '')?.hop;
       return hop === 1 || hop === 2;
-    }));
-    const scored = visible.map(i => scoreItem(i, graph, { priors, weights, bandit, now, priorEditions, vote: (state.votes[i.id] ?? 0) as Vote }));
+    });
+    const scored = visible.map(i => scoreItem(i, graph, { priors, weights, bandit, now, priorEditions, semantic, vote: (state.votes[i.id] ?? 0) as Vote }));
     const pool = buildLuckyPool(scored, graph.people.values(), priors);
     luckyCache = { version: feedVersion, pool };
     return pool;
@@ -555,7 +578,11 @@ export function createEngine(options: EngineOptions = {}) {
       }
       return true;
     }));
-    const scored = visible.map(i => scoreItem(i, graph, { priors, weights, bandit, now: evalNow, priorEditions, vote: (state.votes[i.id] ?? 0) as Vote }));
+    const allForSem = dedupeItems(cache.items.filter(i => graph.people.get(i.authorId ?? '')?.hop != null));
+    const semantic = buildSemanticContext(activeSemanticModel, allForSem, {
+      tasteText: state.tasteText, votes: state.votes, cache: semanticVecCache
+    });
+    const scored = visible.map(i => scoreItem(i, graph, { priors, weights, bandit, now: evalNow, priorEditions, semantic, vote: (state.votes[i.id] ?? 0) as Vote }));
     const ordered = diversifyCurated(scored, { balanceKinds: true, tieBreak: newest });
     const items = ordered.slice(0, limit);
     const savedAt = new Date(evalNow).toISOString();
@@ -854,6 +881,10 @@ export async function buildStaticSite({
   );
 
   await writeFile(join(outDir, 'data', 'bundle.json'), JSON.stringify(bundle) + '\n', 'utf8');
+  const localModelFile = join(dataDir, 'm2v.bin');
+  if (existsSync(localModelFile)) {
+    await cp(localModelFile, join(outDir, 'data', 'm2v.bin'));
+  }
   for (const date of bundle.editions) {
     const snap = readEdition(dataDir, date);
     if (snap) await writeFile(join(outDir, 'data', 'editions', `${date}.json`), JSON.stringify(snap) + '\n', 'utf8');

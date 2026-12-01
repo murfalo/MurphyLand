@@ -1,6 +1,7 @@
 // In-browser static reader engine + Konami GitHub Contents API admin client.
 // Runs over prebuilt static JSON with zero backend; GitHub API pinned strictly to https://api.github.com.
 
+import { buildSemanticContext, type SemanticModel, type SemanticVectorEntry } from './embed.ts';
 import {
   buildLuckyPool, canonicalUrl, clampDiscoveryLimit, dedupeItems, DEFAULT_DISCOVERY_PER_FOLLOW, diversifyCurated, featuresFor,
   feedUri, MAX_DISCOVERY_PER_FOLLOW, modelSummary, newest, parseDiscoveryLimit, parseTaste, scoreItem, trainBandit,
@@ -382,12 +383,13 @@ export function diffStates(
 
 export function createStaticEngine(
   bundle: any,
-  { initialDraft = null, fetchEdition, now, getSignals, sessionStartMs }: {
+  { initialDraft = null, fetchEdition, now, getSignals, sessionStartMs, semanticModel = null }: {
     initialDraft?: any;
     fetchEdition?: (date: string) => Promise<EditionSnapshot>;
     now?: number | (() => number);
     getSignals?: () => UserSignals | null;
     sessionStartMs?: number;
+    semanticModel?: SemanticModel | null;
   } = {}
 ) {
   const fallbackTaste = bundle.defaultTaste || bundle.baseState?.tasteText || '';
@@ -398,6 +400,8 @@ export function createStaticEngine(
   const currentNow = () => (typeof now === 'function' ? now() : now ?? Date.now());
   const activeSignals = () => (typeof getSignals === 'function' ? getSignals() : null);
   const liveById = new Map<string, RawItem>();
+  let activeSemanticModel: SemanticModel | null = semanticModel ?? null;
+  const semanticVecCache = new Map<string, SemanticVectorEntry>();
   let liveRefreshedAt: string | null = null;
 
   function combinedItems(): RawItem[] {
@@ -489,7 +493,8 @@ export function createStaticEngine(
       me: { id: me.id, name: me.name, feedUri: feedUri(me), tasteText: draftState.tasteText },
       settings: { discoveryPerFollow: clampDiscoveryLimit(draftState.discoveryPerFollow) },
       people: [...people.values()].map(publicPerson),
-      modelSummary: summary
+      modelSummary: summary,
+      semanticModel: activeSemanticModel ? 'blink-8M' : null
     };
   }
 
@@ -513,6 +518,10 @@ export function createStaticEngine(
     const author = (params.get('author') || '').trim().replace(/^@/, '').toLowerCase();
     const query = (params.get('q') || '').trim().toLowerCase();
     const editionParam = (params.get('edition') || '').trim();
+    const rawSeed = Number(params.get('seed') || 0);
+    const shuffleSeed = Number.isInteger(rawSeed) && rawSeed > 0 ? rawSeed : 0;
+    const seenList = (params.get('seen') || '').split(',').map(s => s.trim()).filter(Boolean).slice(0, 24);
+    const recentShown = seenList.length ? new Set(seenList) : null;
 
     if (editionParam) {
       const snap = await loadEditionSnapshot(editionParam);
@@ -535,7 +544,7 @@ export function createStaticEngine(
       };
     }
 
-    const cacheKey = [sort, hop, kindFilter.join(','), author, query].join('\0');
+    const cacheKey = [sort, hop, kindFilter.join(','), author, query, String(shuffleSeed), seenList.join(',')].join('\0');
     if (offset > 0 && sort === 'curated' && feedCache && feedCache.key === cacheKey && feedCache.version === feedVersion) {
       const items = feedCache.ordered.slice(offset, offset + limit);
       return {
@@ -558,8 +567,13 @@ export function createStaticEngine(
       if (author && author !== 'all' && ![p.id, p.handle.replace(/^@/, '')].some(s => s.toLowerCase() === author)) return false;
       return !query || [item.title, item.body, item.sourceLabel, item.kind, item.media?.venue, p.name, p.handle, ...(item.tags || [])].join(' ').toLowerCase().includes(query);
     });
+    const semantic = buildSemanticContext(activeSemanticModel, visible, {
+      tasteText: draftState.tasteText, votes: draftState.votes, signals, cache: semanticVecCache
+    });
     const rank = (i: RawItem) => scoreItem(i, graph, {
-      priors, weights, bandit, now: nowMs, priorEditions, signals,
+      priors, weights, bandit, now: nowMs, priorEditions, signals, semantic,
+      shuffleSeed: sort === 'curated' && (!author || author === 'all') ? shuffleSeed : 0,
+      recentShown: sort === 'curated' && (!author || author === 'all') ? recentShown : null,
       sessionStartMs: sessionStartMs ?? nowMs,
       vote: (draftState.votes[i.id] ?? 0) as Vote
     });
@@ -596,12 +610,16 @@ export function createStaticEngine(
     const priors = parseTaste(draftState.tasteText);
     const nowMs = currentNow();
     const priorEditions = bundle.priorEditions && typeof bundle.priorEditions === 'object' ? bundle.priorEditions : undefined;
-    const visible = dedupeItems(combinedItems().filter((i: RawItem) => {
+    const allVisible = dedupeItems(combinedItems().filter((i: RawItem) => graph.people.get(i.authorId ?? '')?.hop != null));
+    const semantic = buildSemanticContext(activeSemanticModel, allVisible, {
+      tasteText: draftState.tasteText, votes: draftState.votes, signals, cache: semanticVecCache
+    });
+    const visible = allVisible.filter((i: RawItem) => {
       const hop = graph.people.get(i.authorId ?? '')?.hop;
       return hop === 1 || hop === 2;
-    }));
+    });
     const scored = visible.map((i: RawItem) => scoreItem(i, graph, {
-      priors, weights, bandit, now: nowMs, priorEditions, signals,
+      priors, weights, bandit, now: nowMs, priorEditions, signals, semantic,
       sessionStartMs: sessionStartMs ?? nowMs,
       vote: (draftState.votes[i.id] ?? 0) as Vote
     }));
@@ -744,6 +762,13 @@ export function createStaticEngine(
   return {
     editions, graph: graphResponse, feed, lucky, vote, taste, settings, follow, unfollow, importTwitter,
     mergeLiveItems,
+    setSemanticModel: (model: SemanticModel | null) => {
+      if (activeSemanticModel === model) return;
+      activeSemanticModel = model;
+      semanticVecCache.clear();
+      feedVersion++;
+    },
+    hasSemanticModel: () => Boolean(activeSemanticModel),
     liveContext: () => ({ graph: computeStaticGraph(bundle, draftState), items: combinedItems() }),
     exportState: () => deepClone(normalizeState(draftState, fallbackTaste)),
     exportBaseState: () => deepClone(normalizeState(baseState, fallbackTaste)),
