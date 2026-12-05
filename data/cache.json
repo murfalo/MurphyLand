@@ -1,5 +1,5 @@
 {
-  "lastRefreshedAt": "2026-12-05T00:41:25.853Z",
+  "lastRefreshedAt": "2026-12-05T03:57:05.000Z",
   "sources": {
     "murfalo https://murfalo.com/rss.xml": {
       "adapter": "ourspace",
@@ -2291,6 +2291,15 @@
       "lastSuccessAt": "2026-12-05T00:41:24.682Z",
       "status": "live",
       "error": null
+    },
+    "hackerspace https://ml.murfalo.com/HackerSpace.xml": {
+      "uri": "https://ml.murfalo.com/HackerSpace.xml",
+      "authorId": "hackerspace",
+      "startedMicros": 1796443024730681,
+      "attemptedAt": "2026-12-05T03:57:04.730Z",
+      "lastSuccessAt": null,
+      "status": "error",
+      "error": "HTTP 404 from ml.murfalo.com"
     }
   },
   "items": [
@@ -38291,6 +38300,11 @@
     {
       "fromId": "murfalo",
       "toId": "hacker-news",
+      "method": "seed"
+    },
+    {
+      "fromId": "murfalo",
+      "toId": "hackerspace",
       "method": "seed"
     },
     {
