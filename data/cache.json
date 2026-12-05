@@ -1,5 +1,5 @@
 {
-  "lastRefreshedAt": "2026-12-05T20:22:04.792Z",
+  "lastRefreshedAt": "2026-12-05T23:21:07.783Z",
   "sources": {
     "murfalo https://murfalo.com/rss.xml": {
       "adapter": "ourspace",
@@ -3123,8 +3123,8 @@
     "feed-dd1a5f46b46cd207f22f https://3blue1brown.substack.com/feed": {
       "uri": "https://3blue1brown.substack.com/feed",
       "authorId": "feed-dd1a5f46b46cd207f22f",
-      "startedMicros": 1796502122822594,
-      "attemptedAt": "2026-12-05T20:22:02.822Z",
+      "startedMicros": 1796512867658836,
+      "attemptedAt": "2026-12-05T23:21:07.658Z",
       "lastSuccessAt": null,
       "status": "error",
       "error": "HTTP 403 from 3blue1brown.substack.com"
