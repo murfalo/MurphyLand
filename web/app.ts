@@ -558,10 +558,10 @@ export function renderItemHtml(item: any, _index = 0, {
   const avatarHtml = renderAvatarMarkup({ ...author, hop }, { meId, localLogo, displayName, brokenImages }, 'av-sm');
   const showSourceLabel = item?.sourceLabel && item.sourceLabel.trim().toLowerCase() !== authorLabel.trim().toLowerCase();
   const metaParts = [
-    `<button type="button" class="byline-author" data-act="poster" data-pid="${esc(author.id)}">${avatarHtml}<span>${esc(authorLabel)}</span></button>`,
-    showSourceLabel ? `<span class="meta-sep">·</span><span>${esc(item.sourceLabel)}</span>` : '',
-    when ? `<span class="meta-sep">·</span><time datetime="${esc(item.publishedAt || '')}" title="${esc(fullDate)}">${esc(when)}</time>` : '',
-    originHtml ? `<span class="meta-sep">·</span>${originHtml}` : ''
+    `<button type="button" class="byline-author" data-act="poster" data-pid="${esc(author.id)}">${avatarHtml}<span class="byline-name">${esc(authorLabel)}</span></button>`,
+    showSourceLabel ? `<span class="meta-item meta-source"><span class="meta-sep">·</span><span class="meta-source-txt">${esc(item.sourceLabel)}</span></span>` : '',
+    when ? `<span class="meta-item meta-time"><span class="meta-sep">·</span><time datetime="${esc(item.publishedAt || '')}" title="${esc(fullDate)}">${esc(when)}</time></span>` : '',
+    originHtml ? `<span class="meta-item meta-origin"><span class="meta-sep">·</span>${originHtml}</span>` : ''
   ].filter(Boolean).join('');
 
   const hopMeta = hop === 0
