@@ -331,7 +331,10 @@ export function parseFeed(xml: string, base = ''): ParsedFeed {
   const ourspace = Boolean(taste || follows.length || nsVals.includes(OURSPACE_NS) || nsVals.includes(LEGACY_OURSPACE_NS));
   const siteUrl = href(links.find(n => rel(n, 'alternate'))) || href(child(channel, 'link')) || '';
   const items = children(channel, 'item', 'entry', 'atom:entry').map(parseEntry);
-  const isPodcast = items.some(i => Boolean(i.audio)) || Boolean(child(channel, 'itunes:category', 'itunes:author', 'itunes:type'));
+  const audioItems = items.filter(i => Boolean(i.audio)).length;
+  const isPodcast = items.length > 0
+    ? audioItems * 2 >= items.length
+    : Boolean(child(channel, 'itunes:category', 'itunes:type'));
   return {
     adapter: ourspace ? 'ourspace' : atom ? 'atom' : 'rss',
     title: clean(channel, 'title', 'atom:title'), siteUrl,

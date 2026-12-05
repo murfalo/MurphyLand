@@ -6,8 +6,8 @@ import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { buildSemanticContext, type SemanticModel, type SemanticVectorEntry } from '../web/embed.ts';
 import {
-  buildLuckyPool, clampDiscoveryLimit, dedupeItems, DEFAULT_DISCOVERY_PER_FOLLOW, diversifyCurated, featuresFor,
-  feedUri, MAX_DISCOVERY_PER_FOLLOW, modelSummary, newest, parseDiscoveryLimit, parseTaste, scoreItem, trainBandit,
+  buildLuckyPool, clampDiscoveryLimit, countFeedKinds, dedupeItems, DEFAULT_DISCOVERY_PER_FOLLOW, diversifyCurated, featuresFor,
+  feedUri, matchesKindFilter, MAX_DISCOVERY_PER_FOLLOW, modelSummary, newest, parseDiscoveryLimit, parseTaste, scoreItem, trainBandit,
   type EditionSnapshot, type LuckyPool, type Person, type Source, type State, type Vote
 } from '../web/rank.ts';
 import {
@@ -176,7 +176,7 @@ export function createEngine(options: EngineOptions = {}) {
   let feedVersion = 0;
   let feedCache: {
     key: string; version: number; ordered: any[]; total: number;
-    lastRefreshedAt: string | null; tasteText: string; stats: any;
+    lastRefreshedAt: string | null; tasteText: string; stats: any; kindCounts: Record<string, number>;
   } | null = null;
   let luckyCache: { version: number; pool: LuckyPool } | null = null;
 
@@ -240,20 +240,22 @@ export function createEngine(options: EngineOptions = {}) {
       const baseItems = (Array.isArray(snap.items) ? snap.items : []).map(item => ({
         ...item, vote: (state.votes[item.id] ?? item.vote ?? 0) as Vote
       }));
-      const matches = baseItems.filter(item => {
+      const scoped = baseItems.filter(item => {
         if (hop !== 'all' && Number(hop) !== item.blame?.hop) return false;
-        if (!kindFilter.includes('all') && !kindFilter.includes(item.kind)) return false;
         const aId = (item.author?.id || '').toLowerCase();
         const aHandle = (item.author?.handle || '').replace(/^@/, '').toLowerCase();
         if (author && author !== 'all' && aId !== author && aHandle !== author) return false;
         return !query || [item.title, item.body, item.sourceLabel, item.kind, item.media?.venue, item.author?.name, item.author?.handle, ...(item.tags || [])].join(' ').toLowerCase().includes(query);
       });
+      const kindCounts = countFeedKinds(scoped);
+      const matches = scoped.filter(item => matchesKindFilter(item, kindFilter));
       const ordered = sort === 'chronological' ? [...matches].sort(newest) : matches;
       const items = ordered.slice(offset, offset + limit);
       return {
         items, total: matches.length, offset, limit, hasMore: offset + items.length < matches.length,
         lastRefreshedAt: snap.savedAt ?? null, tasteText: snap.tasteText ?? '',
         stats: snap.stats ?? { totalItems: baseItems.length, liveItems: baseItems.length, followingCount: 0, secondHopCount: 0, upvotes: 0, downvotes: 0 },
+        kindCounts,
         editionDate: snap.date
       };
     }
@@ -263,7 +265,7 @@ export function createEngine(options: EngineOptions = {}) {
       const items = feedCache.ordered.slice(offset, offset + limit);
       return {
         items, total: feedCache.total, offset, limit, hasMore: offset + items.length < feedCache.total,
-        lastRefreshedAt: feedCache.lastRefreshedAt, tasteText: feedCache.tasteText, stats: feedCache.stats
+        lastRefreshedAt: feedCache.lastRefreshedAt, tasteText: feedCache.tasteText, stats: feedCache.stats, kindCounts: feedCache.kindCounts
       };
     }
 
@@ -275,14 +277,15 @@ export function createEngine(options: EngineOptions = {}) {
     const priorEditions = priorEditionMap(dataDir, editionDateKey(now));
     const visible = dedupeItems(cache.items.filter(i => graph.people.get(i.authorId ?? '')?.hop != null));
     const hideVoted = sort === 'curated' && (!author || author === 'all') && !query;
-    const matches = visible.filter(item => {
+    const scoped = visible.filter(item => {
       if (hideVoted && state.votes[item.id]) return false;
       const p = graph.people.get(item.authorId ?? '')!;
       if (hop !== 'all' && Number(hop) !== p.hop) return false;
-      if (!kindFilter.includes('all') && !kindFilter.includes(item.kind)) return false;
       if (author && author !== 'all' && ![p.id, p.handle.replace(/^@/, '')].some(s => s.toLowerCase() === author)) return false;
       return !query || [item.title, item.body, item.sourceLabel, item.kind, item.media?.venue, p.name, p.handle, ...item.tags].join(' ').toLowerCase().includes(query);
     });
+    const kindCounts = countFeedKinds(scoped);
+    const matches = scoped.filter(item => matchesKindFilter(item, kindFilter));
     const semantic = buildSemanticContext(activeSemanticModel, visible, {
       tasteText: state.tasteText, votes: state.votes, cache: semanticVecCache
     });
@@ -306,12 +309,12 @@ export function createEngine(options: EngineOptions = {}) {
       const ordered = (!author || author === 'all')
         ? diversifyCurated(scored, { balanceKinds: kindFilter.includes('all'), tieBreak: newest })
         : scored.sort((a, b) => b.score - a.score || newest(a, b));
-      feedCache = { key: cacheKeyStr, version: feedVersion, ordered, total: matches.length, lastRefreshedAt: cache.lastRefreshedAt, tasteText: state.tasteText, stats };
+      feedCache = { key: cacheKeyStr, version: feedVersion, ordered, total: matches.length, lastRefreshedAt: cache.lastRefreshedAt, tasteText: state.tasteText, stats, kindCounts };
       items = ordered.slice(offset, offset + limit);
     }
     return {
       items, total: matches.length, offset, limit, hasMore: offset + items.length < matches.length,
-      lastRefreshedAt: cache.lastRefreshedAt, tasteText: state.tasteText, stats
+      lastRefreshedAt: cache.lastRefreshedAt, tasteText: state.tasteText, stats, kindCounts
     };
   }
 

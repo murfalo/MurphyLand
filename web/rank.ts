@@ -586,6 +586,48 @@ function parseDurationSec(raw?: string): number | null {
   return null;
 }
 
+export function isPaperFeedUri(uri?: string): boolean {
+  if (!uri) return false;
+  try {
+    const u = new URL(uri);
+    const host = u.hostname.toLowerCase().replace(/^www\./, '');
+    if (host === 'paperswelove.org' && /^\/papers_feed\.xml$/i.test(u.pathname)) return true;
+    if ((host === 'export.arxiv.org' || host === 'rss.arxiv.org') && /^\/rss\//i.test(u.pathname)) return true;
+    if ((host === 'connect.biorxiv.org' || host === 'connect.medrxiv.org') && /xml$/i.test(u.pathname)) return true;
+  } catch {}
+  return false;
+}
+
+export function effectiveItemKind(item: {
+  kind?: string; adapter?: string; sourceUri?: string; media?: { audio?: string };
+}): string {
+  const k = item.kind || 'post';
+  if (k === 'paper' || item.adapter === 'openalex' || item.adapter === 'scholar' || isPaperFeedUri(item.sourceUri)) return 'paper';
+  if (item.adapter === 'youtube' || k === 'video') return 'video';
+  if (item.media?.audio) return 'podcast';
+  if (k === 'podcast') return 'post';
+  return k;
+}
+
+export function matchesKindFilter(
+  item: { kind?: string; adapter?: string; sourceUri?: string; media?: { audio?: string } },
+  filter: readonly string[]
+): boolean {
+  if (filter.includes('all')) return true;
+  return filter.includes(effectiveItemKind(item));
+}
+
+export function countFeedKinds(
+  items: ReadonlyArray<{ kind?: string; adapter?: string; sourceUri?: string; media?: { audio?: string } }>
+): Record<string, number> {
+  const counts: Record<string, number> = { post: 0, paper: 0, video: 0, podcast: 0 };
+  for (const item of items) {
+    const eff = effectiveItemKind(item);
+    if (eff in counts) counts[eff]++;
+  }
+  return counts;
+}
+
 export function classifyFormat(item: RawItem): ItemFormat {
   const uri = String(item.itemUri ?? '');
   const titleTags = String(item.title ?? '') + ' ' + (item.tags ?? []).join(' ');
@@ -595,8 +637,8 @@ export function classifyFormat(item: RawItem): ItemFormat {
     return 'short';
   }
   if (isSocialSyndication(item)) return 'micro';
-  if (item.kind === 'paper' || item.adapter === 'openalex' || item.adapter === 'scholar') return 'paper';
-  if (item.kind === 'podcast' || Boolean(item.media?.audio)) return 'podcast';
+  if (item.kind === 'paper' || item.adapter === 'openalex' || item.adapter === 'scholar' || isPaperFeedUri(item.sourceUri)) return 'paper';
+  if (Boolean(item.media?.audio)) return 'podcast';
   if (isYt) return 'video';
   if (item.kind === 'film' || item.kind === 'music' || item.kind === 'anime' || item.kind === 'book') return 'review';
   return 'longform';

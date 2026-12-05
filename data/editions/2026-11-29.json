@@ -20,7 +20,7 @@
       "sourceUri": "https://hunterharris.substack.com/feed",
       "sourceLabel": "Hung Up",
       "adapter": "rss",
-      "kind": "film",
+      "kind": "post",
       "publishedAt": "2026-11-29T23:43:29.000Z",
       "tags": [],
       "media": {
@@ -579,7 +579,7 @@
       "sourceUri": "https://www.youtube.com/feeds/videos.xml?channel_id=UCoOss5XiPpnLHGmLrBvNkJg",
       "sourceLabel": "YouTube",
       "adapter": "youtube",
-      "kind": "film",
+      "kind": "video",
       "publishedAt": "2026-11-23T17:00:26.000Z",
       "tags": [],
       "media": {
@@ -803,7 +803,7 @@
       "sourceUri": "https://www.youtube.com/feeds/videos.xml?channel_id=UCt7fwAhXDy3oNFTAzF2o8Pw",
       "sourceLabel": "YouTube",
       "adapter": "youtube",
-      "kind": "music",
+      "kind": "video",
       "publishedAt": "2026-11-23T22:13:28.000Z",
       "tags": [],
       "media": {
@@ -1045,7 +1045,7 @@
       "sourceUri": "https://audacity.substack.com/feed",
       "sourceLabel": "The Audacity",
       "adapter": "rss",
-      "kind": "book",
+      "kind": "post",
       "publishedAt": "2026-11-23T21:30:28.000Z",
       "tags": [],
       "media": {
@@ -1678,7 +1678,7 @@
       "sourceUri": "https://donmoynihan.substack.com/feed",
       "sourceLabel": "Can We Still Govern?",
       "adapter": "rss",
-      "kind": "podcast",
+      "kind": "post",
       "publishedAt": "2026-11-27T14:11:01.000Z",
       "tags": [],
       "media": {
@@ -2232,7 +2232,7 @@
       "sourceUri": "https://complexly.org/feed/",
       "sourceLabel": "Complexly",
       "adapter": "rss",
-      "kind": "podcast",
+      "kind": "post",
       "publishedAt": "2026-11-25T20:32:19.000Z",
       "tags": [
         "Uncategorized"
@@ -2340,7 +2340,7 @@
       "sourceUri": "https://www.youtube.com/feeds/videos.xml?channel_id=UCt7fwAhXDy3oNFTAzF2o8Pw",
       "sourceLabel": "YouTube",
       "adapter": "youtube",
-      "kind": "music",
+      "kind": "video",
       "publishedAt": "2026-11-23T06:07:36.000Z",
       "tags": [],
       "media": {
@@ -2457,7 +2457,7 @@
       "sourceUri": "https://hunterharris.substack.com/feed",
       "sourceLabel": "Hung Up",
       "adapter": "rss",
-      "kind": "film",
+      "kind": "post",
       "publishedAt": "2026-11-22T02:48:55.000Z",
       "tags": [],
       "media": {
@@ -2665,7 +2665,7 @@
       "sourceUri": "https://audacity.substack.com/feed",
       "sourceLabel": "The Audacity",
       "adapter": "rss",
-      "kind": "book",
+      "kind": "post",
       "publishedAt": "2026-11-18T19:56:49.000Z",
       "tags": [],
       "media": {
@@ -3433,7 +3433,7 @@
       "sourceUri": "https://www.youtube.com/feeds/videos.xml?channel_id=UCjNErCQgCndSOl6t33m1-nQ",
       "sourceLabel": "YouTube",
       "adapter": "youtube",
-      "kind": "anime",
+      "kind": "video",
       "publishedAt": "2026-11-27T17:00:18.000Z",
       "tags": [],
       "media": {
@@ -4040,7 +4040,7 @@
       "sourceUri": "https://hunterharris.substack.com/feed",
       "sourceLabel": "Hung Up",
       "adapter": "rss",
-      "kind": "film",
+      "kind": "post",
       "publishedAt": "2026-11-18T00:39:26.000Z",
       "tags": [],
       "media": {
@@ -4494,7 +4494,7 @@
       "sourceUri": "https://audacity.substack.com/feed",
       "sourceLabel": "The Audacity",
       "adapter": "rss",
-      "kind": "book",
+      "kind": "post",
       "publishedAt": "2026-11-17T14:15:34.000Z",
       "tags": [],
       "media": {
@@ -4961,7 +4961,7 @@
       "sourceUri": "https://donmoynihan.substack.com/feed",
       "sourceLabel": "Can We Still Govern?",
       "adapter": "rss",
-      "kind": "podcast",
+      "kind": "post",
       "publishedAt": "2026-11-25T13:34:01.000Z",
       "tags": [],
       "media": {
@@ -5316,7 +5316,7 @@
       "sourceUri": "https://www.youtube.com/feeds/videos.xml?channel_id=UCt7fwAhXDy3oNFTAzF2o8Pw",
       "sourceLabel": "YouTube",
       "adapter": "youtube",
-      "kind": "music",
+      "kind": "video",
       "publishedAt": "2026-11-18T21:08:21.000Z",
       "tags": [],
       "media": {
@@ -6132,7 +6132,7 @@
       "sourceUri": "https://audacity.substack.com/feed",
       "sourceLabel": "The Audacity",
       "adapter": "rss",
-      "kind": "book",
+      "kind": "post",
       "publishedAt": "2026-11-16T14:10:34.000Z",
       "tags": [],
       "media": {

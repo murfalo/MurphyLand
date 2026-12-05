@@ -674,7 +674,7 @@
       "sourceUri": "https://donmoynihan.substack.com/feed",
       "sourceLabel": "Can We Still Govern?",
       "adapter": "rss",
-      "kind": "podcast",
+      "kind": "post",
       "publishedAt": "2026-12-01T12:38:27.000Z",
       "tags": [],
       "media": {
@@ -1069,7 +1069,7 @@
       "sourceUri": "https://www.youtube.com/feeds/videos.xml?channel_id=UCt7fwAhXDy3oNFTAzF2o8Pw",
       "sourceLabel": "YouTube",
       "adapter": "youtube",
-      "kind": "music",
+      "kind": "video",
       "publishedAt": "2026-11-16T21:15:03.000Z",
       "tags": [],
       "media": {
@@ -1186,7 +1186,7 @@
       "sourceUri": "https://audacity.substack.com/feed",
       "sourceLabel": "The Audacity",
       "adapter": "rss",
-      "kind": "book",
+      "kind": "post",
       "publishedAt": "2026-12-02T03:26:26.000Z",
       "tags": [],
       "media": {
@@ -1396,7 +1396,7 @@
       "sourceUri": "https://hunterharris.substack.com/feed",
       "sourceLabel": "Hung Up",
       "adapter": "rss",
-      "kind": "film",
+      "kind": "post",
       "publishedAt": "2026-12-02T01:37:26.000Z",
       "tags": [],
       "media": {
@@ -1856,7 +1856,7 @@
       "sourceUri": "https://asimovaddendum.substack.com/feed",
       "sourceLabel": "Asimov’s Addendum",
       "adapter": "rss",
-      "kind": "podcast",
+      "kind": "post",
       "publishedAt": "2026-11-17T13:04:13.000Z",
       "tags": [],
       "media": {
@@ -2604,7 +2604,7 @@
       "sourceUri": "https://www.oneusefulthing.org/feed",
       "sourceLabel": "One Useful Thing",
       "adapter": "rss",
-      "kind": "podcast",
+      "kind": "post",
       "publishedAt": "2026-11-30T22:03:20.000Z",
       "tags": [],
       "media": {
@@ -4492,7 +4492,7 @@
       "sourceUri": "https://www.youtube.com/feeds/videos.xml?channel_id=UCt7fwAhXDy3oNFTAzF2o8Pw",
       "sourceLabel": "YouTube",
       "adapter": "youtube",
-      "kind": "music",
+      "kind": "video",
       "publishedAt": "2026-11-18T21:08:21.000Z",
       "tags": [],
       "media": {
@@ -7172,7 +7172,7 @@
       "sourceUri": "https://asimovaddendum.substack.com/feed",
       "sourceLabel": "Asimov’s Addendum",
       "adapter": "rss",
-      "kind": "podcast",
+      "kind": "post",
       "publishedAt": "2026-11-13T13:04:29.000Z",
       "tags": [],
       "media": {

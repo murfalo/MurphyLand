@@ -7,7 +7,7 @@ import type { AddressInfo } from 'node:net';
 import { createServer } from '../server.ts';
 import {
   applePodcastId, blueskyHandle, discoverFeedUrl, discoverPrimaryFeedFromBluesky, discoveryInputs,
-  enrichHackerNewsEngagement, extractBioFeedCandidates, fetchSource, isPrivateIp, isPublicHost,
+  enrichHackerNewsEngagement, extractBioFeedCandidates, fetchSource, guessSource, isPrivateIp, isPublicHost,
   matchDiscovery, normalizeFeed, parseGwernBlogIndex, parseOpenAlex, parseScholar, parseTwitterInput,
   readDiscoveryList, resolveApplePodcastFeed, resolveTwitterEntry, resolveYouTubeFeed
 } from '../engine/fetch.ts';
@@ -16,7 +16,7 @@ import { cacheKey, computeGraph, createStore, provenance, refreshFeeds } from '.
 import { createEngine, runRefresh, transpileTs } from '../engine/service.ts';
 import { blogrollLink, decodeEntities, excerpt, exportOurSpaceXml, parseFeed, parseOpml, plainText } from '../engine/xml.ts';
 import {
-  clampDiscoveryLimit, classifyFormat, dedupeItems, diversifyCurated, featuresFor, modelSummary,
+  clampDiscoveryLimit, classifyFormat, countFeedKinds, dedupeItems, diversifyCurated, featuresFor, matchesKindFilter, modelSummary,
   parseDiscoveryLimit, parseTaste, scoreItem, trainBandit, trainModel, type RawItem, type UserSignals
 } from '../web/rank.ts';
 
@@ -527,6 +527,43 @@ test('joy & wellness recommender: formats, guards, prior-edition cooldown, impli
   assert.ok(podPriors['kind:podcast'] > 0 && podPriors['keyword:podcast'] === undefined);
   const scoredPod = scoreItem(fetchedPod.items[0], graph, { priors: podPriors, weights: emptyWeights, now });
   assert.ok(scoredPod.blame.factors.some(f => f.label === 'Podcast episode' && f.delta === 0.7));
+
+  // Newsletters with <itunes:*> headers or sparse audio enclosures must not promote plain text posts to podcast
+  const itunesBlogRss = '<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd"><channel><title>Text Substack</title>' +
+    '<itunes:author>Writer</itunes:author><itunes:category text="Technology"/>' +
+    '<item><title>Essay 1</title><link>https://sub.example/1</link><description>Text only.</description></item>' +
+    '<item><title>Essay 2</title><link>https://sub.example/2</link><description>Also text.</description></item></channel></rss>';
+  const parsedBlog = parseFeed(itunesBlogRss, 'https://sub.example/feed');
+  assert.equal(parsedBlog.isPodcast, false);
+  const fetchedBlog = await fetchSource(
+    { uri: 'https://sub.example/feed', adapter: 'rss', kind: 'post', label: 'Substack' }, 'writer',
+    mockNet({ 'https://sub.example/feed': itunesBlogRss })
+  );
+  assert.deepEqual(fetchedBlog.items.map(i => i.kind), ['post', 'post']);
+
+  const hybridRss = '<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd"><channel><title>Hybrid</title>' +
+    '<itunes:author>Host</itunes:author>' +
+    '<item><title>Text A</title><link>https://hyb.example/a</link></item>' +
+    '<item><title>Text B</title><link>https://hyb.example/b</link></item>' +
+    '<item><title>Text C</title><link>https://hyb.example/c</link></item>' +
+    '<item><title>Audio Ep</title><link>https://hyb.example/ep</link><enclosure url="https://hyb.example/ep.mp3" type="audio/mpeg" length="99"/></item></channel></rss>';
+  const fetchedHybrid = await fetchSource(
+    { uri: 'https://hyb.example/feed', adapter: 'rss', kind: 'post', label: 'Hybrid' }, 'host',
+    mockNet({ 'https://hyb.example/feed': hybridRss })
+  );
+  assert.deepEqual(fetchedHybrid.items.map(i => i.kind), ['post', 'post', 'post', 'podcast']);
+
+  assert.equal(guessSource('https://paperswelove.org/papers_feed.xml').kind, 'paper');
+  assert.equal(guessSource('https://export.arxiv.org/rss/cs.AI').kind, 'paper');
+  const stalePod = { kind: 'podcast', adapter: 'rss', sourceUri: 'https://sub.example/feed', media: {} };
+  const ytTopic = { kind: 'film', adapter: 'youtube', sourceUri: 'https://www.youtube.com/feeds/videos.xml?channel_id=UC1', media: {} };
+  const pwlItem = { kind: 'post', adapter: 'atom', sourceUri: 'https://paperswelove.org/papers_feed.xml', media: {} };
+  const realPod = { kind: 'podcast', adapter: 'rss', sourceUri: 'https://pod.example/rss', media: { audio: 'https://pod.example/1.mp3' } };
+  assert.equal(matchesKindFilter(stalePod, ['podcast']), false);
+  assert.equal(matchesKindFilter(stalePod, ['post']), true);
+  assert.equal(matchesKindFilter(ytTopic, ['video']), true);
+  assert.equal(matchesKindFilter(pwlItem, ['paper']), true);
+  assert.deepEqual(countFeedKinds([stalePod, ytTopic, pwlItem, realPod]), { post: 1, paper: 1, video: 1, podcast: 1 });
 
   // Multi-source link aggregators (distinct external domains) get a gentler repeat ramp than single-voice authors,
   // while still blocking back-to-back stacking and penalizing repeated target domains

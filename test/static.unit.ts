@@ -11,7 +11,7 @@ import { buildStaticSite, createEngine, runRefresh } from '../engine/service.ts'
 import { parseFeed } from '../engine/xml.ts';
 import {
   buildClientOurSpaceXml, buildLuckyPool, editionTimeline, filterPostersFzf, formatCount, formatDurationLabel, formatInlineText,
-  formatUriLabel, highlightFuzzy, nextTheme, personPageUrl, pickLuckyConnection, pickLuckyTarget, renderFeedSpinner, renderItemHtml,
+  formatUriLabel, highlightFuzzy, KINDS, nextTheme, personPageUrl, pickLuckyConnection, pickLuckyTarget, renderFeedSpinner, renderItemHtml,
   renderWhyHtml, resolveTheme, safeUrl
 } from '../web/app.ts';
 import {
@@ -73,6 +73,7 @@ test('static builder emits valid JS, strict CSP, and achieves exact parity with 
   assert.ok(hackerSpace.following.length >= 50);
   assert.ok(hackerSpace.tasteText.length > 0);
   assert.equal(new Set(hackerSpace.following).size, hackerSpace.following.length);
+  assert.deepEqual(KINDS.map(([k]) => k), ['all', 'post', 'paper', 'video', 'podcast']);
 
   const bundle = JSON.parse(await readFile(join(outDir, 'data/bundle.json'), 'utf8'));
   assert.equal(bundle.repo.name, 'MurphyLand');

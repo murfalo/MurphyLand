@@ -4684,7 +4684,7 @@
       "sourceUri": "https://www.youtube.com/feeds/videos.xml?channel_id=UCt7fwAhXDy3oNFTAzF2o8Pw",
       "sourceLabel": "YouTube",
       "adapter": "youtube",
-      "kind": "music",
+      "kind": "video",
       "publishedAt": "2026-12-04T22:54:27.000Z",
       "tags": [],
       "media": {
@@ -8221,7 +8221,7 @@
       "sourceUri": "https://audacity.substack.com/feed",
       "sourceLabel": "The Audacity",
       "adapter": "rss",
-      "kind": "book",
+      "kind": "post",
       "publishedAt": "2026-12-03T18:28:41.000Z",
       "tags": [],
       "media": {
@@ -9425,7 +9425,7 @@
       "sourceUri": "https://www.youtube.com/feeds/videos.xml?channel_id=UCt7fwAhXDy3oNFTAzF2o8Pw",
       "sourceLabel": "YouTube",
       "adapter": "youtube",
-      "kind": "music",
+      "kind": "video",
       "publishedAt": "2026-12-03T04:32:32.000Z",
       "tags": [],
       "media": {
@@ -9509,7 +9509,7 @@
       "sourceUri": "https://www.computerenhance.com/feed",
       "sourceLabel": "Computer, Enhance!",
       "adapter": "rss",
-      "kind": "podcast",
+      "kind": "post",
       "publishedAt": "2026-12-03T03:31:03.000Z",
       "tags": [],
       "media": {
@@ -9918,7 +9918,7 @@
       "sourceUri": "https://www.youtube.com/feeds/videos.xml?channel_id=UCt7fwAhXDy3oNFTAzF2o8Pw",
       "sourceLabel": "YouTube",
       "adapter": "youtube",
-      "kind": "music",
+      "kind": "video",
       "publishedAt": "2026-12-02T23:00:22.000Z",
       "tags": [],
       "media": {
@@ -10215,7 +10215,7 @@
       "sourceUri": "https://www.youtube.com/feeds/videos.xml?channel_id=UCoOss5XiPpnLHGmLrBvNkJg",
       "sourceLabel": "YouTube",
       "adapter": "youtube",
-      "kind": "film",
+      "kind": "video",
       "publishedAt": "2026-12-02T20:00:30.000Z",
       "tags": [],
       "media": {
@@ -10962,7 +10962,7 @@
       "sourceUri": "https://audacity.substack.com/feed",
       "sourceLabel": "The Audacity",
       "adapter": "rss",
-      "kind": "book",
+      "kind": "post",
       "publishedAt": "2026-12-02T14:35:30.000Z",
       "tags": [],
       "media": {
@@ -11167,7 +11167,7 @@
       "sourceUri": "https://www.youtube.com/feeds/videos.xml?channel_id=UCt7fwAhXDy3oNFTAzF2o8Pw",
       "sourceLabel": "YouTube",
       "adapter": "youtube",
-      "kind": "music",
+      "kind": "video",
       "publishedAt": "2026-12-02T05:15:02.000Z",
       "tags": [],
       "media": {
@@ -11311,7 +11311,7 @@
       "sourceUri": "https://audacity.substack.com/feed",
       "sourceLabel": "The Audacity",
       "adapter": "rss",
-      "kind": "book",
+      "kind": "post",
       "publishedAt": "2026-12-02T03:26:26.000Z",
       "tags": [],
       "media": {
@@ -11568,7 +11568,7 @@
       "sourceUri": "https://hunterharris.substack.com/feed",
       "sourceLabel": "Hung Up",
       "adapter": "rss",
-      "kind": "film",
+      "kind": "post",
       "publishedAt": "2026-12-02T01:37:26.000Z",
       "tags": [],
       "media": {
@@ -13416,7 +13416,7 @@
       "sourceUri": "https://donmoynihan.substack.com/feed",
       "sourceLabel": "Can We Still Govern?",
       "adapter": "rss",
-      "kind": "podcast",
+      "kind": "post",
       "publishedAt": "2026-12-01T12:38:27.000Z",
       "tags": [],
       "media": {
@@ -13702,7 +13702,7 @@
       "sourceUri": "https://www.youtube.com/feeds/videos.xml?channel_id=UCt7fwAhXDy3oNFTAzF2o8Pw",
       "sourceLabel": "YouTube",
       "adapter": "youtube",
-      "kind": "music",
+      "kind": "video",
       "publishedAt": "2026-12-01T02:57:50.000Z",
       "tags": [],
       "media": {
@@ -14131,7 +14131,7 @@
       "sourceUri": "https://www.oneusefulthing.org/feed",
       "sourceLabel": "One Useful Thing",
       "adapter": "rss",
-      "kind": "podcast",
+      "kind": "post",
       "publishedAt": "2026-11-30T22:03:20.000Z",
       "tags": [],
       "media": {
@@ -15245,7 +15245,7 @@
       "sourceUri": "https://hunterharris.substack.com/feed",
       "sourceLabel": "Hung Up",
       "adapter": "rss",
-      "kind": "film",
+      "kind": "post",
       "publishedAt": "2026-11-29T23:43:29.000Z",
       "tags": [],
       "media": {
@@ -16461,7 +16461,7 @@
       "sourceUri": "https://hunterharris.substack.com/feed",
       "sourceLabel": "Hung Up",
       "adapter": "rss",
-      "kind": "film",
+      "kind": "post",
       "publishedAt": "2026-11-28T01:46:28.000Z",
       "tags": [],
       "media": {
@@ -16736,7 +16736,7 @@
       "sourceUri": "https://www.youtube.com/feeds/videos.xml?channel_id=UCjNErCQgCndSOl6t33m1-nQ",
       "sourceLabel": "YouTube",
       "adapter": "youtube",
-      "kind": "anime",
+      "kind": "video",
       "publishedAt": "2026-11-27T17:00:18.000Z",
       "tags": [],
       "media": {
@@ -16778,7 +16778,7 @@
       "sourceUri": "https://donmoynihan.substack.com/feed",
       "sourceLabel": "Can We Still Govern?",
       "adapter": "rss",
-      "kind": "podcast",
+      "kind": "post",
       "publishedAt": "2026-11-27T14:11:01.000Z",
       "tags": [],
       "media": {
@@ -17311,7 +17311,7 @@
       "sourceUri": "https://www.computerenhance.com/feed",
       "sourceLabel": "Computer, Enhance!",
       "adapter": "rss",
-      "kind": "podcast",
+      "kind": "post",
       "publishedAt": "2026-11-26T09:18:32.000Z",
       "tags": [],
       "media": {
@@ -17328,7 +17328,7 @@
       "sourceUri": "https://www.youtube.com/feeds/videos.xml?channel_id=UCt7fwAhXDy3oNFTAzF2o8Pw",
       "sourceLabel": "YouTube",
       "adapter": "youtube",
-      "kind": "music",
+      "kind": "video",
       "publishedAt": "2026-11-26T05:14:22.000Z",
       "tags": [],
       "media": {
@@ -17589,7 +17589,7 @@
       "sourceUri": "https://complexly.org/feed/",
       "sourceLabel": "Complexly",
       "adapter": "rss",
-      "kind": "podcast",
+      "kind": "post",
       "publishedAt": "2026-11-25T20:32:19.000Z",
       "tags": [
         "Uncategorized"
@@ -17880,7 +17880,7 @@
       "sourceUri": "https://donmoynihan.substack.com/feed",
       "sourceLabel": "Can We Still Govern?",
       "adapter": "rss",
-      "kind": "podcast",
+      "kind": "post",
       "publishedAt": "2026-11-25T13:34:01.000Z",
       "tags": [],
       "media": {
@@ -18066,7 +18066,7 @@
       "sourceUri": "https://www.youtube.com/feeds/videos.xml?channel_id=UCt7fwAhXDy3oNFTAzF2o8Pw",
       "sourceLabel": "YouTube",
       "adapter": "youtube",
-      "kind": "music",
+      "kind": "video",
       "publishedAt": "2026-11-24T22:49:52.000Z",
       "tags": [],
       "media": {
@@ -18267,7 +18267,7 @@
       "sourceUri": "https://audacity.substack.com/feed",
       "sourceLabel": "The Audacity",
       "adapter": "rss",
-      "kind": "book",
+      "kind": "post",
       "publishedAt": "2026-11-24T18:48:47.000Z",
       "tags": [],
       "media": {
@@ -18802,7 +18802,7 @@
       "sourceUri": "https://audacity.substack.com/feed",
       "sourceLabel": "The Audacity",
       "adapter": "rss",
-      "kind": "book",
+      "kind": "post",
       "publishedAt": "2026-11-24T12:35:32.000Z",
       "tags": [],
       "media": {
@@ -18996,7 +18996,7 @@
       "sourceUri": "https://www.youtube.com/feeds/videos.xml?channel_id=UCt7fwAhXDy3oNFTAzF2o8Pw",
       "sourceLabel": "YouTube",
       "adapter": "youtube",
-      "kind": "music",
+      "kind": "video",
       "publishedAt": "2026-11-23T22:13:28.000Z",
       "tags": [],
       "media": {
@@ -19069,7 +19069,7 @@
       "sourceUri": "https://audacity.substack.com/feed",
       "sourceLabel": "The Audacity",
       "adapter": "rss",
-      "kind": "book",
+      "kind": "post",
       "publishedAt": "2026-11-23T21:30:28.000Z",
       "tags": [],
       "media": {
@@ -19107,7 +19107,7 @@
       "sourceUri": "https://hunterharris.substack.com/feed",
       "sourceLabel": "Hung Up",
       "adapter": "rss",
-      "kind": "film",
+      "kind": "post",
       "publishedAt": "2026-11-23T18:42:58.000Z",
       "tags": [],
       "media": {
@@ -19226,7 +19226,7 @@
       "sourceUri": "https://www.youtube.com/feeds/videos.xml?channel_id=UCoOss5XiPpnLHGmLrBvNkJg",
       "sourceLabel": "YouTube",
       "adapter": "youtube",
-      "kind": "film",
+      "kind": "video",
       "publishedAt": "2026-11-23T17:00:26.000Z",
       "tags": [],
       "media": {
@@ -19433,7 +19433,7 @@
       "sourceUri": "https://donmoynihan.substack.com/feed",
       "sourceLabel": "Can We Still Govern?",
       "adapter": "rss",
-      "kind": "podcast",
+      "kind": "post",
       "publishedAt": "2026-11-23T12:26:13.000Z",
       "tags": [],
       "media": {
@@ -19493,7 +19493,7 @@
       "sourceUri": "https://www.youtube.com/feeds/videos.xml?channel_id=UCt7fwAhXDy3oNFTAzF2o8Pw",
       "sourceLabel": "YouTube",
       "adapter": "youtube",
-      "kind": "music",
+      "kind": "video",
       "publishedAt": "2026-11-23T06:07:36.000Z",
       "tags": [],
       "media": {
@@ -19721,7 +19721,7 @@
       "sourceUri": "https://hunterharris.substack.com/feed",
       "sourceLabel": "Hung Up",
       "adapter": "rss",
-      "kind": "film",
+      "kind": "post",
       "publishedAt": "2026-11-22T02:48:55.000Z",
       "tags": [],
       "media": {
@@ -20054,7 +20054,7 @@
       "sourceUri": "https://complexly.org/feed/",
       "sourceLabel": "Complexly",
       "adapter": "rss",
-      "kind": "podcast",
+      "kind": "post",
       "publishedAt": "2026-11-20T18:24:57.000Z",
       "tags": [
         "Learnathon"
@@ -20669,7 +20669,7 @@
       "sourceUri": "https://www.youtube.com/feeds/videos.xml?channel_id=UCt7fwAhXDy3oNFTAzF2o8Pw",
       "sourceLabel": "YouTube",
       "adapter": "youtube",
-      "kind": "music",
+      "kind": "video",
       "publishedAt": "2026-11-19T22:21:47.000Z",
       "tags": [],
       "media": {
@@ -21080,7 +21080,7 @@
       "sourceUri": "https://complexly.org/feed/",
       "sourceLabel": "Complexly",
       "adapter": "rss",
-      "kind": "podcast",
+      "kind": "post",
       "publishedAt": "2026-11-19T09:08:21.000Z",
       "tags": [
         "Blog",
@@ -21124,7 +21124,7 @@
       "sourceUri": "https://www.youtube.com/feeds/videos.xml?channel_id=UCt7fwAhXDy3oNFTAzF2o8Pw",
       "sourceLabel": "YouTube",
       "adapter": "youtube",
-      "kind": "music",
+      "kind": "video",
       "publishedAt": "2026-11-19T02:26:24.000Z",
       "tags": [],
       "media": {
@@ -21214,7 +21214,7 @@
       "sourceUri": "https://www.youtube.com/feeds/videos.xml?channel_id=UCt7fwAhXDy3oNFTAzF2o8Pw",
       "sourceLabel": "YouTube",
       "adapter": "youtube",
-      "kind": "music",
+      "kind": "video",
       "publishedAt": "2026-11-18T21:08:21.000Z",
       "tags": [],
       "media": {
@@ -21235,7 +21235,7 @@
       "sourceUri": "https://www.youtube.com/feeds/videos.xml?channel_id=UCoOss5XiPpnLHGmLrBvNkJg",
       "sourceLabel": "YouTube",
       "adapter": "youtube",
-      "kind": "film",
+      "kind": "video",
       "publishedAt": "2026-11-18T21:00:00.000Z",
       "tags": [],
       "media": {
@@ -21328,7 +21328,7 @@
       "sourceUri": "https://www.computerenhance.com/feed",
       "sourceLabel": "Computer, Enhance!",
       "adapter": "rss",
-      "kind": "podcast",
+      "kind": "post",
       "publishedAt": "2026-11-18T19:58:39.000Z",
       "tags": [],
       "media": {
@@ -21345,7 +21345,7 @@
       "sourceUri": "https://audacity.substack.com/feed",
       "sourceLabel": "The Audacity",
       "adapter": "rss",
-      "kind": "book",
+      "kind": "post",
       "publishedAt": "2026-11-18T19:56:49.000Z",
       "tags": [],
       "media": {
@@ -21611,7 +21611,7 @@
       "sourceUri": "https://donmoynihan.substack.com/feed",
       "sourceLabel": "Can We Still Govern?",
       "adapter": "rss",
-      "kind": "podcast",
+      "kind": "post",
       "publishedAt": "2026-11-18T12:38:32.000Z",
       "tags": [],
       "media": {
@@ -21652,7 +21652,7 @@
       "sourceUri": "https://complexly.org/feed/",
       "sourceLabel": "Complexly",
       "adapter": "rss",
-      "kind": "podcast",
+      "kind": "post",
       "publishedAt": "2026-11-18T06:00:40.000Z",
       "tags": [
         "Learnathon"
@@ -21699,7 +21699,7 @@
       "sourceUri": "https://hunterharris.substack.com/feed",
       "sourceLabel": "Hung Up",
       "adapter": "rss",
-      "kind": "film",
+      "kind": "post",
       "publishedAt": "2026-11-18T00:39:26.000Z",
       "tags": [],
       "media": {
@@ -21847,7 +21847,7 @@
       "sourceUri": "https://www.youtube.com/feeds/videos.xml?channel_id=UCoOss5XiPpnLHGmLrBvNkJg",
       "sourceLabel": "YouTube",
       "adapter": "youtube",
-      "kind": "film",
+      "kind": "video",
       "publishedAt": "2026-11-17T20:10:30.000Z",
       "tags": [],
       "media": {
@@ -21910,7 +21910,7 @@
       "sourceUri": "https://complexly.org/feed/",
       "sourceLabel": "Complexly",
       "adapter": "rss",
-      "kind": "podcast",
+      "kind": "post",
       "publishedAt": "2026-11-17T17:53:12.000Z",
       "tags": [
         "Learnathon"
@@ -22110,7 +22110,7 @@
       "sourceUri": "https://audacity.substack.com/feed",
       "sourceLabel": "The Audacity",
       "adapter": "rss",
-      "kind": "book",
+      "kind": "post",
       "publishedAt": "2026-11-17T14:15:34.000Z",
       "tags": [],
       "media": {
@@ -22193,7 +22193,7 @@
       "sourceUri": "https://asimovaddendum.substack.com/feed",
       "sourceLabel": "Asimov’s Addendum",
       "adapter": "rss",
-      "kind": "podcast",
+      "kind": "post",
       "publishedAt": "2026-11-17T13:04:13.000Z",
       "tags": [],
       "media": {
@@ -22363,7 +22363,7 @@
       "sourceUri": "https://complexly.org/feed/",
       "sourceLabel": "Complexly",
       "adapter": "rss",
-      "kind": "podcast",
+      "kind": "post",
       "publishedAt": "2026-11-16T20:24:52.000Z",
       "tags": [
         "Blog",
@@ -22540,7 +22540,7 @@
       "sourceUri": "https://audacity.substack.com/feed",
       "sourceLabel": "The Audacity",
       "adapter": "rss",
-      "kind": "book",
+      "kind": "post",
       "publishedAt": "2026-11-16T14:10:34.000Z",
       "tags": [],
       "media": {
@@ -22557,7 +22557,7 @@
       "sourceUri": "https://donmoynihan.substack.com/feed",
       "sourceLabel": "Can We Still Govern?",
       "adapter": "rss",
-      "kind": "podcast",
+      "kind": "post",
       "publishedAt": "2026-11-16T12:39:33.000Z",
       "tags": [],
       "media": {
@@ -23183,7 +23183,7 @@
       "sourceUri": "https://audacity.substack.com/feed",
       "sourceLabel": "The Audacity",
       "adapter": "rss",
-      "kind": "book",
+      "kind": "post",
       "publishedAt": "2026-11-13T14:35:37.000Z",
       "tags": [],
       "media": {
@@ -23215,7 +23215,7 @@
       "sourceUri": "https://asimovaddendum.substack.com/feed",
       "sourceLabel": "Asimov’s Addendum",
       "adapter": "rss",
-      "kind": "podcast",
+      "kind": "post",
       "publishedAt": "2026-11-13T13:04:29.000Z",
       "tags": [],
       "media": {
@@ -23268,7 +23268,7 @@
       "sourceUri": "https://complexly.org/feed/",
       "sourceLabel": "Complexly",
       "adapter": "rss",
-      "kind": "podcast",
+      "kind": "post",
       "publishedAt": "2026-11-13T06:00:25.000Z",
       "tags": [
         "Blog",
@@ -23307,7 +23307,7 @@
       "sourceUri": "https://hunterharris.substack.com/feed",
       "sourceLabel": "Hung Up",
       "adapter": "rss",
-      "kind": "film",
+      "kind": "post",
       "publishedAt": "2026-11-13T00:19:27.000Z",
       "tags": [],
       "media": {
@@ -23438,7 +23438,7 @@
       "sourceUri": "https://www.youtube.com/feeds/videos.xml?channel_id=UCoOss5XiPpnLHGmLrBvNkJg",
       "sourceLabel": "YouTube",
       "adapter": "youtube",
-      "kind": "film",
+      "kind": "video",
       "publishedAt": "2026-11-12T18:00:23.000Z",
       "tags": [],
       "media": {
@@ -23537,7 +23537,7 @@
       "sourceUri": "https://donmoynihan.substack.com/feed",
       "sourceLabel": "Can We Still Govern?",
       "adapter": "rss",
-      "kind": "podcast",
+      "kind": "post",
       "publishedAt": "2026-11-12T12:31:02.000Z",
       "tags": [],
       "media": {
@@ -23578,7 +23578,7 @@
       "sourceUri": "https://complexly.org/feed/",
       "sourceLabel": "Complexly",
       "adapter": "rss",
-      "kind": "podcast",
+      "kind": "post",
       "publishedAt": "2026-11-12T06:00:48.000Z",
       "tags": [
         "Blog",
@@ -23619,7 +23619,7 @@
       "sourceUri": "https://www.computerenhance.com/feed",
       "sourceLabel": "Computer, Enhance!",
       "adapter": "rss",
-      "kind": "podcast",
+      "kind": "post",
       "publishedAt": "2026-11-12T04:29:52.000Z",
       "tags": [],
       "media": {
@@ -23795,7 +23795,7 @@
       "sourceUri": "https://audacity.substack.com/feed",
       "sourceLabel": "The Audacity",
       "adapter": "rss",
-      "kind": "book",
+      "kind": "post",
       "publishedAt": "2026-11-11T14:35:28.000Z",
       "tags": [],
       "media": {
@@ -23812,7 +23812,7 @@
       "sourceUri": "https://complexly.org/feed/",
       "sourceLabel": "Complexly",
       "adapter": "rss",
-      "kind": "podcast",
+      "kind": "post",
       "publishedAt": "2026-11-11T06:00:03.000Z",
       "tags": [
         "Blog",
@@ -24029,7 +24029,7 @@
       "sourceUri": "https://www.youtube.com/feeds/videos.xml?channel_id=UCoOss5XiPpnLHGmLrBvNkJg",
       "sourceLabel": "YouTube",
       "adapter": "youtube",
-      "kind": "film",
+      "kind": "video",
       "publishedAt": "2026-11-10T17:00:07.000Z",
       "tags": [],
       "media": {
@@ -24406,7 +24406,7 @@
       "sourceUri": "https://www.oneusefulthing.org/feed",
       "sourceLabel": "One Useful Thing",
       "adapter": "rss",
-      "kind": "podcast",
+      "kind": "post",
       "publishedAt": "2026-11-09T19:04:26.000Z",
       "tags": [],
       "media": {
@@ -24531,7 +24531,7 @@
       "sourceUri": "https://audacity.substack.com/feed",
       "sourceLabel": "The Audacity",
       "adapter": "rss",
-      "kind": "book",
+      "kind": "post",
       "publishedAt": "2026-11-09T14:35:32.000Z",
       "tags": [],
       "media": {
@@ -24548,7 +24548,7 @@
       "sourceUri": "https://donmoynihan.substack.com/feed",
       "sourceLabel": "Can We Still Govern?",
       "adapter": "rss",
-      "kind": "podcast",
+      "kind": "post",
       "publishedAt": "2026-11-09T12:34:29.000Z",
       "tags": [],
       "media": {
@@ -25134,7 +25134,7 @@
       "sourceUri": "https://www.computerenhance.com/feed",
       "sourceLabel": "Computer, Enhance!",
       "adapter": "rss",
-      "kind": "podcast",
+      "kind": "post",
       "publishedAt": "2026-11-06T20:25:56.000Z",
       "tags": [],
       "media": {
@@ -25712,7 +25712,7 @@
       "sourceUri": "https://asimovaddendum.substack.com/feed",
       "sourceLabel": "Asimov’s Addendum",
       "adapter": "rss",
-      "kind": "podcast",
+      "kind": "post",
       "publishedAt": "2026-11-05T13:31:51.000Z",
       "tags": [],
       "media": {
@@ -25792,7 +25792,7 @@
       "sourceUri": "https://www.computerenhance.com/feed",
       "sourceLabel": "Computer, Enhance!",
       "adapter": "rss",
-      "kind": "podcast",
+      "kind": "post",
       "publishedAt": "2026-11-05T08:17:40.000Z",
       "tags": [],
       "media": {
@@ -26001,7 +26001,7 @@
       "sourceUri": "https://www.youtube.com/feeds/videos.xml?channel_id=UCnSFwk_mZPnUuh0m7Z6T-4g",
       "sourceLabel": "YouTube",
       "adapter": "youtube",
-      "kind": "film",
+      "kind": "video",
       "publishedAt": "2026-11-04T17:00:09.000Z",
       "tags": [],
       "media": {
@@ -26236,7 +26236,7 @@
       "sourceUri": "https://hunterharris.substack.com/feed",
       "sourceLabel": "Hung Up",
       "adapter": "rss",
-      "kind": "film",
+      "kind": "post",
       "publishedAt": "2026-11-04T00:49:30.000Z",
       "tags": [],
       "media": {
@@ -26520,7 +26520,7 @@
       "sourceUri": "https://donmoynihan.substack.com/feed",
       "sourceLabel": "Can We Still Govern?",
       "adapter": "rss",
-      "kind": "podcast",
+      "kind": "post",
       "publishedAt": "2026-11-03T12:12:33.000Z",
       "tags": [],
       "media": {
@@ -26645,7 +26645,7 @@
       "sourceUri": "https://hunterharris.substack.com/feed",
       "sourceLabel": "Hung Up",
       "adapter": "rss",
-      "kind": "film",
+      "kind": "post",
       "publishedAt": "2026-11-02T23:17:30.000Z",
       "tags": [],
       "media": {
@@ -26872,7 +26872,7 @@
       "sourceUri": "https://donmoynihan.substack.com/feed",
       "sourceLabel": "Can We Still Govern?",
       "adapter": "rss",
-      "kind": "podcast",
+      "kind": "post",
       "publishedAt": "2026-11-01T13:55:00.000Z",
       "tags": [],
       "media": {
@@ -27010,7 +27010,7 @@
       "sourceUri": "https://hunterharris.substack.com/feed",
       "sourceLabel": "Hung Up",
       "adapter": "rss",
-      "kind": "film",
+      "kind": "post",
       "publishedAt": "2026-10-30T22:19:32.000Z",
       "tags": [],
       "media": {
@@ -27537,7 +27537,7 @@
       "sourceUri": "https://asimovaddendum.substack.com/feed",
       "sourceLabel": "Asimov’s Addendum",
       "adapter": "rss",
-      "kind": "podcast",
+      "kind": "post",
       "publishedAt": "2026-10-29T12:04:12.000Z",
       "tags": [],
       "media": {
@@ -27764,7 +27764,7 @@
       "sourceUri": "https://www.youtube.com/feeds/videos.xml?channel_id=UCoOss5XiPpnLHGmLrBvNkJg",
       "sourceLabel": "YouTube",
       "adapter": "youtube",
-      "kind": "film",
+      "kind": "video",
       "publishedAt": "2026-10-28T16:00:43.000Z",
       "tags": [],
       "media": {
@@ -27833,7 +27833,7 @@
       "sourceUri": "https://hunterharris.substack.com/feed",
       "sourceLabel": "Hung Up",
       "adapter": "rss",
-      "kind": "film",
+      "kind": "post",
       "publishedAt": "2026-10-28T00:19:32.000Z",
       "tags": [],
       "media": {
@@ -28082,7 +28082,7 @@
       "sourceUri": "https://hunterharris.substack.com/feed",
       "sourceLabel": "Hung Up",
       "adapter": "rss",
-      "kind": "film",
+      "kind": "post",
       "publishedAt": "2026-10-26T02:03:33.000Z",
       "tags": [],
       "media": {
@@ -28099,7 +28099,7 @@
       "sourceUri": "https://www.youtube.com/feeds/videos.xml?channel_id=UCnSFwk_mZPnUuh0m7Z6T-4g",
       "sourceLabel": "YouTube",
       "adapter": "youtube",
-      "kind": "film",
+      "kind": "video",
       "publishedAt": "2026-10-25T16:00:08.000Z",
       "tags": [],
       "media": {
@@ -28162,7 +28162,7 @@
       "sourceUri": "https://donmoynihan.substack.com/feed",
       "sourceLabel": "Can We Still Govern?",
       "adapter": "rss",
-      "kind": "podcast",
+      "kind": "post",
       "publishedAt": "2026-10-25T13:44:32.000Z",
       "tags": [],
       "media": {
@@ -28526,7 +28526,7 @@
       "sourceUri": "https://www.computerenhance.com/feed",
       "sourceLabel": "Computer, Enhance!",
       "adapter": "rss",
-      "kind": "podcast",
+      "kind": "post",
       "publishedAt": "2026-10-21T22:23:39.000Z",
       "tags": [],
       "media": {
@@ -28680,7 +28680,7 @@
       "sourceUri": "https://www.oneusefulthing.org/feed",
       "sourceLabel": "One Useful Thing",
       "adapter": "rss",
-      "kind": "podcast",
+      "kind": "post",
       "publishedAt": "2026-10-20T15:57:59.000Z",
       "tags": [],
       "media": {
@@ -28850,7 +28850,7 @@
       "sourceUri": "https://www.youtube.com/feeds/videos.xml?channel_id=UCoOss5XiPpnLHGmLrBvNkJg",
       "sourceLabel": "YouTube",
       "adapter": "youtube",
-      "kind": "film",
+      "kind": "video",
       "publishedAt": "2026-10-19T16:02:32.000Z",
       "tags": [],
       "media": {
@@ -28895,7 +28895,7 @@
       "sourceUri": "https://donmoynihan.substack.com/feed",
       "sourceLabel": "Can We Still Govern?",
       "adapter": "rss",
-      "kind": "podcast",
+      "kind": "post",
       "publishedAt": "2026-10-19T12:57:55.000Z",
       "tags": [],
       "media": {
@@ -29013,7 +29013,7 @@
       "sourceUri": "https://www.youtube.com/feeds/videos.xml?channel_id=UCoOss5XiPpnLHGmLrBvNkJg",
       "sourceLabel": "YouTube",
       "adapter": "youtube",
-      "kind": "film",
+      "kind": "video",
       "publishedAt": "2026-10-16T21:43:15.000Z",
       "tags": [],
       "media": {
@@ -29213,7 +29213,7 @@
       "sourceUri": "https://www.youtube.com/feeds/videos.xml?channel_id=UCoOss5XiPpnLHGmLrBvNkJg",
       "sourceLabel": "YouTube",
       "adapter": "youtube",
-      "kind": "film",
+      "kind": "video",
       "publishedAt": "2026-10-15T19:07:54.000Z",
       "tags": [],
       "media": {
@@ -29324,7 +29324,7 @@
       "sourceUri": "https://www.computerenhance.com/feed",
       "sourceLabel": "Computer, Enhance!",
       "adapter": "rss",
-      "kind": "podcast",
+      "kind": "post",
       "publishedAt": "2026-10-14T20:58:25.000Z",
       "tags": [],
       "media": {
@@ -29365,7 +29365,7 @@
       "sourceUri": "https://www.youtube.com/feeds/videos.xml?channel_id=UCoOss5XiPpnLHGmLrBvNkJg",
       "sourceLabel": "YouTube",
       "adapter": "youtube",
-      "kind": "film",
+      "kind": "video",
       "publishedAt": "2026-10-13T19:33:14.000Z",
       "tags": [],
       "media": {
@@ -29467,7 +29467,7 @@
       "sourceUri": "https://www.youtube.com/feeds/videos.xml?channel_id=UCoOss5XiPpnLHGmLrBvNkJg",
       "sourceLabel": "YouTube",
       "adapter": "youtube",
-      "kind": "film",
+      "kind": "video",
       "publishedAt": "2026-10-12T22:04:07.000Z",
       "tags": [],
       "media": {
@@ -30030,7 +30030,7 @@
       "sourceUri": "https://www.computerenhance.com/feed",
       "sourceLabel": "Computer, Enhance!",
       "adapter": "rss",
-      "kind": "podcast",
+      "kind": "post",
       "publishedAt": "2026-10-07T18:57:47.000Z",
       "tags": [],
       "media": {
@@ -30110,7 +30110,7 @@
       "sourceUri": "https://kipp.ly/feed",
       "sourceLabel": "kipply's blog",
       "adapter": "rss",
-      "kind": "podcast",
+      "kind": "post",
       "publishedAt": "2026-10-07T03:02:25.000Z",
       "tags": [],
       "media": {
@@ -30355,7 +30355,7 @@
       "sourceUri": "https://www.computerenhance.com/feed",
       "sourceLabel": "Computer, Enhance!",
       "adapter": "rss",
-      "kind": "podcast",
+      "kind": "post",
       "publishedAt": "2026-10-02T22:35:17.000Z",
       "tags": [],
       "media": {
@@ -30487,7 +30487,7 @@
       "sourceUri": "https://www.oneusefulthing.org/feed",
       "sourceLabel": "One Useful Thing",
       "adapter": "rss",
-      "kind": "podcast",
+      "kind": "post",
       "publishedAt": "2026-10-01T10:54:12.000Z",
       "tags": [],
       "media": {
@@ -31068,7 +31068,7 @@
       "sourceUri": "https://www.computerenhance.com/feed",
       "sourceLabel": "Computer, Enhance!",
       "adapter": "rss",
-      "kind": "podcast",
+      "kind": "post",
       "publishedAt": "2026-09-23T19:29:51.000Z",
       "tags": [],
       "media": {
@@ -31204,7 +31204,7 @@
       "sourceUri": "https://www.youtube.com/feeds/videos.xml?channel_id=UCnSFwk_mZPnUuh0m7Z6T-4g",
       "sourceLabel": "YouTube",
       "adapter": "youtube",
-      "kind": "film",
+      "kind": "video",
       "publishedAt": "2026-09-20T16:00:07.000Z",
       "tags": [],
       "media": {
@@ -31255,7 +31255,7 @@
       "sourceUri": "https://www.oneusefulthing.org/feed",
       "sourceLabel": "One Useful Thing",
       "adapter": "rss",
-      "kind": "podcast",
+      "kind": "post",
       "publishedAt": "2026-09-18T17:54:32.000Z",
       "tags": [],
       "media": {
@@ -32202,7 +32202,7 @@
       "sourceUri": "https://paperswelove.org/papers_feed.xml",
       "sourceLabel": "Papers We Love - Papers",
       "adapter": "rss",
-      "kind": "post",
+      "kind": "paper",
       "publishedAt": "2026-09-01T00:48:01.000Z",
       "tags": [],
       "media": {},
@@ -32217,7 +32217,7 @@
       "sourceUri": "https://paperswelove.org/papers_feed.xml",
       "sourceLabel": "Papers We Love - Papers",
       "adapter": "rss",
-      "kind": "post",
+      "kind": "paper",
       "publishedAt": "2026-09-01T00:48:01.000Z",
       "tags": [],
       "media": {},
@@ -32232,7 +32232,7 @@
       "sourceUri": "https://paperswelove.org/papers_feed.xml",
       "sourceLabel": "Papers We Love - Papers",
       "adapter": "rss",
-      "kind": "post",
+      "kind": "paper",
       "publishedAt": "2026-09-01T00:48:01.000Z",
       "tags": [],
       "media": {},
@@ -32247,7 +32247,7 @@
       "sourceUri": "https://paperswelove.org/papers_feed.xml",
       "sourceLabel": "Papers We Love - Papers",
       "adapter": "rss",
-      "kind": "post",
+      "kind": "paper",
       "publishedAt": "2026-09-01T00:48:01.000Z",
       "tags": [],
       "media": {},
@@ -32262,7 +32262,7 @@
       "sourceUri": "https://paperswelove.org/papers_feed.xml",
       "sourceLabel": "Papers We Love - Papers",
       "adapter": "rss",
-      "kind": "post",
+      "kind": "paper",
       "publishedAt": "2026-09-01T00:48:01.000Z",
       "tags": [],
       "media": {},
@@ -32277,7 +32277,7 @@
       "sourceUri": "https://paperswelove.org/papers_feed.xml",
       "sourceLabel": "Papers We Love - Papers",
       "adapter": "rss",
-      "kind": "post",
+      "kind": "paper",
       "publishedAt": "2026-09-01T00:48:01.000Z",
       "tags": [],
       "media": {},
@@ -32292,7 +32292,7 @@
       "sourceUri": "https://paperswelove.org/papers_feed.xml",
       "sourceLabel": "Papers We Love - Papers",
       "adapter": "rss",
-      "kind": "post",
+      "kind": "paper",
       "publishedAt": "2026-09-01T00:48:01.000Z",
       "tags": [],
       "media": {},
@@ -32307,7 +32307,7 @@
       "sourceUri": "https://paperswelove.org/papers_feed.xml",
       "sourceLabel": "Papers We Love - Papers",
       "adapter": "rss",
-      "kind": "post",
+      "kind": "paper",
       "publishedAt": "2026-09-01T00:48:01.000Z",
       "tags": [],
       "media": {},
@@ -32322,7 +32322,7 @@
       "sourceUri": "https://paperswelove.org/papers_feed.xml",
       "sourceLabel": "Papers We Love - Papers",
       "adapter": "rss",
-      "kind": "post",
+      "kind": "paper",
       "publishedAt": "2026-09-01T00:48:01.000Z",
       "tags": [],
       "media": {},
@@ -32337,7 +32337,7 @@
       "sourceUri": "https://paperswelove.org/papers_feed.xml",
       "sourceLabel": "Papers We Love - Papers",
       "adapter": "rss",
-      "kind": "post",
+      "kind": "paper",
       "publishedAt": "2026-09-01T00:48:01.000Z",
       "tags": [],
       "media": {},
@@ -32352,7 +32352,7 @@
       "sourceUri": "https://paperswelove.org/papers_feed.xml",
       "sourceLabel": "Papers We Love - Papers",
       "adapter": "rss",
-      "kind": "post",
+      "kind": "paper",
       "publishedAt": "2026-09-01T00:48:01.000Z",
       "tags": [],
       "media": {},
@@ -32367,7 +32367,7 @@
       "sourceUri": "https://paperswelove.org/papers_feed.xml",
       "sourceLabel": "Papers We Love - Papers",
       "adapter": "rss",
-      "kind": "post",
+      "kind": "paper",
       "publishedAt": "2026-09-01T00:48:01.000Z",
       "tags": [],
       "media": {},
@@ -32465,7 +32465,7 @@
       "sourceUri": "https://www.oneusefulthing.org/feed",
       "sourceLabel": "One Useful Thing",
       "adapter": "rss",
-      "kind": "podcast",
+      "kind": "post",
       "publishedAt": "2026-08-31T00:24:35.000Z",
       "tags": [],
       "media": {
@@ -32482,7 +32482,7 @@
       "sourceUri": "https://www.youtube.com/feeds/videos.xml?channel_id=UCnSFwk_mZPnUuh0m7Z6T-4g",
       "sourceLabel": "YouTube",
       "adapter": "youtube",
-      "kind": "film",
+      "kind": "video",
       "publishedAt": "2026-08-29T16:00:12.000Z",
       "tags": [],
       "media": {
@@ -33106,7 +33106,7 @@
       "sourceUri": "https://www.youtube.com/feeds/videos.xml?channel_id=UCnSFwk_mZPnUuh0m7Z6T-4g",
       "sourceLabel": "YouTube",
       "adapter": "youtube",
-      "kind": "film",
+      "kind": "video",
       "publishedAt": "2026-08-23T19:00:06.000Z",
       "tags": [],
       "media": {
@@ -33256,7 +33256,7 @@
       "sourceUri": "https://asimovaddendum.substack.com/feed",
       "sourceLabel": "Asimov’s Addendum",
       "adapter": "rss",
-      "kind": "podcast",
+      "kind": "post",
       "publishedAt": "2026-08-21T12:02:34.000Z",
       "tags": [],
       "media": {
@@ -33578,7 +33578,7 @@
       "sourceUri": "https://asimovaddendum.substack.com/feed",
       "sourceLabel": "Asimov’s Addendum",
       "adapter": "rss",
-      "kind": "podcast",
+      "kind": "post",
       "publishedAt": "2026-08-15T12:02:39.000Z",
       "tags": [],
       "media": {
@@ -33927,7 +33927,7 @@
       "sourceUri": "https://asimovaddendum.substack.com/feed",
       "sourceLabel": "Asimov’s Addendum",
       "adapter": "rss",
-      "kind": "podcast",
+      "kind": "post",
       "publishedAt": "2026-08-08T11:06:31.000Z",
       "tags": [],
       "media": {
@@ -34128,7 +34128,7 @@
       "sourceUri": "https://kipp.ly/feed",
       "sourceLabel": "kipply's blog",
       "adapter": "rss",
-      "kind": "podcast",
+      "kind": "post",
       "publishedAt": "2026-08-04T06:59:56.000Z",
       "tags": [],
       "media": {
@@ -34633,7 +34633,7 @@
       "sourceUri": "https://asimovaddendum.substack.com/feed",
       "sourceLabel": "Asimov’s Addendum",
       "adapter": "rss",
-      "kind": "podcast",
+      "kind": "post",
       "publishedAt": "2026-07-25T12:32:16.000Z",
       "tags": [],
       "media": {
@@ -34716,7 +34716,7 @@
       "sourceUri": "https://www.oneusefulthing.org/feed",
       "sourceLabel": "One Useful Thing",
       "adapter": "rss",
-      "kind": "podcast",
+      "kind": "post",
       "publishedAt": "2026-07-23T18:05:24.000Z",
       "tags": [],
       "media": {
@@ -34907,7 +34907,7 @@
       "sourceUri": "https://asimovaddendum.substack.com/feed",
       "sourceLabel": "Asimov’s Addendum",
       "adapter": "rss",
-      "kind": "podcast",
+      "kind": "post",
       "publishedAt": "2026-07-21T12:03:41.000Z",
       "tags": [],
       "media": {
@@ -35262,7 +35262,7 @@
       "sourceUri": "https://asimovaddendum.substack.com/feed",
       "sourceLabel": "Asimov’s Addendum",
       "adapter": "rss",
-      "kind": "podcast",
+      "kind": "post",
       "publishedAt": "2026-07-10T12:03:06.000Z",
       "tags": [],
       "media": {
@@ -35757,7 +35757,7 @@
       "sourceUri": "https://www.oneusefulthing.org/feed",
       "sourceLabel": "One Useful Thing",
       "adapter": "rss",
-      "kind": "podcast",
+      "kind": "post",
       "publishedAt": "2026-06-30T22:18:12.000Z",
       "tags": [],
       "media": {
@@ -36156,7 +36156,7 @@
       "sourceUri": "https://www.youtube.com/feeds/videos.xml?channel_id=UCnSFwk_mZPnUuh0m7Z6T-4g",
       "sourceLabel": "YouTube",
       "adapter": "youtube",
-      "kind": "film",
+      "kind": "video",
       "publishedAt": "2026-06-21T19:00:06.000Z",
       "tags": [],
       "media": {
@@ -36343,7 +36343,7 @@
       "sourceUri": "https://asimovaddendum.substack.com/feed",
       "sourceLabel": "Asimov’s Addendum",
       "adapter": "rss",
-      "kind": "podcast",
+      "kind": "post",
       "publishedAt": "2026-06-17T12:01:44.000Z",
       "tags": [],
       "media": {
@@ -36561,7 +36561,7 @@
       "sourceUri": "https://www.oneusefulthing.org/feed",
       "sourceLabel": "One Useful Thing",
       "adapter": "rss",
-      "kind": "podcast",
+      "kind": "post",
       "publishedAt": "2026-06-09T17:11:22.000Z",
       "tags": [],
       "media": {
@@ -36644,7 +36644,7 @@
       "sourceUri": "https://asimovaddendum.substack.com/feed",
       "sourceLabel": "Asimov’s Addendum",
       "adapter": "rss",
-      "kind": "podcast",
+      "kind": "post",
       "publishedAt": "2026-06-05T12:03:35.000Z",
       "tags": [],
       "media": {
@@ -36676,7 +36676,7 @@
       "sourceUri": "https://www.oneusefulthing.org/feed",
       "sourceLabel": "One Useful Thing",
       "adapter": "rss",
-      "kind": "podcast",
+      "kind": "post",
       "publishedAt": "2026-06-04T21:13:42.000Z",
       "tags": [],
       "media": {
@@ -37023,7 +37023,7 @@
       "sourceUri": "https://www.oneusefulthing.org/feed",
       "sourceLabel": "One Useful Thing",
       "adapter": "rss",
-      "kind": "podcast",
+      "kind": "post",
       "publishedAt": "2026-05-26T19:56:01.000Z",
       "tags": [],
       "media": {
@@ -37893,7 +37893,7 @@
       "sourceUri": "https://www.oneusefulthing.org/feed",
       "sourceLabel": "One Useful Thing",
       "adapter": "rss",
-      "kind": "podcast",
+      "kind": "post",
       "publishedAt": "2026-04-23T20:00:38.000Z",
       "tags": [],
       "media": {
@@ -38956,7 +38956,7 @@
       "sourceUri": "https://www.youtube.com/feeds/videos.xml?channel_id=UC7-E5xhZBZdW-8d7V80mzfg",
       "sourceLabel": "YouTube",
       "adapter": "youtube",
-      "kind": "film",
+      "kind": "video",
       "publishedAt": "2026-03-21T19:27:41.000Z",
       "tags": [],
       "media": {
@@ -39160,7 +39160,7 @@
       "sourceUri": "https://kipp.ly/feed",
       "sourceLabel": "kipply's blog",
       "adapter": "rss",
-      "kind": "podcast",
+      "kind": "post",
       "publishedAt": "2026-03-13T00:00:00.000Z",
       "tags": [],
       "media": {
@@ -40114,7 +40114,7 @@
       "sourceUri": "https://www.youtube.com/feeds/videos.xml?channel_id=UCjNErCQgCndSOl6t33m1-nQ",
       "sourceLabel": "YouTube",
       "adapter": "youtube",
-      "kind": "anime",
+      "kind": "video",
       "publishedAt": "2026-02-13T23:44:03.000Z",
       "tags": [],
       "media": {
@@ -40551,7 +40551,7 @@
       "sourceUri": "https://kipp.ly/feed",
       "sourceLabel": "kipply's blog",
       "adapter": "rss",
-      "kind": "podcast",
+      "kind": "post",
       "publishedAt": "2026-01-19T00:00:00.000Z",
       "tags": [],
       "media": {
@@ -41126,7 +41126,7 @@
       "sourceUri": "https://www.youtube.com/feeds/videos.xml?channel_id=UCnSFwk_mZPnUuh0m7Z6T-4g",
       "sourceLabel": "YouTube",
       "adapter": "youtube",
-      "kind": "film",
+      "kind": "video",
       "publishedAt": "2025-12-21T20:00:06.000Z",
       "tags": [],
       "media": {
@@ -41424,7 +41424,7 @@
       "sourceUri": "https://www.youtube.com/feeds/videos.xml?channel_id=UCnSFwk_mZPnUuh0m7Z6T-4g",
       "sourceLabel": "YouTube",
       "adapter": "youtube",
-      "kind": "film",
+      "kind": "video",
       "publishedAt": "2025-11-30T20:00:06.000Z",
       "tags": [],
       "media": {
@@ -41486,7 +41486,7 @@
       "sourceUri": "https://www.youtube.com/feeds/videos.xml?channel_id=UCjNErCQgCndSOl6t33m1-nQ",
       "sourceLabel": "YouTube",
       "adapter": "youtube",
-      "kind": "anime",
+      "kind": "video",
       "publishedAt": "2025-11-26T03:00:12.000Z",
       "tags": [],
       "media": {
@@ -41906,7 +41906,7 @@
       "sourceUri": "https://www.youtube.com/feeds/videos.xml?channel_id=UCjNErCQgCndSOl6t33m1-nQ",
       "sourceLabel": "YouTube",
       "adapter": "youtube",
-      "kind": "anime",
+      "kind": "video",
       "publishedAt": "2025-11-01T19:00:40.000Z",
       "tags": [],
       "media": {
@@ -41951,7 +41951,7 @@
       "sourceUri": "https://kipp.ly/feed",
       "sourceLabel": "kipply's blog",
       "adapter": "rss",
-      "kind": "podcast",
+      "kind": "post",
       "publishedAt": "2025-11-01T00:00:00.000Z",
       "tags": [],
       "media": {
@@ -42043,7 +42043,7 @@
       "sourceUri": "https://www.youtube.com/feeds/videos.xml?channel_id=UCnSFwk_mZPnUuh0m7Z6T-4g",
       "sourceLabel": "YouTube",
       "adapter": "youtube",
-      "kind": "film",
+      "kind": "video",
       "publishedAt": "2025-10-26T19:00:06.000Z",
       "tags": [],
       "media": {
@@ -42647,7 +42647,7 @@
       "sourceUri": "https://www.youtube.com/feeds/videos.xml?channel_id=UCnSFwk_mZPnUuh0m7Z6T-4g",
       "sourceLabel": "YouTube",
       "adapter": "youtube",
-      "kind": "film",
+      "kind": "video",
       "publishedAt": "2025-09-28T19:00:06.000Z",
       "tags": [],
       "media": {
@@ -43028,7 +43028,7 @@
       "sourceUri": "https://www.youtube.com/feeds/videos.xml?channel_id=UCnSFwk_mZPnUuh0m7Z6T-4g",
       "sourceLabel": "YouTube",
       "adapter": "youtube",
-      "kind": "film",
+      "kind": "video",
       "publishedAt": "2025-08-31T19:00:06.000Z",
       "tags": [],
       "media": {
@@ -43190,7 +43190,7 @@
       "sourceUri": "https://www.youtube.com/feeds/videos.xml?channel_id=UCjNErCQgCndSOl6t33m1-nQ",
       "sourceLabel": "YouTube",
       "adapter": "youtube",
-      "kind": "anime",
+      "kind": "video",
       "publishedAt": "2025-08-20T02:14:49.000Z",
       "tags": [],
       "media": {
@@ -43334,7 +43334,7 @@
       "sourceUri": "https://www.youtube.com/feeds/videos.xml?channel_id=UCjNErCQgCndSOl6t33m1-nQ",
       "sourceLabel": "YouTube",
       "adapter": "youtube",
-      "kind": "anime",
+      "kind": "video",
       "publishedAt": "2025-08-06T19:00:23.000Z",
       "tags": [],
       "media": {
@@ -43462,7 +43462,7 @@
       "sourceUri": "https://www.youtube.com/feeds/videos.xml?channel_id=UCnSFwk_mZPnUuh0m7Z6T-4g",
       "sourceLabel": "YouTube",
       "adapter": "youtube",
-      "kind": "film",
+      "kind": "video",
       "publishedAt": "2025-07-27T19:00:06.000Z",
       "tags": [],
       "media": {
@@ -43699,7 +43699,7 @@
       "sourceUri": "https://kipp.ly/feed",
       "sourceLabel": "kipply's blog",
       "adapter": "rss",
-      "kind": "podcast",
+      "kind": "post",
       "publishedAt": "2025-07-04T00:00:00.000Z",
       "tags": [],
       "media": {
@@ -43761,7 +43761,7 @@
       "sourceUri": "https://www.youtube.com/feeds/videos.xml?channel_id=UCjNErCQgCndSOl6t33m1-nQ",
       "sourceLabel": "YouTube",
       "adapter": "youtube",
-      "kind": "anime",
+      "kind": "video",
       "publishedAt": "2025-07-02T15:01:21.000Z",
       "tags": [],
       "media": {
@@ -44531,7 +44531,7 @@
       "sourceUri": "https://kipp.ly/feed",
       "sourceLabel": "kipply's blog",
       "adapter": "rss",
-      "kind": "podcast",
+      "kind": "post",
       "publishedAt": "2025-05-20T00:00:00.000Z",
       "tags": [],
       "media": {
@@ -44584,7 +44584,7 @@
       "sourceUri": "https://www.youtube.com/feeds/videos.xml?channel_id=UCjNErCQgCndSOl6t33m1-nQ",
       "sourceLabel": "YouTube",
       "adapter": "youtube",
-      "kind": "anime",
+      "kind": "video",
       "publishedAt": "2025-05-07T15:00:45.000Z",
       "tags": [],
       "media": {
@@ -45242,7 +45242,7 @@
       "sourceUri": "https://www.youtube.com/feeds/videos.xml?channel_id=UCjNErCQgCndSOl6t33m1-nQ",
       "sourceLabel": "YouTube",
       "adapter": "youtube",
-      "kind": "anime",
+      "kind": "video",
       "publishedAt": "2025-03-26T15:00:00.000Z",
       "tags": [],
       "media": {
@@ -45344,7 +45344,7 @@
       "sourceUri": "https://kipp.ly/feed",
       "sourceLabel": "kipply's blog",
       "adapter": "rss",
-      "kind": "podcast",
+      "kind": "post",
       "publishedAt": "2025-03-15T00:00:00.000Z",
       "tags": [],
       "media": {
@@ -46030,7 +46030,7 @@
       "sourceUri": "https://kipp.ly/feed",
       "sourceLabel": "kipply's blog",
       "adapter": "rss",
-      "kind": "podcast",
+      "kind": "post",
       "publishedAt": "2025-01-23T00:00:00.000Z",
       "tags": [],
       "media": {
@@ -46991,7 +46991,7 @@
       "sourceUri": "https://kipp.ly/feed",
       "sourceLabel": "kipply's blog",
       "adapter": "rss",
-      "kind": "podcast",
+      "kind": "post",
       "publishedAt": "2024-11-11T00:00:00.000Z",
       "tags": [],
       "media": {
@@ -47246,7 +47246,7 @@
       "sourceUri": "https://www.youtube.com/feeds/videos.xml?channel_id=UCjNErCQgCndSOl6t33m1-nQ",
       "sourceLabel": "YouTube",
       "adapter": "youtube",
-      "kind": "anime",
+      "kind": "video",
       "publishedAt": "2024-10-01T19:00:03.000Z",
       "tags": [],
       "media": {
@@ -47823,7 +47823,7 @@
       "sourceUri": "https://kipp.ly/feed",
       "sourceLabel": "kipply's blog",
       "adapter": "rss",
-      "kind": "podcast",
+      "kind": "post",
       "publishedAt": "2024-05-28T00:00:00.000Z",
       "tags": [],
       "media": {
@@ -47882,7 +47882,7 @@
       "sourceUri": "https://www.youtube.com/feeds/videos.xml?channel_id=UC7-E5xhZBZdW-8d7V80mzfg",
       "sourceLabel": "YouTube",
       "adapter": "youtube",
-      "kind": "film",
+      "kind": "video",
       "publishedAt": "2024-05-18T23:38:48.000Z",
       "tags": [],
       "media": {
@@ -48223,7 +48223,7 @@
       "sourceUri": "https://kipp.ly/feed",
       "sourceLabel": "kipply's blog",
       "adapter": "rss",
-      "kind": "podcast",
+      "kind": "post",
       "publishedAt": "2024-01-02T00:00:00.000Z",
       "tags": [],
       "media": {
@@ -48649,7 +48649,7 @@
       "sourceUri": "https://www.youtube.com/feeds/videos.xml?channel_id=UCjNErCQgCndSOl6t33m1-nQ",
       "sourceLabel": "YouTube",
       "adapter": "youtube",
-      "kind": "anime",
+      "kind": "video",
       "publishedAt": "2023-10-03T23:13:22.000Z",
       "tags": [],
       "media": {
@@ -48712,7 +48712,7 @@
       "sourceUri": "https://www.youtube.com/feeds/videos.xml?channel_id=UCjNErCQgCndSOl6t33m1-nQ",
       "sourceLabel": "YouTube",
       "adapter": "youtube",
-      "kind": "anime",
+      "kind": "video",
       "publishedAt": "2023-09-04T18:01:52.000Z",
       "tags": [],
       "media": {
@@ -50367,7 +50367,7 @@
       "sourceUri": "https://www.youtube.com/feeds/videos.xml?channel_id=UC7-E5xhZBZdW-8d7V80mzfg",
       "sourceLabel": "YouTube",
       "adapter": "youtube",
-      "kind": "film",
+      "kind": "video",
       "publishedAt": "2022-11-05T02:07:43.000Z",
       "tags": [],
       "media": {
@@ -50529,7 +50529,7 @@
       "sourceUri": "https://www.youtube.com/feeds/videos.xml?channel_id=UC7-E5xhZBZdW-8d7V80mzfg",
       "sourceLabel": "YouTube",
       "adapter": "youtube",
-      "kind": "film",
+      "kind": "video",
       "publishedAt": "2022-06-22T21:18:24.000Z",
       "tags": [],
       "media": {
@@ -50613,7 +50613,7 @@
       "sourceUri": "https://www.youtube.com/feeds/videos.xml?channel_id=UC7-E5xhZBZdW-8d7V80mzfg",
       "sourceLabel": "YouTube",
       "adapter": "youtube",
-      "kind": "film",
+      "kind": "video",
       "publishedAt": "2021-10-12T23:59:59.000Z",
       "tags": [],
       "media": {
@@ -50714,7 +50714,7 @@
       "sourceUri": "https://www.youtube.com/feeds/videos.xml?channel_id=UC7-E5xhZBZdW-8d7V80mzfg",
       "sourceLabel": "YouTube",
       "adapter": "youtube",
-      "kind": "film",
+      "kind": "video",
       "publishedAt": "2021-03-02T10:42:55.000Z",
       "tags": [],
       "media": {
@@ -50788,7 +50788,7 @@
       "sourceUri": "https://www.youtube.com/feeds/videos.xml?channel_id=UC7-E5xhZBZdW-8d7V80mzfg",
       "sourceLabel": "YouTube",
       "adapter": "youtube",
-      "kind": "film",
+      "kind": "video",
       "publishedAt": "2021-01-15T01:18:36.000Z",
       "tags": [],
       "media": {
@@ -50828,7 +50828,7 @@
       "sourceUri": "https://www.youtube.com/feeds/videos.xml?channel_id=UC7-E5xhZBZdW-8d7V80mzfg",
       "sourceLabel": "YouTube",
       "adapter": "youtube",
-      "kind": "film",
+      "kind": "video",
       "publishedAt": "2020-10-30T23:51:48.000Z",
       "tags": [],
       "media": {
@@ -50910,7 +50910,7 @@
       "sourceUri": "https://www.youtube.com/feeds/videos.xml?channel_id=UC7-E5xhZBZdW-8d7V80mzfg",
       "sourceLabel": "YouTube",
       "adapter": "youtube",
-      "kind": "film",
+      "kind": "video",
       "publishedAt": "2020-08-02T18:41:37.000Z",
       "tags": [],
       "media": {
@@ -50931,7 +50931,7 @@
       "sourceUri": "https://www.youtube.com/feeds/videos.xml?channel_id=UC7-E5xhZBZdW-8d7V80mzfg",
       "sourceLabel": "YouTube",
       "adapter": "youtube",
-      "kind": "film",
+      "kind": "video",
       "publishedAt": "2020-07-21T08:00:09.000Z",
       "tags": [],
       "media": {
@@ -50952,7 +50952,7 @@
       "sourceUri": "https://www.youtube.com/feeds/videos.xml?channel_id=UC7-E5xhZBZdW-8d7V80mzfg",
       "sourceLabel": "YouTube",
       "adapter": "youtube",
-      "kind": "film",
+      "kind": "video",
       "publishedAt": "2020-05-28T21:00:11.000Z",
       "tags": [],
       "media": {
@@ -50994,7 +50994,7 @@
       "sourceUri": "https://www.youtube.com/feeds/videos.xml?channel_id=UC7-E5xhZBZdW-8d7V80mzfg",
       "sourceLabel": "YouTube",
       "adapter": "youtube",
-      "kind": "film",
+      "kind": "video",
       "publishedAt": "2020-02-17T21:03:13.000Z",
       "tags": [],
       "media": {

@@ -3,8 +3,8 @@
 
 import { decodeModel2VecBinary } from './embed.ts';
 import {
-  buildLuckyPool, clampDiscoveryLimit, dedupeItems, DEFAULT_DISCOVERY_PER_FOLLOW, featuresFor,
-  MAX_DISCOVERY_PER_FOLLOW, parseDiscoveryLimit, parseTaste, pickLuckyTarget, resolvePersonPageUrl
+  buildLuckyPool, clampDiscoveryLimit, countFeedKinds, dedupeItems, DEFAULT_DISCOVERY_PER_FOLLOW, featuresFor,
+  matchesKindFilter, MAX_DISCOVERY_PER_FOLLOW, parseDiscoveryLimit, parseTaste, pickLuckyTarget, resolvePersonPageUrl
 } from './rank.ts';
 import {
   clearAdminSession, clearUserSignals, commitStateToGitHub, createKonamiDetector, createStaticEngine,
@@ -23,10 +23,12 @@ const DATA_IMAGE_RE = /^data:image\/(?:png|jpeg|webp|gif);base64,[a-z0-9+/=]+$/i
 const SAFE_REL_RE = /^(?:\.\/|\/)(?![\\/])[^\s<>"'`\\]+$/;
 
 export const KINDS: ReadonlyArray<[string, string]> = [
-  ['all', 'All'], ['post', 'Posts'], ['paper', 'Papers'], ['video', 'Videos'],
-  ['podcast', 'Podcasts'], ['music', 'Music'], ['book', 'Books'], ['film', 'Films'], ['anime', 'Anime'], ['code', 'Code']
+  ['all', 'All'], ['post', 'Posts'], ['paper', 'Papers'], ['video', 'Videos'], ['podcast', 'Podcasts']
 ];
-const KIND_LABEL: Record<string, string> = Object.fromEntries(KINDS);
+const KIND_LABEL: Record<string, string> = {
+  ...Object.fromEntries(KINDS),
+  music: 'Music', book: 'Books', film: 'Films', anime: 'Anime', code: 'Code'
+};
 const VALID_KINDS = new Set(KINDS.map(([k]) => k).filter(k => k !== 'all'));
 
 const HTML_MAP: Record<string, string> = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
@@ -702,6 +704,7 @@ export function bootReader({ brandName = 'Murphy land' } = {}) {
     todayDate: localDateKey(),
     statusError: '',
     items: [] as any[],
+    kindCounts: null as Record<string, number> | null,
     rawOffset: 0, total: 0, hasMore: false, loading: false, loadingMore: false, seq: 0, offline: false,
     tasteText: '', me: null, people: [] as any[], peopleById: new Map<string, any>(), model: {}, semanticModel: null as string | null,
     openWhy: new Set<string>(), sheetTab: 'follows', followsView: 'following', peopleFilter: '',
@@ -2246,14 +2249,15 @@ export function bootReader({ brandName = 'Murphy land' } = {}) {
   }
 
   function filterOfflineItems(rawItems: any[]) {
-    const filtered = dedupeItems(rawItems || []).filter((item: any) => {
+    const scoped = dedupeItems(rawItems || []).filter((item: any) => {
       const { hop } = resolveItemHop(item, { meId: state.me?.id || '', peopleById: state.peopleById });
       if (state.sort === 'curated' && !state.author && item.vote) return false;
       if (state.hop !== 'all' && String(hop) !== state.hop) return false;
-      if (state.kind !== 'all' && item.kind !== state.kind) return false;
       if (state.author && item.author?.id !== state.author) return false;
       return true;
     });
+    state.kindCounts = countFeedKinds(scoped);
+    const filtered = state.kind === 'all' ? scoped : scoped.filter((item: any) => matchesKindFilter(item, [state.kind]));
     return state.sort === 'chronological'
       ? filtered.sort((a: any, b: any) => (b.publishedAt || '').localeCompare(a.publishedAt || ''))
       : filtered.sort((a: any, b: any) => (Number(b.score) || 0) - (Number(a.score) || 0));
@@ -2297,6 +2301,10 @@ export function bootReader({ brandName = 'Murphy land' } = {}) {
       state.items = dedupeItems(append ? [...state.items, ...incoming] : incoming);
       state.total = Number(data.total ?? state.items.length);
       state.hasMore = Boolean(data.hasMore);
+      if (data.kindCounts && typeof data.kindCounts === 'object') {
+        state.kindCounts = data.kindCounts;
+        kindPickerCtrl?.sync();
+      }
       if (!state.editionDate && typeof data.tasteText === 'string') state.tasteText = data.tasteText;
       if (!state.editionDate && state.hop === 'all' && state.kind === 'all' && !state.author) {
         if (!append && state.sort === 'curated' && state.items.length) {
@@ -2418,7 +2426,9 @@ export function bootReader({ brandName = 'Murphy land' } = {}) {
     });
     kindPickerCtrl = mountPicker({
       wrapId: 'kindPick', inputId: 'kindPicker',
-      getOptions: () => KINDS.map(([value, text]) => ({ value, text: value === 'all' ? 'All types' : text })),
+      getOptions: () => KINDS
+        .filter(([value]) => value === 'all' || value === state.kind || !state.kindCounts || (state.kindCounts[value] ?? 0) > 0)
+        .map(([value, text]) => ({ value, text: value === 'all' ? 'All types' : text })),
       getValue: () => state.kind, onSelect: (v: string) => { state.kind = v || 'all'; run(applyFilterChange)(); }
     });
     posterPickerCtrl = mountPicker({

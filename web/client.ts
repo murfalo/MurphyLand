@@ -3,8 +3,8 @@
 
 import { buildSemanticContext, type SemanticModel, type SemanticVectorEntry } from './embed.ts';
 import {
-  buildLuckyPool, canonicalUrl, clampDiscoveryLimit, dedupeItems, DEFAULT_DISCOVERY_PER_FOLLOW, diversifyCurated, featuresFor,
-  feedUri, MAX_DISCOVERY_PER_FOLLOW, modelSummary, newest, parseDiscoveryLimit, parseTaste, scoreItem, trainBandit,
+  buildLuckyPool, canonicalUrl, clampDiscoveryLimit, countFeedKinds, dedupeItems, DEFAULT_DISCOVERY_PER_FOLLOW, diversifyCurated, featuresFor,
+  feedUri, isPaperFeedUri, matchesKindFilter, MAX_DISCOVERY_PER_FOLLOW, modelSummary, newest, parseDiscoveryLimit, parseTaste, scoreItem, trainBandit,
   type DiscoveryMethod, type EditionSnapshot, type Graph, type ItemSignal, type LuckyPool, type Person, type PersonOverride, type RawItem, type Source, type State, type UserSignals, type Vote
 } from './rank.ts';
 
@@ -59,6 +59,9 @@ function guessStaticSource(rawUri: string): Source {
   }
   if (/^api\.openalex\.org$/i.test(u.hostname) && /^\/works\/?$/i.test(u.pathname)) {
     return { uri, kind: 'paper', label: 'OpenAlex', adapter: 'openalex' };
+  }
+  if (isPaperFeedUri(uri)) {
+    return { uri, kind: 'paper', label: u.hostname.replace(/^www\./, ''), adapter: 'rss' };
   }
   if (/^(?:www\.)?gwern\.net$/i.test(u.hostname) && /^\/blog\/index\.md$/i.test(u.pathname)) {
     return { uri, kind: 'post', label: 'Gwern Blog', adapter: 'gwern' };
@@ -436,7 +439,7 @@ export function createStaticEngine(
   let feedVersion = 0;
   let feedCache: {
     key: string; version: number; ordered: any[]; total: number;
-    lastRefreshedAt: string | null; tasteText: string; stats: any;
+    lastRefreshedAt: string | null; tasteText: string; stats: any; kindCounts: Record<string, number>;
   } | null = null;
   let luckyCache: { version: number; sigKey: string; pool: LuckyPool } | null = null;
 
@@ -526,20 +529,22 @@ export function createStaticEngine(
     if (editionParam) {
       const snap = await loadEditionSnapshot(editionParam);
       const baseItems = (Array.isArray(snap.items) ? snap.items : []).map(item => ({ ...item, vote: (draftState.votes[item.id] ?? item.vote ?? 0) as Vote }));
-      const matches = baseItems.filter(item => {
+      const scoped = baseItems.filter(item => {
         if (hop !== 'all' && Number(hop) !== item.blame?.hop) return false;
-        if (!kindFilter.includes('all') && !kindFilter.includes(item.kind)) return false;
         const aId = (item.author?.id || '').toLowerCase();
         const aHandle = (item.author?.handle || '').replace(/^@/, '').toLowerCase();
         if (author && author !== 'all' && aId !== author && aHandle !== author) return false;
         return !query || [item.title, item.body, item.sourceLabel, item.kind, item.media?.venue, item.author?.name, item.author?.handle, ...(item.tags || [])].join(' ').toLowerCase().includes(query);
       });
+      const kindCounts = countFeedKinds(scoped);
+      const matches = scoped.filter(item => matchesKindFilter(item, kindFilter));
       const ordered = sort === 'chronological' ? [...matches].sort(newest) : matches;
       const items = ordered.slice(offset, offset + limit);
       return {
         items, total: matches.length, offset, limit, hasMore: offset + items.length < matches.length,
         lastRefreshedAt: snap.savedAt ?? null, tasteText: snap.tasteText ?? '',
         stats: snap.stats ?? { totalItems: baseItems.length, liveItems: baseItems.length, followingCount: 0, secondHopCount: 0, upvotes: 0, downvotes: 0 },
+        kindCounts,
         editionDate: snap.date
       };
     }
@@ -549,7 +554,7 @@ export function createStaticEngine(
       const items = feedCache.ordered.slice(offset, offset + limit);
       return {
         items, total: feedCache.total, offset, limit, hasMore: offset + items.length < feedCache.total,
-        lastRefreshedAt: feedCache.lastRefreshedAt, tasteText: feedCache.tasteText, stats: feedCache.stats
+        lastRefreshedAt: feedCache.lastRefreshedAt, tasteText: feedCache.tasteText, stats: feedCache.stats, kindCounts: feedCache.kindCounts
       };
     }
 
@@ -559,14 +564,15 @@ export function createStaticEngine(
     const priorEditions = bundle.priorEditions && typeof bundle.priorEditions === 'object' ? bundle.priorEditions : undefined;
     const visible = dedupeItems(combinedItems().filter((i: RawItem) => graph.people.get(i.authorId ?? '')?.hop != null));
     const hideVoted = sort === 'curated' && (!author || author === 'all') && !query;
-    const matches = visible.filter((item: RawItem) => {
+    const scoped = visible.filter((item: RawItem) => {
       if (hideVoted && draftState.votes[item.id]) return false;
       const p = graph.people.get(item.authorId ?? '')!;
       if (hop !== 'all' && Number(hop) !== p.hop) return false;
-      if (!kindFilter.includes('all') && !kindFilter.includes(item.kind)) return false;
       if (author && author !== 'all' && ![p.id, p.handle.replace(/^@/, '')].some(s => s.toLowerCase() === author)) return false;
       return !query || [item.title, item.body, item.sourceLabel, item.kind, item.media?.venue, p.name, p.handle, ...(item.tags || [])].join(' ').toLowerCase().includes(query);
     });
+    const kindCounts = countFeedKinds(scoped);
+    const matches = scoped.filter((item: RawItem) => matchesKindFilter(item, kindFilter));
     const semantic = buildSemanticContext(activeSemanticModel, visible, {
       tasteText: draftState.tasteText, votes: draftState.votes, signals, cache: semanticVecCache
     });
@@ -592,12 +598,12 @@ export function createStaticEngine(
       const ordered = (!author || author === 'all')
         ? diversifyCurated(scored, { balanceKinds: kindFilter.includes('all'), tieBreak: newest })
         : scored.sort((a, b) => b.score - a.score || newest(a, b));
-      feedCache = { key: cacheKey, version: feedVersion, ordered, total: matches.length, lastRefreshedAt, tasteText: draftState.tasteText, stats };
+      feedCache = { key: cacheKey, version: feedVersion, ordered, total: matches.length, lastRefreshedAt, tasteText: draftState.tasteText, stats, kindCounts };
       items = ordered.slice(offset, offset + limit);
     }
     return {
       items, total: matches.length, offset, limit, hasMore: offset + items.length < matches.length,
-      lastRefreshedAt, tasteText: draftState.tasteText, stats
+      lastRefreshedAt, tasteText: draftState.tasteText, stats, kindCounts
     };
   }
 
@@ -939,7 +945,9 @@ export function parseLiveRssXml(xmlText: string, source: Source, authorId: strin
     if (dur) media.duration = dur;
     const comRaw = decodeClientText(xmlTagContent(block, ['slash:comments', 'thr:total']));
     if (/^\d+$/.test(comRaw)) media.engagement = { comments: Number(comRaw) };
-    const kind = media.audio && (!source.kind || source.kind === 'post') ? 'podcast' : (source.kind || 'post');
+    const kind = isPaperFeedUri(source.uri) && (!source.kind || source.kind === 'post')
+      ? 'paper'
+      : (media.audio && (!source.kind || source.kind === 'post') ? 'podcast' : (source.kind || 'post'));
     out.push({
       id: 'live-' + stableSlugHash(authorId + '\n' + (guid || itemUri)),
       authorId, title, body, itemUri, sourceUri: source.uri, sourceLabel: source.label,

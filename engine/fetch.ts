@@ -3,7 +3,7 @@ import { createHash } from 'node:crypto';
 import { lookup as dnsLookup } from 'node:dns/promises';
 import { isIP } from 'node:net';
 import { resolve } from 'node:path';
-import { clampDiscoveryLimit, DEFAULT_DISCOVERY_PER_FOLLOW, type Person, type RawItem, type Source } from '../web/rank.ts';
+import { clampDiscoveryLimit, DEFAULT_DISCOVERY_PER_FOLLOW, isPaperFeedUri, type Person, type RawItem, type Source } from '../web/rank.ts';
 import { handleDirectory } from './people.ts';
 import { attributes, blogrollLink, excerpt, parseFeed, parseOpml, plainText, webUrl, type ParsedFeed } from './xml.ts';
 
@@ -278,6 +278,7 @@ export function guessSource(uri: string): Source {
       kind: 'paper', label: 'OpenAlex', adapter: 'openalex'
     };
   }
+  if (isPaperFeedUri(uri)) return { uri, kind: 'paper', label: url.hostname.replace(/^www\./, ''), adapter: 'rss' };
   if (isGwernIndex(url)) return { uri, kind: 'post', label: 'Gwern Blog', adapter: 'gwern' };
   if (youtubeHost(url.hostname) && url.searchParams.has('channel_id')) return { uri, kind: 'video', label: 'YouTube', adapter: 'youtube' };
   const ourspace = /\/ourspace\.xml$/i.test(url.pathname);
@@ -360,8 +361,15 @@ export function normalizeFeed(parsed: ParsedFeed, source: Source, authorId: stri
     const body = commentsOnly ? '' : rawBody;
     const title = entry.title || excerpt(body || rawBody, 90) || 'Untitled entry';
     const bookNote = authorId === 'derek-sivers' && (/\/book(?:\/|$)/.test(new URL(itemUri).pathname) || /\bbook (?:notes?|review)\b/i.test([title, ...entry.categories].join(' ')));
+    const isVideoItem = youtube && (!source.kind || source.kind === 'post');
     const isPodcastItem = Boolean(entry.audio) && (!source.kind || source.kind === 'post');
-    const kind = (category && sourceKinds.get(category.toLowerCase())) || (bookNote && 'book') || (isPodcastItem && 'podcast') || source.kind || 'post';
+    const isPaperItem = isPaperFeedUri(source.uri) && (!source.kind || source.kind === 'post');
+    const kind = (category && sourceKinds.get(category.toLowerCase()))
+      || (bookNote && 'book')
+      || (isPaperItem && 'paper')
+      || (isVideoItem && 'video')
+      || (isPodcastItem && 'podcast')
+      || source.kind || 'post';
     const media: RawItem['media'] = {};
     const image = youtube ? 'https://i.ytimg.com/vi/' + videoId + '/hqdefault.jpg' : (entry.image || (entry.audio ? parsed.logo : ''));
     if (image) media.image = image;

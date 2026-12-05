@@ -72,11 +72,11 @@ const direct: Person[] = [
     ], ['alexander-avila', 'contrapoints']),
   person('hunter-harris', 'Hunter Harris', 'hunterharris', 'https://hunterharris.substack.com/', 'HH', '#a44a3f',
     'Hung Up: film criticism, celebrity culture, and sharp essays.', [
-      feed('Hung Up', 'https://hunterharris.substack.com/feed', 'rss', 'film')
+      feed('Hung Up', 'https://hunterharris.substack.com/feed')
     ], ['mina-le']),
   person('roxane-gay', 'Roxane Gay', 'roxanegay', 'https://audacity.substack.com/', 'RG', '#7a3b4e',
     'The Audacity: essays on books, culture, and writing.', [
-      feed('The Audacity', 'https://audacity.substack.com/feed', 'rss', 'book'),
+      feed('The Audacity', 'https://audacity.substack.com/feed'),
       bluesky('roxanegay.bsky.social')
     ], ['matt-baume']),
   person('trixie-mattel', 'Trixie Mattel', 'trixiemattel', 'https://www.youtube.com/@trixie', 'TM', '#c24d7a',
@@ -109,7 +109,7 @@ const discoveries: Person[] = [
   person('maggie-appleton', 'Maggie Appleton', 'mappletons', 'https://maggieappleton.com/', 'MA', '#986347',
     'A digital garden of visual essays on programming and design.', [feed('Digital garden', 'https://maggieappleton.com/rss.xml')]),
   person('jenny-nicholson', 'Jenny Nicholson', 'jennynicholson', 'https://www.youtube.com/@JennyNicholson', 'JN', '#925c82',
-    'Video essays on movies, fandom, and theme parks.', [youtube('UC7-E5xhZBZdW-8d7V80mzfg', 'film')]),
+    'Video essays on movies, fandom, and theme parks.', [youtube('UC7-E5xhZBZdW-8d7V80mzfg')]),
   { ...person('molly-white', 'Molly White', 'molly0xfff', 'https://www.mollywhite.net/', 'MW', '#495fa1',
     'Independent reporting on technology, cryptocurrency, and accountability.',
     [feed('Citation Needed', 'https://www.citationneeded.news/rss/'), bluesky('molly.wiki')]),
@@ -117,15 +117,15 @@ const discoveries: Person[] = [
   person('chris-sander', 'Chris Sander', 'chrissander', 'https://www.sanderlab.org/', 'CS', '#3d5f78',
     'Computational biology, structural genomics, and cancer systems biology at HMS & Dana-Farber.', [openalex('A5008166270')]),
   person('fantano', 'Anthony Fantano (theneedledrop)', 'theneedledrop', 'https://theneedledrop.com/', 'AF', '#a45c12',
-    'Album reviews and conversations about recorded music.', [youtube('UCt7fwAhXDy3oNFTAzF2o8Pw', 'music')]),
+    'Album reviews and conversations about recorded music.', [youtube('UCt7fwAhXDy3oNFTAzF2o8Pw')]),
   person('hazel', 'Hazel', 'hhhazel', 'https://www.youtube.com/@hhhazel', 'HZ', '#7c4d8a',
-    'Video essays on anime, horror movies, and strange corners of internet culture.', [youtube('UCjNErCQgCndSOl6t33m1-nQ', 'anime')]),
+    'Video essays on anime, horror movies, and strange corners of internet culture.', [youtube('UCjNErCQgCndSOl6t33m1-nQ')]),
   person('mina-le', 'Mina Le', 'minale', 'https://www.youtube.com/@gremlita', 'ML', '#a85a64',
-    'Fashion history, film, and pop culture commentary.', [youtube('UCoOss5XiPpnLHGmLrBvNkJg', 'film')]),
+    'Fashion history, film, and pop culture commentary.', [youtube('UCoOss5XiPpnLHGmLrBvNkJg')]),
   person('alexander-avila', 'Alexander Avila', 'alexanderavila', 'https://www.youtube.com/@alexander_avila', 'AA', '#53629e',
     'Queer media criticism, pop culture, and internet essays.', [youtube('UC2ME6cK8jWnRSWyUdV0yWJw')]),
   person('matt-baume', 'Matt Baume', 'mattbaume', 'https://www.youtube.com/@MattBaume', 'MB', '#3f6d6c',
-    'Queer film and television history.', [youtube('UCnSFwk_mZPnUuh0m7Z6T-4g', 'film'), bluesky('mattbaume.bsky.social')])
+    'Queer film and television history.', [youtube('UCnSFwk_mZPnUuh0m7Z6T-4g'), bluesky('mattbaume.bsky.social')])
 ];
 
 const directoryOnly: Person[] = [
@@ -134,13 +134,13 @@ const directoryOnly: Person[] = [
   person('3blue1brown', 'Grant Sanderson (3Blue1Brown)', '3blue1brown', 'https://www.3blue1brown.com/', 'GS', '#366085',
     'Visual explanations of mathematics through animation.', [youtube('UCYO_jab_esuFRV4b17AJtAw')]),
   person('every-frame-a-painting', 'Every Frame a Painting', 'everyframe', 'https://www.youtube.com/@everyframeapainting', 'EF', '#52667e',
-    'Tony Zhou and Taylor Ramos on the choices behind a film.', [youtube('UCjFqcJQXGZ6T6sxyFB-5i6A', 'film')]),
+    'Tony Zhou and Taylor Ramos on the choices behind a film.', [youtube('UCjFqcJQXGZ6T6sxyFB-5i6A')]),
   person('robin-sloan', 'Robin Sloan', 'robinsloan', 'https://www.robinsloan.com/', 'RS', '#4b744c',
-    'Fiction and dispatches from the intersection of books and computers.', [feed('Robin Sloan', 'https://www.robinsloan.com/feed.xml', 'rss', 'book')]),
+    'Fiction and dispatches from the intersection of books and computers.', [feed('Robin Sloan', 'https://www.robinsloan.com/feed.xml')]),
   person('cory-doctorow', 'Cory Doctorow', 'doctorow', 'https://pluralistic.net/', 'CD', '#a24543',
     'Daily writing on digital rights, competition, and culture.', [feed('Pluralistic', 'https://pluralistic.net/feed/')]),
   person('craig-mod', 'Craig Mod', 'craigmod', 'https://craigmod.com/', 'CM', '#47734b',
-    'Dispatches on walking, Japan, and the making of books.', [feed('Craig Mod', 'https://craigmod.com/index.xml', 'rss', 'book')]),
+    'Dispatches on walking, Japan, and the making of books.', [feed('Craig Mod', 'https://craigmod.com/index.xml')]),
   person('austin-kleon', 'Austin Kleon', 'austinkleon', 'https://austinkleon.com/', 'AK', '#9c6320',
     'Notes on art, notebooks, and a working creative life.', [feed('Austin Kleon', 'https://austinkleon.com/feed/')]),
   person('veritasium', 'Veritasium', 'veritasium', 'https://www.veritasium.com/', 'VE', '#326d94',
@@ -148,15 +148,15 @@ const directoryOnly: Person[] = [
   person('welch-labs', 'Welch Labs', 'welchlabs', 'https://www.welchlabs.com/', 'WL', '#5758a0',
     'Visual explorations of mathematics, computing, and engineering.', [youtube('UConVfxXodg78Tzh5nNu85Ew')]),
   person('sakugablog', 'Sakugablog', 'sakugablog', 'https://blog.sakugabooru.com/', 'SB', '#9e5772',
-    'Writing on animation craft and the people behind Japanese anime.', [feed('Sakuga Blog', 'https://blog.sakugabooru.com/feed/', 'rss', 'anime')]),
+    'Writing on animation craft and the people behind Japanese anime.', [feed('Sakuga Blog', 'https://blog.sakugabooru.com/feed/')]),
   person('khadija-mbowe', 'Khadija Mbowe', 'khadijambowe', 'https://www.youtube.com/@KhadijaMbowe', 'KM', '#9c4e6b',
     'Essays on culture, identity, and media.', [youtube('UCbuf70y__Wh3MRxZcbj778Q')]),
   person('broey-deschanel', 'Broey Deschanel', 'broeydeschanel', 'https://www.youtube.com/@BroeyDeschanel', 'BD', '#5e5a8c',
-    'Video essays on film and television.', [youtube('UCl8W0iKeGjXnGYwOxV8BUOg', 'film')]),
+    'Video essays on film and television.', [youtube('UCl8W0iKeGjXnGYwOxV8BUOg')]),
   person('angela-collier', 'Angela Collier', 'acollierastro', 'https://www.youtube.com/@acollierastro', 'AC', '#3c6b82',
     'Physics, science communication, and academia.', [youtube('UCtscFf8VayggrDYjOwDke_Q')]),
   person('todd-in-the-shadows', 'Todd in the Shadows', 'shadowtodd', 'https://www.youtube.com/@ToddintheShadows', 'TS', '#4c5870',
-    'Pop music reviews and music history.', [youtube('UCaTSjmqzOO-P8HmtVW3t7sA', 'music')]),
+    'Pop music reviews and music history.', [youtube('UCaTSjmqzOO-P8HmtVW3t7sA')]),
   person('paul-graham', 'Paul Graham', 'paulg', 'https://paulgraham.com/', 'PG', '#774f38',
     'Essays on startups, programming, and writing.', [feed('Essays (public RSS mirror)', 'https://filipesilva.github.io/paulgraham-rss/feed.rss')]),
   person('francois-chollet', 'François Chollet', 'fchollet', 'https://fchollet.com/', 'FC', '#527390',
