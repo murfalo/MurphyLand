@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:ourspace="https://github.com/murfalo/MurphyLand">
+  <channel>
+    <title>HackerSpace</title>
+    <link>https://hackertube.org/</link>
+    <description>Curated OurSpace XML follow graph of top active independent creators, lecture channels, and companion blogs seeded from Andrej Karpathy's HackerTube (hackertube.org, Oct 2026 export of 6,454 Hacker News-recommended videos). Follow this feed to pull fresh uploads and posts ranked by your own taste and history.</description>
+    <language>en</language>
+    <lastBuildDate>Sat, 05 Dec 2026 03:35:00 GMT</lastBuildDate>
+    <atom:link rel="self" type="application/rss+xml" href="https://ml.murfalo.com/HackerSpace.xml" />
+    <atom:link rel="alternate" type="text/html" href="https://hackertube.org/" />
+    <ourspace:taste>I like evergreen technical talks, visual math and physics, systems programming, hardware teardowns, real bench science, engineering explainers, craft-focused video essays, and deep technical writing. Avoid shallow pop-science, hype, drama, clickbait, shorts spam, and corporate product announcements.</ourspace:taste>
+
+    <!-- Top active independent creators (ordered highest-signal first; Karpathy #11 so the first 10 are net-new in default MurphyLand) -->
+    <!-- 3Blue1Brown (Grant Sanderson) -->
+    <ourspace:following>https://www.youtube.com/feeds/videos.xml?channel_id=UCYO_jab_esuFRV4b17AJtAw</ourspace:following>
+    <!-- Ben Eater -->
+    <ourspace:following>https://www.youtube.com/feeds/videos.xml?channel_id=UCS0N5baNlQWJCUrhCEo8WlA</ourspace:following>
+    <!-- Technology Connections (Alec Watson) -->
+    <ourspace:following>https://www.youtube.com/feeds/videos.xml?channel_id=UCy0tKL1T7wFoYcxCe0xjN6Q</ourspace:following>
+    <!-- Freya Holmér -->
+    <ourspace:following>https://www.youtube.com/feeds/videos.xml?channel_id=UC7M-Wz4zK8oikt6ATcoTwBA</ourspace:following>
+    <!-- suckerpinch (Tom 7) -->
+    <ourspace:following>https://www.youtube.com/feeds/videos.xml?channel_id=UC3azLjQuz9s5qk76KEXaTvA</ourspace:following>
+    <!-- Molly Rocket (Casey Muratori) -->
+    <ourspace:following>https://www.youtube.com/feeds/videos.xml?channel_id=UCaTznQhurW5AaiYPbhEA-KA</ourspace:following>
+    <!-- Inigo Quilez -->
+    <ourspace:following>https://www.youtube.com/feeds/videos.xml?channel_id=UCdmAhiG8HQDlz8uyekw4ENw</ourspace:following>
+    <!-- Computerphile -->
+    <ourspace:following>https://www.youtube.com/feeds/videos.xml?channel_id=UC9-y-6csu5WGm29I7JiwpnA</ourspace:following>
+    <!-- Numberphile -->
+    <ourspace:following>https://www.youtube.com/feeds/videos.xml?channel_id=UCoxcjq-8xIDTYp3uz647V5A</ourspace:following>
+    <!-- Applied Science (Ben Krasnow) -->
+    <ourspace:following>https://www.youtube.com/feeds/videos.xml?channel_id=UCivA7_KLKWo43tFcCkFvydw</ourspace:following>
+    <!-- Andrej Karpathy -->
+    <ourspace:following>https://www.youtube.com/feeds/videos.xml?channel_id=UCXUPKJO5MZQN11PqgIvyuvQ</ourspace:following>
+    <!-- CGP Grey -->
+    <ourspace:following>https://www.youtube.com/feeds/videos.xml?channel_id=UC2C_jShtL725hvbm1arSV9w</ourspace:following>
+    <!-- Not Just Bikes -->
+    <ourspace:following>https://www.youtube.com/feeds/videos.xml?channel_id=UC0intLFzLaudFG-xAvUEO-A</ourspace:following>
+    <!-- PBS Space Time -->
+    <ourspace:following>https://www.youtube.com/feeds/videos.xml?channel_id=UC7_gcs09iThXybpVgjHZ_7g</ourspace:following>
+    <!-- Practical Engineering (Grady Hillhouse) -->
+    <ourspace:following>https://www.youtube.com/feeds/videos.xml?channel_id=UCMOqf8ab-42UUQIdVoKwjlQ</ourspace:following>
+    <!-- engineerguy (Bill Hammack) -->
+    <ourspace:following>https://www.youtube.com/feeds/videos.xml?channel_id=UC2bkHVIDjXS7sgrgjFtzOXQ</ourspace:following>
+    <!-- CuriousMarc -->
+    <ourspace:following>https://www.youtube.com/feeds/videos.xml?channel_id=UC3bosUr3WlKYm4sBaLs-Adw</ourspace:following>
+    <!-- Asianometry (Jon Yu) -->
+    <ourspace:following>https://www.youtube.com/feeds/videos.xml?channel_id=UC1LpsuAUaKoMzzJSEt5WImw</ourspace:following>
+    <!-- Stand-up Maths (Matt Parker) -->
+    <ourspace:following>https://www.youtube.com/feeds/videos.xml?channel_id=UCSju5G2aFaWMqn-_0YBtq5A</ourspace:following>
+    <!-- Angela Collier -->
+    <ourspace:following>https://www.youtube.com/feeds/videos.xml?channel_id=UCtscFf8VayggrDYjOwDke_Q</ourspace:following>
+    <!-- The Thought Emporium -->
+    <ourspace:following>https://www.youtube.com/feeds/videos.xml?channel_id=UCV5vCi3jPJdURZwAOO_FNfQ</ourspace:following>
+    <!-- AlphaPhoenix -->
+    <ourspace:following>https://www.youtube.com/feeds/videos.xml?channel_id=UCCWeRTgd79JL0ilH0ZywSJA</ourspace:following>
+    <!-- Welch Labs (Stephen Welch) -->
+    <ourspace:following>https://www.youtube.com/feeds/videos.xml?channel_id=UConVfxXodg78Tzh5nNu85Ew</ourspace:following>
+    <!-- Branch Education -->
+    <ourspace:following>https://www.youtube.com/feeds/videos.xml?channel_id=UCdp4_l1vPmpN-gDbUwhaRUQ</ourspace:following>
+    <!-- Sebastian Lague -->
+    <ourspace:following>https://www.youtube.com/feeds/videos.xml?channel_id=UCmtyQOKKmrMVaKuRXz02jbQ</ourspace:following>
+    <!-- Steve Mould -->
+    <ourspace:following>https://www.youtube.com/feeds/videos.xml?channel_id=UCEIwxahdLz7bap-VDs9h35A</ourspace:following>
+    <!-- Folding Ideas (Dan Olson) -->
+    <ourspace:following>https://www.youtube.com/feeds/videos.xml?channel_id=UCyNtlmLB73-7gtlBz00XOQQ</ourspace:following>
+    <!-- Every Frame a Painting -->
+    <ourspace:following>https://www.youtube.com/feeds/videos.xml?channel_id=UCjFqcJQXGZ6T6sxyFB-5i6A</ourspace:following>
+    <!-- Tantacrul (Martin Keary) -->
+    <ourspace:following>https://www.youtube.com/feeds/videos.xml?channel_id=UCl_dlV_7ofr4qeP1drJQ-qg</ourspace:following>
+    <!-- Ahoy (Stuart Brown) -->
+    <ourspace:following>https://www.youtube.com/feeds/videos.xml?channel_id=UCE1jXbVAGJQEORz9nZqb5bQ</ourspace:following>
+    <!-- People Make Games -->
+    <ourspace:following>https://www.youtube.com/feeds/videos.xml?channel_id=UCZB6V9fUov0Mx_us3MWWILg</ourspace:following>
+    <!-- BobbyBroccoli -->
+    <ourspace:following>https://www.youtube.com/feeds/videos.xml?channel_id=UCSPLhwvj0gBufjDRzSQb3GQ</ourspace:following>
+    <!-- Benn Jordan -->
+    <ourspace:following>https://www.youtube.com/feeds/videos.xml?channel_id=UCshObcm-nLhbu8MY50EZ5Ng</ourspace:following>
+    <!-- Adam Neely -->
+    <ourspace:following>https://www.youtube.com/feeds/videos.xml?channel_id=UCnkp4xDOwqqJD7sSM3xdUiQ</ourspace:following>
+    <!-- Climate Town -->
+    <ourspace:following>https://www.youtube.com/feeds/videos.xml?channel_id=UCuVLG9pThvBABcYCm7pkNkA</ourspace:following>
+    <!-- Innuendo Studios (Ian Danskin) -->
+    <ourspace:following>https://www.youtube.com/feeds/videos.xml?channel_id=UC5fdssPqmmGhkhsJi4VcckA</ourspace:following>
+    <!-- Robert Miles AI Safety -->
+    <ourspace:following>https://www.youtube.com/feeds/videos.xml?channel_id=UCLB7AzTwc6VFZrBsO2ucBMg</ourspace:following>
+    <!-- NileRed -->
+    <ourspace:following>https://www.youtube.com/feeds/videos.xml?channel_id=UCFhXFikryT4aFcLkLw2LBLA</ourspace:following>
+
+    <!-- Active lecture and conference channels -->
+    <!-- media.ccc.de (Chaos Computer Club) -->
+    <ourspace:following>https://www.youtube.com/feeds/videos.xml?channel_id=UC2TXq_t06Hjdr2g_KdKpHQg</ourspace:following>
+    <!-- PapersWeLove -->
+    <ourspace:following>https://www.youtube.com/feeds/videos.xml?channel_id=UCoj4eQh_dZR37lL78ymC6XA</ourspace:following>
+    <!-- MIT OpenCourseWare -->
+    <ourspace:following>https://www.youtube.com/feeds/videos.xml?channel_id=UCEBb1b_L6zDS3xTUrIALZOw</ourspace:following>
+    <!-- The Royal Institution -->
+    <ourspace:following>https://www.youtube.com/feeds/videos.xml?channel_id=UCYeF244yNGuFefuFKqxIAXw</ourspace:following>
+    <!-- USENIX -->
+    <ourspace:following>https://www.youtube.com/feeds/videos.xml?channel_id=UC4-GrpQBx6WCGwmwozP744Q</ourspace:following>
+    <!-- CppCon -->
+    <ourspace:following>https://www.youtube.com/feeds/videos.xml?channel_id=UCMlGfpWw-RUdWX_JbLCukXg</ourspace:following>
+    <!-- ClojureTV -->
+    <ourspace:following>https://www.youtube.com/feeds/videos.xml?channel_id=UCaLlzGqiPE2QRj6sSOawJRg</ourspace:following>
+    <!-- GOTO Conferences -->
+    <ourspace:following>https://www.youtube.com/feeds/videos.xml?channel_id=UCs_tLP3AiwYKwdUHpltJPuA</ourspace:following>
+    <!-- DEFCONConference -->
+    <ourspace:following>https://www.youtube.com/feeds/videos.xml?channel_id=UC6Om9kAkl32dWlDSNlDS9Iw</ourspace:following>
+    <!-- Computer History Museum -->
+    <ourspace:following>https://www.youtube.com/feeds/videos.xml?channel_id=UCHDr4RtxwA1KqKGwxgdK4Vg</ourspace:following>
+    <!-- GDC Festival of Gaming -->
+    <ourspace:following>https://www.youtube.com/feeds/videos.xml?channel_id=UC0JB7TSe49lg56u6qH8y_MQ</ourspace:following>
+    <!-- NDC Conferences -->
+    <ourspace:following>https://www.youtube.com/feeds/videos.xml?channel_id=UCTdw38Cw6jcm0atBPA39a0Q</ourspace:following>
+
+    <!-- Creator blogs, papers, and companion feeds -->
+    <!-- 3Blue1Brown mailing list (Grant Sanderson) -->
+    <ourspace:following>https://3blue1brown.substack.com/feed</ourspace:following>
+    <!-- Computer, Enhance! (Casey Muratori / Molly Rocket) -->
+    <ourspace:following>https://www.computerenhance.com/feed</ourspace:following>
+    <!-- Andrej Karpathy (Bear Blog) -->
+    <ourspace:following>https://karpathy.bearblog.dev/feed/</ourspace:following>
+    <!-- Tom 7 Radar (Tom Murphy VII / suckerpinch; HTTP-only by design) -->
+    <ourspace:following>http://radar.spacebar.org/f/a/weblog/rss/1</ourspace:following>
+    <!-- Practical Engineering blog (Grady Hillhouse) -->
+    <ourspace:following>https://practical.engineering/blog?format=rss</ourspace:following>
+    <!-- Welch Labs blog (Stephen Welch) -->
+    <ourspace:following>https://www.welchlabs.com/blog?format=rss</ourspace:following>
+    <!-- Innuendo Studios (Ian Danskin) -->
+    <ourspace:following>https://innuendostudios.tumblr.com/rss</ourspace:following>
+    <!-- Bret Victor (worrydream.com) -->
+    <ourspace:following>https://worrydream.com/feed.xml</ourspace:following>
+    <!-- Papers We Love (curated CS papers feed) -->
+    <ourspace:following>https://paperswelove.org/papers_feed.xml</ourspace:following>
+    <!-- Computer History Museum blog -->
+    <ourspace:following>https://computerhistory.org/feed/</ourspace:following>
+    <!-- Oxide and Friends (Bryan Cantrill) -->
+    <ourspace:following>https://feeds.transistor.fm/oxide-and-friends</ourspace:following>
+  </channel>
+</rss>

@@ -88,6 +88,10 @@ const direct: Person[] = [
     'Community-curated links on software, science, and startups from Y Combinator.', [
       feed('Hacker News', 'https://news.ycombinator.com/rss')
     ], []),
+  person('hackerspace', 'HackerSpace', 'hackerspace', 'https://hackertube.org/', 'HS', '#ff6600',
+    'Curated OurSpace XML follow graph of active HackerTube creators, lecture channels, and companion blogs.', [
+      feed('OurSpace XML', 'https://ml.murfalo.com/HackerSpace.xml', 'ourspace')
+    ], []),
   person('the-happiness-lab', 'The Happiness Lab (Dr. Laurie Santos)', 'happinesslab',
     'https://www.pushkin.fm/podcasts/the-happiness-lab-with-dr-laurie-santos', 'HL', '#d4862a',
     'Science-backed strategies for happiness, resilience, and mental wellness from Yale professor Dr. Laurie Santos.', [
