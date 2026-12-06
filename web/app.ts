@@ -2650,13 +2650,6 @@ export function bootReader({ brandName = 'Murphy land' } = {}) {
     document.addEventListener('click', run((e: MouseEvent) => {
       const target = e.target as Element;
       for (const p of [...openPickers]) if (!p.contains(target)) p.close();
-      if (isRecentTouch()) {
-        const tappedCard = target.closest('#feedList .entry') as HTMLElement | null;
-        if (tappedCard) {
-          tappedCard.classList.add('is-tapped');
-          setTimeout(() => tappedCard.classList.remove('is-tapped'), 240);
-        }
-      }
       const exportXml = target.closest('[data-export-xml]');
       if (exportXml) { e.preventDefault(); return exportOurSpaceXml(exportXml); }
       const cardLink = target.closest('#feedList .entry[data-id] a[href]') as HTMLAnchorElement | null;
