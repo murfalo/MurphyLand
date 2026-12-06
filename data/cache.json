@@ -1,5 +1,5 @@
 {
-  "lastRefreshedAt": "2026-12-05T23:21:07.783Z",
+  "lastRefreshedAt": "2026-12-06T00:10:03.304Z",
   "sources": {
     "murfalo https://murfalo.com/rss.xml": {
       "adapter": "ourspace",
@@ -3123,11 +3123,18 @@
     "feed-dd1a5f46b46cd207f22f https://3blue1brown.substack.com/feed": {
       "uri": "https://3blue1brown.substack.com/feed",
       "authorId": "feed-dd1a5f46b46cd207f22f",
-      "startedMicros": 1796512867658836,
-      "attemptedAt": "2026-12-05T23:21:07.658Z",
-      "lastSuccessAt": null,
-      "status": "error",
-      "error": "HTTP 403 from 3blue1brown.substack.com"
+      "startedMicros": 1796515802885781,
+      "attemptedAt": "2026-12-06T00:10:02.885Z",
+      "lastSuccessAt": "2026-12-06T00:10:03.304Z",
+      "status": "live",
+      "error": null,
+      "adapter": "rss",
+      "title": "3Blue1Brown mailing list",
+      "siteUrl": "https://3blue1brown.substack.com/",
+      "logo": "https://substackcdn.com/image/fetch/$s_!zHNR!,w_256,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fbucketeer-e05bbc84-baa3-437e-9518-adb32be77984.s3.amazonaws.com%2Fpublic%2Fimages%2F60fd31d6-8910-4b40-aa3d-f84f0605174e_1024x1024.png",
+      "identities": [],
+      "following": [],
+      "tasteText": ""
     },
     "feed-d4f55f2772d6d8cd34c5 https://www.computerenhance.com/feed": {
       "adapter": "rss",
@@ -19663,6 +19670,23 @@
       "live": true
     },
     {
+      "id": "3bdfe470660925d611a6",
+      "authorId": "feed-dd1a5f46b46cd207f22f",
+      "title": "We've been asking: “What if AI solved the Riemann Hypothesis?”",
+      "body": "A collection of interviews over the last year and a half",
+      "itemUri": "https://3blue1brown.substack.com/p/weve-been-asking-what-if-ai-solved",
+      "sourceUri": "https://3blue1brown.substack.com/feed",
+      "sourceLabel": "3blue1brown.substack.com",
+      "adapter": "rss",
+      "kind": "post",
+      "publishedAt": "2026-11-22T15:09:17.000Z",
+      "tags": [],
+      "media": {
+        "image": "https://substackcdn.com/image/youtube/w_728,c_limit/zqzk43bSdDI"
+      },
+      "live": true
+    },
+    {
       "id": "070e2a8a479a2e669f43",
       "authorId": "feed-b7dd7cc7e6e5b0c7179a",
       "title": "Apply to AFFINE Superintelligence Alignment Seminar RIGHT NOW",
@@ -21821,6 +21845,23 @@
         "Learnathon"
       ],
       "media": {},
+      "live": true
+    },
+    {
+      "id": "0f1a37d67cc7be99d42c",
+      "authorId": "feed-dd1a5f46b46cd207f22f",
+      "title": "How to compress text to 1 bit per character",
+      "body": "Compression is Intelligence Part 3",
+      "itemUri": "https://3blue1brown.substack.com/p/how-to-compress-text-to-1-bit-per",
+      "sourceUri": "https://3blue1brown.substack.com/feed",
+      "sourceLabel": "3blue1brown.substack.com",
+      "adapter": "rss",
+      "kind": "post",
+      "publishedAt": "2026-11-17T17:08:12.000Z",
+      "tags": [],
+      "media": {
+        "image": "https://substackcdn.com/image/youtube/w_728,c_limit/qbsb9DpdZ6s"
+      },
       "live": true
     },
     {
@@ -28231,6 +28272,23 @@
       "live": true
     },
     {
+      "id": "e2ca2b2397398f2f927b",
+      "authorId": "feed-dd1a5f46b46cd207f22f",
+      "title": "An artist's take on AI in math",
+      "body": "One of the changes for 3blue1brown this year has been to take on more of a team around what has traditionally been more of a solo project.",
+      "itemUri": "https://3blue1brown.substack.com/p/an-artists-take-on-ai-in-math",
+      "sourceUri": "https://3blue1brown.substack.com/feed",
+      "sourceLabel": "3blue1brown.substack.com",
+      "adapter": "rss",
+      "kind": "post",
+      "publishedAt": "2026-10-23T00:30:42.000Z",
+      "tags": [],
+      "media": {
+        "image": "https://substackcdn.com/image/fetch/$s_!zHNR!,w_256,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fbucketeer-e05bbc84-baa3-437e-9518-adb32be77984.s3.amazonaws.com%2Fpublic%2Fimages%2F60fd31d6-8910-4b40-aa3d-f84f0605174e_1024x1024.png"
+      },
+      "live": true
+    },
+    {
       "id": "dd2e20b9c10137280223",
       "authorId": "feed-80cea1e5124e0285038c",
       "title": "Hi friends! It’s Thursday, I‘m the proud owner of a new minivan, I’m putting together…",
@@ -28969,6 +29027,23 @@
           "views": 38250,
           "likes": 1468
         }
+      },
+      "live": true
+    },
+    {
+      "id": "7d556b2f14de6439e548",
+      "authorId": "feed-dd1a5f46b46cd207f22f",
+      "title": "There's never been a better time to go into math",
+      "body": "Reflections on the AI in math situation",
+      "itemUri": "https://3blue1brown.substack.com/p/theres-never-been-a-better-time-to",
+      "sourceUri": "https://3blue1brown.substack.com/feed",
+      "sourceLabel": "3blue1brown.substack.com",
+      "adapter": "rss",
+      "kind": "post",
+      "publishedAt": "2026-10-16T16:24:15.000Z",
+      "tags": [],
+      "media": {
+        "image": "https://substackcdn.com/image/youtube/w_728,c_limit/LKrwhjOI8Nc"
       },
       "live": true
     },
@@ -30842,6 +30917,23 @@
       "live": true
     },
     {
+      "id": "2395a11083c72c3679e9",
+      "authorId": "feed-dd1a5f46b46cd207f22f",
+      "title": "The Collie and the Pug",
+      "body": "HackMIT 2026 Keynote",
+      "itemUri": "https://3blue1brown.substack.com/p/the-collie-and-the-pug",
+      "sourceUri": "https://3blue1brown.substack.com/feed",
+      "sourceLabel": "3blue1brown.substack.com",
+      "adapter": "rss",
+      "kind": "post",
+      "publishedAt": "2026-09-24T15:39:26.000Z",
+      "tags": [],
+      "media": {
+        "image": "https://substackcdn.com/image/youtube/w_728,c_limit/0Ge3jKLDJaA"
+      },
+      "live": true
+    },
+    {
       "id": "8bece9921a13c239a035",
       "authorId": "feed-c3663f6a5361f381e396",
       "title": "Bobby Kotick vs. The Games Media",
@@ -31165,6 +31257,23 @@
           "views": 784352,
           "likes": 26264
         }
+      },
+      "live": true
+    },
+    {
+      "id": "21ad765246d237a87770",
+      "authorId": "feed-dd1a5f46b46cd207f22f",
+      "title": "The last IMO problem AI could not solve",
+      "body": "Problem 6 from the 2025 International Math Olympiad",
+      "itemUri": "https://3blue1brown.substack.com/p/the-last-imo-problem-ai-could-not",
+      "sourceUri": "https://3blue1brown.substack.com/feed",
+      "sourceLabel": "3blue1brown.substack.com",
+      "adapter": "rss",
+      "kind": "post",
+      "publishedAt": "2026-09-18T17:13:08.000Z",
+      "tags": [],
+      "media": {
+        "image": "https://substackcdn.com/image/youtube/w_728,c_limit/Nbwv5wHQoj0"
       },
       "live": true
     },
@@ -32722,6 +32831,23 @@
           "hasExternal": true,
           "isQuote": false
         }
+      },
+      "live": true
+    },
+    {
+      "id": "b9975d4e98d3ccb32a45",
+      "authorId": "feed-dd1a5f46b46cd207f22f",
+      "title": "Peer review for SoME5",
+      "body": "Plus a preview of what’s in the works for 3blue1brown",
+      "itemUri": "https://3blue1brown.substack.com/p/peer-review-for-some5",
+      "sourceUri": "https://3blue1brown.substack.com/feed",
+      "sourceLabel": "3blue1brown.substack.com",
+      "adapter": "rss",
+      "kind": "post",
+      "publishedAt": "2026-08-25T21:44:16.000Z",
+      "tags": [],
+      "media": {
+        "image": "https://substackcdn.com/image/fetch/$s_!0EQ6!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Ffb8cd828-c943-4542-b7a9-3168e4112be6_1000x700.png"
       },
       "live": true
     },
@@ -34935,6 +35061,23 @@
       "live": true
     },
     {
+      "id": "0ec712d4078d6887f5c8",
+      "authorId": "feed-dd1a5f46b46cd207f22f",
+      "title": "But what is cross-entropy?",
+      "body": "Compression is Intelligence Part 2",
+      "itemUri": "https://3blue1brown.substack.com/p/but-what-is-cross-entropy",
+      "sourceUri": "https://3blue1brown.substack.com/feed",
+      "sourceLabel": "3blue1brown.substack.com",
+      "adapter": "rss",
+      "kind": "post",
+      "publishedAt": "2026-07-16T12:01:28.000Z",
+      "tags": [],
+      "media": {
+        "image": "https://substackcdn.com/image/youtube/w_728,c_limit/GlYgs6v2YfU"
+      },
+      "live": true
+    },
+    {
       "id": "f9401adf00c58d6a2f4f",
       "authorId": "feed-1d276ab834d020b7a9ac",
       "title": "Cross-entropy: Compression ratios as loss functions | Compression is Intelligence, part 2",
@@ -36179,6 +36322,23 @@
       "live": true
     },
     {
+      "id": "a3bf972b066a42b4e407",
+      "authorId": "feed-dd1a5f46b46cd207f22f",
+      "title": "On monthly puzzles",
+      "body": "And the plan for their solutions",
+      "itemUri": "https://3blue1brown.substack.com/p/on-monthly-puzzles",
+      "sourceUri": "https://3blue1brown.substack.com/feed",
+      "sourceLabel": "3blue1brown.substack.com",
+      "adapter": "rss",
+      "kind": "post",
+      "publishedAt": "2026-06-17T17:58:31.000Z",
+      "tags": [],
+      "media": {
+        "image": "https://substack-post-media.s3.amazonaws.com/public/images/dc4b26d2-f911-4196-baec-9a842b945f10_1200x630.jpeg"
+      },
+      "live": true
+    },
+    {
       "id": "12efc0c37c7067bcfbca",
       "authorId": "feed-71dad2b2d809abfd8fd9",
       "title": "Ceiling fans: the simple idea we keep screwing up",
@@ -36495,6 +36655,23 @@
           "hasExternal": false,
           "isQuote": false
         }
+      },
+      "live": true
+    },
+    {
+      "id": "7dc81dac3e4764628b4a",
+      "authorId": "feed-dd1a5f46b46cd207f22f",
+      "title": "Reinventing Entropy",
+      "body": "Compression & Intelligence Part 1",
+      "itemUri": "https://3blue1brown.substack.com/p/reinventing-entropy",
+      "sourceUri": "https://3blue1brown.substack.com/feed",
+      "sourceLabel": "3blue1brown.substack.com",
+      "adapter": "rss",
+      "kind": "post",
+      "publishedAt": "2026-06-07T11:51:06.000Z",
+      "tags": [],
+      "media": {
+        "image": "https://substackcdn.com/image/youtube/w_728,c_limit/l6DKRf-fAAM"
       },
       "live": true
     },
@@ -38808,6 +38985,23 @@
       "live": true
     },
     {
+      "id": "082cd50e318f62f0b3b9",
+      "authorId": "feed-dd1a5f46b46cd207f22f",
+      "title": "Escher's most mathematically interesting piece",
+      "body": "The Print Gallery, and the tour of complex analysis it invites.",
+      "itemUri": "https://3blue1brown.substack.com/p/eschers-most-mathematically-interesting",
+      "sourceUri": "https://3blue1brown.substack.com/feed",
+      "sourceLabel": "3blue1brown.substack.com",
+      "adapter": "rss",
+      "kind": "post",
+      "publishedAt": "2026-03-22T12:59:10.000Z",
+      "tags": [],
+      "media": {
+        "image": "https://substackcdn.com/image/youtube/w_728,c_limit/ldxFjLJ3rVY"
+      },
+      "live": true
+    },
+    {
       "id": "dfce86bc98c05684eec7",
       "authorId": "contrapoints",
       "title": "Platinum tier or whatever we're calling it Patreon members can now vote on the topic of…",
@@ -39767,6 +39961,23 @@
           "hasExternal": false,
           "isQuote": true
         }
+      },
+      "live": true
+    },
+    {
+      "id": "a36a0350e9df40efdca9",
+      "authorId": "feed-dd1a5f46b46cd207f22f",
+      "title": "The most underappreciated formula",
+      "body": "Exploring spheres in higher dimensions",
+      "itemUri": "https://3blue1brown.substack.com/p/the-most-underappreciated-formula",
+      "sourceUri": "https://3blue1brown.substack.com/feed",
+      "sourceLabel": "3blue1brown.substack.com",
+      "adapter": "rss",
+      "kind": "post",
+      "publishedAt": "2026-02-27T15:21:05.000Z",
+      "tags": [],
+      "media": {
+        "image": "https://substackcdn.com/image/youtube/w_728,c_limit/fsLh-NYhOoU"
       },
       "live": true
     },
