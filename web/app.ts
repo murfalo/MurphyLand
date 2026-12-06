@@ -1161,7 +1161,8 @@ export function bootReader({ brandName = 'Murphy land' } = {}) {
   }
 
   /* ---------- Mobile touch-drag click guard ---------- */
-  const TOUCH_DRAG_PX = 6;
+  const TOUCH_DRAG_PX = 12;
+  const TOUCH_SCROLL_PX = 4;
   let touchActive = false;
   let touchMoved = false;
   let touchStartX = 0, touchStartY = 0;
@@ -2563,8 +2564,8 @@ export function bootReader({ brandName = 'Murphy land' } = {}) {
       const t = e.touches[0];
       if (
         Math.hypot(t.clientX - touchStartX, t.clientY - touchStartY) > TOUCH_DRAG_PX
-        || Math.abs(window.scrollX - touchScrollX) > 2
-        || Math.abs(window.scrollY - touchScrollY) > 2
+        || Math.abs(window.scrollX - touchScrollX) > TOUCH_SCROLL_PX
+        || Math.abs(window.scrollY - touchScrollY) > TOUCH_SCROLL_PX
       ) {
         touchMoved = true;
       }
@@ -2572,7 +2573,11 @@ export function bootReader({ brandName = 'Murphy land' } = {}) {
     document.addEventListener('touchend', (e: TouchEvent) => {
       lastTouchAt = Date.now();
       if (e.touches.length > 0) return;
-      if (touchMoved || Math.abs(window.scrollX - touchScrollX) > 2 || Math.abs(window.scrollY - touchScrollY) > 2) {
+      if (
+        touchMoved
+        || Math.abs(window.scrollX - touchScrollX) > TOUCH_SCROLL_PX
+        || Math.abs(window.scrollY - touchScrollY) > TOUCH_SCROLL_PX
+      ) {
         suppressClickUntil = Date.now() + 500;
       }
       touchActive = false;
@@ -2584,8 +2589,13 @@ export function bootReader({ brandName = 'Murphy land' } = {}) {
       touchActive = false;
       touchMoved = false;
     }, { capture: true, passive: true });
-    document.addEventListener('scroll', () => {
-      if (touchActive) touchMoved = true;
+    document.addEventListener('scroll', (e: Event) => {
+      if (!touchActive) return;
+      const t = e.target;
+      const isDoc = t === document || t === document.documentElement || t === document.body;
+      if (!isDoc || Math.abs(window.scrollX - touchScrollX) > TOUCH_SCROLL_PX || Math.abs(window.scrollY - touchScrollY) > TOUCH_SCROLL_PX) {
+        touchMoved = true;
+      }
     }, { capture: true, passive: true });
     document.addEventListener('pointerdown', (e: PointerEvent) => {
       if (e.pointerType === 'mouse') suppressClickUntil = 0;
@@ -2603,6 +2613,13 @@ export function bootReader({ brandName = 'Murphy land' } = {}) {
     document.addEventListener('click', run((e: MouseEvent) => {
       const target = e.target as Element;
       for (const p of [...openPickers]) if (!p.contains(target)) p.close();
+      if (isRecentTouch()) {
+        const tappedCard = target.closest('#feedList .entry') as HTMLElement | null;
+        if (tappedCard) {
+          tappedCard.classList.add('is-tapped');
+          setTimeout(() => tappedCard.classList.remove('is-tapped'), 240);
+        }
+      }
       const exportXml = target.closest('[data-export-xml]');
       if (exportXml) { e.preventDefault(); return exportOurSpaceXml(exportXml); }
       const cardLink = target.closest('#feedList .entry[data-id] a[href]') as HTMLAnchorElement | null;

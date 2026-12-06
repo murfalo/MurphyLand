@@ -214,7 +214,7 @@ html.is-booting .folio { opacity: 0; visibility: hidden; pointer-events: none; }
 .opts { position: fixed; z-index: 30; max-height: 400px; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; margin: 0; padding: 5px; list-style: none; border: 1px solid var(--line-soft); border-radius: var(--r-lg); background: var(--surface); box-shadow: var(--pop); animation: dropPop 0.14s ease-out; }
 .opts li { display: flex; justify-content: space-between; align-items: center; gap: 18px; padding: 7px 10px; border-radius: calc(var(--r-lg) - 5px); cursor: pointer; white-space: nowrap; font: 600 0.83rem/1.3 var(--font); color: var(--ink); transition: color 0.12s ease, background-color 0.12s ease; }
 .opts li .opt-main { overflow: hidden; text-overflow: ellipsis; min-width: 0; }
-.opts li.on { background: var(--hover); color: var(--b700); }
+.opts li.on, .opts li:active { background: var(--hover); color: var(--b700); }
 .opts li.sel { color: var(--b700); font-weight: 800; }
 .opts li mark { background: none; color: var(--b700); font-weight: 800; }
 .opts li small { flex: none; font-size: 0.72rem; font-weight: 600; color: var(--muted); }
@@ -231,6 +231,7 @@ html.is-booting .folio { opacity: 0; visibility: hidden; pointer-events: none; }
 .feed-list { max-width: 100%; background: var(--card-bg); border: 1px solid var(--line-soft); border-radius: var(--r); overflow: hidden; backdrop-filter: blur(6px); overflow-anchor: none; }
 .entry { padding: 13px 18px; border-bottom: 1px solid var(--row-line); transition: background-color 0.14s ease; }
 .entry:last-child { border-bottom: 0; }
+.entry.is-tapped { background: var(--hover); }
 @media (hover: hover) { .entry:hover { background: var(--hover); } }
 @keyframes entryIn { from { opacity: 0; } to { opacity: 1; } }
 .entry.is-entering { animation: entryIn 0.22s ease-out both; animation-delay: calc(var(--enter-i, 0) * 18ms); }
@@ -238,7 +239,7 @@ html.is-booting .folio { opacity: 0; visibility: hidden; pointer-events: none; }
 .entry-meta { display: flex; flex-wrap: nowrap; align-items: center; gap: 5px; font: 600 0.76rem/1.3 var(--font); color: var(--muted); flex: 1 1 auto; min-width: 0; overflow: hidden; }
 .entry-tags { display: inline-flex; align-items: center; gap: 6px; flex: 0 0 auto; white-space: nowrap; }
 .byline-author { display: inline-flex; align-items: center; gap: 6px; color: var(--g900); font-weight: 700; text-align: left; flex: 0 2 auto; min-width: 0; max-width: 100%; overflow: hidden; }
-.byline-author:hover { color: var(--b700); }
+.byline-author:hover, .byline-author:active { color: var(--b700); }
 .byline-name { min-width: 0; max-width: 32ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .meta-item { display: inline-flex; align-items: center; gap: 5px; min-width: 0; }
 .meta-source { flex: 0 3 auto; overflow: hidden; }
@@ -266,7 +267,7 @@ html.is-booting .folio { opacity: 0; visibility: hidden; pointer-events: none; }
 .entry-copy { flex: 1; min-width: 0; }
 .entry-title { font: 700 1.03rem/1.32 var(--font); letter-spacing: -0.01em; color: var(--g900); }
 .entry-title a { color: inherit; }
-.entry-title a:hover { color: var(--b700); }
+.entry-title a:hover, .entry-title a:active { color: var(--b700); }
 .entry-venue { font: 600 0.8rem/1.35 var(--font); color: var(--label); margin-top: 2px; }
 .entry-body { margin-top: 4px; color: var(--muted-ink); font: 500 0.875rem/1.48 var(--font); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
 .entry-audio { margin-top: 8px; }
@@ -292,11 +293,11 @@ html.is-booting .folio { opacity: 0; visibility: hidden; pointer-events: none; }
 .vote-btn { display: inline-grid; place-items: center; width: 28px; height: 24px; color: var(--muted-ink); }
 .vote-btn + .vote-btn { border-left: 1px solid var(--line-soft); }
 .vote-btn svg { width: 13px; height: 13px; display: block; }
-.vote-btn:hover { background: var(--chip); color: var(--b700); }
+.vote-btn:hover, .vote-btn:active { background: var(--chip); color: var(--b700); }
 .vote-btn.is-up { background: var(--up-bg); color: var(--green); }
 .vote-btn.is-down { background: var(--down-bg); color: var(--warn); }
 .why-btn { padding: 3px 0; color: var(--muted); font: 600 0.75rem/1.2 var(--font); border-bottom: 1.5px solid transparent; }
-.why-btn:hover { color: var(--b700); }
+.why-btn:hover, .why-btn:active { color: var(--b700); }
 .why-btn.is-open { color: var(--b700); border-bottom-color: var(--b700); font-weight: 700; }
 .also-links a { font: 600 0.75rem var(--font); color: var(--muted); }
 .also-links a:hover { color: var(--b700); text-decoration: underline; }
