@@ -340,7 +340,9 @@ export function createEngine(options: EngineOptions = {}) {
     return pool;
   }
 
-  async function vote({ itemId, vote: value }: { itemId?: string; vote?: Vote }) {
+  async function vote({ itemId, vote: value, visibleIds, seed, seen }: {
+    itemId?: string; vote?: Vote; visibleIds?: string[]; seed?: number; seen?: string[];
+  }) {
     const id = requiredString(itemId, 'itemId');
     if (![1, -1, 0].includes(value as number)) throw problem('vote must be 1, -1, or 0');
     const { cache, graph } = context();
@@ -361,7 +363,33 @@ export function createEngine(options: EngineOptions = {}) {
       }
     });
     feedVersion++;
-    return { ok: true, itemId: id, vote: value, modelSummary: model(context()).summary };
+    const nextCtx = context();
+    const { bandit, weights, summary } = model(nextCtx);
+    const targetIds = new Set(
+      (Array.isArray(visibleIds) && visibleIds.length ? visibleIds : [id])
+        .filter((v): v is string => typeof v === 'string' && v.length > 0)
+        .slice(0, 60)
+    );
+    targetIds.add(id);
+    const visible = dedupeItems(nextCtx.cache.items.filter(i => nextCtx.graph.people.get(i.authorId ?? '')?.hop != null));
+    const priors = parseTaste(nextCtx.state.tasteText);
+    const now = currentNow();
+    const priorEditions = priorEditionMap(dataDir, editionDateKey(now));
+    const semantic = buildSemanticContext(activeSemanticModel, visible, {
+      tasteText: nextCtx.state.tasteText, votes: nextCtx.state.votes, cache: semanticVecCache
+    });
+    const shuffleSeed = Number.isInteger(seed) && (seed as number) > 0 ? (seed as number) : 0;
+    const recentShown = Array.isArray(seen) && seen.length ? new Set(seen.filter(s => typeof s === 'string').slice(0, 24)) : null;
+    const updated: Record<string, { score: number; blame: any }> = {};
+    for (const raw of visible) {
+      if (!targetIds.has(raw.id)) continue;
+      const scored = scoreItem(raw, nextCtx.graph, {
+        priors, weights, bandit, now, priorEditions, semantic, shuffleSeed, recentShown,
+        vote: (nextCtx.state.votes[raw.id] ?? 0) as Vote
+      });
+      updated[raw.id] = { score: scored.score, blame: scored.blame };
+    }
+    return { ok: true, itemId: id, vote: value, modelSummary: summary, updated };
   }
 
   async function taste(body: { tasteText?: unknown; resetVotes?: unknown; discoveryPerFollow?: unknown }) {

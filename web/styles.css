@@ -296,7 +296,7 @@ html.is-booting .folio { opacity: 0; visibility: hidden; pointer-events: none; }
 .vote-btn:hover, .vote-btn:active { background: var(--chip); color: var(--b700); }
 .vote-btn.is-up { background: var(--up-bg); color: var(--green); }
 .vote-btn.is-down { background: var(--down-bg); color: var(--warn); }
-.why-btn { padding: 3px 0; color: var(--muted); font: 600 0.75rem/1.2 var(--font); border-bottom: 1.5px solid transparent; }
+.why-btn { padding: 3px 0; color: var(--muted); font: 600 0.73rem/1.2 var(--mono); font-variant-numeric: tabular-nums; border-bottom: 1.5px solid transparent; }
 .why-btn:hover, .why-btn:active { color: var(--b700); }
 .why-btn.is-open { color: var(--b700); border-bottom-color: var(--b700); font-weight: 700; }
 .also-links a { font: 600 0.75rem var(--font); color: var(--muted); }

@@ -647,7 +647,7 @@ export function renderItemHtml(item: any, _index = 0, {
               <button type="button" class="vote-btn${item?.vote === 1 ? ' is-up' : ''}" data-act="vote" data-v="1" aria-pressed="${item?.vote === 1}" aria-label="Upvote" title="More like this">${ARROW_UP}</button>
               <button type="button" class="vote-btn${item?.vote === -1 ? ' is-down' : ''}" data-act="vote" data-v="-1" aria-pressed="${item?.vote === -1}" aria-label="Downvote" title="Less like this">${ARROW_DOWN}</button>
             </div>
-            <button type="button" class="why-btn${openWhy ? ' is-open' : ''}" data-act="why" aria-expanded="${openWhy}">Why · ${esc(signed(item?.score))}</button>
+            <button type="button" class="why-btn${openWhy ? ' is-open' : ''}" data-act="why" aria-expanded="${openWhy}" aria-label="Score breakdown: ${esc(signed(item?.score))}" title="Score breakdown">${esc(signed(item?.score))}</button>
           </div>
           ${(statsHtml || alsoHtml) ? `<div class="entry-links">${statsHtml}${alsoHtml}</div>` : ''}
         </div>
@@ -2166,13 +2166,34 @@ export function bootReader({ brandName = 'Murphy land' } = {}) {
     if (state.sort === 'curated') await loadFeed();
   }
 
+  const SLATE_FACTOR_RE = /^(?:Feed diversity|Feed variety|Rhythm|Topic variety) · /;
+
+  function applyRescoredItem(item: any, next: { score: number; blame: any }) {
+    const slateFactors = (item.blame?.factors || []).filter((f: any) => SLATE_FACTOR_RE.test(String(f?.label || '')));
+    const slateAdj = slateFactors.reduce((sum: number, f: any) => sum + (Number(f?.delta) || 0), 0);
+    item.score = Math.round((next.score + slateAdj) * 100) / 100;
+    item.blame = slateFactors.length
+      ? { ...next.blame, factors: [...(next.blame?.factors || []), ...slateFactors] }
+      : next.blame;
+  }
+
   async function castVote(itemId: string, value: number) {
     const item = state.items.find((i: any) => i.id === itemId);
     if (!item) return;
     const prev = item.vote || 0, next = prev === value ? 0 : value;
     item.vote = next; if (!patchFeedItem(itemId)) renderFeed();
+    const useShuffle = !state.editionDate && state.sort === 'curated' && !state.author;
+    const payload: Record<string, any> = {
+      itemId,
+      vote: next,
+      visibleIds: state.editionDate ? [itemId] : state.items.slice(0, 60).map((i: any) => i.id).filter(Boolean)
+    };
+    if (useShuffle) {
+      if (state.feedSeed) payload.seed = state.feedSeed;
+      if (state.prevShownIds.length) payload.seen = state.prevShownIds;
+    }
     try {
-      const res = await api('/api/vote', { itemId, vote: next });
+      const res = await api('/api/vote', payload);
       state.model = res.modelSummary || state.model;
       if (!state.editionDate && state.sort === 'curated' && !state.author) {
         if (prev === 0 && next !== 0) state.rawOffset = Math.max(0, state.rawOffset - 1);
@@ -2180,7 +2201,23 @@ export function bootReader({ brandName = 'Murphy land' } = {}) {
       }
       state.rerankDirty = state.sort === 'curated' && !state.editionDate;
       if (pageMode !== 'static') void loadLuckyPool();
-      if (!patchFeedItem(itemId)) renderFeed();
+      const updated = res.updated && typeof res.updated === 'object' ? res.updated : null;
+      let patchedVoted = false;
+      if (updated) {
+        for (const row of state.items) {
+          const fresh = updated[row.id];
+          if (!fresh || typeof fresh.score !== 'number' || !fresh.blame) continue;
+          const prevScore = row.score;
+          const prevFactors = row.blame?.factors?.length ?? 0;
+          applyRescoredItem(row, fresh);
+          if (row.id === itemId) {
+            patchedVoted = patchFeedItem(row.id);
+          } else if (row.score !== prevScore || state.openWhy.has(row.id) || (row.blame?.factors?.length ?? 0) !== prevFactors) {
+            patchFeedItem(row.id);
+          }
+        }
+      }
+      if (!patchedVoted && !patchFeedItem(itemId)) renderFeed();
     } catch (err) { item.vote = prev; if (!patchFeedItem(itemId)) renderFeed(); throw err; }
   }
 

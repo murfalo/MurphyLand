@@ -284,6 +284,8 @@ test('UI helpers enforce URL safety, compact links, fzf posters, Feeling Lucky, 
     blame: { hop: 2, summary: 'Because you follow Simon', intermediaryId: 'simon', path: [{ id: 'murfalo', name: 'murfalo', feedUri: 'https://murfalo.com/rss.xml' }, { id: 'simon', name: 'Simon', feedUri: 'https://simon.net/atom' }, { id: 'molly', name: 'Molly', feedUri: 'https://molly.example/rss' }], factors: [{ label: 'Direct', delta: 1.5, type: 'graph' }] }
   }, 0, { openWhy: true, peopleById: new Map([['simon', { id: 'simon', name: 'Simon Willison', followed: true, muted: false }]]) });
   assert.ok(card.includes('entry-origin') && card.includes('why-panel') && card.includes('Unfollow Simon Willison') && !card.includes('Open ↗'));
+  assert.ok(!card.includes('Why ·'));
+  assert.ok(card.includes('aria-label="Score breakdown:'));
   assert.ok(card.includes('class="meta-hop meta-hop-2"') && card.includes('>2nd</span>'));
 
   // Compact single-line provenance chain: semantic <ol>/<li class="why-step">, linked names, spaced copyable text, no inline .why-uri bloat
