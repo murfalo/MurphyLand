@@ -756,10 +756,10 @@ export function bootReader({ brandName = 'Murphy land' } = {}) {
           if (savedDraft.committed && bundleCaughtUp) saveDraftStorage(null);
           else initialDraft = savedDraft.state;
         }
-        // Wait briefly for blink-8M so cached/fast connections get semantic ranking on first paint
+        // Wait briefly for blink-8M so cached/fast connections get semantic ranking before splash dismisses
         const quickModel = await Promise.race([
           modelFetch,
-          new Promise<null>(resolve => setTimeout(() => resolve(null), 500))
+          new Promise<null>(resolve => setTimeout(() => resolve(null), 1200))
         ]);
         const engine = createStaticEngine(bundle, {
           initialDraft,
@@ -779,9 +779,8 @@ export function bootReader({ brandName = 'Murphy land' } = {}) {
             if (!lateModel) return;
             engine.setSemanticModel(lateModel);
             state.semanticModel = 'blink-8M';
-            if (typeof window === 'undefined' || (window.scrollY < 80 && state.openWhy.size === 0 && !state.editionDate)) {
-              void loadFeed();
-            }
+            // Keep the already-rendered feed stable; apply semantic ranking on next filter/refresh/reload
+            if (state.sort === 'curated' && !state.editionDate) state.rerankDirty = true;
             if (!$('sheet')?.hidden && state.sheetTab === 'taste') renderSheet();
           });
         }
@@ -2363,9 +2362,13 @@ export function bootReader({ brandName = 'Murphy land' } = {}) {
       if (res.items.length) {
         const merged = engine.mergeLiveItems(res.items, res.fetchedAt);
         saveLiveCache({ fetchedAt: Date.now(), items: res.items, refreshedSources: res.refreshedSources });
-        if (btn) btn.title = `Live updated (${res.refreshedSources} sources · ${merged.added} new)`;
-        const canRepaintQuietly = typeof window === 'undefined' || (window.scrollY < 80 && state.openWhy.size === 0);
-        if (force || canRepaintQuietly) { await loadFeed(); refreshedFeed = true; }
+        if (btn) {
+          btn.title = force
+            ? `Live updated (${res.refreshedSources} sources · ${merged.added} new)`
+            : `Live cache ready (${merged.added} new — click to refresh)`;
+        }
+        // Never reorder the visible feed out from under the reader on background boot refresh
+        if (force) { await loadFeed(); refreshedFeed = true; }
       }
     } catch {
       // Live refresh is best-effort; cached bundle remains visible
