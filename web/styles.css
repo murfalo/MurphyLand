@@ -296,14 +296,18 @@ html.is-booting .folio { opacity: 0; visibility: hidden; pointer-events: none; }
 .vote-btn:hover, .vote-btn:active { background: var(--chip); color: var(--b700); }
 .vote-btn.is-up { background: var(--up-bg); color: var(--green); }
 .vote-btn.is-down { background: var(--down-bg); color: var(--warn); }
-.why-btn { padding: 3px 0; color: var(--muted); font: 600 0.73rem/1.2 var(--mono); font-variant-numeric: tabular-nums; border-bottom: 1.5px solid transparent; }
+.why-btn { display: inline-flex; align-items: center; gap: 4px; padding: 3px 2px; color: var(--muted); font: 600 0.73rem/1.2 var(--mono); font-variant-numeric: tabular-nums; }
+.why-chev { width: 9px; height: 6px; flex: none; opacity: 0.65; transform-origin: center; transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.14s ease; }
 .why-btn:hover, .why-btn:active { color: var(--b700); }
-.why-btn.is-open { color: var(--b700); border-bottom-color: var(--b700); font-weight: 700; }
+.why-btn:hover .why-chev, .why-btn:active .why-chev { opacity: 1; }
+.why-btn.is-open { color: var(--b700); font-weight: 700; }
+.why-btn.is-open .why-chev { opacity: 1; transform: rotate(180deg); }
 .also-links a { font: 600 0.75rem var(--font); color: var(--muted); }
 .also-links a:hover { color: var(--b700); text-decoration: underline; }
 
 /* Indented Why ledger */
-.why-panel { margin: 10px 0 2px; padding: 2px 0 2px 12px; border-left: 2px solid var(--b200); font: 500 0.77rem/1.45 var(--font); color: var(--muted); }
+@keyframes whyIn { from { opacity: 0; transform: translateY(-3px); } }
+.why-panel { margin: 10px 0 2px; padding: 2px 0 2px 12px; border-left: 2px solid var(--b200); font: 500 0.77rem/1.45 var(--font); color: var(--muted); animation: whyIn 0.14s ease-out; }
 .why-chain { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 6px; list-style: none; margin: 0 0 4px; padding: 0; font-size: 0.76rem; color: var(--muted); }
 .why-summary { color: var(--muted-ink); font-weight: 500; font-size: 0.75rem; margin-bottom: 6px; }
 .why-step { display: inline-flex; align-items: baseline; gap: 6px; max-width: 100%; min-width: 0; }

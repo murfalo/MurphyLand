@@ -647,7 +647,7 @@ export function renderItemHtml(item: any, _index = 0, {
               <button type="button" class="vote-btn${item?.vote === 1 ? ' is-up' : ''}" data-act="vote" data-v="1" aria-pressed="${item?.vote === 1}" aria-label="Upvote" title="More like this">${ARROW_UP}</button>
               <button type="button" class="vote-btn${item?.vote === -1 ? ' is-down' : ''}" data-act="vote" data-v="-1" aria-pressed="${item?.vote === -1}" aria-label="Downvote" title="Less like this">${ARROW_DOWN}</button>
             </div>
-            <button type="button" class="why-btn${openWhy ? ' is-open' : ''}" data-act="why" aria-expanded="${openWhy}" aria-label="Score breakdown: ${esc(signed(item?.score))}" title="Score breakdown">${esc(signed(item?.score))}</button>
+            <button type="button" class="why-btn${openWhy ? ' is-open' : ''}" data-act="why" aria-expanded="${openWhy}" aria-label="Score breakdown: ${esc(signed(item?.score))}" title="Score breakdown"><span>${esc(signed(item?.score))}</span><svg class="why-chev" viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 1.5 6 6l4.5-4.5"/></svg></button>
           </div>
           ${(statsHtml || alsoHtml) ? `<div class="entry-links">${statsHtml}${alsoHtml}</div>` : ''}
         </div>
@@ -2684,8 +2684,20 @@ export function bootReader({ brandName = 'Murphy land' } = {}) {
       const pid = act.dataset.pid || '';
       if (type === 'vote') return castVote(entryId, Number(act.dataset.v));
       if (type === 'why') {
-        if (state.openWhy.has(entryId)) state.openWhy.delete(entryId); else state.openWhy.add(entryId);
-        if (!patchFeedItem(entryId)) renderFeed();
+        const opening = !state.openWhy.has(entryId);
+        if (opening) state.openWhy.add(entryId); else state.openWhy.delete(entryId);
+        const card = act.closest('.entry[data-id]') as HTMLElement | null;
+        const item = state.items.find((i: any) => i.id === entryId);
+        if (card && item) {
+          act.classList.toggle('is-open', opening);
+          act.setAttribute('aria-expanded', String(opening));
+          card.querySelector('.why-panel')?.remove();
+          if (opening) {
+            card.insertAdjacentHTML('beforeend', renderWhyHtml(item, { meId: state.me?.id || '', displayName: displayName(), peopleById: state.peopleById }));
+          }
+        } else if (!patchFeedItem(entryId)) {
+          renderFeed();
+        }
       }
       else if (type === 'poster' || type === 'poster-close') { state.author = state.author === pid ? '' : pid; if (type === 'poster-close') closeSheet(); return applyFilterChange(); }
       else if (type === 'drop-filter') {
