@@ -1160,6 +1160,16 @@ export function bootReader({ brandName = 'Murphy land' } = {}) {
     return goToEdition(tl[nextIdx]);
   }
 
+  /* ---------- Mobile touch-drag click guard ---------- */
+  const TOUCH_DRAG_PX = 6;
+  let touchActive = false;
+  let touchMoved = false;
+  let touchStartX = 0, touchStartY = 0;
+  let touchScrollX = 0, touchScrollY = 0;
+  let lastTouchAt = 0;
+  let suppressClickUntil = 0;
+  const isRecentTouch = () => Date.now() - lastTouchAt < 700;
+
   /* ---------- Custom dropdown pickers ---------- */
 
   const openPickers = new Set<any>();
@@ -1254,10 +1264,17 @@ export function bootReader({ brandName = 'Murphy land' } = {}) {
       if (opt.value !== getValue()) onSelect(opt.value); else syncField();
     };
 
+    let touchInList = false;
     input.addEventListener('mousedown', (e: MouseEvent) => {
+      if (isRecentTouch()) return;
       clearTimeout(blurTimer);
       if (open && search && typed) return;
-      e.preventDefault(); input.focus();
+      e.preventDefault();
+    });
+    input.addEventListener('click', () => {
+      clearTimeout(blurTimer);
+      if (open && search && typed) return;
+      input.focus();
       if (open) close(); else show('');
     });
     if (search) input.addEventListener('input', () => { const q = input.value; if (!open) show(q); else { typed = q; renderList(typed); } });
@@ -1277,17 +1294,26 @@ export function bootReader({ brandName = 'Murphy land' } = {}) {
       } else if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(); }
       else if (e.key === 'Tab') close();
     });
-    input.addEventListener('blur', () => { blurTimer = setTimeout(() => { if (document.activeElement !== input) close(); }, 120); });
-    ul.addEventListener('mousedown', (e: MouseEvent) => { e.preventDefault(); const li = (e.target as Element).closest('li[data-idx]') as HTMLElement | null; if (li) pick(Number(li.dataset.idx)); });
+    input.addEventListener('blur', () => { blurTimer = setTimeout(() => { if (document.activeElement !== input && !touchInList) close(); }, 140); });
+    ul.addEventListener('touchstart', () => { touchInList = true; clearTimeout(blurTimer); }, { passive: true });
+    ul.addEventListener('touchend', () => { setTimeout(() => { touchInList = false; }, 220); }, { passive: true });
+    ul.addEventListener('touchcancel', () => { touchInList = false; }, { passive: true });
+    ul.addEventListener('mousedown', (e: MouseEvent) => { if (!isRecentTouch()) e.preventDefault(); });
+    ul.addEventListener('click', (e: MouseEvent) => {
+      clearTimeout(blurTimer);
+      const li = (e.target as Element).closest('li[data-idx]') as HTMLElement | null;
+      if (li) pick(Number(li.dataset.idx));
+    });
     ul.addEventListener('mousemove', (e: MouseEvent) => {
+      if (isRecentTouch()) return;
       const li = (e.target as Element).closest('li[data-idx]') as HTMLElement | null;
       if (!li) return;
       const idx = Number(li.dataset.idx);
       if (idx !== hovered) { hovered = at = idx; updateActive(false); }
     });
     const clearSelection = () => { close(); if (getValue()) onSelect(''); else syncField(); };
-    clearBtn?.addEventListener('mousedown', (e: MouseEvent) => { e.preventDefault(); e.stopPropagation(); clearSelection(); });
-    clearBtn?.addEventListener('click', (e: MouseEvent) => { e.preventDefault(); clearSelection(); });
+    clearBtn?.addEventListener('mousedown', (e: MouseEvent) => { if (!isRecentTouch()) { e.preventDefault(); e.stopPropagation(); } });
+    clearBtn?.addEventListener('click', (e: MouseEvent) => { e.preventDefault(); e.stopPropagation(); clearSelection(); });
 
     const ctrl = { sync: () => { if (open) renderList(typed); else syncField(); }, close, isOpen: () => open, contains: (node: Node) => wrap.contains(node) || ul.contains(node) };
     syncField();
@@ -2519,8 +2545,64 @@ export function bootReader({ brandName = 'Murphy land' } = {}) {
       saveUserSignals(userSignals);
     }, true);
 
+    document.addEventListener('touchstart', (e: TouchEvent) => {
+      lastTouchAt = Date.now();
+      touchActive = true;
+      if (e.touches.length !== 1) { touchMoved = true; return; }
+      const t = e.touches[0];
+      touchMoved = false;
+      suppressClickUntil = 0;
+      touchStartX = t.clientX;
+      touchStartY = t.clientY;
+      touchScrollX = window.scrollX;
+      touchScrollY = window.scrollY;
+    }, { capture: true, passive: true });
+    document.addEventListener('touchmove', (e: TouchEvent) => {
+      if (!touchActive || touchMoved) return;
+      if (e.touches.length !== 1) { touchMoved = true; return; }
+      const t = e.touches[0];
+      if (
+        Math.hypot(t.clientX - touchStartX, t.clientY - touchStartY) > TOUCH_DRAG_PX
+        || Math.abs(window.scrollX - touchScrollX) > 2
+        || Math.abs(window.scrollY - touchScrollY) > 2
+      ) {
+        touchMoved = true;
+      }
+    }, { capture: true, passive: true });
+    document.addEventListener('touchend', (e: TouchEvent) => {
+      lastTouchAt = Date.now();
+      if (e.touches.length > 0) return;
+      if (touchMoved || Math.abs(window.scrollX - touchScrollX) > 2 || Math.abs(window.scrollY - touchScrollY) > 2) {
+        suppressClickUntil = Date.now() + 500;
+      }
+      touchActive = false;
+      touchMoved = false;
+    }, { capture: true, passive: true });
+    document.addEventListener('touchcancel', () => {
+      lastTouchAt = Date.now();
+      suppressClickUntil = Date.now() + 500;
+      touchActive = false;
+      touchMoved = false;
+    }, { capture: true, passive: true });
+    document.addEventListener('scroll', () => {
+      if (touchActive) touchMoved = true;
+    }, { capture: true, passive: true });
+    document.addEventListener('pointerdown', (e: PointerEvent) => {
+      if (e.pointerType === 'mouse') suppressClickUntil = 0;
+    }, { capture: true, passive: true });
+    document.addEventListener('click', (e: MouseEvent) => {
+      if (!e.isTrusted || e.detail === 0) return;
+      if (touchMoved || (isRecentTouch() && Date.now() < suppressClickUntil)) {
+        const el = e.target as Element | null;
+        if (el?.closest('audio')) return;
+        e.preventDefault();
+        e.stopImmediatePropagation();
+      }
+    }, true);
+
     document.addEventListener('click', run((e: MouseEvent) => {
       const target = e.target as Element;
+      for (const p of [...openPickers]) if (!p.contains(target)) p.close();
       const exportXml = target.closest('[data-export-xml]');
       if (exportXml) { e.preventDefault(); return exportOurSpaceXml(exportXml); }
       const cardLink = target.closest('#feedList .entry[data-id] a[href]') as HTMLAnchorElement | null;
