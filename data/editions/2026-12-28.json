@@ -1,11 +1,11 @@
 {
   "date": "2026-12-28",
-  "savedAt": "2026-12-29T00:46:09.873Z",
+  "savedAt": "2026-12-29T04:33:27.291Z",
   "tasteText": "I like technical essays, software, computer science, AI, math, biology, and research papers. Show me less routine activity, such as commit logs, and avoid crypto, politics, and drama.",
-  "total": 2082,
+  "total": 2075,
   "stats": {
-    "totalItems": 2082,
-    "liveItems": 2082,
+    "totalItems": 2075,
+    "liveItems": 2075,
     "followingCount": 18,
     "secondHopCount": 141,
     "upvotes": 22,
@@ -37,7 +37,7 @@
         "followed": false
       },
       "vote": 0,
-      "score": 6.62,
+      "score": 6.53,
       "blame": {
         "hop": 2,
         "summary": "Because you follow Tressie McMillan Cottom, who follows Alexandra Petri (discovered live via Bluesky)",
@@ -68,8 +68,8 @@
             "type": "graph"
           },
           {
-            "label": "Freshness · 13h ago",
-            "delta": 1.99,
+            "label": "Freshness · 17h ago",
+            "delta": 1.9,
             "type": "recency"
           },
           {
@@ -131,119 +131,6 @@
       }
     },
     {
-      "id": "d0279f0633c09ac8942c",
-      "title": "Show HN: Uncraq: Put Humpty Dumpty back together with AI in the browser",
-      "body": "",
-      "itemUri": "https://omalled.com/projects/apps/uncraq/",
-      "sourceUri": "https://news.ycombinator.com/rss",
-      "sourceLabel": "Hacker News",
-      "adapter": "rss",
-      "kind": "post",
-      "publishedAt": "2026-12-29T00:28:19.000Z",
-      "tags": [],
-      "media": {
-        "alsoOn": [
-          {
-            "label": "Hacker News",
-            "itemUri": "https://news.ycombinator.com/item?id=51096951"
-          }
-        ]
-      },
-      "live": true,
-      "author": {
-        "id": "hacker-news",
-        "name": "Hacker News",
-        "handle": "@hackernews",
-        "siteUrl": "https://news.ycombinator.com/",
-        "avatar": "HN",
-        "color": "#e0661e",
-        "followed": true
-      },
-      "vote": 0,
-      "score": 6.27,
-      "blame": {
-        "hop": 1,
-        "summary": "Because you follow Hacker News (via ourspace:following)",
-        "discoveryMethod": "ourspace",
-        "intermediaryId": null,
-        "sourceFeedUri": "https://news.ycombinator.com/rss",
-        "path": [
-          {
-            "id": "murfalo",
-            "name": "murfalo",
-            "feedUri": "https://murfalo.com/rss.xml"
-          },
-          {
-            "id": "hacker-news",
-            "name": "Hacker News",
-            "feedUri": "https://news.ycombinator.com/rss"
-          }
-        ],
-        "factors": [
-          {
-            "label": "Direct follow",
-            "delta": 0.9,
-            "type": "graph"
-          },
-          {
-            "label": "Freshness · just now",
-            "delta": 1.98,
-            "type": "recency"
-          },
-          {
-            "label": "Taste for post",
-            "delta": 1.01,
-            "type": "taste"
-          },
-          {
-            "label": "Taste keyword · ai",
-            "delta": 0.61,
-            "type": "taste"
-          },
-          {
-            "label": "Taste keyword · browser",
-            "delta": 0.46,
-            "type": "taste"
-          },
-          {
-            "label": "Semantic taste · AI",
-            "delta": 1.12,
-            "type": "taste"
-          },
-          {
-            "label": "Votes · author:hacker-news",
-            "delta": 0.23,
-            "type": "trained"
-          },
-          {
-            "label": "Votes · kind:post",
-            "delta": 0.12,
-            "type": "trained"
-          },
-          {
-            "label": "Votes · hop:1",
-            "delta": 0.06,
-            "type": "trained"
-          },
-          {
-            "label": "Votes · format:longform",
-            "delta": 0.06,
-            "type": "trained"
-          },
-          {
-            "label": "Other learned features (3)",
-            "delta": 0.04,
-            "type": "trained"
-          },
-          {
-            "label": "Rhythm · alternating formats",
-            "delta": -0.32,
-            "type": "quality"
-          }
-        ]
-      }
-    },
-    {
       "id": "8c640ec2ff892eb24ea1",
       "title": "Invariant Engineering: Fixing the Boundary Between AI and Deterministic Code",
       "body": "There’s no doubt that adding AI to ecommerce applications is fashionable. But following that trend uncritically leads to pain: applications that work some of the time, maybe most of the time, but that fail unpredictably and unreproducibly. The difficulty comes from defining the border between tasks that a language model can handle well…",
@@ -276,7 +163,7 @@
         "followed": true
       },
       "vote": 0,
-      "score": 5.39,
+      "score": 5.94,
       "blame": {
         "hop": 1,
         "summary": "Because you follow Tim O'Reilly (via ourspace:following)",
@@ -369,290 +256,6 @@
           {
             "label": "Rhythm · alternating formats",
             "delta": -0.32,
-            "type": "quality"
-          },
-          {
-            "label": "Rhythm · breaking post streak",
-            "delta": -0.55,
-            "type": "quality"
-          }
-        ]
-      }
-    },
-    {
-      "id": "6d1b4683697fd63f3fef",
-      "title": "What Wordle and Connections Taught the NYT About Making Crossplay",
-      "body": "After finding massive success with Wordle, the New York Times Games decided it was time to try something new. In this episode of GDC Side Quest, Beth Elderkin talks with NYT Senior Software Engineer Shafiq Quoraishee and former Senior Product Manager Amra Khullar about branching out with NYT Games' first standalone mobile game,…",
-      "itemUri": "https://www.youtube.com/watch?v=G2BCVz9ERK8",
-      "sourceUri": "https://www.youtube.com/feeds/videos.xml?channel_id=UC0JB7TSe49lg56u6qH8y_MQ",
-      "sourceLabel": "GDC Festival of Gaming",
-      "adapter": "youtube",
-      "kind": "video",
-      "publishedAt": "2026-12-28T17:00:04.000Z",
-      "tags": [],
-      "media": {
-        "image": "https://i.ytimg.com/vi/G2BCVz9ERK8/hqdefault.jpg",
-        "engagement": {
-          "views": 3912,
-          "likes": 10
-        }
-      },
-      "live": true,
-      "author": {
-        "id": "feed-38cfa9049130c7925938",
-        "name": "GDC Festival of Gaming",
-        "handle": "@www.youtube.com",
-        "siteUrl": "https://www.youtube.com/channel/UC0JB7TSe49lg56u6qH8y_MQ",
-        "avatar": "GF",
-        "color": "#38cfa9",
-        "followed": false
-      },
-      "vote": 0,
-      "score": 5.42,
-      "blame": {
-        "hop": 2,
-        "summary": "Because you follow HackerSpace, who follows GDC Festival of Gaming (via ourspace:following)",
-        "discoveryMethod": "ourspace",
-        "intermediaryId": "hackerspace",
-        "sourceFeedUri": "https://www.youtube.com/feeds/videos.xml?channel_id=UC0JB7TSe49lg56u6qH8y_MQ",
-        "path": [
-          {
-            "id": "murfalo",
-            "name": "murfalo",
-            "feedUri": "https://murfalo.com/rss.xml"
-          },
-          {
-            "id": "hackerspace",
-            "name": "HackerSpace",
-            "feedUri": "https://ml.murfalo.com/HackerSpace.xml"
-          },
-          {
-            "id": "feed-38cfa9049130c7925938",
-            "name": "GDC Festival of Gaming",
-            "feedUri": "https://www.youtube.com/feeds/videos.xml?channel_id=UC0JB7TSe49lg56u6qH8y_MQ"
-          }
-        ],
-        "factors": [
-          {
-            "label": "Through a direct follow",
-            "delta": 0.45,
-            "type": "graph"
-          },
-          {
-            "label": "Freshness · 8h ago",
-            "delta": 2.18,
-            "type": "recency"
-          },
-          {
-            "label": "Taste keyword · software",
-            "delta": 0.45,
-            "type": "taste"
-          },
-          {
-            "label": "Full video / essay",
-            "delta": 0.75,
-            "type": "quality"
-          },
-          {
-            "label": "Visual media",
-            "delta": 0.14,
-            "type": "quality"
-          },
-          {
-            "label": "Votes · kind:video",
-            "delta": -0.04,
-            "type": "trained"
-          },
-          {
-            "label": "Votes · hop:2",
-            "delta": -0.04,
-            "type": "trained"
-          },
-          {
-            "label": "Votes · source:youtube",
-            "delta": 0.01,
-            "type": "trained"
-          },
-          {
-            "label": "Votes · word:taught",
-            "delta": 0.01,
-            "type": "trained"
-          },
-          {
-            "label": "Discovery · fresh voice",
-            "delta": 0.44,
-            "type": "quality"
-          },
-          {
-            "label": "Daily variety",
-            "delta": 0.02,
-            "type": "quality"
-          },
-          {
-            "label": "Feed variety · video break",
-            "delta": 1.05,
-            "type": "quality"
-          }
-        ]
-      }
-    },
-    {
-      "id": "77f99f7f03cb6be8e55d",
-      "title": "Claude 5.6 Sonnet and Opus, provided Anthropic will let them work for you",
-      "body": "Anthropic released two new models today, presumably their last releases before Christmas. Claude Sonnet 5.6 and Claude Opus 5.6 are priced the same as their predecessors but appear to be major upgrades in terms of capabilities. They're accompanied by a 2x usage limit and a free reset for Anthropic subscribers to use during the holiday…",
-      "itemUri": "https://simonwillison.net/2026/Dec/21/claude-5-6/",
-      "sourceUri": "https://simonwillison.net/atom/entries/",
-      "sourceLabel": "Weblog",
-      "adapter": "atom",
-      "kind": "post",
-      "publishedAt": "2026-12-21T23:47:39.000Z",
-      "tags": [
-        "ai",
-        "generative-ai",
-        "llms",
-        "anthropic",
-        "claude",
-        "pelican-riding-a-bicycle",
-        "llm-release"
-      ],
-      "media": {
-        "image": "https://static.simonwillison.net/static/2026/claude-audio.webp",
-        "engagement": {
-          "likes": 83,
-          "reposts": 6,
-          "replies": 13,
-          "quotes": 0,
-          "hasExternal": true,
-          "isQuote": false
-        },
-        "alsoOn": [
-          {
-            "label": "Bluesky",
-            "itemUri": "https://bsky.app/profile/simonwillison.net/post/3n57q5663m22m",
-            "sourceUri": "https://bsky.app/profile/simonwillison.net/rss",
-            "adapter": "rss"
-          }
-        ]
-      },
-      "live": true,
-      "author": {
-        "id": "simon-willison",
-        "name": "Simon Willison",
-        "handle": "@simonw",
-        "siteUrl": "https://simonwillison.net/",
-        "avatar": "SW",
-        "color": "#28756d",
-        "followed": true
-      },
-      "vote": 0,
-      "score": 4.89,
-      "blame": {
-        "hop": 1,
-        "summary": "Because you follow Simon Willison (via ourspace:following)",
-        "discoveryMethod": "ourspace",
-        "intermediaryId": null,
-        "sourceFeedUri": "https://simonwillison.net/atom/entries/",
-        "path": [
-          {
-            "id": "murfalo",
-            "name": "murfalo",
-            "feedUri": "https://murfalo.com/rss.xml"
-          },
-          {
-            "id": "simon-willison",
-            "name": "Simon Willison",
-            "feedUri": "https://simonwillison.net/atom/entries/"
-          }
-        ],
-        "factors": [
-          {
-            "label": "Direct follow",
-            "delta": 0.9,
-            "type": "graph"
-          },
-          {
-            "label": "Freshness · 7 days ago",
-            "delta": 0.27,
-            "type": "recency"
-          },
-          {
-            "label": "Taste for post",
-            "delta": 1.35,
-            "type": "taste"
-          },
-          {
-            "label": "Taste keyword · claude",
-            "delta": 0.46,
-            "type": "taste"
-          },
-          {
-            "label": "Taste keyword · anthropic",
-            "delta": 0.46,
-            "type": "taste"
-          },
-          {
-            "label": "Taste keyword · ai",
-            "delta": 0.61,
-            "type": "taste"
-          },
-          {
-            "label": "Taste keyword · llm",
-            "delta": 0.46,
-            "type": "taste"
-          },
-          {
-            "label": "Semantic taste · AI",
-            "delta": 0.71,
-            "type": "taste"
-          },
-          {
-            "label": "Substantive writing",
-            "delta": 0.45,
-            "type": "quality"
-          },
-          {
-            "label": "Visual media",
-            "delta": 0.14,
-            "type": "quality"
-          },
-          {
-            "label": "Featured 2 days ago",
-            "delta": -1.35,
-            "type": "wellness"
-          },
-          {
-            "label": "Votes · kind:post",
-            "delta": 0.1,
-            "type": "trained"
-          },
-          {
-            "label": "Votes · hop:1",
-            "delta": 0.05,
-            "type": "trained"
-          },
-          {
-            "label": "Votes · format:longform",
-            "delta": 0.05,
-            "type": "trained"
-          },
-          {
-            "label": "Votes · author:simon-willison",
-            "delta": 0.04,
-            "type": "trained"
-          },
-          {
-            "label": "Other learned features (9)",
-            "delta": 0.13,
-            "type": "trained"
-          },
-          {
-            "label": "Semantic match · similar to likes",
-            "delta": 0.01,
-            "type": "trained"
-          },
-          {
-            "label": "Daily variety",
-            "delta": 0.05,
             "type": "quality"
           }
         ]
@@ -795,7 +398,7 @@
     },
     {
       "id": "14737be7eb15038c17d5",
-      "title": "Check if Claude's trojan ran on your device",
+      "title": "Check if Claude Desktop's hidden device check ran on your computer",
       "body": "",
       "itemUri": "https://github.com/LayoutXML/Umber-Finch-check",
       "sourceUri": "https://news.ycombinator.com/rss",
@@ -812,8 +415,8 @@
           }
         ],
         "engagement": {
-          "points": 590,
-          "comments": 182
+          "points": 786,
+          "comments": 282
         }
       },
       "live": true,
@@ -827,7 +430,7 @@
         "followed": true
       },
       "vote": 0,
-      "score": 4.15,
+      "score": 5.54,
       "blame": {
         "hop": 1,
         "summary": "Because you follow Hacker News (via ourspace:following)",
@@ -853,8 +456,8 @@
             "type": "graph"
           },
           {
-            "label": "Freshness · 4h ago",
-            "delta": 1.77,
+            "label": "Freshness · 8h ago",
+            "delta": 1.59,
             "type": "recency"
           },
           {
@@ -868,13 +471,23 @@
             "type": "taste"
           },
           {
+            "label": "Taste keyword · computer",
+            "delta": 0.61,
+            "type": "taste"
+          },
+          {
+            "label": "Semantic taste · computer science",
+            "delta": 0.35,
+            "type": "taste"
+          },
+          {
             "label": "Votes · author:hacker-news",
-            "delta": 0.25,
+            "delta": 0.24,
             "type": "trained"
           },
           {
             "label": "Votes · kind:post",
-            "delta": 0.13,
+            "delta": 0.12,
             "type": "trained"
           },
           {
@@ -884,27 +497,441 @@
           },
           {
             "label": "Votes · format:longform",
-            "delta": 0.07,
+            "delta": 0.06,
             "type": "trained"
           },
           {
             "label": "Other learned features (2)",
-            "delta": 0.07,
+            "delta": 0.06,
             "type": "trained"
           },
           {
             "label": "Daily variety",
             "delta": 0.07,
             "type": "quality"
+          }
+        ]
+      }
+    },
+    {
+      "id": "6d1b4683697fd63f3fef",
+      "title": "What Wordle and Connections Taught the NYT About Making Crossplay",
+      "body": "After finding massive success with Wordle, the New York Times Games decided it was time to try something new. In this episode of GDC Side Quest, Beth Elderkin talks with NYT Senior Software Engineer Shafiq Quoraishee and former Senior Product Manager Amra Khullar about branching out with NYT Games' first standalone mobile game,…",
+      "itemUri": "https://www.youtube.com/watch?v=G2BCVz9ERK8",
+      "sourceUri": "https://www.youtube.com/feeds/videos.xml?channel_id=UC0JB7TSe49lg56u6qH8y_MQ",
+      "sourceLabel": "GDC Festival of Gaming",
+      "adapter": "youtube",
+      "kind": "video",
+      "publishedAt": "2026-12-28T17:00:04.000Z",
+      "tags": [],
+      "media": {
+        "image": "https://i.ytimg.com/vi/G2BCVz9ERK8/hqdefault.jpg",
+        "engagement": {
+          "views": 3912,
+          "likes": 10
+        }
+      },
+      "live": true,
+      "author": {
+        "id": "feed-38cfa9049130c7925938",
+        "name": "GDC Festival of Gaming",
+        "handle": "@www.youtube.com",
+        "siteUrl": "https://www.youtube.com/channel/UC0JB7TSe49lg56u6qH8y_MQ",
+        "avatar": "GF",
+        "color": "#38cfa9",
+        "followed": false
+      },
+      "vote": 0,
+      "score": 5.39,
+      "blame": {
+        "hop": 2,
+        "summary": "Because you follow HackerSpace, who follows GDC Festival of Gaming (via ourspace:following)",
+        "discoveryMethod": "ourspace",
+        "intermediaryId": "hackerspace",
+        "sourceFeedUri": "https://www.youtube.com/feeds/videos.xml?channel_id=UC0JB7TSe49lg56u6qH8y_MQ",
+        "path": [
+          {
+            "id": "murfalo",
+            "name": "murfalo",
+            "feedUri": "https://murfalo.com/rss.xml"
           },
           {
-            "label": "Feed diversity · #2 from Hacker News",
-            "delta": -0.25,
+            "id": "hackerspace",
+            "name": "HackerSpace",
+            "feedUri": "https://ml.murfalo.com/HackerSpace.xml"
+          },
+          {
+            "id": "feed-38cfa9049130c7925938",
+            "name": "GDC Festival of Gaming",
+            "feedUri": "https://www.youtube.com/feeds/videos.xml?channel_id=UC0JB7TSe49lg56u6qH8y_MQ"
+          }
+        ],
+        "factors": [
+          {
+            "label": "Through a direct follow",
+            "delta": 0.45,
+            "type": "graph"
+          },
+          {
+            "label": "Freshness · 12h ago",
+            "delta": 2.15,
+            "type": "recency"
+          },
+          {
+            "label": "Taste keyword · software",
+            "delta": 0.45,
+            "type": "taste"
+          },
+          {
+            "label": "Full video / essay",
+            "delta": 0.75,
+            "type": "quality"
+          },
+          {
+            "label": "Visual media",
+            "delta": 0.14,
+            "type": "quality"
+          },
+          {
+            "label": "Votes · kind:video",
+            "delta": -0.04,
+            "type": "trained"
+          },
+          {
+            "label": "Votes · hop:2",
+            "delta": -0.04,
+            "type": "trained"
+          },
+          {
+            "label": "Votes · source:youtube",
+            "delta": 0.01,
+            "type": "trained"
+          },
+          {
+            "label": "Votes · word:taught",
+            "delta": 0.01,
+            "type": "trained"
+          },
+          {
+            "label": "Discovery · fresh voice",
+            "delta": 0.44,
+            "type": "quality"
+          },
+          {
+            "label": "Daily variety",
+            "delta": 0.02,
+            "type": "quality"
+          },
+          {
+            "label": "Feed variety · video break",
+            "delta": 1.05,
+            "type": "quality"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dbc9566945ff853cb182",
+      "title": "Why is the US attacking Cuba? It helps to have a reason",
+      "body": "Hint: It’s not about democracy or the Cuban people",
+      "itemUri": "https://donmoynihan.substack.com/p/why-is-the-us-attacking-cuba-it-helps",
+      "sourceUri": "https://donmoynihan.substack.com/feed",
+      "sourceLabel": "Can We Still Govern?",
+      "adapter": "rss",
+      "kind": "post",
+      "publishedAt": "2026-12-28T20:54:23.000Z",
+      "tags": [],
+      "media": {
+        "image": "https://substackcdn.com/image/fetch/$s_!uBBR!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F832c7cc3-6ec3-4cf9-8dad-cd982ae3f329_820x897.png",
+        "alsoOn": [
+          {
+            "label": "Bluesky",
+            "itemUri": "https://bsky.app/profile/donmoyn.bsky.social/post/3n5rbl7e43s2n",
+            "sourceUri": "https://bsky.app/profile/donmoyn.bsky.social/rss",
+            "adapter": "rss"
+          },
+          {
+            "label": "Bluesky",
+            "itemUri": "https://bsky.app/profile/donmoyn.bsky.social/post/3n5re7xozls22",
+            "sourceUri": "https://bsky.app/profile/donmoyn.bsky.social/rss",
+            "adapter": "rss"
+          }
+        ],
+        "engagement": {
+          "likes": 449,
+          "reposts": 82,
+          "replies": 41,
+          "quotes": 7,
+          "hasExternal": false,
+          "isQuote": false
+        }
+      },
+      "live": true,
+      "author": {
+        "id": "feed-1d0293ea8f7213d08539",
+        "name": "Don Moynihan",
+        "handle": "@donmoyn.bsky.social",
+        "siteUrl": "https://donmoynihan.substack.com/",
+        "avatar": "https://substackcdn.com/image/fetch/$s_!yWKj!,w_256,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fdonmoynihan.substack.com%2Fimg%2Fsubstack.png",
+        "color": "#1d0293",
+        "followed": false
+      },
+      "vote": 0,
+      "score": 5.15,
+      "blame": {
+        "hop": 2,
+        "summary": "Because you follow Tim O'Reilly, who follows Don Moynihan (discovered live via Bluesky)",
+        "discoveryMethod": "bluesky",
+        "intermediaryId": "tim-oreilly",
+        "sourceFeedUri": "https://donmoynihan.substack.com/feed",
+        "path": [
+          {
+            "id": "murfalo",
+            "name": "murfalo",
+            "feedUri": "https://murfalo.com/rss.xml"
+          },
+          {
+            "id": "tim-oreilly",
+            "name": "Tim O'Reilly",
+            "feedUri": "https://www.oreilly.com/radar/feed/"
+          },
+          {
+            "id": "feed-1d0293ea8f7213d08539",
+            "name": "Don Moynihan",
+            "feedUri": "https://bsky.app/profile/donmoyn.bsky.social/rss"
+          }
+        ],
+        "factors": [
+          {
+            "label": "Through a direct follow",
+            "delta": 0.45,
+            "type": "graph"
+          },
+          {
+            "label": "Freshness · 8h ago",
+            "delta": 2.13,
+            "type": "recency"
+          },
+          {
+            "label": "Taste for post",
+            "delta": 1.35,
+            "type": "taste"
+          },
+          {
+            "label": "Semantic taste · technical essays",
+            "delta": 0.19,
+            "type": "taste"
+          },
+          {
+            "label": "Includes a written summary",
+            "delta": 0.22,
+            "type": "quality"
+          },
+          {
+            "label": "Visual media",
+            "delta": 0.14,
+            "type": "quality"
+          },
+          {
+            "label": "Votes · kind:post",
+            "delta": 0.12,
+            "type": "trained"
+          },
+          {
+            "label": "Votes · format:longform",
+            "delta": 0.06,
+            "type": "trained"
+          },
+          {
+            "label": "Votes · source:rss",
+            "delta": 0.04,
+            "type": "trained"
+          },
+          {
+            "label": "Votes · hop:2",
+            "delta": -0.04,
+            "type": "trained"
+          },
+          {
+            "label": "Discovery · fresh voice",
+            "delta": 0.44,
+            "type": "quality"
+          },
+          {
+            "label": "Daily variety",
+            "delta": 0.05,
+            "type": "quality"
+          }
+        ]
+      }
+    },
+    {
+      "id": "77f99f7f03cb6be8e55d",
+      "title": "Claude 5.6 Sonnet and Opus, provided Anthropic will let them work for you",
+      "body": "Anthropic released two new models today, presumably their last releases before Christmas. Claude Sonnet 5.6 and Claude Opus 5.6 are priced the same as their predecessors but appear to be major upgrades in terms of capabilities. They're accompanied by a 2x usage limit and a free reset for Anthropic subscribers to use during the holiday…",
+      "itemUri": "https://simonwillison.net/2026/Dec/21/claude-5-6/",
+      "sourceUri": "https://simonwillison.net/atom/entries/",
+      "sourceLabel": "Weblog",
+      "adapter": "atom",
+      "kind": "post",
+      "publishedAt": "2026-12-21T23:47:39.000Z",
+      "tags": [
+        "ai",
+        "generative-ai",
+        "llms",
+        "anthropic",
+        "claude",
+        "pelican-riding-a-bicycle",
+        "llm-release"
+      ],
+      "media": {
+        "image": "https://static.simonwillison.net/static/2026/claude-audio.webp",
+        "engagement": {
+          "likes": 83,
+          "reposts": 6,
+          "replies": 13,
+          "quotes": 0,
+          "hasExternal": true,
+          "isQuote": false
+        },
+        "alsoOn": [
+          {
+            "label": "Bluesky",
+            "itemUri": "https://bsky.app/profile/simonwillison.net/post/3n57q5663m22m",
+            "sourceUri": "https://bsky.app/profile/simonwillison.net/rss",
+            "adapter": "rss"
+          }
+        ]
+      },
+      "live": true,
+      "author": {
+        "id": "simon-willison",
+        "name": "Simon Willison",
+        "handle": "@simonw",
+        "siteUrl": "https://simonwillison.net/",
+        "avatar": "SW",
+        "color": "#28756d",
+        "followed": true
+      },
+      "vote": 0,
+      "score": 4.16,
+      "blame": {
+        "hop": 1,
+        "summary": "Because you follow Simon Willison (via ourspace:following)",
+        "discoveryMethod": "ourspace",
+        "intermediaryId": null,
+        "sourceFeedUri": "https://simonwillison.net/atom/entries/",
+        "path": [
+          {
+            "id": "murfalo",
+            "name": "murfalo",
+            "feedUri": "https://murfalo.com/rss.xml"
+          },
+          {
+            "id": "simon-willison",
+            "name": "Simon Willison",
+            "feedUri": "https://simonwillison.net/atom/entries/"
+          }
+        ],
+        "factors": [
+          {
+            "label": "Direct follow",
+            "delta": 0.9,
+            "type": "graph"
+          },
+          {
+            "label": "Freshness · 7 days ago",
+            "delta": 0.26,
+            "type": "recency"
+          },
+          {
+            "label": "Taste for post",
+            "delta": 1.35,
+            "type": "taste"
+          },
+          {
+            "label": "Taste keyword · claude",
+            "delta": 0.46,
+            "type": "taste"
+          },
+          {
+            "label": "Taste keyword · anthropic",
+            "delta": 0.46,
+            "type": "taste"
+          },
+          {
+            "label": "Taste keyword · ai",
+            "delta": 0.61,
+            "type": "taste"
+          },
+          {
+            "label": "Taste keyword · llm",
+            "delta": 0.46,
+            "type": "taste"
+          },
+          {
+            "label": "Semantic taste · AI",
+            "delta": 0.71,
+            "type": "taste"
+          },
+          {
+            "label": "Substantive writing",
+            "delta": 0.45,
+            "type": "quality"
+          },
+          {
+            "label": "Visual media",
+            "delta": 0.14,
+            "type": "quality"
+          },
+          {
+            "label": "Featured 2 days ago",
+            "delta": -1.35,
+            "type": "wellness"
+          },
+          {
+            "label": "Votes · kind:post",
+            "delta": 0.1,
+            "type": "trained"
+          },
+          {
+            "label": "Votes · hop:1",
+            "delta": 0.05,
+            "type": "trained"
+          },
+          {
+            "label": "Votes · format:longform",
+            "delta": 0.05,
+            "type": "trained"
+          },
+          {
+            "label": "Votes · author:simon-willison",
+            "delta": 0.04,
+            "type": "trained"
+          },
+          {
+            "label": "Other learned features (9)",
+            "delta": 0.13,
+            "type": "trained"
+          },
+          {
+            "label": "Semantic match · similar to likes",
+            "delta": 0.01,
+            "type": "trained"
+          },
+          {
+            "label": "Daily variety",
+            "delta": 0.05,
             "type": "quality"
           },
           {
             "label": "Feed diversity · balancing posts",
             "delta": -0.4,
+            "type": "quality"
+          },
+          {
+            "label": "Rhythm · alternating formats",
+            "delta": -0.32,
             "type": "quality"
           }
         ]
@@ -939,7 +966,7 @@
         "followed": true
       },
       "vote": 0,
-      "score": 3.65,
+      "score": 3.62,
       "blame": {
         "hop": 1,
         "summary": "Because you follow Trixie Mattel (via ourspace:following)",
@@ -965,8 +992,8 @@
             "type": "graph"
           },
           {
-            "label": "Freshness · 4h ago",
-            "delta": 2.21,
+            "label": "Freshness · 8h ago",
+            "delta": 2.18,
             "type": "recency"
           },
           {
@@ -1018,43 +1045,42 @@
       }
     },
     {
-      "id": "5bdc0b3f111fbd4d7d7c",
-      "title": "It’s Beginning to Look a Lot Like Murder by Ally Carter",
-      "body": "My heart ached with the workout it got from this book. Wow, it was good. Cathartic and joyful and full of resilience and so, so captivating. I read instead of working, instead of sleeping, instead of paying attention to my partner. I could not put it down. I read the first christmas-romance-mystery novel from this author, The Most…",
-      "itemUri": "https://smartbitchestrashybooks.com/reviews/its-beginning-to-look-a-lot-like-murder-by-ally-carter/",
-      "sourceUri": "https://smartbitchestrashybooks.com/feed/",
-      "sourceLabel": "Smart Bitches, Trashy BooksSmart Bitches, Trashy Books",
+      "id": "712decb6804083e4b018",
+      "title": "Removing a fraud prevention test from Claude",
+      "body": "",
+      "itemUri": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude",
+      "sourceUri": "https://news.ycombinator.com/rss",
+      "sourceLabel": "Hacker News",
       "adapter": "rss",
       "kind": "post",
-      "publishedAt": "2026-12-28T09:00:48.000Z",
-      "tags": [
-        "General Bitching...",
-        "Ally Carter"
-      ],
+      "publishedAt": "2026-12-29T01:18:53.000Z",
+      "tags": [],
       "media": {
-        "image": "https://www.amazon.com/images/P/B0GFPYDJ1K.LZZZZZZZ.jpg",
-        "engagement": {
-          "comments": 3
-        }
+        "alsoOn": [
+          {
+            "label": "Hacker News",
+            "itemUri": "https://news.ycombinator.com/item?id=51097445"
+          }
+        ]
       },
       "live": true,
       "author": {
-        "id": "feed-d68318bb670fcdb8869e",
-        "name": "Smart Bitches",
-        "handle": "@smartbitches.bsky.social",
-        "siteUrl": "http://sb-tb.com/",
-        "avatar": "SB",
-        "color": "#d68318",
-        "followed": false
+        "id": "hacker-news",
+        "name": "Hacker News",
+        "handle": "@hackernews",
+        "siteUrl": "https://news.ycombinator.com/",
+        "avatar": "HN",
+        "color": "#e0661e",
+        "followed": true
       },
       "vote": 0,
-      "score": 4.09,
+      "score": 4.1,
       "blame": {
-        "hop": 2,
-        "summary": "Because you follow Tressie McMillan Cottom, who follows Smart Bitches (discovered live via Bluesky)",
-        "discoveryMethod": "bluesky",
-        "intermediaryId": "feed-3dc6c6b3f97496c514d0",
-        "sourceFeedUri": "https://smartbitchestrashybooks.com/feed/",
+        "hop": 1,
+        "summary": "Because you follow Hacker News (via ourspace:following)",
+        "discoveryMethod": "ourspace",
+        "intermediaryId": null,
+        "sourceFeedUri": "https://news.ycombinator.com/rss",
         "path": [
           {
             "id": "murfalo",
@@ -1062,30 +1088,145 @@
             "feedUri": "https://murfalo.com/rss.xml"
           },
           {
-            "id": "feed-3dc6c6b3f97496c514d0",
-            "name": "Tressie McMillan Cottom",
-            "feedUri": "https://bsky.app/profile/tressiemcphd.bsky.social/rss"
-          },
-          {
-            "id": "feed-d68318bb670fcdb8869e",
-            "name": "Smart Bitches",
-            "feedUri": "https://bsky.app/profile/smartbitches.bsky.social/rss"
+            "id": "hacker-news",
+            "name": "Hacker News",
+            "feedUri": "https://news.ycombinator.com/rss"
           }
         ],
         "factors": [
           {
-            "label": "Through a direct follow",
-            "delta": 0.45,
+            "label": "Direct follow",
+            "delta": 0.9,
             "type": "graph"
           },
           {
-            "label": "Freshness · 16h ago",
-            "delta": 1.92,
+            "label": "Freshness · 3h ago",
+            "delta": 1.82,
+            "type": "recency"
+          },
+          {
+            "label": "Taste for post",
+            "delta": 1.01,
+            "type": "taste"
+          },
+          {
+            "label": "Taste keyword · claude",
+            "delta": 0.46,
+            "type": "taste"
+          },
+          {
+            "label": "Votes · author:hacker-news",
+            "delta": 0.24,
+            "type": "trained"
+          },
+          {
+            "label": "Votes · kind:post",
+            "delta": 0.12,
+            "type": "trained"
+          },
+          {
+            "label": "Votes · hop:1",
+            "delta": 0.07,
+            "type": "trained"
+          },
+          {
+            "label": "Votes · format:longform",
+            "delta": 0.07,
+            "type": "trained"
+          },
+          {
+            "label": "Other learned features (2)",
+            "delta": 0.06,
+            "type": "trained"
+          },
+          {
+            "label": "Feed diversity · #2 from Hacker News",
+            "delta": -0.25,
+            "type": "quality"
+          },
+          {
+            "label": "Feed diversity · balancing posts",
+            "delta": -0.4,
+            "type": "quality"
+          }
+        ]
+      }
+    },
+    {
+      "id": "58dc658272df341380d9",
+      "title": "This Week in AI: The Growing Burden of Responsibility",
+      "body": "As AI systems handle increasingly complex tasks and gain access to additional tools and data, their mistakes can become more costly. Meanwhile, some frontier model developers are reconsidering the pace of AI research and development. In our final episode of This Week in AI for 2026, we examined whether existing safeguards are adequate…",
+      "itemUri": "https://www.oreilly.com/radar/this-week-in-ai-the-growing-burden-of-responsibility/",
+      "sourceUri": "https://www.oreilly.com/radar/feed/",
+      "sourceLabel": "O’Reilly Radar",
+      "adapter": "rss",
+      "kind": "post",
+      "publishedAt": "2026-12-18T17:53:43.000Z",
+      "tags": [
+        "AI Agents",
+        "AI Governance",
+        "AI Security"
+      ],
+      "media": {
+        "image": "https://www.oreilly.com/radar/wp-content/uploads/sites/3/2026/12/Cyan-and-violet-pathways-under-amber-grids.png",
+        "engagement": {
+          "comments": 0
+        }
+      },
+      "live": true,
+      "author": {
+        "id": "tim-oreilly",
+        "name": "Tim O'Reilly",
+        "handle": "@timoreilly",
+        "siteUrl": "https://www.oreilly.com/",
+        "avatar": "https://www.oreilly.com/radar/wp-content/uploads/sites/3/2025/04/cropped-favicon_512x512-160x160.png",
+        "color": "#ad4535",
+        "followed": true
+      },
+      "vote": 0,
+      "score": 3.34,
+      "blame": {
+        "hop": 1,
+        "summary": "Because you follow Tim O'Reilly (via ourspace:following)",
+        "discoveryMethod": "ourspace",
+        "intermediaryId": null,
+        "sourceFeedUri": "https://www.oreilly.com/radar/feed/",
+        "path": [
+          {
+            "id": "murfalo",
+            "name": "murfalo",
+            "feedUri": "https://murfalo.com/rss.xml"
+          },
+          {
+            "id": "tim-oreilly",
+            "name": "Tim O'Reilly",
+            "feedUri": "https://www.oreilly.com/radar/feed/"
+          }
+        ],
+        "factors": [
+          {
+            "label": "Direct follow",
+            "delta": 0.9,
+            "type": "graph"
+          },
+          {
+            "label": "Freshness · 10 days ago",
+            "delta": 0.09,
             "type": "recency"
           },
           {
             "label": "Taste for post",
             "delta": 1.35,
+            "type": "taste"
+          },
+          {
+            "label": "Taste keyword · ai",
+            "delta": 0.61,
+            "type": "taste"
+          },
+          {
+            "label": "Semantic taste · AI",
+            "delta": 1.45,
             "type": "taste"
           },
           {
@@ -1104,6 +1245,11 @@
             "type": "trained"
           },
           {
+            "label": "Votes · hop:1",
+            "delta": 0.06,
+            "type": "trained"
+          },
+          {
             "label": "Votes · format:longform",
             "delta": 0.06,
             "type": "trained"
@@ -1114,148 +1260,18 @@
             "type": "trained"
           },
           {
-            "label": "Votes · hop:2",
-            "delta": -0.03,
-            "type": "trained"
-          },
-          {
-            "label": "Other learned features (1)",
-            "delta": -0.01,
-            "type": "trained"
-          },
-          {
-            "label": "Discovery · fresh voice",
-            "delta": 0.44,
-            "type": "quality"
-          },
-          {
-            "label": "Daily variety",
-            "delta": 0.07,
-            "type": "quality"
-          },
-          {
-            "label": "2nd-hop diversity · #2 via same follow",
-            "delta": -0.5,
-            "type": "quality"
-          },
-          {
-            "label": "Feed diversity · balancing posts",
-            "delta": -0.4,
-            "type": "quality"
-          }
-        ]
-      }
-    },
-    {
-      "id": "5ebf5953b4ffd5aa1a21",
-      "title": "I was recently in a zoom meeting where someone turned their otter ai transcriber on.…",
-      "body": "I was recently in a zoom meeting where someone turned their otter ai transcriber on. Another person on the call threatened to shoot it. YMMV [contains quote post or other embedded content]",
-      "itemUri": "https://bsky.app/profile/tressiemcphd.bsky.social/post/3n5r6angkes22",
-      "sourceUri": "https://bsky.app/profile/tressiemcphd.bsky.social/rss",
-      "sourceLabel": "Bluesky",
-      "adapter": "rss",
-      "kind": "post",
-      "publishedAt": "2026-12-28T22:18:00.000Z",
-      "tags": [],
-      "media": {
-        "engagement": {
-          "likes": 418,
-          "reposts": 71,
-          "replies": 11,
-          "quotes": 1,
-          "hasExternal": false,
-          "isQuote": true
-        }
-      },
-      "live": true,
-      "author": {
-        "id": "feed-3dc6c6b3f97496c514d0",
-        "name": "Tressie McMillan Cottom",
-        "handle": "@tressiemcphd.bsky.social",
-        "siteUrl": "https://bsky.app/profile/tressiemcphd.bsky.social",
-        "avatar": "TM",
-        "color": "#3dc6c6",
-        "followed": true
-      },
-      "vote": 0,
-      "score": 3.48,
-      "blame": {
-        "hop": 1,
-        "summary": "Because you follow Tressie McMillan Cottom (via ourspace:following)",
-        "discoveryMethod": "ourspace",
-        "intermediaryId": null,
-        "sourceFeedUri": "https://bsky.app/profile/tressiemcphd.bsky.social/rss",
-        "path": [
-          {
-            "id": "murfalo",
-            "name": "murfalo",
-            "feedUri": "https://murfalo.com/rss.xml"
-          },
-          {
-            "id": "feed-3dc6c6b3f97496c514d0",
-            "name": "Tressie McMillan Cottom",
-            "feedUri": "https://bsky.app/profile/tressiemcphd.bsky.social/rss"
-          }
-        ],
-        "factors": [
-          {
-            "label": "Direct follow",
-            "delta": 0.9,
-            "type": "graph"
-          },
-          {
-            "label": "Freshness · 2h ago",
-            "delta": 1.86,
-            "type": "recency"
-          },
-          {
-            "label": "Taste for post",
-            "delta": 0.34,
-            "type": "taste"
-          },
-          {
-            "label": "Taste keyword · ai",
-            "delta": 0.61,
-            "type": "taste"
-          },
-          {
-            "label": "Semantic taste · AI",
-            "delta": 0.74,
-            "type": "taste"
-          },
-          {
-            "label": "Wellness · quote-post reaction",
-            "delta": -0.55,
-            "type": "wellness"
-          },
-          {
-            "label": "Votes · kind:post",
-            "delta": 0.12,
-            "type": "trained"
-          },
-          {
-            "label": "Votes · author:feed-3dc6c6b3f97496c514d0",
-            "delta": 0.07,
-            "type": "trained"
-          },
-          {
-            "label": "Votes · hop:1",
-            "delta": 0.07,
-            "type": "trained"
-          },
-          {
-            "label": "Votes · source:rss",
-            "delta": 0.04,
-            "type": "trained"
-          },
-          {
-            "label": "Other learned features (2)",
-            "delta": 0.03,
+            "label": "Semantic match · similar to likes",
+            "delta": 0.35,
             "type": "trained"
           },
           {
             "label": "Daily variety",
-            "delta": 0.05,
+            "delta": 0.08,
+            "type": "quality"
+          },
+          {
+            "label": "Feed diversity · #2 from Tim O'Reilly",
+            "delta": -1.55,
             "type": "quality"
           },
           {
@@ -1420,7 +1436,7 @@
         "followed": false
       },
       "vote": 0,
-      "score": 3.3,
+      "score": 3.27,
       "blame": {
         "hop": 2,
         "summary": "Because you follow HackerSpace, who follows GOTO Conferences (via ourspace:following)",
@@ -1451,8 +1467,8 @@
             "type": "graph"
           },
           {
-            "label": "Freshness · 12h ago",
-            "delta": 2.14,
+            "label": "Freshness · 16h ago",
+            "delta": 2.11,
             "type": "recency"
           },
           {
@@ -1504,44 +1520,43 @@
       }
     },
     {
-      "id": "61d52628099ecf1ec5e8",
-      "title": "\"Put simply, low-level drones are not nuclear weapons and only an idiot or propagandist…",
-      "body": "\"Put simply, low-level drones are not nuclear weapons and only an idiot or propagandist (you can decide which category Marc Thiessen falls into) would make that comparison.\" https://donmoynihan.substack.com/p/why-is-the-us-attacking-cuba-it-helps",
-      "itemUri": "https://bsky.app/profile/donmoyn.bsky.social/post/3n5re7xozls22",
-      "sourceUri": "https://bsky.app/profile/donmoyn.bsky.social/rss",
-      "sourceLabel": "Bluesky",
+      "id": "5bdc0b3f111fbd4d7d7c",
+      "title": "It’s Beginning to Look a Lot Like Murder by Ally Carter",
+      "body": "My heart ached with the workout it got from this book. Wow, it was good. Cathartic and joyful and full of resilience and so, so captivating. I read instead of working, instead of sleeping, instead of paying attention to my partner. I could not put it down. I read the first christmas-romance-mystery novel from this author, The Most…",
+      "itemUri": "https://smartbitchestrashybooks.com/reviews/its-beginning-to-look-a-lot-like-murder-by-ally-carter/",
+      "sourceUri": "https://smartbitchestrashybooks.com/feed/",
+      "sourceLabel": "Smart Bitches, Trashy BooksSmart Bitches, Trashy Books",
       "adapter": "rss",
       "kind": "post",
-      "publishedAt": "2026-12-29T00:05:00.000Z",
-      "tags": [],
+      "publishedAt": "2026-12-28T09:00:48.000Z",
+      "tags": [
+        "General Bitching...",
+        "Ally Carter"
+      ],
       "media": {
+        "image": "https://www.amazon.com/images/P/B0GFPYDJ1K.LZZZZZZZ.jpg",
         "engagement": {
-          "likes": 262,
-          "reposts": 49,
-          "replies": 28,
-          "quotes": 4,
-          "hasExternal": false,
-          "isQuote": false
+          "comments": 3
         }
       },
       "live": true,
       "author": {
-        "id": "feed-1d0293ea8f7213d08539",
-        "name": "Don Moynihan",
-        "handle": "@donmoyn.bsky.social",
-        "siteUrl": "https://donmoynihan.substack.com/",
-        "avatar": "https://substackcdn.com/image/fetch/$s_!yWKj!,w_256,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fdonmoynihan.substack.com%2Fimg%2Fsubstack.png",
-        "color": "#1d0293",
+        "id": "feed-d68318bb670fcdb8869e",
+        "name": "Smart Bitches",
+        "handle": "@smartbitches.bsky.social",
+        "siteUrl": "http://sb-tb.com/",
+        "avatar": "SB",
+        "color": "#d68318",
         "followed": false
       },
       "vote": 0,
-      "score": 3.45,
+      "score": 3.6,
       "blame": {
         "hop": 2,
-        "summary": "Because you follow Tim O'Reilly, who follows Don Moynihan (discovered live via Bluesky)",
+        "summary": "Because you follow Tressie McMillan Cottom, who follows Smart Bitches (discovered live via Bluesky)",
         "discoveryMethod": "bluesky",
-        "intermediaryId": "tim-oreilly",
-        "sourceFeedUri": "https://bsky.app/profile/donmoyn.bsky.social/rss",
+        "intermediaryId": "feed-3dc6c6b3f97496c514d0",
+        "sourceFeedUri": "https://smartbitchestrashybooks.com/feed/",
         "path": [
           {
             "id": "murfalo",
@@ -1549,14 +1564,14 @@
             "feedUri": "https://murfalo.com/rss.xml"
           },
           {
-            "id": "tim-oreilly",
-            "name": "Tim O'Reilly",
-            "feedUri": "https://www.oreilly.com/radar/feed/"
+            "id": "feed-3dc6c6b3f97496c514d0",
+            "name": "Tressie McMillan Cottom",
+            "feedUri": "https://bsky.app/profile/tressiemcphd.bsky.social/rss"
           },
           {
-            "id": "feed-1d0293ea8f7213d08539",
-            "name": "Don Moynihan",
-            "feedUri": "https://bsky.app/profile/donmoyn.bsky.social/rss"
+            "id": "feed-d68318bb670fcdb8869e",
+            "name": "Smart Bitches",
+            "feedUri": "https://bsky.app/profile/smartbitches.bsky.social/rss"
           }
         ],
         "factors": [
@@ -1566,28 +1581,33 @@
             "type": "graph"
           },
           {
-            "label": "Freshness · just now",
-            "delta": 1.96,
+            "label": "Freshness · 20h ago",
+            "delta": 1.83,
             "type": "recency"
           },
           {
             "label": "Taste for post",
-            "delta": 0.88,
+            "delta": 1.35,
             "type": "taste"
           },
           {
-            "label": "Shares a link with commentary",
-            "delta": 0.2,
+            "label": "Substantive writing",
+            "delta": 0.45,
             "type": "quality"
           },
           {
-            "label": "Standout 2nd-hop engagement (262 likes)",
-            "delta": 0.62,
+            "label": "Visual media",
+            "delta": 0.14,
             "type": "quality"
           },
           {
             "label": "Votes · kind:post",
-            "delta": 0.12,
+            "delta": 0.11,
+            "type": "trained"
+          },
+          {
+            "label": "Votes · format:longform",
+            "delta": 0.06,
             "type": "trained"
           },
           {
@@ -1597,13 +1617,28 @@
           },
           {
             "label": "Votes · hop:2",
-            "delta": -0.04,
+            "delta": -0.03,
             "type": "trained"
           },
           {
-            "label": "Votes · format:micro",
-            "delta": 0.02,
+            "label": "Other learned features (1)",
+            "delta": -0.01,
             "type": "trained"
+          },
+          {
+            "label": "Discovery · fresh voice",
+            "delta": 0.44,
+            "type": "quality"
+          },
+          {
+            "label": "Daily variety",
+            "delta": 0.07,
+            "type": "quality"
+          },
+          {
+            "label": "2nd-hop diversity · #2 via same follow",
+            "delta": -0.5,
+            "type": "quality"
           },
           {
             "label": "Feed diversity · balancing posts",
@@ -1614,46 +1649,44 @@
       }
     },
     {
-      "id": "aa58db5054381108c0cc",
-      "title": "Fraude – Anthropic Wall of Shame",
-      "body": "",
-      "itemUri": "https://edison-land.github.io/fraude/?lang=en",
-      "sourceUri": "https://news.ycombinator.com/rss",
-      "sourceLabel": "Hacker News",
+      "id": "5ebf5953b4ffd5aa1a21",
+      "title": "I was recently in a zoom meeting where someone turned their otter ai transcriber on.…",
+      "body": "I was recently in a zoom meeting where someone turned their otter ai transcriber on. Another person on the call threatened to shoot it. YMMV [contains quote post or other embedded content]",
+      "itemUri": "https://bsky.app/profile/tressiemcphd.bsky.social/post/3n5r6angkes22",
+      "sourceUri": "https://bsky.app/profile/tressiemcphd.bsky.social/rss",
+      "sourceLabel": "Bluesky",
       "adapter": "rss",
       "kind": "post",
-      "publishedAt": "2026-12-28T20:39:57.000Z",
+      "publishedAt": "2026-12-28T22:18:00.000Z",
       "tags": [],
       "media": {
-        "alsoOn": [
-          {
-            "label": "Hacker News",
-            "itemUri": "https://news.ycombinator.com/item?id=51093899"
-          }
-        ],
         "engagement": {
-          "points": 332,
-          "comments": 68
+          "likes": 673,
+          "reposts": 105,
+          "replies": 12,
+          "quotes": 4,
+          "hasExternal": false,
+          "isQuote": true
         }
       },
       "live": true,
       "author": {
-        "id": "hacker-news",
-        "name": "Hacker News",
-        "handle": "@hackernews",
-        "siteUrl": "https://news.ycombinator.com/",
-        "avatar": "HN",
-        "color": "#e0661e",
+        "id": "feed-3dc6c6b3f97496c514d0",
+        "name": "Tressie McMillan Cottom",
+        "handle": "@tressiemcphd.bsky.social",
+        "siteUrl": "https://bsky.app/profile/tressiemcphd.bsky.social",
+        "avatar": "TM",
+        "color": "#3dc6c6",
         "followed": true
       },
       "vote": 0,
-      "score": 2.96,
+      "score": 2.89,
       "blame": {
         "hop": 1,
-        "summary": "Because you follow Hacker News (via ourspace:following)",
+        "summary": "Because you follow Tressie McMillan Cottom (via ourspace:following)",
         "discoveryMethod": "ourspace",
         "intermediaryId": null,
-        "sourceFeedUri": "https://news.ycombinator.com/rss",
+        "sourceFeedUri": "https://bsky.app/profile/tressiemcphd.bsky.social/rss",
         "path": [
           {
             "id": "murfalo",
@@ -1661,9 +1694,9 @@
             "feedUri": "https://murfalo.com/rss.xml"
           },
           {
-            "id": "hacker-news",
-            "name": "Hacker News",
-            "feedUri": "https://news.ycombinator.com/rss"
+            "id": "feed-3dc6c6b3f97496c514d0",
+            "name": "Tressie McMillan Cottom",
+            "feedUri": "https://bsky.app/profile/tressiemcphd.bsky.social/rss"
           }
         ],
         "factors": [
@@ -1673,28 +1706,38 @@
             "type": "graph"
           },
           {
-            "label": "Freshness · 4h ago",
-            "delta": 1.78,
+            "label": "Freshness · 6h ago",
+            "delta": 1.67,
             "type": "recency"
           },
           {
             "label": "Taste for post",
-            "delta": 1.01,
+            "delta": 0.34,
             "type": "taste"
           },
           {
-            "label": "Taste keyword · anthropic",
-            "delta": 0.46,
+            "label": "Taste keyword · ai",
+            "delta": 0.61,
             "type": "taste"
           },
           {
-            "label": "Votes · author:hacker-news",
-            "delta": 0.26,
-            "type": "trained"
+            "label": "Semantic taste · AI",
+            "delta": 0.74,
+            "type": "taste"
+          },
+          {
+            "label": "Wellness · quote-post reaction",
+            "delta": -0.55,
+            "type": "wellness"
           },
           {
             "label": "Votes · kind:post",
-            "delta": 0.13,
+            "delta": 0.12,
+            "type": "trained"
+          },
+          {
+            "label": "Votes · author:feed-3dc6c6b3f97496c514d0",
+            "delta": 0.07,
             "type": "trained"
           },
           {
@@ -1703,8 +1746,8 @@
             "type": "trained"
           },
           {
-            "label": "Votes · format:longform",
-            "delta": 0.07,
+            "label": "Votes · source:rss",
+            "delta": 0.04,
             "type": "trained"
           },
           {
@@ -1713,8 +1756,8 @@
             "type": "trained"
           },
           {
-            "label": "Feed diversity · #3 from Hacker News",
-            "delta": -0.55,
+            "label": "Daily variety",
+            "delta": 0.05,
             "type": "quality"
           },
           {
@@ -1754,7 +1797,7 @@
         "followed": false
       },
       "vote": 0,
-      "score": 2.75,
+      "score": 2.74,
       "blame": {
         "hop": 2,
         "summary": "Because you follow HackerSpace, who follows ClojureTV (via ourspace:following)",
@@ -1786,7 +1829,7 @@
           },
           {
             "label": "Freshness · 12 days ago",
-            "delta": 0.67,
+            "delta": 0.66,
             "type": "recency"
           },
           {
@@ -1963,44 +2006,46 @@
       }
     },
     {
-      "id": "58dc658272df341380d9",
-      "title": "This Week in AI: The Growing Burden of Responsibility",
-      "body": "As AI systems handle increasingly complex tasks and gain access to additional tools and data, their mistakes can become more costly. Meanwhile, some frontier model developers are reconsidering the pace of AI research and development. In our final episode of This Week in AI for 2026, we examined whether existing safeguards are adequate…",
-      "itemUri": "https://www.oreilly.com/radar/this-week-in-ai-the-growing-burden-of-responsibility/",
-      "sourceUri": "https://www.oreilly.com/radar/feed/",
-      "sourceLabel": "O’Reilly Radar",
+      "id": "56b000aa34b6c4468bd7",
+      "title": "Humane",
+      "body": "",
+      "itemUri": "https://www.yanirnulman.com/humane",
+      "sourceUri": "https://news.ycombinator.com/rss",
+      "sourceLabel": "Hacker News",
       "adapter": "rss",
       "kind": "post",
-      "publishedAt": "2026-12-18T17:53:43.000Z",
-      "tags": [
-        "AI Agents",
-        "AI Governance",
-        "AI Security"
-      ],
+      "publishedAt": "2026-12-29T01:13:50.000Z",
+      "tags": [],
       "media": {
-        "image": "https://www.oreilly.com/radar/wp-content/uploads/sites/3/2026/12/Cyan-and-violet-pathways-under-amber-grids.png",
+        "alsoOn": [
+          {
+            "label": "Hacker News",
+            "itemUri": "https://news.ycombinator.com/item?id=51097400"
+          }
+        ],
         "engagement": {
-          "comments": 0
+          "points": 93,
+          "comments": 33
         }
       },
       "live": true,
       "author": {
-        "id": "tim-oreilly",
-        "name": "Tim O'Reilly",
-        "handle": "@timoreilly",
-        "siteUrl": "https://www.oreilly.com/",
-        "avatar": "https://www.oreilly.com/radar/wp-content/uploads/sites/3/2025/04/cropped-favicon_512x512-160x160.png",
-        "color": "#ad4535",
+        "id": "hacker-news",
+        "name": "Hacker News",
+        "handle": "@hackernews",
+        "siteUrl": "https://news.ycombinator.com/",
+        "avatar": "HN",
+        "color": "#e0661e",
         "followed": true
       },
       "vote": 0,
-      "score": 2.95,
+      "score": 2.68,
       "blame": {
         "hop": 1,
-        "summary": "Because you follow Tim O'Reilly (via ourspace:following)",
+        "summary": "Because you follow Hacker News (via ourspace:following)",
         "discoveryMethod": "ourspace",
         "intermediaryId": null,
-        "sourceFeedUri": "https://www.oreilly.com/radar/feed/",
+        "sourceFeedUri": "https://news.ycombinator.com/rss",
         "path": [
           {
             "id": "murfalo",
@@ -2008,9 +2053,9 @@
             "feedUri": "https://murfalo.com/rss.xml"
           },
           {
-            "id": "tim-oreilly",
-            "name": "Tim O'Reilly",
-            "feedUri": "https://www.oreilly.com/radar/feed/"
+            "id": "hacker-news",
+            "name": "Hacker News",
+            "feedUri": "https://news.ycombinator.com/rss"
           }
         ],
         "factors": [
@@ -2020,68 +2065,48 @@
             "type": "graph"
           },
           {
-            "label": "Freshness · 10 days ago",
-            "delta": 0.1,
+            "label": "Freshness · 3h ago",
+            "delta": 1.82,
             "type": "recency"
           },
           {
             "label": "Taste for post",
-            "delta": 1.35,
+            "delta": 1.01,
             "type": "taste"
           },
           {
-            "label": "Taste keyword · ai",
-            "delta": 0.61,
-            "type": "taste"
-          },
-          {
-            "label": "Semantic taste · AI",
-            "delta": 1.45,
-            "type": "taste"
-          },
-          {
-            "label": "Substantive writing",
-            "delta": 0.45,
-            "type": "quality"
-          },
-          {
-            "label": "Visual media",
-            "delta": 0.14,
-            "type": "quality"
+            "label": "Votes · author:hacker-news",
+            "delta": 0.33,
+            "type": "trained"
           },
           {
             "label": "Votes · kind:post",
-            "delta": 0.11,
+            "delta": 0.17,
             "type": "trained"
           },
           {
             "label": "Votes · hop:1",
-            "delta": 0.06,
+            "delta": 0.09,
             "type": "trained"
           },
           {
             "label": "Votes · format:longform",
+            "delta": 0.09,
+            "type": "trained"
+          },
+          {
+            "label": "Other learned features (1)",
             "delta": 0.06,
             "type": "trained"
           },
           {
-            "label": "Votes · source:rss",
-            "delta": 0.04,
-            "type": "trained"
-          },
-          {
-            "label": "Semantic match · similar to likes",
-            "delta": 0.35,
-            "type": "trained"
-          },
-          {
             "label": "Daily variety",
-            "delta": 0.08,
+            "delta": -0.04,
             "type": "quality"
           },
           {
-            "label": "Feed diversity · #2 from Tim O'Reilly",
-            "delta": -1.55,
+            "label": "Feed diversity · #3 from Hacker News",
+            "delta": -0.55,
             "type": "quality"
           },
           {
@@ -2124,7 +2149,7 @@
         "followed": false
       },
       "vote": 0,
-      "score": 2.58,
+      "score": 2.57,
       "blame": {
         "hop": 2,
         "summary": "Because you follow Carolyn Bertozzi, who follows David Baker (+1 others)",
@@ -2161,7 +2186,7 @@
           },
           {
             "label": "Freshness · 8 days ago",
-            "delta": 1.12,
+            "delta": 1.11,
             "type": "recency"
           },
           {
@@ -2276,7 +2301,7 @@
         "followed": false
       },
       "vote": 0,
-      "score": 2.18,
+      "score": 2.16,
       "blame": {
         "hop": 2,
         "summary": "Because you follow HackerSpace, who follows Branch Education (via ourspace:following)",
@@ -2308,7 +2333,7 @@
           },
           {
             "label": "Freshness · 4 days ago",
-            "delta": 1.48,
+            "delta": 1.46,
             "type": "recency"
           },
           {
@@ -2391,7 +2416,7 @@
         "followed": false
       },
       "vote": 0,
-      "score": 2.03,
+      "score": 1.99,
       "blame": {
         "hop": 2,
         "summary": "Because you follow Tim O'Reilly, who follows Ethan Mollick (discovered live via Bluesky) (+1 others)",
@@ -2428,7 +2453,7 @@
           },
           {
             "label": "Stale · 7 days ago",
-            "delta": -0.43,
+            "delta": -0.47,
             "type": "recency"
           },
           {
@@ -2644,7 +2669,7 @@
         "followed": false
       },
       "vote": 0,
-      "score": 1.44,
+      "score": 1.42,
       "blame": {
         "hop": 2,
         "summary": "Because you follow HackerSpace, who follows Molly Rocket (via ourspace:following)",
@@ -2676,7 +2701,7 @@
           },
           {
             "label": "Freshness · 7 days ago",
-            "delta": 1.09,
+            "delta": 1.07,
             "type": "recency"
           },
           {
@@ -2743,21 +2768,21 @@
       }
     },
     {
-      "id": "758873dd911f25461d29",
-      "title": "Inference Cooperative",
+      "id": "55942a9460b277bc9a21",
+      "title": "DeFormer: Latent-Based Music Source Separation Beyond Four Stems",
       "body": "",
-      "itemUri": "https://inference.coop/",
+      "itemUri": "https://facebookresearch.github.io/DeFormer/",
       "sourceUri": "https://news.ycombinator.com/rss",
       "sourceLabel": "Hacker News",
       "adapter": "rss",
       "kind": "post",
-      "publishedAt": "2026-12-29T00:18:46.000Z",
+      "publishedAt": "2026-12-29T02:34:20.000Z",
       "tags": [],
       "media": {
         "alsoOn": [
           {
             "label": "Hacker News",
-            "itemUri": "https://news.ycombinator.com/item?id=51096845"
+            "itemUri": "https://news.ycombinator.com/item?id=51098063"
           }
         ]
       },
@@ -2772,7 +2797,7 @@
         "followed": true
       },
       "vote": 0,
-      "score": 1.95,
+      "score": 1.83,
       "blame": {
         "hop": 1,
         "summary": "Because you follow Hacker News (via ourspace:following)",
@@ -2798,8 +2823,8 @@
             "type": "graph"
           },
           {
-            "label": "Freshness · just now",
-            "delta": 1.97,
+            "label": "Freshness · 2h ago",
+            "delta": 1.89,
             "type": "recency"
           },
           {
@@ -2809,32 +2834,32 @@
           },
           {
             "label": "Votes · author:hacker-news",
-            "delta": 0.3,
+            "delta": 0.23,
             "type": "trained"
           },
           {
             "label": "Votes · kind:post",
-            "delta": 0.15,
+            "delta": 0.12,
             "type": "trained"
           },
           {
             "label": "Votes · hop:1",
-            "delta": 0.08,
+            "delta": 0.06,
             "type": "trained"
           },
           {
             "label": "Votes · format:longform",
-            "delta": 0.08,
+            "delta": 0.06,
             "type": "trained"
           },
           {
-            "label": "Other learned features (1)",
-            "delta": 0.05,
+            "label": "Other learned features (2)",
+            "delta": 0.03,
             "type": "trained"
           },
           {
             "label": "Daily variety",
-            "delta": -0.04,
+            "delta": 0.08,
             "type": "quality"
           },
           {
@@ -2863,10 +2888,10 @@
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 69,
-          "reposts": 8,
-          "replies": 3,
-          "quotes": 0,
+          "likes": 308,
+          "reposts": 25,
+          "replies": 14,
+          "quotes": 1,
           "hasExternal": false,
           "isQuote": false
         }
@@ -2882,7 +2907,7 @@
         "followed": false
       },
       "vote": 0,
-      "score": 1.78,
+      "score": 1.82,
       "blame": {
         "hop": 2,
         "summary": "Because you follow ContraPoints (Natalie Wynn), who follows Neil Cicierega (discovered live via Bluesky)",
@@ -2913,8 +2938,8 @@
             "type": "graph"
           },
           {
-            "label": "Freshness · just now",
-            "delta": 1.99,
+            "label": "Freshness · 4h ago",
+            "delta": 1.79,
             "type": "recency"
           },
           {
@@ -2923,8 +2948,8 @@
             "type": "taste"
           },
           {
-            "label": "Strong 2nd-hop engagement (69 likes)",
-            "delta": 0.38,
+            "label": "Standout 2nd-hop engagement (308 likes)",
+            "delta": 0.62,
             "type": "quality"
           },
           {
@@ -2994,7 +3019,7 @@
         "followed": false
       },
       "vote": 0,
-      "score": 1.4,
+      "score": 1.38,
       "blame": {
         "hop": 2,
         "summary": "Because you follow HackerSpace, who follows CppCon (via ourspace:following)",
@@ -3025,8 +3050,8 @@
             "type": "graph"
           },
           {
-            "label": "Freshness · 5 days ago",
-            "delta": 1.32,
+            "label": "Freshness · 6 days ago",
+            "delta": 1.3,
             "type": "recency"
           },
           {
@@ -3112,7 +3137,7 @@
         "followed": true
       },
       "vote": 0,
-      "score": 1.83,
+      "score": 1.81,
       "blame": {
         "hop": 1,
         "summary": "Because you follow Hunter Harris (via ourspace:following)",
@@ -3139,7 +3164,7 @@
           },
           {
             "label": "Freshness · 6 days ago",
-            "delta": 0.37,
+            "delta": 0.35,
             "type": "recency"
           },
           {
@@ -3229,7 +3254,7 @@
         "followed": true
       },
       "vote": 0,
-      "score": 1.7,
+      "score": 1.69,
       "blame": {
         "hop": 1,
         "summary": "Because you follow Simon Willison (via ourspace:following)",
@@ -3256,7 +3281,7 @@
           },
           {
             "label": "Older · 15 days ago",
-            "delta": -0.07,
+            "delta": -0.08,
             "type": "recency"
           },
           {
@@ -3386,7 +3411,7 @@
         "followed": true
       },
       "vote": 0,
-      "score": 1.37,
+      "score": 1.36,
       "blame": {
         "hop": 1,
         "summary": "Because you follow Trixie Mattel (via ourspace:following)",
@@ -3413,7 +3438,7 @@
           },
           {
             "label": "Freshness · 7 days ago",
-            "delta": 1.1,
+            "delta": 1.09,
             "type": "recency"
           },
           {
@@ -3465,44 +3490,46 @@
       }
     },
     {
-      "id": "f671d058a4c0ff279765",
-      "title": "This hits so hard if you’re stupid but the vast majority of people who say “free…",
-      "body": "This hits so hard if you’re stupid but the vast majority of people who say “free palestine” do not want to attack palestine https://bsky.app/profile/lebassett.bsky.social/post/3n5q6o7aam22q [contains quote post or other embedded content]",
-      "itemUri": "https://bsky.app/profile/adamserwer.bsky.social/post/3n5q7vj5suc2c",
-      "sourceUri": "https://bsky.app/profile/adamserwer.bsky.social/rss",
-      "sourceLabel": "Bluesky",
+      "id": "a4c1ba83c5a5e9f5d72c",
+      "title": "The Top 25 TV Shows of 2026, #2: Industry",
+      "body": "Objectively speaking, the sex scene between Kit Harington, Kiernan Shipka, and Marisa Abela in Industry‘s fourth season is one of the hottest I’ve ever seen. It is passionate, it is very explicit, it stars three absolutely gorgeous human beings, it is taboo, it is shot through with the kind of power dynamics that put pep […]",
+      "itemUri": "https://seantcollins.com/2026/12/the-top-25-tv-shows-of-2026-2-industry/",
+      "sourceUri": "https://seantcollins.com/feed/",
+      "sourceLabel": "AttentionDeficitDisorderly",
       "adapter": "rss",
       "kind": "post",
-      "publishedAt": "2026-12-28T13:15:00.000Z",
-      "tags": [],
+      "publishedAt": "2026-12-24T13:30:00.000Z",
+      "tags": [
+        "Uncategorized",
+        "best of 2026",
+        "industry",
+        "TV",
+        "TV reviews"
+      ],
       "media": {
+        "image": "https://seantcollins.com/wp-content/uploads/2026/12/2.-Industry-1024x512.png",
         "engagement": {
-          "likes": 3597,
-          "reposts": 477,
-          "replies": 52,
-          "quotes": 20,
-          "hasExternal": false,
-          "isQuote": true
+          "comments": 0
         }
       },
       "live": true,
       "author": {
-        "id": "feed-d1d51ee1dc0252b934fa",
-        "name": "Adam Serwer",
-        "handle": "@adamserwer.bsky.social",
-        "siteUrl": "https://bsky.app/profile/adamserwer.bsky.social",
-        "avatar": "AS",
-        "color": "#d1d51e",
+        "id": "feed-ebff89b82a33f36b5fc4",
+        "name": "Sean T. Collins",
+        "handle": "@seantcollins.com",
+        "siteUrl": "https://seantcollins.com/",
+        "avatar": "https://seantcollins.com/wp-content/uploads/2020/02/cropped-3e08d93c47ac3736cbf9931c1881c403-1-32x32.png",
+        "color": "#ebff89",
         "followed": false
       },
       "vote": 0,
-      "score": 1.52,
+      "score": 1.44,
       "blame": {
         "hop": 2,
-        "summary": "Because you follow Simon Willison, who follows Adam Serwer (discovered live via Bluesky)",
+        "summary": "Because you follow Simon Willison, who follows Sean T. Collins (discovered live via Bluesky)",
         "discoveryMethod": "bluesky",
         "intermediaryId": "simon-willison",
-        "sourceFeedUri": "https://bsky.app/profile/adamserwer.bsky.social/rss",
+        "sourceFeedUri": "https://seantcollins.com/feed/",
         "path": [
           {
             "id": "murfalo",
@@ -3515,9 +3542,9 @@
             "feedUri": "https://simonwillison.net/atom/entries/"
           },
           {
-            "id": "feed-d1d51ee1dc0252b934fa",
-            "name": "Adam Serwer",
-            "feedUri": "https://bsky.app/profile/adamserwer.bsky.social/rss"
+            "id": "feed-ebff89b82a33f36b5fc4",
+            "name": "Sean T. Collins",
+            "feedUri": "https://bsky.app/profile/seantcollins.com/rss"
           }
         ],
         "factors": [
@@ -3527,38 +3554,165 @@
             "type": "graph"
           },
           {
-            "label": "Broad Bluesky follow list (1,495 follows)",
-            "delta": -0.65,
-            "type": "graph"
-          },
-          {
-            "label": "Freshness · 12h ago",
-            "delta": 1.43,
+            "label": "Freshness · 5 days ago",
+            "delta": 0.56,
             "type": "recency"
           },
           {
             "label": "Taste for post",
-            "delta": 0.88,
+            "delta": 1.35,
             "type": "taste"
           },
           {
-            "label": "Shares a link with commentary",
+            "label": "Substantive writing",
+            "delta": 0.45,
+            "type": "quality"
+          },
+          {
+            "label": "Visual media",
+            "delta": 0.14,
+            "type": "quality"
+          },
+          {
+            "label": "Votes · author:feed-ebff89b82a33f36b5fc4",
+            "delta": -0.1,
+            "type": "trained"
+          },
+          {
+            "label": "Votes · kind:post",
+            "delta": 0.1,
+            "type": "trained"
+          },
+          {
+            "label": "Votes · format:longform",
+            "delta": 0.05,
+            "type": "trained"
+          },
+          {
+            "label": "Votes · domain:seantcollins.com",
+            "delta": -0.05,
+            "type": "trained"
+          },
+          {
+            "label": "Other learned features (7)",
+            "delta": -0.17,
+            "type": "trained"
+          },
+          {
+            "label": "Discovery · fresh voice",
             "delta": 0.2,
             "type": "quality"
           },
           {
-            "label": "Standout 2nd-hop engagement (3597 likes)",
-            "delta": 0.62,
+            "label": "Daily variety",
+            "delta": 0.06,
             "type": "quality"
           },
           {
-            "label": "Votes · kind:post",
-            "delta": 0.12,
-            "type": "trained"
+            "label": "Feed diversity · balancing posts",
+            "delta": -1.6,
+            "type": "quality"
+          }
+        ]
+      }
+    },
+    {
+      "id": "f7be2ebf1f175a74afc1",
+      "title": "The Year Mathematics Fell",
+      "body": "New Welch Labs Book! https://www.welchlabs.com/store/welch-labs-illustrated-guide-to-ai-volume-2 Support on Patreon: https://www.patreon.com/c/welchlabs SECTIONS 0:00 - Levent Alpöge sees a way forward 4:10 - Fuli Luo scales reinforcement learning 13:06 - METR chases the frontier 25:07 - Nanda finds Chain of Thought under pressure 32:44…",
+      "itemUri": "https://www.youtube.com/watch?v=CPYJvyDx9QE",
+      "sourceUri": "https://www.youtube.com/feeds/videos.xml?channel_id=UConVfxXodg78Tzh5nNu85Ew",
+      "sourceLabel": "Welch Labs",
+      "adapter": "youtube",
+      "kind": "video",
+      "publishedAt": "2026-12-23T17:59:13.000Z",
+      "tags": [],
+      "media": {
+        "image": "https://i.ytimg.com/vi/CPYJvyDx9QE/hqdefault.jpg",
+        "engagement": {
+          "views": 208655,
+          "likes": 4663
+        }
+      },
+      "live": true,
+      "author": {
+        "id": "feed-300bdd024483be12a00a",
+        "name": "Welch Labs",
+        "handle": "@www.youtube.com",
+        "siteUrl": "https://www.youtube.com/channel/UConVfxXodg78Tzh5nNu85Ew",
+        "avatar": "WL",
+        "color": "#300bdd",
+        "followed": false
+      },
+      "vote": 0,
+      "score": 1.29,
+      "blame": {
+        "hop": 2,
+        "summary": "Because you follow HackerSpace, who follows Welch Labs (via ourspace:following)",
+        "discoveryMethod": "ourspace",
+        "intermediaryId": "hackerspace",
+        "sourceFeedUri": "https://www.youtube.com/feeds/videos.xml?channel_id=UConVfxXodg78Tzh5nNu85Ew",
+        "path": [
+          {
+            "id": "murfalo",
+            "name": "murfalo",
+            "feedUri": "https://murfalo.com/rss.xml"
           },
           {
-            "label": "Votes · source:rss",
-            "delta": 0.04,
+            "id": "hackerspace",
+            "name": "HackerSpace",
+            "feedUri": "https://ml.murfalo.com/HackerSpace.xml"
+          },
+          {
+            "id": "feed-300bdd024483be12a00a",
+            "name": "Welch Labs",
+            "feedUri": "https://www.youtube.com/feeds/videos.xml?channel_id=UConVfxXodg78Tzh5nNu85Ew"
+          }
+        ],
+        "factors": [
+          {
+            "label": "Through a direct follow",
+            "delta": 0.45,
+            "type": "graph"
+          },
+          {
+            "label": "Freshness · 5 days ago",
+            "delta": 1.31,
+            "type": "recency"
+          },
+          {
+            "label": "Taste keyword · mathematic",
+            "delta": 0.46,
+            "type": "taste"
+          },
+          {
+            "label": "Taste keyword · ai",
+            "delta": 0.45,
+            "type": "taste"
+          },
+          {
+            "label": "Semantic taste · math",
+            "delta": 1.18,
+            "type": "taste"
+          },
+          {
+            "label": "Full video / essay",
+            "delta": 0.75,
+            "type": "quality"
+          },
+          {
+            "label": "Visual media",
+            "delta": 0.14,
+            "type": "quality"
+          },
+          {
+            "label": "Featured 2 days ago",
+            "delta": -1.35,
+            "type": "wellness"
+          },
+          {
+            "label": "Votes · kind:video",
+            "delta": -0.04,
             "type": "trained"
           },
           {
@@ -3567,23 +3721,23 @@
             "type": "trained"
           },
           {
-            "label": "Votes · format:micro",
+            "label": "Votes · word:patreon",
             "delta": 0.02,
             "type": "trained"
           },
           {
-            "label": "Other learned features (1)",
+            "label": "Votes · source:youtube",
             "delta": 0.01,
             "type": "trained"
           },
           {
             "label": "Daily variety",
-            "delta": 0.04,
+            "delta": -0.05,
             "type": "quality"
           },
           {
-            "label": "Feed diversity · balancing posts",
-            "delta": -1.6,
+            "label": "2nd-hop diversity · #7 via same follow",
+            "delta": -2,
             "type": "quality"
           }
         ]
@@ -3693,148 +3847,21 @@
       }
     },
     {
-      "id": "f7be2ebf1f175a74afc1",
-      "title": "The Year Mathematics Fell",
-      "body": "New Welch Labs Book! https://www.welchlabs.com/store/welch-labs-illustrated-guide-to-ai-volume-2 Support on Patreon: https://www.patreon.com/c/welchlabs SECTIONS 0:00 - Levent Alpöge sees a way forward 4:10 - Fuli Luo scales reinforcement learning 13:06 - METR chases the frontier 25:07 - Nanda finds Chain of Thought under pressure 32:44…",
-      "itemUri": "https://www.youtube.com/watch?v=CPYJvyDx9QE",
-      "sourceUri": "https://www.youtube.com/feeds/videos.xml?channel_id=UConVfxXodg78Tzh5nNu85Ew",
-      "sourceLabel": "Welch Labs",
-      "adapter": "youtube",
-      "kind": "video",
-      "publishedAt": "2026-12-23T17:59:13.000Z",
-      "tags": [],
-      "media": {
-        "image": "https://i.ytimg.com/vi/CPYJvyDx9QE/hqdefault.jpg",
-        "engagement": {
-          "views": 208655,
-          "likes": 4663
-        }
-      },
-      "live": true,
-      "author": {
-        "id": "feed-300bdd024483be12a00a",
-        "name": "Welch Labs",
-        "handle": "@www.youtube.com",
-        "siteUrl": "https://www.youtube.com/channel/UConVfxXodg78Tzh5nNu85Ew",
-        "avatar": "WL",
-        "color": "#300bdd",
-        "followed": false
-      },
-      "vote": 0,
-      "score": 1.31,
-      "blame": {
-        "hop": 2,
-        "summary": "Because you follow HackerSpace, who follows Welch Labs (via ourspace:following)",
-        "discoveryMethod": "ourspace",
-        "intermediaryId": "hackerspace",
-        "sourceFeedUri": "https://www.youtube.com/feeds/videos.xml?channel_id=UConVfxXodg78Tzh5nNu85Ew",
-        "path": [
-          {
-            "id": "murfalo",
-            "name": "murfalo",
-            "feedUri": "https://murfalo.com/rss.xml"
-          },
-          {
-            "id": "hackerspace",
-            "name": "HackerSpace",
-            "feedUri": "https://ml.murfalo.com/HackerSpace.xml"
-          },
-          {
-            "id": "feed-300bdd024483be12a00a",
-            "name": "Welch Labs",
-            "feedUri": "https://www.youtube.com/feeds/videos.xml?channel_id=UConVfxXodg78Tzh5nNu85Ew"
-          }
-        ],
-        "factors": [
-          {
-            "label": "Through a direct follow",
-            "delta": 0.45,
-            "type": "graph"
-          },
-          {
-            "label": "Freshness · 5 days ago",
-            "delta": 1.33,
-            "type": "recency"
-          },
-          {
-            "label": "Taste keyword · mathematic",
-            "delta": 0.46,
-            "type": "taste"
-          },
-          {
-            "label": "Taste keyword · ai",
-            "delta": 0.45,
-            "type": "taste"
-          },
-          {
-            "label": "Semantic taste · math",
-            "delta": 1.18,
-            "type": "taste"
-          },
-          {
-            "label": "Full video / essay",
-            "delta": 0.75,
-            "type": "quality"
-          },
-          {
-            "label": "Visual media",
-            "delta": 0.14,
-            "type": "quality"
-          },
-          {
-            "label": "Featured 2 days ago",
-            "delta": -1.35,
-            "type": "wellness"
-          },
-          {
-            "label": "Votes · kind:video",
-            "delta": -0.04,
-            "type": "trained"
-          },
-          {
-            "label": "Votes · hop:2",
-            "delta": -0.04,
-            "type": "trained"
-          },
-          {
-            "label": "Votes · word:patreon",
-            "delta": 0.02,
-            "type": "trained"
-          },
-          {
-            "label": "Votes · source:youtube",
-            "delta": 0.01,
-            "type": "trained"
-          },
-          {
-            "label": "Daily variety",
-            "delta": -0.05,
-            "type": "quality"
-          },
-          {
-            "label": "2nd-hop diversity · #7 via same follow",
-            "delta": -2,
-            "type": "quality"
-          }
-        ]
-      }
-    },
-    {
-      "id": "d2f874fde756fd84c462",
-      "title": "Amazon popped up a message telling me I can \"ask Alexa\" a question about this film, so…",
-      "body": "Amazon popped up a message telling me I can \"ask Alexa\" a question about this film, so my first question is \"how dare they\"",
-      "itemUri": "https://bsky.app/profile/mattbaume.bsky.social/post/3n5qttod5i62j",
-      "sourceUri": "https://bsky.app/profile/mattbaume.bsky.social/rss",
+      "id": "d52e968a09a58beb95b1",
+      "title": "The guy who worked in the cubicle next to me at the Pentagon (2009–2010) thought that…",
+      "body": "The guy who worked in the cubicle next to me at the Pentagon (2009–2010) thought that BSG got it right re: the importance of isolating your computer networks. Food for thought.",
+      "itemUri": "https://bsky.app/profile/dhnexon.net/post/3n5rqhr7vdc2k",
+      "sourceUri": "https://bsky.app/profile/dhnexon.net/rss",
       "sourceLabel": "Bluesky",
       "adapter": "rss",
       "kind": "post",
-      "publishedAt": "2026-12-28T19:12:00.000Z",
+      "publishedAt": "2026-12-29T03:44:00.000Z",
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 39,
-          "reposts": 2,
-          "replies": 5,
+          "likes": 21,
+          "reposts": 1,
+          "replies": 1,
           "quotes": 0,
           "hasExternal": false,
           "isQuote": false
@@ -3842,22 +3869,22 @@
       },
       "live": true,
       "author": {
-        "id": "matt-baume",
-        "name": "Matt Baume",
-        "handle": "@mattbaume",
-        "siteUrl": "https://www.youtube.com/@MattBaume",
-        "avatar": "MB",
-        "color": "#3f6d6c",
+        "id": "feed-1b6b2ef510c6240813fd",
+        "name": "Dan Nexon",
+        "handle": "@dhnexon.net",
+        "siteUrl": "https://dhnexon.net/",
+        "avatar": "https://i0.wp.com/www.dhnexon.net/wp-content/uploads/2021/02/cropped-1200x550_Pompeii.png?fit=32%2C32&ssl=1",
+        "color": "#1b6b2e",
         "followed": false
       },
       "vote": 0,
-      "score": 1.44,
+      "score": 1.28,
       "blame": {
         "hop": 2,
-        "summary": "Because you follow Roxane Gay, who follows Matt Baume (+1 others)",
-        "discoveryMethod": "seed",
-        "intermediaryId": "roxane-gay",
-        "sourceFeedUri": "https://bsky.app/profile/mattbaume.bsky.social/rss",
+        "summary": "Because you follow ContraPoints (Natalie Wynn), who follows Dan Nexon (discovered live via Bluesky)",
+        "discoveryMethod": "bluesky",
+        "intermediaryId": "contrapoints",
+        "sourceFeedUri": "https://bsky.app/profile/dhnexon.net/rss",
         "path": [
           {
             "id": "murfalo",
@@ -3865,14 +3892,14 @@
             "feedUri": "https://murfalo.com/rss.xml"
           },
           {
-            "id": "roxane-gay",
-            "name": "Roxane Gay",
-            "feedUri": "https://audacity.substack.com/feed"
+            "id": "contrapoints",
+            "name": "ContraPoints (Natalie Wynn)",
+            "feedUri": "https://www.youtube.com/feeds/videos.xml?channel_id=UCNvsIonJdJ5E4EXMa65VYpA"
           },
           {
-            "id": "matt-baume",
-            "name": "Matt Baume",
-            "feedUri": "https://www.youtube.com/feeds/videos.xml?channel_id=UCnSFwk_mZPnUuh0m7Z6T-4g"
+            "id": "feed-1b6b2ef510c6240813fd",
+            "name": "Dan Nexon",
+            "feedUri": "https://bsky.app/profile/dhnexon.net/rss"
           }
         ],
         "factors": [
@@ -3882,18 +3909,23 @@
             "type": "graph"
           },
           {
-            "label": "Followed by 2 of your follows",
-            "delta": 0.3,
-            "type": "graph"
-          },
-          {
-            "label": "Freshness · 6h ago",
-            "delta": 1.7,
+            "label": "Freshness · just now",
+            "delta": 1.95,
             "type": "recency"
           },
           {
             "label": "Taste for post",
             "delta": 0.34,
+            "type": "taste"
+          },
+          {
+            "label": "Taste keyword · computer",
+            "delta": 0.45,
+            "type": "taste"
+          },
+          {
+            "label": "Semantic taste · math",
+            "delta": 0.1,
             "type": "taste"
           },
           {
@@ -3912,126 +3944,18 @@
             "type": "trained"
           },
           {
-            "label": "Votes · author:matt-baume",
-            "delta": 0.04,
-            "type": "trained"
-          },
-          {
-            "label": "Other learned features (1)",
+            "label": "Votes · format:micro",
             "delta": 0.02,
             "type": "trained"
           },
           {
             "label": "Daily variety",
-            "delta": 0.07,
+            "delta": -0.05,
             "type": "quality"
           },
           {
-            "label": "Feed diversity · balancing posts",
-            "delta": -1.6,
-            "type": "quality"
-          }
-        ]
-      }
-    },
-    {
-      "id": "8d36279f2b748d27af6d",
-      "title": "Show HN: Stem Fission, a new music source separation model",
-      "body": "",
-      "itemUri": "https://github.com/facebookresearch/stem-fission",
-      "sourceUri": "https://news.ycombinator.com/rss",
-      "sourceLabel": "Hacker News",
-      "adapter": "rss",
-      "kind": "post",
-      "publishedAt": "2026-12-28T21:28:47.000Z",
-      "tags": [],
-      "media": {
-        "alsoOn": [
-          {
-            "label": "Hacker News",
-            "itemUri": "https://news.ycombinator.com/item?id=51094636"
-          }
-        ]
-      },
-      "live": true,
-      "author": {
-        "id": "hacker-news",
-        "name": "Hacker News",
-        "handle": "@hackernews",
-        "siteUrl": "https://news.ycombinator.com/",
-        "avatar": "HN",
-        "color": "#e0661e",
-        "followed": true
-      },
-      "vote": 0,
-      "score": 1.21,
-      "blame": {
-        "hop": 1,
-        "summary": "Because you follow Hacker News (via ourspace:following)",
-        "discoveryMethod": "ourspace",
-        "intermediaryId": null,
-        "sourceFeedUri": "https://news.ycombinator.com/rss",
-        "path": [
-          {
-            "id": "murfalo",
-            "name": "murfalo",
-            "feedUri": "https://murfalo.com/rss.xml"
-          },
-          {
-            "id": "hacker-news",
-            "name": "Hacker News",
-            "feedUri": "https://news.ycombinator.com/rss"
-          }
-        ],
-        "factors": [
-          {
-            "label": "Direct follow",
-            "delta": 0.9,
-            "type": "graph"
-          },
-          {
-            "label": "Freshness · 3h ago",
-            "delta": 1.82,
-            "type": "recency"
-          },
-          {
-            "label": "Taste for post",
-            "delta": 1.01,
-            "type": "taste"
-          },
-          {
-            "label": "Semantic taste · computer science",
-            "delta": 0.17,
-            "type": "taste"
-          },
-          {
-            "label": "Votes · author:hacker-news",
-            "delta": 0.23,
-            "type": "trained"
-          },
-          {
-            "label": "Votes · kind:post",
-            "delta": 0.12,
-            "type": "trained"
-          },
-          {
-            "label": "Votes · hop:1",
-            "delta": 0.07,
-            "type": "trained"
-          },
-          {
-            "label": "Votes · format:longform",
-            "delta": 0.06,
-            "type": "trained"
-          },
-          {
-            "label": "Other learned features (2)",
-            "delta": 0.03,
-            "type": "trained"
-          },
-          {
-            "label": "Feed diversity · #5 from Hacker News",
-            "delta": -1.6,
+            "label": "2nd-hop diversity · #2 via same follow",
+            "delta": -0.5,
             "type": "quality"
           },
           {
@@ -4071,7 +3995,7 @@
         "followed": false
       },
       "vote": 0,
-      "score": 1.16,
+      "score": 1.15,
       "blame": {
         "hop": 2,
         "summary": "Because you follow HackerSpace, who follows The Royal Institution (via ourspace:following)",
@@ -4102,8 +4026,8 @@
             "type": "graph"
           },
           {
-            "label": "Freshness · 14 days ago",
-            "delta": 0.54,
+            "label": "Freshness · 15 days ago",
+            "delta": 0.53,
             "type": "recency"
           },
           {
@@ -4153,6 +4077,345 @@
           },
           {
             "label": "2nd-hop diversity · #8 via same follow",
+            "delta": -2,
+            "type": "quality"
+          }
+        ]
+      }
+    },
+    {
+      "id": "a1fd5e9864075589258d",
+      "title": "Electric Literature’s Most Popular Articles of 2026",
+      "body": "This annual collection gathers the pieces our readers returned to most over the past 12 months, spanning interviews, reading lists, most anticipated and best-of guides, and cultural criticism essays. Together, they form an eclectic topography of contemporary literary life, navigating questions of craft and revision, storytelling from…",
+      "itemUri": "https://electricliterature.com/electric-literatures-most-popular-articles-of-2026/",
+      "sourceUri": "https://electricliterature.com/feed/",
+      "sourceLabel": "Electric Literature",
+      "adapter": "rss",
+      "kind": "post",
+      "publishedAt": "2026-12-18T12:05:00.000Z",
+      "tags": [
+        "Reading Lists",
+        "most-popular"
+      ],
+      "media": {
+        "image": "https://electricliterature.com/wp-content/uploads/2026/01/Kamilah_Aisha_Moon5182609.jpg",
+        "engagement": {
+          "comments": 0
+        }
+      },
+      "live": true,
+      "author": {
+        "id": "feed-555443b8553d5b9b0e48",
+        "name": "Electric Literature",
+        "handle": "@electricliterature.com",
+        "siteUrl": "https://electricliterature.com/",
+        "avatar": "https://electricliterature.com/wp-content/uploads/2019/02/favicon.jpeg",
+        "color": "#555443",
+        "followed": false
+      },
+      "vote": 0,
+      "score": 1.35,
+      "blame": {
+        "hop": 2,
+        "summary": "Because you follow Roxane Gay, who follows Electric Literature (discovered live via Bluesky)",
+        "discoveryMethod": "bluesky",
+        "intermediaryId": "roxane-gay",
+        "sourceFeedUri": "https://electricliterature.com/feed/",
+        "path": [
+          {
+            "id": "murfalo",
+            "name": "murfalo",
+            "feedUri": "https://murfalo.com/rss.xml"
+          },
+          {
+            "id": "roxane-gay",
+            "name": "Roxane Gay",
+            "feedUri": "https://audacity.substack.com/feed"
+          },
+          {
+            "id": "feed-555443b8553d5b9b0e48",
+            "name": "Electric Literature",
+            "feedUri": "https://bsky.app/profile/electricliterature.com/rss"
+          }
+        ],
+        "factors": [
+          {
+            "label": "Through a direct follow",
+            "delta": 0.45,
+            "type": "graph"
+          },
+          {
+            "label": "Freshness · 11 days ago",
+            "delta": 0.09,
+            "type": "recency"
+          },
+          {
+            "label": "Taste for post",
+            "delta": 1.35,
+            "type": "taste"
+          },
+          {
+            "label": "Semantic taste · technical essays",
+            "delta": 0.29,
+            "type": "taste"
+          },
+          {
+            "label": "Substantive writing",
+            "delta": 0.45,
+            "type": "quality"
+          },
+          {
+            "label": "Visual media",
+            "delta": 0.14,
+            "type": "quality"
+          },
+          {
+            "label": "Votes · kind:post",
+            "delta": 0.11,
+            "type": "trained"
+          },
+          {
+            "label": "Votes · format:longform",
+            "delta": 0.06,
+            "type": "trained"
+          },
+          {
+            "label": "Votes · source:rss",
+            "delta": 0.04,
+            "type": "trained"
+          },
+          {
+            "label": "Votes · hop:2",
+            "delta": -0.03,
+            "type": "trained"
+          },
+          {
+            "label": "Feed diversity · balancing posts",
+            "delta": -1.6,
+            "type": "quality"
+          }
+        ]
+      }
+    },
+    {
+      "id": "7cbf9893ef86681b85be",
+      "title": "The future of electronics is European: A sovereign factory in Hamburg [video]",
+      "body": "",
+      "itemUri": "https://media.ccc.de/v/40c3-3515-the-future-of-electronics-is-european-a-sovereign-factory-in-hamburg",
+      "sourceUri": "https://news.ycombinator.com/rss",
+      "sourceLabel": "Hacker News",
+      "adapter": "rss",
+      "kind": "post",
+      "publishedAt": "2026-12-29T01:12:08.000Z",
+      "tags": [],
+      "media": {
+        "alsoOn": [
+          {
+            "label": "Hacker News",
+            "itemUri": "https://news.ycombinator.com/item?id=51097384"
+          }
+        ]
+      },
+      "live": true,
+      "author": {
+        "id": "hacker-news",
+        "name": "Hacker News",
+        "handle": "@hackernews",
+        "siteUrl": "https://news.ycombinator.com/",
+        "avatar": "HN",
+        "color": "#e0661e",
+        "followed": true
+      },
+      "vote": 0,
+      "score": 1.16,
+      "blame": {
+        "hop": 1,
+        "summary": "Because you follow Hacker News (via ourspace:following)",
+        "discoveryMethod": "ourspace",
+        "intermediaryId": null,
+        "sourceFeedUri": "https://news.ycombinator.com/rss",
+        "path": [
+          {
+            "id": "murfalo",
+            "name": "murfalo",
+            "feedUri": "https://murfalo.com/rss.xml"
+          },
+          {
+            "id": "hacker-news",
+            "name": "Hacker News",
+            "feedUri": "https://news.ycombinator.com/rss"
+          }
+        ],
+        "factors": [
+          {
+            "label": "Direct follow",
+            "delta": 0.9,
+            "type": "graph"
+          },
+          {
+            "label": "Freshness · 3h ago",
+            "delta": 1.82,
+            "type": "recency"
+          },
+          {
+            "label": "Taste for post",
+            "delta": 1.01,
+            "type": "taste"
+          },
+          {
+            "label": "Semantic taste · AI",
+            "delta": 0.15,
+            "type": "taste"
+          },
+          {
+            "label": "Votes · author:hacker-news",
+            "delta": 0.23,
+            "type": "trained"
+          },
+          {
+            "label": "Votes · kind:post",
+            "delta": 0.12,
+            "type": "trained"
+          },
+          {
+            "label": "Votes · hop:1",
+            "delta": 0.06,
+            "type": "trained"
+          },
+          {
+            "label": "Votes · format:longform",
+            "delta": 0.06,
+            "type": "trained"
+          },
+          {
+            "label": "Other learned features (1)",
+            "delta": 0.04,
+            "type": "trained"
+          },
+          {
+            "label": "Daily variety",
+            "delta": -0.03,
+            "type": "quality"
+          },
+          {
+            "label": "Feed diversity · #5 from Hacker News",
+            "delta": -1.6,
+            "type": "quality"
+          },
+          {
+            "label": "Feed diversity · balancing posts",
+            "delta": -1.6,
+            "type": "quality"
+          }
+        ]
+      }
+    },
+    {
+      "id": "b81fb8c386c78fd5d453",
+      "title": "The $3,870,000,000,000 Heist",
+      "body": "Clickbait Title: Buy Viragen, lol I'm gonna ramble a bit here about the whole things, so if you want to get the story as we tell it then avert your eyes from this paratex for another, IDK, almost three hours. The CMKX saga was originally a short detour in This is Financial Advice that quickly demanded more than just a cursory overview,…",
+      "itemUri": "https://www.youtube.com/watch?v=cw1-W_V0Afw",
+      "sourceUri": "https://www.youtube.com/feeds/videos.xml?channel_id=UCyNtlmLB73-7gtlBz00XOQQ",
+      "sourceLabel": "Folding Ideas",
+      "adapter": "youtube",
+      "kind": "video",
+      "publishedAt": "2026-12-24T21:13:06.000Z",
+      "tags": [],
+      "media": {
+        "image": "https://i.ytimg.com/vi/cw1-W_V0Afw/hqdefault.jpg",
+        "engagement": {
+          "views": 2165905,
+          "likes": 44946
+        }
+      },
+      "live": true,
+      "author": {
+        "id": "feed-657278a2fe8891e6f80e",
+        "name": "Folding Ideas",
+        "handle": "@www.youtube.com",
+        "siteUrl": "https://www.youtube.com/channel/UCyNtlmLB73-7gtlBz00XOQQ",
+        "avatar": "FI",
+        "color": "#657278",
+        "followed": false
+      },
+      "vote": 0,
+      "score": 1.12,
+      "blame": {
+        "hop": 2,
+        "summary": "Because you follow HackerSpace, who follows Folding Ideas (via ourspace:following)",
+        "discoveryMethod": "ourspace",
+        "intermediaryId": "hackerspace",
+        "sourceFeedUri": "https://www.youtube.com/feeds/videos.xml?channel_id=UCyNtlmLB73-7gtlBz00XOQQ",
+        "path": [
+          {
+            "id": "murfalo",
+            "name": "murfalo",
+            "feedUri": "https://murfalo.com/rss.xml"
+          },
+          {
+            "id": "hackerspace",
+            "name": "HackerSpace",
+            "feedUri": "https://ml.murfalo.com/HackerSpace.xml"
+          },
+          {
+            "id": "feed-657278a2fe8891e6f80e",
+            "name": "Folding Ideas",
+            "feedUri": "https://www.youtube.com/feeds/videos.xml?channel_id=UCyNtlmLB73-7gtlBz00XOQQ"
+          }
+        ],
+        "factors": [
+          {
+            "label": "Through a direct follow",
+            "delta": 0.45,
+            "type": "graph"
+          },
+          {
+            "label": "Freshness · 4 days ago",
+            "delta": 1.47,
+            "type": "recency"
+          },
+          {
+            "label": "Full video / essay",
+            "delta": 0.75,
+            "type": "quality"
+          },
+          {
+            "label": "Visual media",
+            "delta": 0.14,
+            "type": "quality"
+          },
+          {
+            "label": "Votes · kind:video",
+            "delta": -0.04,
+            "type": "trained"
+          },
+          {
+            "label": "Votes · hop:2",
+            "delta": -0.04,
+            "type": "trained"
+          },
+          {
+            "label": "Votes · word:bit",
+            "delta": -0.01,
+            "type": "trained"
+          },
+          {
+            "label": "Votes · source:youtube",
+            "delta": 0.01,
+            "type": "trained"
+          },
+          {
+            "label": "Discovery · fresh voice",
+            "delta": 0.44,
+            "type": "quality"
+          },
+          {
+            "label": "Daily variety",
+            "delta": -0.05,
+            "type": "quality"
+          },
+          {
+            "label": "2nd-hop diversity · #9 via same follow",
             "delta": -2,
             "type": "quality"
           }
@@ -4281,41 +4544,41 @@
       }
     },
     {
-      "id": "b81fb8c386c78fd5d453",
-      "title": "The $3,870,000,000,000 Heist",
-      "body": "Clickbait Title: Buy Viragen, lol I'm gonna ramble a bit here about the whole things, so if you want to get the story as we tell it then avert your eyes from this paratex for another, IDK, almost three hours. The CMKX saga was originally a short detour in This is Financial Advice that quickly demanded more than just a cursory overview,…",
-      "itemUri": "https://www.youtube.com/watch?v=cw1-W_V0Afw",
-      "sourceUri": "https://www.youtube.com/feeds/videos.xml?channel_id=UCyNtlmLB73-7gtlBz00XOQQ",
-      "sourceLabel": "Folding Ideas",
+      "id": "583676871eb2fb6e320f",
+      "title": "Oral History of William \"Bill\" Foster Part 2",
+      "body": "In this second part of a 2015 Computer History Museum oral history conducted by Gardner Hendrie, William (Bill) Foster traces his career from aerospace programming to co-founding Stratus Computer. Born in Berkeley in 1944, Foster discovered mathematics at San Jose State University, where he first encountered computing on an IBM 1620.…",
+      "itemUri": "https://www.youtube.com/watch?v=hHdqXK0lEQA",
+      "sourceUri": "https://www.youtube.com/feeds/videos.xml?channel_id=UCHDr4RtxwA1KqKGwxgdK4Vg",
+      "sourceLabel": "Computer History Museum",
       "adapter": "youtube",
       "kind": "video",
-      "publishedAt": "2026-12-24T21:13:06.000Z",
+      "publishedAt": "2026-12-17T00:09:09.000Z",
       "tags": [],
       "media": {
-        "image": "https://i.ytimg.com/vi/cw1-W_V0Afw/hqdefault.jpg",
+        "image": "https://i.ytimg.com/vi/hHdqXK0lEQA/hqdefault.jpg",
         "engagement": {
-          "views": 2123090,
-          "likes": 44406
+          "views": 1754,
+          "likes": 8
         }
       },
       "live": true,
       "author": {
-        "id": "feed-657278a2fe8891e6f80e",
-        "name": "Folding Ideas",
+        "id": "feed-c1d878a7e56e54eb9ed6",
+        "name": "Computer History Museum",
         "handle": "@www.youtube.com",
-        "siteUrl": "https://www.youtube.com/channel/UCyNtlmLB73-7gtlBz00XOQQ",
-        "avatar": "FI",
-        "color": "#657278",
+        "siteUrl": "https://www.youtube.com/channel/UCHDr4RtxwA1KqKGwxgdK4Vg",
+        "avatar": "CH",
+        "color": "#c1d878",
         "followed": false
       },
       "vote": 0,
-      "score": 1.14,
+      "score": 0.89,
       "blame": {
         "hop": 2,
-        "summary": "Because you follow HackerSpace, who follows Folding Ideas (via ourspace:following)",
+        "summary": "Because you follow HackerSpace, who follows Computer History Museum (via ourspace:following)",
         "discoveryMethod": "ourspace",
         "intermediaryId": "hackerspace",
-        "sourceFeedUri": "https://www.youtube.com/feeds/videos.xml?channel_id=UCyNtlmLB73-7gtlBz00XOQQ",
+        "sourceFeedUri": "https://www.youtube.com/feeds/videos.xml?channel_id=UCHDr4RtxwA1KqKGwxgdK4Vg",
         "path": [
           {
             "id": "murfalo",
@@ -4328,9 +4591,9 @@
             "feedUri": "https://ml.murfalo.com/HackerSpace.xml"
           },
           {
-            "id": "feed-657278a2fe8891e6f80e",
-            "name": "Folding Ideas",
-            "feedUri": "https://www.youtube.com/feeds/videos.xml?channel_id=UCyNtlmLB73-7gtlBz00XOQQ"
+            "id": "feed-c1d878a7e56e54eb9ed6",
+            "name": "Computer History Museum",
+            "feedUri": "https://www.youtube.com/feeds/videos.xml?channel_id=UCHDr4RtxwA1KqKGwxgdK4Vg"
           }
         ],
         "factors": [
@@ -4340,9 +4603,24 @@
             "type": "graph"
           },
           {
-            "label": "Freshness · 4 days ago",
-            "delta": 1.49,
+            "label": "Freshness · 12 days ago",
+            "delta": 0.67,
             "type": "recency"
+          },
+          {
+            "label": "Taste keyword · computer",
+            "delta": 0.45,
+            "type": "taste"
+          },
+          {
+            "label": "Taste keyword · mathematic",
+            "delta": 0.34,
+            "type": "taste"
+          },
+          {
+            "label": "Semantic taste · computer science",
+            "delta": 0.22,
+            "type": "taste"
           },
           {
             "label": "Full video / essay",
@@ -4365,153 +4643,18 @@
             "type": "trained"
           },
           {
-            "label": "Votes · word:bit",
-            "delta": -0.01,
-            "type": "trained"
-          },
-          {
             "label": "Votes · source:youtube",
             "delta": 0.01,
             "type": "trained"
           },
           {
-            "label": "Discovery · fresh voice",
-            "delta": 0.44,
-            "type": "quality"
-          },
-          {
             "label": "Daily variety",
-            "delta": -0.05,
+            "delta": -0.06,
             "type": "quality"
           },
           {
-            "label": "2nd-hop diversity · #9 via same follow",
+            "label": "2nd-hop diversity · #10 via same follow",
             "delta": -2,
-            "type": "quality"
-          }
-        ]
-      }
-    },
-    {
-      "id": "bdae73db7dacdd381eb2",
-      "title": "Steve is trying to work out what day of the week it is.",
-      "body": "Steve is trying to work out what day of the week it is.",
-      "itemUri": "https://bsky.app/profile/in-otter-news.bsky.social/post/3n5rckcx2gc2o",
-      "sourceUri": "https://bsky.app/profile/in-otter-news.bsky.social/rss",
-      "sourceLabel": "Bluesky",
-      "adapter": "rss",
-      "kind": "post",
-      "publishedAt": "2026-12-28T23:35:00.000Z",
-      "tags": [],
-      "media": {
-        "engagement": {
-          "likes": 336,
-          "reposts": 39,
-          "replies": 22,
-          "quotes": 4,
-          "hasExternal": false,
-          "isQuote": false
-        }
-      },
-      "live": true,
-      "author": {
-        "id": "feed-d0e7c0bac8f086718b86",
-        "name": "In Otter News",
-        "handle": "@in-otter-news.bsky.social",
-        "siteUrl": "https://bsky.app/profile/in-otter-news.bsky.social",
-        "avatar": "IO",
-        "color": "#d0e7c0",
-        "followed": false
-      },
-      "vote": 0,
-      "score": 1.03,
-      "blame": {
-        "hop": 2,
-        "summary": "Because you follow ContraPoints (Natalie Wynn), who follows In Otter News (discovered live via Bluesky)",
-        "discoveryMethod": "bluesky",
-        "intermediaryId": "contrapoints",
-        "sourceFeedUri": "https://bsky.app/profile/in-otter-news.bsky.social/rss",
-        "path": [
-          {
-            "id": "murfalo",
-            "name": "murfalo",
-            "feedUri": "https://murfalo.com/rss.xml"
-          },
-          {
-            "id": "contrapoints",
-            "name": "ContraPoints (Natalie Wynn)",
-            "feedUri": "https://www.youtube.com/feeds/videos.xml?channel_id=UCNvsIonJdJ5E4EXMa65VYpA"
-          },
-          {
-            "id": "feed-d0e7c0bac8f086718b86",
-            "name": "In Otter News",
-            "feedUri": "https://bsky.app/profile/in-otter-news.bsky.social/rss"
-          }
-        ],
-        "factors": [
-          {
-            "label": "Through a direct follow",
-            "delta": 0.45,
-            "type": "graph"
-          },
-          {
-            "label": "Freshness · 1h ago",
-            "delta": 1.93,
-            "type": "recency"
-          },
-          {
-            "label": "Taste for post",
-            "delta": 0.34,
-            "type": "taste"
-          },
-          {
-            "label": "Brief micro-post",
-            "delta": -0.45,
-            "type": "quality"
-          },
-          {
-            "label": "Standout 2nd-hop engagement (336 likes)",
-            "delta": 0.62,
-            "type": "quality"
-          },
-          {
-            "label": "Votes · kind:post",
-            "delta": 0.13,
-            "type": "trained"
-          },
-          {
-            "label": "Votes · source:rss",
-            "delta": 0.04,
-            "type": "trained"
-          },
-          {
-            "label": "Votes · hop:2",
-            "delta": -0.04,
-            "type": "trained"
-          },
-          {
-            "label": "Votes · author:feed-d0e7c0bac8f086718b86",
-            "delta": 0.04,
-            "type": "trained"
-          },
-          {
-            "label": "Other learned features (1)",
-            "delta": 0.02,
-            "type": "trained"
-          },
-          {
-            "label": "Daily variety",
-            "delta": 0.05,
-            "type": "quality"
-          },
-          {
-            "label": "2nd-hop diversity · #2 via same follow",
-            "delta": -0.5,
-            "type": "quality"
-          },
-          {
-            "label": "Feed diversity · balancing posts",
-            "delta": -1.6,
             "type": "quality"
           }
         ]
@@ -4636,161 +4779,44 @@
       }
     },
     {
-      "id": "583676871eb2fb6e320f",
-      "title": "Oral History of William \"Bill\" Foster Part 2",
-      "body": "In this second part of a 2015 Computer History Museum oral history conducted by Gardner Hendrie, William (Bill) Foster traces his career from aerospace programming to co-founding Stratus Computer. Born in Berkeley in 1944, Foster discovered mathematics at San Jose State University, where he first encountered computing on an IBM 1620.…",
-      "itemUri": "https://www.youtube.com/watch?v=hHdqXK0lEQA",
-      "sourceUri": "https://www.youtube.com/feeds/videos.xml?channel_id=UCHDr4RtxwA1KqKGwxgdK4Vg",
-      "sourceLabel": "Computer History Museum",
-      "adapter": "youtube",
-      "kind": "video",
-      "publishedAt": "2026-12-17T00:09:09.000Z",
-      "tags": [],
-      "media": {
-        "image": "https://i.ytimg.com/vi/hHdqXK0lEQA/hqdefault.jpg",
-        "engagement": {
-          "views": 1754,
-          "likes": 8
-        }
-      },
-      "live": true,
-      "author": {
-        "id": "feed-c1d878a7e56e54eb9ed6",
-        "name": "Computer History Museum",
-        "handle": "@www.youtube.com",
-        "siteUrl": "https://www.youtube.com/channel/UCHDr4RtxwA1KqKGwxgdK4Vg",
-        "avatar": "CH",
-        "color": "#c1d878",
-        "followed": false
-      },
-      "vote": 0,
-      "score": 0.9,
-      "blame": {
-        "hop": 2,
-        "summary": "Because you follow HackerSpace, who follows Computer History Museum (via ourspace:following)",
-        "discoveryMethod": "ourspace",
-        "intermediaryId": "hackerspace",
-        "sourceFeedUri": "https://www.youtube.com/feeds/videos.xml?channel_id=UCHDr4RtxwA1KqKGwxgdK4Vg",
-        "path": [
-          {
-            "id": "murfalo",
-            "name": "murfalo",
-            "feedUri": "https://murfalo.com/rss.xml"
-          },
-          {
-            "id": "hackerspace",
-            "name": "HackerSpace",
-            "feedUri": "https://ml.murfalo.com/HackerSpace.xml"
-          },
-          {
-            "id": "feed-c1d878a7e56e54eb9ed6",
-            "name": "Computer History Museum",
-            "feedUri": "https://www.youtube.com/feeds/videos.xml?channel_id=UCHDr4RtxwA1KqKGwxgdK4Vg"
-          }
-        ],
-        "factors": [
-          {
-            "label": "Through a direct follow",
-            "delta": 0.45,
-            "type": "graph"
-          },
-          {
-            "label": "Freshness · 12 days ago",
-            "delta": 0.68,
-            "type": "recency"
-          },
-          {
-            "label": "Taste keyword · computer",
-            "delta": 0.45,
-            "type": "taste"
-          },
-          {
-            "label": "Taste keyword · mathematic",
-            "delta": 0.34,
-            "type": "taste"
-          },
-          {
-            "label": "Semantic taste · computer science",
-            "delta": 0.22,
-            "type": "taste"
-          },
-          {
-            "label": "Full video / essay",
-            "delta": 0.75,
-            "type": "quality"
-          },
-          {
-            "label": "Visual media",
-            "delta": 0.14,
-            "type": "quality"
-          },
-          {
-            "label": "Votes · kind:video",
-            "delta": -0.04,
-            "type": "trained"
-          },
-          {
-            "label": "Votes · hop:2",
-            "delta": -0.04,
-            "type": "trained"
-          },
-          {
-            "label": "Votes · source:youtube",
-            "delta": 0.01,
-            "type": "trained"
-          },
-          {
-            "label": "Daily variety",
-            "delta": -0.06,
-            "type": "quality"
-          },
-          {
-            "label": "2nd-hop diversity · #10 via same follow",
-            "delta": -2,
-            "type": "quality"
-          }
-        ]
-      }
-    },
-    {
-      "id": "6aede8196d28570561e1",
-      "title": "I really enjoyed \"The Only Living Pickpocket in New York.\" John Turturro is great, but…",
-      "body": "I really enjoyed \"The Only Living Pickpocket in New York.\" John Turturro is great, but so many of the actors in small roles also shine and add emotional heft to the movie. https://www.indiewire.com/criticism/movies/the-only-living-pickpocket-in-new-york-review-john-turturro-1235176157/",
-      "itemUri": "https://bsky.app/profile/jonathancohn.bsky.social/post/3n5rbgg54lk26",
-      "sourceUri": "https://bsky.app/profile/jonathancohn.bsky.social/rss",
+      "id": "f671d058a4c0ff279765",
+      "title": "This hits so hard if you’re stupid but the vast majority of people who say “free…",
+      "body": "This hits so hard if you’re stupid but the vast majority of people who say “free palestine” do not want to attack palestine https://bsky.app/profile/lebassett.bsky.social/post/3n5q6o7aam22q [contains quote post or other embedded content]",
+      "itemUri": "https://bsky.app/profile/adamserwer.bsky.social/post/3n5q7vj5suc2c",
+      "sourceUri": "https://bsky.app/profile/adamserwer.bsky.social/rss",
       "sourceLabel": "Bluesky",
       "adapter": "rss",
       "kind": "post",
-      "publishedAt": "2026-12-28T23:15:00.000Z",
+      "publishedAt": "2026-12-28T13:15:00.000Z",
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 25,
-          "reposts": 1,
-          "replies": 3,
-          "quotes": 0,
-          "hasExternal": true,
-          "isQuote": false
+          "likes": 3712,
+          "reposts": 487,
+          "replies": 55,
+          "quotes": 22,
+          "hasExternal": false,
+          "isQuote": true
         }
       },
       "live": true,
       "author": {
-        "id": "feed-32670c7145cec5d72585",
-        "name": "Jonathan Cohn",
-        "handle": "@jonathancohn.bsky.social",
-        "siteUrl": "https://bsky.app/profile/jonathancohn.bsky.social",
-        "avatar": "JC",
-        "color": "#32670c",
+        "id": "feed-d1d51ee1dc0252b934fa",
+        "name": "Adam Serwer",
+        "handle": "@adamserwer.bsky.social",
+        "siteUrl": "https://bsky.app/profile/adamserwer.bsky.social",
+        "avatar": "AS",
+        "color": "#d1d51e",
         "followed": false
       },
       "vote": 0,
-      "score": 0.98,
+      "score": 0.88,
       "blame": {
         "hop": 2,
-        "summary": "Because you follow Tressie McMillan Cottom, who follows Jonathan Cohn (discovered live via Bluesky)",
+        "summary": "Because you follow Simon Willison, who follows Adam Serwer (discovered live via Bluesky)",
         "discoveryMethod": "bluesky",
-        "intermediaryId": "feed-3dc6c6b3f97496c514d0",
-        "sourceFeedUri": "https://bsky.app/profile/jonathancohn.bsky.social/rss",
+        "intermediaryId": "simon-willison",
+        "sourceFeedUri": "https://bsky.app/profile/adamserwer.bsky.social/rss",
         "path": [
           {
             "id": "murfalo",
@@ -4798,14 +4824,14 @@
             "feedUri": "https://murfalo.com/rss.xml"
           },
           {
-            "id": "feed-3dc6c6b3f97496c514d0",
-            "name": "Tressie McMillan Cottom",
-            "feedUri": "https://bsky.app/profile/tressiemcphd.bsky.social/rss"
+            "id": "simon-willison",
+            "name": "Simon Willison",
+            "feedUri": "https://simonwillison.net/atom/entries/"
           },
           {
-            "id": "feed-32670c7145cec5d72585",
-            "name": "Jonathan Cohn",
-            "feedUri": "https://bsky.app/profile/jonathancohn.bsky.social/rss"
+            "id": "feed-d1d51ee1dc0252b934fa",
+            "name": "Adam Serwer",
+            "feedUri": "https://bsky.app/profile/adamserwer.bsky.social/rss"
           }
         ],
         "factors": [
@@ -4815,8 +4841,13 @@
             "type": "graph"
           },
           {
-            "label": "Freshness · 2h ago",
-            "delta": 1.91,
+            "label": "Broad Bluesky follow list (1,495 follows)",
+            "delta": -0.65,
+            "type": "graph"
+          },
+          {
+            "label": "Freshness · 15h ago",
+            "delta": 1.29,
             "type": "recency"
           },
           {
@@ -4827,6 +4858,11 @@
           {
             "label": "Shares a link with commentary",
             "delta": 0.2,
+            "type": "quality"
+          },
+          {
+            "label": "Standout 2nd-hop engagement (3712 likes)",
+            "delta": 0.62,
             "type": "quality"
           },
           {
@@ -4850,135 +4886,13 @@
             "type": "trained"
           },
           {
-            "label": "2nd-hop diversity · #3 via same follow",
-            "delta": -1,
-            "type": "quality"
-          },
-          {
-            "label": "Feed diversity · balancing posts",
-            "delta": -1.6,
-            "type": "quality"
-          }
-        ]
-      }
-    },
-    {
-      "id": "a4c1ba83c5a5e9f5d72c",
-      "title": "The Top 25 TV Shows of 2026, #2: Industry",
-      "body": "Objectively speaking, the sex scene between Kit Harington, Kiernan Shipka, and Marisa Abela in Industry‘s fourth season is one of the hottest I’ve ever seen. It is passionate, it is very explicit, it stars three absolutely gorgeous human beings, it is taboo, it is shot through with the kind of power dynamics that put pep […]",
-      "itemUri": "https://seantcollins.com/2026/12/the-top-25-tv-shows-of-2026-2-industry/",
-      "sourceUri": "https://seantcollins.com/feed/",
-      "sourceLabel": "AttentionDeficitDisorderly",
-      "adapter": "rss",
-      "kind": "post",
-      "publishedAt": "2026-12-24T13:30:00.000Z",
-      "tags": [
-        "Uncategorized",
-        "best of 2026",
-        "industry",
-        "TV",
-        "TV reviews"
-      ],
-      "media": {
-        "image": "https://seantcollins.com/wp-content/uploads/2026/12/2.-Industry-1024x512.png",
-        "engagement": {
-          "comments": 0
-        }
-      },
-      "live": true,
-      "author": {
-        "id": "feed-ebff89b82a33f36b5fc4",
-        "name": "Sean T. Collins",
-        "handle": "@seantcollins.com",
-        "siteUrl": "https://seantcollins.com/",
-        "avatar": "https://seantcollins.com/wp-content/uploads/2020/02/cropped-3e08d93c47ac3736cbf9931c1881c403-1-32x32.png",
-        "color": "#ebff89",
-        "followed": false
-      },
-      "vote": 0,
-      "score": 0.97,
-      "blame": {
-        "hop": 2,
-        "summary": "Because you follow Simon Willison, who follows Sean T. Collins (discovered live via Bluesky)",
-        "discoveryMethod": "bluesky",
-        "intermediaryId": "simon-willison",
-        "sourceFeedUri": "https://seantcollins.com/feed/",
-        "path": [
-          {
-            "id": "murfalo",
-            "name": "murfalo",
-            "feedUri": "https://murfalo.com/rss.xml"
-          },
-          {
-            "id": "simon-willison",
-            "name": "Simon Willison",
-            "feedUri": "https://simonwillison.net/atom/entries/"
-          },
-          {
-            "id": "feed-ebff89b82a33f36b5fc4",
-            "name": "Sean T. Collins",
-            "feedUri": "https://bsky.app/profile/seantcollins.com/rss"
-          }
-        ],
-        "factors": [
-          {
-            "label": "Through a direct follow",
-            "delta": 0.45,
-            "type": "graph"
-          },
-          {
-            "label": "Freshness · 4 days ago",
-            "delta": 0.59,
-            "type": "recency"
-          },
-          {
-            "label": "Taste for post",
-            "delta": 1.35,
-            "type": "taste"
-          },
-          {
-            "label": "Substantive writing",
-            "delta": 0.45,
-            "type": "quality"
-          },
-          {
-            "label": "Visual media",
-            "delta": 0.14,
-            "type": "quality"
-          },
-          {
-            "label": "Votes · author:feed-ebff89b82a33f36b5fc4",
-            "delta": -0.1,
+            "label": "Other learned features (1)",
+            "delta": 0.01,
             "type": "trained"
-          },
-          {
-            "label": "Votes · kind:post",
-            "delta": 0.1,
-            "type": "trained"
-          },
-          {
-            "label": "Votes · format:longform",
-            "delta": 0.05,
-            "type": "trained"
-          },
-          {
-            "label": "Votes · domain:seantcollins.com",
-            "delta": -0.05,
-            "type": "trained"
-          },
-          {
-            "label": "Other learned features (7)",
-            "delta": -0.17,
-            "type": "trained"
-          },
-          {
-            "label": "Discovery · fresh voice",
-            "delta": 0.2,
-            "type": "quality"
           },
           {
             "label": "Daily variety",
-            "delta": 0.06,
+            "delta": 0.04,
             "type": "quality"
           },
           {
@@ -5008,8 +4922,8 @@
       "media": {
         "image": "https://i.ytimg.com/vi/FMJrEzK1wz4/hqdefault.jpg",
         "engagement": {
-          "views": 2938264,
-          "likes": 27487
+          "views": 2940790,
+          "likes": 27495
         }
       },
       "live": true,
@@ -5023,7 +4937,7 @@
         "followed": false
       },
       "vote": 0,
-      "score": 0.85,
+      "score": 0.84,
       "blame": {
         "hop": 2,
         "summary": "Because you follow HackerSpace, who follows Numberphile (via ourspace:following)",
@@ -5055,7 +4969,7 @@
           },
           {
             "label": "Freshness · 31 days ago",
-            "delta": 0.08,
+            "delta": 0.07,
             "type": "recency"
           },
           {
@@ -5134,7 +5048,7 @@
         "followed": false
       },
       "vote": 0,
-      "score": 0.93,
+      "score": 0.9,
       "blame": {
         "hop": 2,
         "summary": "Because you follow HackerSpace, who follows Blog - Welch Labs (via ourspace:following)",
@@ -5165,8 +5079,8 @@
             "type": "graph"
           },
           {
-            "label": "Freshness · 5 days ago",
-            "delta": 0.45,
+            "label": "Freshness · 6 days ago",
+            "delta": 0.42,
             "type": "recency"
           },
           {
@@ -5253,44 +5167,307 @@
       }
     },
     {
-      "id": "ee94f394baa446480a86",
-      "title": "Cuba is not an imminent military threat to the United States. In our lifetimes we have…",
-      "body": "Cuba is not an imminent military threat to the United States. In our lifetimes we have learned - repeatedly and the hard way - just because a country has a bad regime doesn’t mean you send American troops to engage in war.",
-      "itemUri": "https://bsky.app/profile/petebuttigieg.bsky.social/post/3n5qitjhkt22f",
-      "sourceUri": "https://bsky.app/profile/petebuttigieg.bsky.social/rss",
+      "id": "3567dddcfaa414278d45",
+      "title": "The Strange Case of the First Amendment’s Press Clause",
+      "body": "It ought to mean something above and beyond what the speech clause already protects, but courts haven’t always seen it that way.",
+      "itemUri": "https://www.theatlantic.com/ideas/2026/12/press-clause-first-amendment/689885/?utm_source=feed",
+      "sourceUri": "https://www.theatlantic.com/feed/all/",
+      "sourceLabel": "The Atlantic",
+      "adapter": "atom",
+      "kind": "post",
+      "publishedAt": "2026-12-28T12:00:00.000Z",
+      "tags": [],
+      "media": {
+        "image": "https://cdn.theatlantic.com/thumbor/cS4PbXH3GteFXVsplvYUkd5bXMo=/media/img/mt/2026/12/2026_12_22_The_Press_Clause/original.jpg"
+      },
+      "live": true,
+      "author": {
+        "id": "feed-6c73661bbf8faec0eb75",
+        "name": "Alexandra Petri",
+        "handle": "@petridishes.bsky.social",
+        "siteUrl": "https://www.theatlantic.com/",
+        "avatar": "AP",
+        "color": "#6c7366",
+        "followed": false
+      },
+      "vote": 0,
+      "score": 0.87,
+      "blame": {
+        "hop": 2,
+        "summary": "Because you follow Tressie McMillan Cottom, who follows Alexandra Petri (discovered live via Bluesky)",
+        "discoveryMethod": "bluesky",
+        "intermediaryId": "feed-3dc6c6b3f97496c514d0",
+        "sourceFeedUri": "https://www.theatlantic.com/feed/all/",
+        "path": [
+          {
+            "id": "murfalo",
+            "name": "murfalo",
+            "feedUri": "https://murfalo.com/rss.xml"
+          },
+          {
+            "id": "feed-3dc6c6b3f97496c514d0",
+            "name": "Tressie McMillan Cottom",
+            "feedUri": "https://bsky.app/profile/tressiemcphd.bsky.social/rss"
+          },
+          {
+            "id": "feed-6c73661bbf8faec0eb75",
+            "name": "Alexandra Petri",
+            "feedUri": "https://bsky.app/profile/petridishes.bsky.social/rss"
+          }
+        ],
+        "factors": [
+          {
+            "label": "Through a direct follow",
+            "delta": 0.45,
+            "type": "graph"
+          },
+          {
+            "label": "Freshness · 17h ago",
+            "delta": 1.9,
+            "type": "recency"
+          },
+          {
+            "label": "Taste for post",
+            "delta": 1.35,
+            "type": "taste"
+          },
+          {
+            "label": "Semantic taste · technical essays",
+            "delta": 0.08,
+            "type": "taste"
+          },
+          {
+            "label": "Substantive writing",
+            "delta": 0.45,
+            "type": "quality"
+          },
+          {
+            "label": "Visual media",
+            "delta": 0.14,
+            "type": "quality"
+          },
+          {
+            "label": "Votes · kind:post",
+            "delta": 0.12,
+            "type": "trained"
+          },
+          {
+            "label": "Votes · format:longform",
+            "delta": 0.06,
+            "type": "trained"
+          },
+          {
+            "label": "Votes · hop:2",
+            "delta": -0.04,
+            "type": "trained"
+          },
+          {
+            "label": "Votes · word:case",
+            "delta": -0.02,
+            "type": "trained"
+          },
+          {
+            "label": "Other learned features (1)",
+            "delta": 0.01,
+            "type": "trained"
+          },
+          {
+            "label": "Discovery · fresh voice",
+            "delta": 0.44,
+            "type": "quality"
+          },
+          {
+            "label": "Daily variety",
+            "delta": 0.08,
+            "type": "quality"
+          },
+          {
+            "label": "Feed diversity · #2 from Alexandra Petri",
+            "delta": -1.55,
+            "type": "quality"
+          },
+          {
+            "label": "2nd-hop diversity · #3 via same follow",
+            "delta": -1,
+            "type": "quality"
+          },
+          {
+            "label": "Feed diversity · balancing posts",
+            "delta": -1.6,
+            "type": "quality"
+          }
+        ]
+      }
+    },
+    {
+      "id": "133eee3866074c50f055",
+      "kind": "paper",
+      "title": "Cotargeting PARP and SHP2 Overcomes Resistance to Apoptosis and Induces Durable Responses in Breast Cancer",
+      "body": "Resistance to therapeutic interventions contributes to poor long-term cancer patient outcomes. Adaptation to therapy, a common mechanism of drug resistance involving drug-induced activation of pro-survival oncogenic processes, poses a challenge for the implementation of effective precision therapies. Here, we addressed this challenge…",
+      "itemUri": "https://doi.org/10.1158/0008-5472.can-25-0799",
+      "sourceUri": "https://api.openalex.org/works?filter=author.id:A5008166270,type:article|preprint&sort=publication_date:desc&per-page=15",
+      "sourceLabel": "OpenAlex",
+      "adapter": "openalex",
+      "publishedAt": "2026-12-17T00:00:00.000Z",
+      "tags": [
+        "PARP inhibition in cancer therapy",
+        "Cell death mechanisms and regulation",
+        "Breast Cancer Treatment Studies"
+      ],
+      "media": {
+        "venue": "Cancer Research",
+        "engagement": {
+          "citations": 1
+        }
+      },
+      "live": true,
+      "author": {
+        "id": "chris-sander",
+        "name": "Chris Sander",
+        "handle": "@chrissander",
+        "siteUrl": "https://www.sanderlab.org/",
+        "avatar": "CS",
+        "color": "#3d5f78",
+        "followed": false
+      },
+      "vote": 0,
+      "score": 0.64,
+      "blame": {
+        "hop": 2,
+        "summary": "Because you follow Debora Marks, who follows Chris Sander",
+        "discoveryMethod": "seed",
+        "intermediaryId": "debora-marks",
+        "sourceFeedUri": "https://api.openalex.org/works?filter=author.id:A5008166270,type:article|preprint&sort=publication_date:desc&per-page=15",
+        "path": [
+          {
+            "id": "murfalo",
+            "name": "murfalo",
+            "feedUri": "https://murfalo.com/rss.xml"
+          },
+          {
+            "id": "debora-marks",
+            "name": "Debora Marks",
+            "feedUri": "https://api.openalex.org/works?filter=author.id:A5022191527,type:article|preprint&sort=publication_date:desc&per-page=15"
+          },
+          {
+            "id": "chris-sander",
+            "name": "Chris Sander",
+            "feedUri": "https://api.openalex.org/works?filter=author.id:A5008166270,type:article|preprint&sort=publication_date:desc&per-page=15"
+          }
+        ],
+        "factors": [
+          {
+            "label": "Through a direct follow",
+            "delta": 0.45,
+            "type": "graph"
+          },
+          {
+            "label": "Freshness · 12 days ago",
+            "delta": 0.84,
+            "type": "recency"
+          },
+          {
+            "label": "Taste for paper",
+            "delta": 1.35,
+            "type": "taste"
+          },
+          {
+            "label": "Taste keyword · therapeutic",
+            "delta": 0.34,
+            "type": "taste"
+          },
+          {
+            "label": "Semantic taste · biology",
+            "delta": 0.29,
+            "type": "taste"
+          },
+          {
+            "label": "Research publication",
+            "delta": 0.3,
+            "type": "quality"
+          },
+          {
+            "label": "Featured 3 days ago",
+            "delta": -0.75,
+            "type": "wellness"
+          },
+          {
+            "label": "Votes · kind:paper",
+            "delta": -0.09,
+            "type": "trained"
+          },
+          {
+            "label": "Votes · format:paper",
+            "delta": -0.06,
+            "type": "trained"
+          },
+          {
+            "label": "Votes · hop:2",
+            "delta": -0.03,
+            "type": "trained"
+          },
+          {
+            "label": "Votes · source:openalex",
+            "delta": -0.02,
+            "type": "trained"
+          },
+          {
+            "label": "Daily variety",
+            "delta": 0.07,
+            "type": "quality"
+          },
+          {
+            "label": "Feed diversity · #2 from Chris Sander",
+            "delta": -1.55,
+            "type": "quality"
+          },
+          {
+            "label": "2nd-hop diversity · #2 via same follow",
+            "delta": -0.5,
+            "type": "quality"
+          }
+        ]
+      }
+    },
+    {
+      "id": "d2f874fde756fd84c462",
+      "title": "Amazon popped up a message telling me I can \"ask Alexa\" a question about this film, so…",
+      "body": "Amazon popped up a message telling me I can \"ask Alexa\" a question about this film, so my first question is \"how dare they\"",
+      "itemUri": "https://bsky.app/profile/mattbaume.bsky.social/post/3n5qttod5i62j",
+      "sourceUri": "https://bsky.app/profile/mattbaume.bsky.social/rss",
       "sourceLabel": "Bluesky",
       "adapter": "rss",
       "kind": "post",
-      "publishedAt": "2026-12-28T15:55:00.000Z",
+      "publishedAt": "2026-12-28T19:12:00.000Z",
       "tags": [],
       "media": {
         "engagement": {
-          "likes": 10430,
-          "reposts": 1721,
-          "replies": 551,
-          "quotes": 169,
+          "likes": 44,
+          "reposts": 2,
+          "replies": 5,
+          "quotes": 0,
           "hasExternal": false,
           "isQuote": false
         }
       },
       "live": true,
       "author": {
-        "id": "feed-db649762470d61ce3515",
-        "name": "Pete Buttigieg",
-        "handle": "@petebuttigieg.bsky.social",
-        "siteUrl": "https://bsky.app/profile/petebuttigieg.bsky.social",
-        "avatar": "PB",
-        "color": "#db6497",
+        "id": "matt-baume",
+        "name": "Matt Baume",
+        "handle": "@mattbaume",
+        "siteUrl": "https://www.youtube.com/@MattBaume",
+        "avatar": "MB",
+        "color": "#3f6d6c",
         "followed": false
       },
       "vote": 0,
-      "score": 0.92,
+      "score": 0.77,
       "blame": {
         "hop": 2,
-        "summary": "Because you follow Roxane Gay, who follows Pete Buttigieg (discovered live via Bluesky)",
-        "discoveryMethod": "bluesky",
+        "summary": "Because you follow Roxane Gay, who follows Matt Baume (+1 others)",
+        "discoveryMethod": "seed",
         "intermediaryId": "roxane-gay",
-        "sourceFeedUri": "https://bsky.app/profile/petebuttigieg.bsky.social/rss",
+        "sourceFeedUri": "https://bsky.app/profile/mattbaume.bsky.social/rss",
         "path": [
           {
             "id": "murfalo",
@@ -5303,9 +5480,9 @@
             "feedUri": "https://audacity.substack.com/feed"
           },
           {
-            "id": "feed-db649762470d61ce3515",
-            "name": "Pete Buttigieg",
-            "feedUri": "https://bsky.app/profile/petebuttigieg.bsky.social/rss"
+            "id": "matt-baume",
+            "name": "Matt Baume",
+            "feedUri": "https://www.youtube.com/feeds/videos.xml?channel_id=UCnSFwk_mZPnUuh0m7Z6T-4g"
           }
         ],
         "factors": [
@@ -5315,19 +5492,19 @@
             "type": "graph"
           },
           {
+            "label": "Followed by 2 of your follows",
+            "delta": 0.3,
+            "type": "graph"
+          },
+          {
             "label": "Freshness · 9h ago",
-            "delta": 1.55,
+            "delta": 1.53,
             "type": "recency"
           },
           {
             "label": "Taste for post",
             "delta": 0.34,
             "type": "taste"
-          },
-          {
-            "label": "Standout 2nd-hop engagement (10430 likes)",
-            "delta": 0.62,
-            "type": "quality"
           },
           {
             "label": "Votes · kind:post",
@@ -5345,18 +5522,166 @@
             "type": "trained"
           },
           {
-            "label": "Votes · format:micro",
+            "label": "Votes · author:matt-baume",
+            "delta": 0.04,
+            "type": "trained"
+          },
+          {
+            "label": "Other learned features (1)",
             "delta": 0.02,
             "type": "trained"
           },
           {
             "label": "Daily variety",
-            "delta": -0.08,
+            "delta": 0.07,
             "type": "quality"
           },
           {
             "label": "2nd-hop diversity · #2 via same follow",
             "delta": -0.5,
+            "type": "quality"
+          },
+          {
+            "label": "Feed diversity · balancing posts",
+            "delta": -1.6,
+            "type": "quality"
+          }
+        ]
+      }
+    },
+    {
+      "id": "aa6c2d4f8021fa7bc824",
+      "title": "LLM Powered Autonomous Agents",
+      "body": "Building agents with LLM (large language model) as its core controller is a cool concept. Several proof-of-concepts demos, such as AutoGPT, GPT-Engineer and BabyAGI, serve as inspiring examples. The potentiality of LLM extends beyond generating well-written copies, stories, essays and programs; it can be framed as a powerful general…",
+      "itemUri": "https://lilianweng.github.io/posts/2023-06-23-agent/",
+      "sourceUri": "https://lilianweng.github.io/index.xml",
+      "sourceLabel": "Lil’Log",
+      "adapter": "rss",
+      "kind": "post",
+      "publishedAt": "2023-06-23T00:00:00.000Z",
+      "tags": [],
+      "media": {
+        "image": "https://lilianweng.github.io/agent-overview.png"
+      },
+      "live": true,
+      "author": {
+        "id": "lilian-weng",
+        "name": "Lilian Weng",
+        "handle": "@lilianweng",
+        "siteUrl": "https://lilianweng.github.io/",
+        "avatar": "LW",
+        "color": "#8d4771",
+        "followed": false
+      },
+      "vote": 0,
+      "score": 0.76,
+      "blame": {
+        "hop": 2,
+        "summary": "Because you follow Andrej Karpathy, who follows Lilian Weng (+2 others)",
+        "discoveryMethod": "seed",
+        "intermediaryId": "karpathy",
+        "sourceFeedUri": "https://lilianweng.github.io/index.xml",
+        "path": [
+          {
+            "id": "murfalo",
+            "name": "murfalo",
+            "feedUri": "https://murfalo.com/rss.xml"
+          },
+          {
+            "id": "karpathy",
+            "name": "Andrej Karpathy",
+            "feedUri": "https://karpathy.bearblog.dev/feed/"
+          },
+          {
+            "id": "lilian-weng",
+            "name": "Lilian Weng",
+            "feedUri": "https://lilianweng.github.io/index.xml"
+          }
+        ],
+        "factors": [
+          {
+            "label": "Through a direct follow",
+            "delta": 0.45,
+            "type": "graph"
+          },
+          {
+            "label": "Followed by 3 of your follows",
+            "delta": 0.6,
+            "type": "graph"
+          },
+          {
+            "label": "Older · 1285 days ago",
+            "delta": -1.8,
+            "type": "recency"
+          },
+          {
+            "label": "Taste for post",
+            "delta": 1.35,
+            "type": "taste"
+          },
+          {
+            "label": "Taste keyword · llm",
+            "delta": 0.46,
+            "type": "taste"
+          },
+          {
+            "label": "Taste keyword · proof",
+            "delta": 0.34,
+            "type": "taste"
+          },
+          {
+            "label": "Taste keyword · gpt",
+            "delta": 0.34,
+            "type": "taste"
+          },
+          {
+            "label": "Semantic taste · AI",
+            "delta": 0.64,
+            "type": "taste"
+          },
+          {
+            "label": "Substantive writing",
+            "delta": 0.45,
+            "type": "quality"
+          },
+          {
+            "label": "Visual media",
+            "delta": 0.14,
+            "type": "quality"
+          },
+          {
+            "label": "Featured 3 days ago",
+            "delta": -0.75,
+            "type": "wellness"
+          },
+          {
+            "label": "Votes · kind:post",
+            "delta": 0.12,
+            "type": "trained"
+          },
+          {
+            "label": "Votes · format:longform",
+            "delta": 0.06,
+            "type": "trained"
+          },
+          {
+            "label": "Votes · source:rss",
+            "delta": 0.04,
+            "type": "trained"
+          },
+          {
+            "label": "Votes · hop:2",
+            "delta": -0.04,
+            "type": "trained"
+          },
+          {
+            "label": "Other learned features (1)",
+            "delta": 0.01,
+            "type": "trained"
+          },
+          {
+            "label": "Daily variety",
+            "delta": -0.05,
             "type": "quality"
           },
           {
@@ -5381,7 +5706,7 @@
       "media": {
         "image": "https://i.ytimg.com/vi/nUFF0Qzto8k/hqdefault.jpg",
         "engagement": {
-          "views": 527251,
+          "views": 527371,
           "likes": 9717
         }
       },
@@ -5507,7 +5832,7 @@
         "followed": false
       },
       "vote": 0,
-      "score": 0.7,
+      "score": 0.69,
       "blame": {
         "hop": 2,
         "summary": "Because you follow Tim O'Reilly, who follows Maggie Appleton (discovered live via Bluesky) (+1 others)",
@@ -5544,7 +5869,7 @@
           },
           {
             "label": "Older · 20 days ago",
-            "delta": -0.48,
+            "delta": -0.49,
             "type": "recency"
           },
           {
@@ -5611,248 +5936,6 @@
       }
     },
     {
-      "id": "133eee3866074c50f055",
-      "kind": "paper",
-      "title": "Cotargeting PARP and SHP2 Overcomes Resistance to Apoptosis and Induces Durable Responses in Breast Cancer",
-      "body": "Resistance to therapeutic interventions contributes to poor long-term cancer patient outcomes. Adaptation to therapy, a common mechanism of drug resistance involving drug-induced activation of pro-survival oncogenic processes, poses a challenge for the implementation of effective precision therapies. Here, we addressed this challenge…",
-      "itemUri": "https://doi.org/10.1158/0008-5472.can-25-0799",
-      "sourceUri": "https://api.openalex.org/works?filter=author.id:A5008166270,type:article|preprint&sort=publication_date:desc&per-page=15",
-      "sourceLabel": "OpenAlex",
-      "adapter": "openalex",
-      "publishedAt": "2026-12-17T00:00:00.000Z",
-      "tags": [
-        "PARP inhibition in cancer therapy",
-        "Cell death mechanisms and regulation",
-        "Breast Cancer Treatment Studies"
-      ],
-      "media": {
-        "venue": "Cancer Research",
-        "engagement": {
-          "citations": 1
-        }
-      },
-      "live": true,
-      "author": {
-        "id": "chris-sander",
-        "name": "Chris Sander",
-        "handle": "@chrissander",
-        "siteUrl": "https://www.sanderlab.org/",
-        "avatar": "CS",
-        "color": "#3d5f78",
-        "followed": false
-      },
-      "vote": 0,
-      "score": 0.65,
-      "blame": {
-        "hop": 2,
-        "summary": "Because you follow Debora Marks, who follows Chris Sander",
-        "discoveryMethod": "seed",
-        "intermediaryId": "debora-marks",
-        "sourceFeedUri": "https://api.openalex.org/works?filter=author.id:A5008166270,type:article|preprint&sort=publication_date:desc&per-page=15",
-        "path": [
-          {
-            "id": "murfalo",
-            "name": "murfalo",
-            "feedUri": "https://murfalo.com/rss.xml"
-          },
-          {
-            "id": "debora-marks",
-            "name": "Debora Marks",
-            "feedUri": "https://api.openalex.org/works?filter=author.id:A5022191527,type:article|preprint&sort=publication_date:desc&per-page=15"
-          },
-          {
-            "id": "chris-sander",
-            "name": "Chris Sander",
-            "feedUri": "https://api.openalex.org/works?filter=author.id:A5008166270,type:article|preprint&sort=publication_date:desc&per-page=15"
-          }
-        ],
-        "factors": [
-          {
-            "label": "Through a direct follow",
-            "delta": 0.45,
-            "type": "graph"
-          },
-          {
-            "label": "Freshness · 12 days ago",
-            "delta": 0.85,
-            "type": "recency"
-          },
-          {
-            "label": "Taste for paper",
-            "delta": 1.35,
-            "type": "taste"
-          },
-          {
-            "label": "Taste keyword · therapeutic",
-            "delta": 0.34,
-            "type": "taste"
-          },
-          {
-            "label": "Semantic taste · biology",
-            "delta": 0.29,
-            "type": "taste"
-          },
-          {
-            "label": "Research publication",
-            "delta": 0.3,
-            "type": "quality"
-          },
-          {
-            "label": "Featured 3 days ago",
-            "delta": -0.75,
-            "type": "wellness"
-          },
-          {
-            "label": "Votes · kind:paper",
-            "delta": -0.09,
-            "type": "trained"
-          },
-          {
-            "label": "Votes · format:paper",
-            "delta": -0.06,
-            "type": "trained"
-          },
-          {
-            "label": "Votes · hop:2",
-            "delta": -0.03,
-            "type": "trained"
-          },
-          {
-            "label": "Votes · source:openalex",
-            "delta": -0.02,
-            "type": "trained"
-          },
-          {
-            "label": "Daily variety",
-            "delta": 0.07,
-            "type": "quality"
-          },
-          {
-            "label": "Feed diversity · #2 from Chris Sander",
-            "delta": -1.55,
-            "type": "quality"
-          },
-          {
-            "label": "2nd-hop diversity · #2 via same follow",
-            "delta": -0.5,
-            "type": "quality"
-          }
-        ]
-      }
-    },
-    {
-      "id": "85248d6ca6f690409b84",
-      "title": "Time to DeClaude",
-      "body": "",
-      "itemUri": "https://de-claude.net/",
-      "sourceUri": "https://news.ycombinator.com/rss",
-      "sourceLabel": "Hacker News",
-      "adapter": "rss",
-      "kind": "post",
-      "publishedAt": "2026-12-28T20:36:07.000Z",
-      "tags": [],
-      "media": {
-        "alsoOn": [
-          {
-            "label": "Hacker News",
-            "itemUri": "https://news.ycombinator.com/item?id=51093837"
-          }
-        ],
-        "engagement": {
-          "points": 1038,
-          "comments": 224
-        }
-      },
-      "live": true,
-      "author": {
-        "id": "hacker-news",
-        "name": "Hacker News",
-        "handle": "@hackernews",
-        "siteUrl": "https://news.ycombinator.com/",
-        "avatar": "HN",
-        "color": "#e0661e",
-        "followed": true
-      },
-      "vote": 0,
-      "score": 0.56,
-      "blame": {
-        "hop": 1,
-        "summary": "Because you follow Hacker News (via ourspace:following)",
-        "discoveryMethod": "ourspace",
-        "intermediaryId": null,
-        "sourceFeedUri": "https://news.ycombinator.com/rss",
-        "path": [
-          {
-            "id": "murfalo",
-            "name": "murfalo",
-            "feedUri": "https://murfalo.com/rss.xml"
-          },
-          {
-            "id": "hacker-news",
-            "name": "Hacker News",
-            "feedUri": "https://news.ycombinator.com/rss"
-          }
-        ],
-        "factors": [
-          {
-            "label": "Direct follow",
-            "delta": 0.9,
-            "type": "graph"
-          },
-          {
-            "label": "Freshness · 4h ago",
-            "delta": 1.77,
-            "type": "recency"
-          },
-          {
-            "label": "Taste for post",
-            "delta": 1.01,
-            "type": "taste"
-          },
-          {
-            "label": "Votes · author:hacker-news",
-            "delta": 0.3,
-            "type": "trained"
-          },
-          {
-            "label": "Votes · kind:post",
-            "delta": 0.15,
-            "type": "trained"
-          },
-          {
-            "label": "Votes · hop:1",
-            "delta": 0.08,
-            "type": "trained"
-          },
-          {
-            "label": "Votes · format:longform",
-            "delta": 0.08,
-            "type": "trained"
-          },
-          {
-            "label": "Other learned features (1)",
-            "delta": 0.05,
-            "type": "trained"
-          },
-          {
-            "label": "Daily variety",
-            "delta": 0.07,
-            "type": "quality"
-          },
-          {
-            "label": "Feed diversity · #6 from Hacker News",
-            "delta": -2.25,
-            "type": "quality"
-          },
-          {
-            "label": "Feed diversity · balancing posts",
-            "delta": -1.6,
-            "type": "quality"
-          }
-        ]
-      }
-    },
-    {
       "id": "7da07703146924915c2b",
       "title": "the best physics paper of 2026",
       "body": "Link to paper: https://arxiv.org/abs/2508.08368 other stuff: Link to patreon: https://www.patreon.com/acollierastro I have merch: https://store.dftba.com/collections/angela-collier I’m on Nebula!: https://go.nebula.tv/angelacollier Business/pr may contact my management: Email: acollierastro@gmail.com Mail: C/o Angela Collier PO Box 201…",
@@ -5866,8 +5949,8 @@
       "media": {
         "image": "https://i.ytimg.com/vi/NjP6eLVah9M/hqdefault.jpg",
         "engagement": {
-          "views": 227414,
-          "likes": 4824
+          "views": 227720,
+          "likes": 4827
         }
       },
       "live": true,
@@ -5965,6 +6048,123 @@
       }
     },
     {
+      "id": "0805790800966025d38f",
+      "title": "OpenRouter for Uncensored Models",
+      "body": "",
+      "itemUri": "https://openuncensored.com/",
+      "sourceUri": "https://news.ycombinator.com/rss",
+      "sourceLabel": "Hacker News",
+      "adapter": "rss",
+      "kind": "post",
+      "publishedAt": "2026-12-29T01:30:04.000Z",
+      "tags": [],
+      "media": {
+        "alsoOn": [
+          {
+            "label": "Hacker News",
+            "itemUri": "https://news.ycombinator.com/item?id=51097527"
+          }
+        ],
+        "engagement": {
+          "points": 45,
+          "comments": 25
+        }
+      },
+      "live": true,
+      "author": {
+        "id": "hacker-news",
+        "name": "Hacker News",
+        "handle": "@hackernews",
+        "siteUrl": "https://news.ycombinator.com/",
+        "avatar": "HN",
+        "color": "#e0661e",
+        "followed": true
+      },
+      "vote": 0,
+      "score": 0.5,
+      "blame": {
+        "hop": 1,
+        "summary": "Because you follow Hacker News (via ourspace:following)",
+        "discoveryMethod": "ourspace",
+        "intermediaryId": null,
+        "sourceFeedUri": "https://news.ycombinator.com/rss",
+        "path": [
+          {
+            "id": "murfalo",
+            "name": "murfalo",
+            "feedUri": "https://murfalo.com/rss.xml"
+          },
+          {
+            "id": "hacker-news",
+            "name": "Hacker News",
+            "feedUri": "https://news.ycombinator.com/rss"
+          }
+        ],
+        "factors": [
+          {
+            "label": "Direct follow",
+            "delta": 0.9,
+            "type": "graph"
+          },
+          {
+            "label": "Freshness · 3h ago",
+            "delta": 1.83,
+            "type": "recency"
+          },
+          {
+            "label": "Taste for post",
+            "delta": 1.01,
+            "type": "taste"
+          },
+          {
+            "label": "Semantic taste · computer science",
+            "delta": 0.02,
+            "type": "taste"
+          },
+          {
+            "label": "Votes · author:hacker-news",
+            "delta": 0.28,
+            "type": "trained"
+          },
+          {
+            "label": "Votes · kind:post",
+            "delta": 0.14,
+            "type": "trained"
+          },
+          {
+            "label": "Votes · hop:1",
+            "delta": 0.08,
+            "type": "trained"
+          },
+          {
+            "label": "Votes · format:longform",
+            "delta": 0.07,
+            "type": "trained"
+          },
+          {
+            "label": "Other learned features (2)",
+            "delta": 0.06,
+            "type": "trained"
+          },
+          {
+            "label": "Daily variety",
+            "delta": -0.04,
+            "type": "quality"
+          },
+          {
+            "label": "Feed diversity · #6 from Hacker News",
+            "delta": -2.25,
+            "type": "quality"
+          },
+          {
+            "label": "Feed diversity · balancing posts",
+            "delta": -1.6,
+            "type": "quality"
+          }
+        ]
+      }
+    },
+    {
       "id": "0d1918a1f74598b9f353",
       "title": "How AI Watermarking Works",
       "body": "Listen now (50 mins) | “Watermarking” for generative AI output has been in the news, largely due to EU regulations. How does it work, and is it actually useful?",
@@ -5990,7 +6190,7 @@
         "followed": false
       },
       "vote": 0,
-      "score": 0.5,
+      "score": 0.48,
       "blame": {
         "hop": 2,
         "summary": "Because you follow HackerSpace, who follows Computer, Enhance! (via ourspace:following)",
@@ -6022,7 +6222,7 @@
           },
           {
             "label": "Freshness · 7 days ago",
-            "delta": 0.25,
+            "delta": 0.23,
             "type": "recency"
           },
           {
@@ -6094,170 +6294,44 @@
       }
     },
     {
-      "id": "3567dddcfaa414278d45",
-      "title": "The Strange Case of the First Amendment’s Press Clause",
-      "body": "It ought to mean something above and beyond what the speech clause already protects, but courts haven’t always seen it that way.",
-      "itemUri": "https://www.theatlantic.com/ideas/2026/12/press-clause-first-amendment/689885/?utm_source=feed",
-      "sourceUri": "https://www.theatlantic.com/feed/all/",
-      "sourceLabel": "The Atlantic",
-      "adapter": "atom",
-      "kind": "post",
-      "publishedAt": "2026-12-28T12:00:00.000Z",
-      "tags": [],
-      "media": {
-        "image": "https://cdn.theatlantic.com/thumbor/cS4PbXH3GteFXVsplvYUkd5bXMo=/media/img/mt/2026/12/2026_12_22_The_Press_Clause/original.jpg"
-      },
-      "live": true,
-      "author": {
-        "id": "feed-6c73661bbf8faec0eb75",
-        "name": "Alexandra Petri",
-        "handle": "@petridishes.bsky.social",
-        "siteUrl": "https://www.theatlantic.com/",
-        "avatar": "AP",
-        "color": "#6c7366",
-        "followed": false
-      },
-      "vote": 0,
-      "score": 0.46,
-      "blame": {
-        "hop": 2,
-        "summary": "Because you follow Tressie McMillan Cottom, who follows Alexandra Petri (discovered live via Bluesky)",
-        "discoveryMethod": "bluesky",
-        "intermediaryId": "feed-3dc6c6b3f97496c514d0",
-        "sourceFeedUri": "https://www.theatlantic.com/feed/all/",
-        "path": [
-          {
-            "id": "murfalo",
-            "name": "murfalo",
-            "feedUri": "https://murfalo.com/rss.xml"
-          },
-          {
-            "id": "feed-3dc6c6b3f97496c514d0",
-            "name": "Tressie McMillan Cottom",
-            "feedUri": "https://bsky.app/profile/tressiemcphd.bsky.social/rss"
-          },
-          {
-            "id": "feed-6c73661bbf8faec0eb75",
-            "name": "Alexandra Petri",
-            "feedUri": "https://bsky.app/profile/petridishes.bsky.social/rss"
-          }
-        ],
-        "factors": [
-          {
-            "label": "Through a direct follow",
-            "delta": 0.45,
-            "type": "graph"
-          },
-          {
-            "label": "Freshness · 13h ago",
-            "delta": 1.99,
-            "type": "recency"
-          },
-          {
-            "label": "Taste for post",
-            "delta": 1.35,
-            "type": "taste"
-          },
-          {
-            "label": "Semantic taste · technical essays",
-            "delta": 0.08,
-            "type": "taste"
-          },
-          {
-            "label": "Substantive writing",
-            "delta": 0.45,
-            "type": "quality"
-          },
-          {
-            "label": "Visual media",
-            "delta": 0.14,
-            "type": "quality"
-          },
-          {
-            "label": "Votes · kind:post",
-            "delta": 0.12,
-            "type": "trained"
-          },
-          {
-            "label": "Votes · format:longform",
-            "delta": 0.06,
-            "type": "trained"
-          },
-          {
-            "label": "Votes · hop:2",
-            "delta": -0.04,
-            "type": "trained"
-          },
-          {
-            "label": "Votes · word:case",
-            "delta": -0.02,
-            "type": "trained"
-          },
-          {
-            "label": "Other learned features (1)",
-            "delta": 0.01,
-            "type": "trained"
-          },
-          {
-            "label": "Discovery · fresh voice",
-            "delta": 0.44,
-            "type": "quality"
-          },
-          {
-            "label": "Daily variety",
-            "delta": 0.08,
-            "type": "quality"
-          },
-          {
-            "label": "Feed diversity · #2 from Alexandra Petri",
-            "delta": -1.55,
-            "type": "quality"
-          },
-          {
-            "label": "2nd-hop diversity · #4 via same follow",
-            "delta": -1.5,
-            "type": "quality"
-          },
-          {
-            "label": "Feed diversity · balancing posts",
-            "delta": -1.6,
-            "type": "quality"
-          }
-        ]
-      }
-    },
-    {
-      "id": "aa6c2d4f8021fa7bc824",
-      "title": "LLM Powered Autonomous Agents",
-      "body": "Building agents with LLM (large language model) as its core controller is a cool concept. Several proof-of-concepts demos, such as AutoGPT, GPT-Engineer and BabyAGI, serve as inspiring examples. The potentiality of LLM extends beyond generating well-written copies, stories, essays and programs; it can be framed as a powerful general…",
-      "itemUri": "https://lilianweng.github.io/posts/2023-06-23-agent/",
-      "sourceUri": "https://lilianweng.github.io/index.xml",
-      "sourceLabel": "Lil’Log",
+      "id": "bdae73db7dacdd381eb2",
+      "title": "Steve is trying to work out what day of the week it is.",
+      "body": "Steve is trying to work out what day of the week it is.",
+      "itemUri": "https://bsky.app/profile/in-otter-news.bsky.social/post/3n5rckcx2gc2o",
+      "sourceUri": "https://bsky.app/profile/in-otter-news.bsky.social/rss",
+      "sourceLabel": "Bluesky",
       "adapter": "rss",
       "kind": "post",
-      "publishedAt": "2023-06-23T00:00:00.000Z",
+      "publishedAt": "2026-12-28T23:35:00.000Z",
       "tags": [],
       "media": {
-        "image": "https://lilianweng.github.io/agent-overview.png"
+        "engagement": {
+          "likes": 563,
+          "reposts": 49,
+          "replies": 37,
+          "quotes": 6,
+          "hasExternal": false,
+          "isQuote": false
+        }
       },
       "live": true,
       "author": {
-        "id": "lilian-weng",
-        "name": "Lilian Weng",
-        "handle": "@lilianweng",
-        "siteUrl": "https://lilianweng.github.io/",
-        "avatar": "LW",
-        "color": "#8d4771",
+        "id": "feed-d0e7c0bac8f086718b86",
+        "name": "In Otter News",
+        "handle": "@in-otter-news.bsky.social",
+        "siteUrl": "https://bsky.app/profile/in-otter-news.bsky.social",
+        "avatar": "IO",
+        "color": "#d0e7c0",
         "followed": false
       },
       "vote": 0,
-      "score": 0.44,
+      "score": 0.33,
       "blame": {
         "hop": 2,
-        "summary": "Because you follow Andrej Karpathy, who follows Lilian Weng (+2 others)",
-        "discoveryMethod": "seed",
-        "intermediaryId": "karpathy",
-        "sourceFeedUri": "https://lilianweng.github.io/index.xml",
+        "summary": "Because you follow ContraPoints (Natalie Wynn), who follows In Otter News (discovered live via Bluesky)",
+        "discoveryMethod": "bluesky",
+        "intermediaryId": "contrapoints",
+        "sourceFeedUri": "https://bsky.app/profile/in-otter-news.bsky.social/rss",
         "path": [
           {
             "id": "murfalo",
@@ -6265,14 +6339,14 @@
             "feedUri": "https://murfalo.com/rss.xml"
           },
           {
-            "id": "karpathy",
-            "name": "Andrej Karpathy",
-            "feedUri": "https://karpathy.bearblog.dev/feed/"
+            "id": "contrapoints",
+            "name": "ContraPoints (Natalie Wynn)",
+            "feedUri": "https://www.youtube.com/feeds/videos.xml?channel_id=UCNvsIonJdJ5E4EXMa65VYpA"
           },
           {
-            "id": "lilian-weng",
-            "name": "Lilian Weng",
-            "feedUri": "https://lilianweng.github.io/index.xml"
+            "id": "feed-d0e7c0bac8f086718b86",
+            "name": "In Otter News",
+            "feedUri": "https://bsky.app/profile/in-otter-news.bsky.social/rss"
           }
         ],
         "factors": [
@@ -6282,63 +6356,28 @@
             "type": "graph"
           },
           {
-            "label": "Followed by 3 of your follows",
-            "delta": 0.6,
-            "type": "graph"
-          },
-          {
-            "label": "Older · 1285 days ago",
-            "delta": -1.8,
+            "label": "Freshness · 5h ago",
+            "delta": 1.73,
             "type": "recency"
           },
           {
             "label": "Taste for post",
-            "delta": 1.35,
-            "type": "taste"
-          },
-          {
-            "label": "Taste keyword · llm",
-            "delta": 0.46,
-            "type": "taste"
-          },
-          {
-            "label": "Taste keyword · proof",
             "delta": 0.34,
             "type": "taste"
           },
           {
-            "label": "Taste keyword · gpt",
-            "delta": 0.34,
-            "type": "taste"
-          },
-          {
-            "label": "Semantic taste · AI",
-            "delta": 0.64,
-            "type": "taste"
-          },
-          {
-            "label": "Substantive writing",
-            "delta": 0.45,
+            "label": "Brief micro-post",
+            "delta": -0.45,
             "type": "quality"
           },
           {
-            "label": "Visual media",
-            "delta": 0.14,
+            "label": "Standout 2nd-hop engagement (563 likes)",
+            "delta": 0.62,
             "type": "quality"
-          },
-          {
-            "label": "Featured 3 days ago",
-            "delta": -0.75,
-            "type": "wellness"
           },
           {
             "label": "Votes · kind:post",
-            "delta": 0.12,
-            "type": "trained"
-          },
-          {
-            "label": "Votes · format:longform",
-            "delta": 0.06,
+            "delta": 0.13,
             "type": "trained"
           },
           {
@@ -6352,23 +6391,28 @@
             "type": "trained"
           },
           {
+            "label": "Votes · author:feed-d0e7c0bac8f086718b86",
+            "delta": 0.04,
+            "type": "trained"
+          },
+          {
             "label": "Other learned features (1)",
-            "delta": 0.01,
+            "delta": 0.02,
             "type": "trained"
           },
           {
             "label": "Daily variety",
-            "delta": -0.05,
+            "delta": 0.05,
+            "type": "quality"
+          },
+          {
+            "label": "2nd-hop diversity · #3 via same follow",
+            "delta": -1,
             "type": "quality"
           },
           {
             "label": "Feed diversity · balancing posts",
             "delta": -1.6,
-            "type": "quality"
-          },
-          {
-            "label": "Rhythm · alternating formats",
-            "delta": -0.32,
             "type": "quality"
           }
         ]
@@ -6492,163 +6536,35 @@
       }
     },
     {
-      "id": "a1fd5e9864075589258d",
-      "title": "Electric Literature’s Most Popular Articles of 2026",
-      "body": "This annual collection gathers the pieces our readers returned to most over the past 12 months, spanning interviews, reading lists, most anticipated and best-of guides, and cultural criticism essays. Together, they form an eclectic topography of contemporary literary life, navigating questions of craft and revision, storytelling from…",
-      "itemUri": "https://electricliterature.com/electric-literatures-most-popular-articles-of-2026/",
-      "sourceUri": "https://electricliterature.com/feed/",
-      "sourceLabel": "Electric Literature",
-      "adapter": "rss",
-      "kind": "post",
-      "publishedAt": "2026-12-18T12:05:00.000Z",
-      "tags": [
-        "Reading Lists",
-        "most-popular"
-      ],
-      "media": {
-        "image": "https://electricliterature.com/wp-content/uploads/2026/01/Kamilah_Aisha_Moon5182609.jpg",
-        "engagement": {
-          "comments": 0
-        }
-      },
-      "live": true,
-      "author": {
-        "id": "feed-555443b8553d5b9b0e48",
-        "name": "Electric Literature",
-        "handle": "@electricliterature.com",
-        "siteUrl": "https://electricliterature.com/",
-        "avatar": "https://electricliterature.com/wp-content/uploads/2019/02/favicon.jpeg",
-        "color": "#555443",
-        "followed": false
-      },
-      "vote": 0,
-      "score": 0.35,
-      "blame": {
-        "hop": 2,
-        "summary": "Because you follow Roxane Gay, who follows Electric Literature (discovered live via Bluesky)",
-        "discoveryMethod": "bluesky",
-        "intermediaryId": "roxane-gay",
-        "sourceFeedUri": "https://electricliterature.com/feed/",
-        "path": [
-          {
-            "id": "murfalo",
-            "name": "murfalo",
-            "feedUri": "https://murfalo.com/rss.xml"
-          },
-          {
-            "id": "roxane-gay",
-            "name": "Roxane Gay",
-            "feedUri": "https://audacity.substack.com/feed"
-          },
-          {
-            "id": "feed-555443b8553d5b9b0e48",
-            "name": "Electric Literature",
-            "feedUri": "https://bsky.app/profile/electricliterature.com/rss"
-          }
-        ],
-        "factors": [
-          {
-            "label": "Through a direct follow",
-            "delta": 0.45,
-            "type": "graph"
-          },
-          {
-            "label": "Freshness · 11 days ago",
-            "delta": 0.09,
-            "type": "recency"
-          },
-          {
-            "label": "Taste for post",
-            "delta": 1.35,
-            "type": "taste"
-          },
-          {
-            "label": "Semantic taste · technical essays",
-            "delta": 0.29,
-            "type": "taste"
-          },
-          {
-            "label": "Substantive writing",
-            "delta": 0.45,
-            "type": "quality"
-          },
-          {
-            "label": "Visual media",
-            "delta": 0.14,
-            "type": "quality"
-          },
-          {
-            "label": "Votes · kind:post",
-            "delta": 0.11,
-            "type": "trained"
-          },
-          {
-            "label": "Votes · format:longform",
-            "delta": 0.06,
-            "type": "trained"
-          },
-          {
-            "label": "Votes · source:rss",
-            "delta": 0.04,
-            "type": "trained"
-          },
-          {
-            "label": "Votes · hop:2",
-            "delta": -0.03,
-            "type": "trained"
-          },
-          {
-            "label": "2nd-hop diversity · #3 via same follow",
-            "delta": -1,
-            "type": "quality"
-          },
-          {
-            "label": "Feed diversity · balancing posts",
-            "delta": -1.6,
-            "type": "quality"
-          }
-        ]
-      }
-    },
-    {
-      "id": "cf682a326cd2413ff461",
-      "title": "I’ve said before: the “Hearts of Iron” episode of Neon Liberalism w/…",
-      "body": "I’ve said before: the “Hearts of Iron” episode of Neon Liberalism w/ @sjshancoxli.liberalcurrents.com & @bretdevereaux.bsky.social is unironically the best explanation of why Hegseth et al are fascist. But having worked though the ep’s reading list, & in light of this morning, I’m saying it again.",
-      "itemUri": "https://bsky.app/profile/dhnexon.net/post/3n5qikwz5pk2k",
-      "sourceUri": "https://bsky.app/profile/dhnexon.net/rss",
+      "id": "6aede8196d28570561e1",
+      "title": "I really enjoyed \"The Only Living Pickpocket in New York.\" John Turturro is great, but…",
+      "body": "I really enjoyed \"The Only Living Pickpocket in New York.\" John Turturro is great, but so many of the actors in small roles also shine and add emotional heft to the movie. https://www.indiewire.com/criticism/movies/the-only-living-pickpocket-in-new-york-review-john-turturro-1235176157/",
+      "itemUri": "https://bsky.app/profile/jonathancohn.bsky.social/post/3n5rbgg54lk26",
+      "sourceUri": "https://bsky.app/profile/jonathancohn.bsky.social/rss",
       "sourceLabel": "Bluesky",
       "adapter": "rss",
       "kind": "post",
-      "publishedAt": "2026-12-28T15:50:00.000Z",
+      "publishedAt": "2026-12-28T23:15:00.000Z",
       "tags": [],
-      "media": {
-        "engagement": {
-          "likes": 62,
-          "reposts": 10,
-          "replies": 1,
-          "quotes": 0,
-          "hasExternal": false,
-          "isQuote": false
-        }
-      },
+      "media": {},
       "live": true,
       "author": {
-        "id": "feed-1b6b2ef510c6240813fd",
-        "name": "Dan Nexon",
-        "handle": "@dhnexon.net",
-        "siteUrl": "https://dhnexon.net/",
-        "avatar": "https://i0.wp.com/www.dhnexon.net/wp-content/uploads/2021/02/cropped-1200x550_Pompeii.png?fit=32%2C32&ssl=1",
-        "color": "#1b6b2e",
+        "id": "feed-32670c7145cec5d72585",
+        "name": "Jonathan Cohn",
+        "handle": "@jonathancohn.bsky.social",
+        "siteUrl": "https://bsky.app/profile/jonathancohn.bsky.social",
+        "avatar": "JC",
+        "color": "#32670c",
         "followed": false
       },
       "vote": 0,
-      "score": 0.23,
+      "score": 0.29,
       "blame": {
         "hop": 2,
-        "summary": "Because you follow ContraPoints (Natalie Wynn), who follows Dan Nexon (discovered live via Bluesky)",
+        "summary": "Because you follow Tressie McMillan Cottom, who follows Jonathan Cohn (discovered live via Bluesky)",
         "discoveryMethod": "bluesky",
-        "intermediaryId": "contrapoints",
-        "sourceFeedUri": "https://bsky.app/profile/dhnexon.net/rss",
+        "intermediaryId": "feed-3dc6c6b3f97496c514d0",
+        "sourceFeedUri": "https://bsky.app/profile/jonathancohn.bsky.social/rss",
         "path": [
           {
             "id": "murfalo",
@@ -6656,14 +6572,14 @@
             "feedUri": "https://murfalo.com/rss.xml"
           },
           {
-            "id": "contrapoints",
-            "name": "ContraPoints (Natalie Wynn)",
-            "feedUri": "https://www.youtube.com/feeds/videos.xml?channel_id=UCNvsIonJdJ5E4EXMa65VYpA"
+            "id": "feed-3dc6c6b3f97496c514d0",
+            "name": "Tressie McMillan Cottom",
+            "feedUri": "https://bsky.app/profile/tressiemcphd.bsky.social/rss"
           },
           {
-            "id": "feed-1b6b2ef510c6240813fd",
-            "name": "Dan Nexon",
-            "feedUri": "https://bsky.app/profile/dhnexon.net/rss"
+            "id": "feed-32670c7145cec5d72585",
+            "name": "Jonathan Cohn",
+            "feedUri": "https://bsky.app/profile/jonathancohn.bsky.social/rss"
           }
         ],
         "factors": [
@@ -6673,18 +6589,18 @@
             "type": "graph"
           },
           {
-            "label": "Freshness · 9h ago",
-            "delta": 1.55,
+            "label": "Freshness · 5h ago",
+            "delta": 1.72,
             "type": "recency"
           },
           {
             "label": "Taste for post",
-            "delta": 0.34,
+            "delta": 0.88,
             "type": "taste"
           },
           {
-            "label": "Strong 2nd-hop engagement (62 likes)",
-            "delta": 0.38,
+            "label": "Shares a link with commentary",
+            "delta": 0.2,
             "type": "quality"
           },
           {
@@ -6703,145 +6619,18 @@
             "type": "trained"
           },
           {
-            "label": "Votes · word:episode",
-            "delta": -0.03,
-            "type": "trained"
-          },
-          {
-            "label": "Other learned features (1)",
+            "label": "Votes · format:micro",
             "delta": 0.02,
             "type": "trained"
           },
           {
-            "label": "2nd-hop diversity · #3 via same follow",
-            "delta": -1,
+            "label": "2nd-hop diversity · #4 via same follow",
+            "delta": -1.5,
             "type": "quality"
           },
           {
             "label": "Feed diversity · balancing posts",
             "delta": -1.6,
-            "type": "quality"
-          }
-        ]
-      }
-    },
-    {
-      "id": "982421101f8cee286305",
-      "title": "The Twin-T Active Notch Filter (ft. Mr. Spock)",
-      "body": "This is a follow up to our previous episode on the Apollo Comms system (Part 42), explaining how the active twin-T filter we used works. And a bit of a rant for and against AI (don't use it in your Thumbnails!). And a little help from our good friend Mr. Spock. RIGOL RSA800: https://www.rigolna.com/products/spectrum-analyzers/rsa800/…",
-      "itemUri": "https://www.youtube.com/watch?v=tqHdkMiIOcw",
-      "sourceUri": "https://www.youtube.com/feeds/videos.xml?channel_id=UC3bosUr3WlKYm4sBaLs-Adw",
-      "sourceLabel": "CuriousMarc",
-      "adapter": "youtube",
-      "kind": "video",
-      "publishedAt": "2026-12-16T09:49:40.000Z",
-      "tags": [],
-      "media": {
-        "image": "https://i.ytimg.com/vi/tqHdkMiIOcw/hqdefault.jpg",
-        "engagement": {
-          "views": 51561,
-          "likes": 2015
-        }
-      },
-      "live": true,
-      "author": {
-        "id": "feed-e3e084cbca49082d641c",
-        "name": "CuriousMarc",
-        "handle": "@www.youtube.com",
-        "siteUrl": "https://www.youtube.com/channel/UC3bosUr3WlKYm4sBaLs-Adw",
-        "avatar": "C",
-        "color": "#e3e084",
-        "followed": false
-      },
-      "vote": 0,
-      "score": 0.1,
-      "blame": {
-        "hop": 2,
-        "summary": "Because you follow HackerSpace, who follows CuriousMarc (via ourspace:following)",
-        "discoveryMethod": "ourspace",
-        "intermediaryId": "hackerspace",
-        "sourceFeedUri": "https://www.youtube.com/feeds/videos.xml?channel_id=UC3bosUr3WlKYm4sBaLs-Adw",
-        "path": [
-          {
-            "id": "murfalo",
-            "name": "murfalo",
-            "feedUri": "https://murfalo.com/rss.xml"
-          },
-          {
-            "id": "hackerspace",
-            "name": "HackerSpace",
-            "feedUri": "https://ml.murfalo.com/HackerSpace.xml"
-          },
-          {
-            "id": "feed-e3e084cbca49082d641c",
-            "name": "CuriousMarc",
-            "feedUri": "https://www.youtube.com/feeds/videos.xml?channel_id=UC3bosUr3WlKYm4sBaLs-Adw"
-          }
-        ],
-        "factors": [
-          {
-            "label": "Through a direct follow",
-            "delta": 0.45,
-            "type": "graph"
-          },
-          {
-            "label": "Freshness · 13 days ago",
-            "delta": 0.64,
-            "type": "recency"
-          },
-          {
-            "label": "Taste keyword · ai",
-            "delta": 0.45,
-            "type": "taste"
-          },
-          {
-            "label": "Semantic taste · AI",
-            "delta": 0.12,
-            "type": "taste"
-          },
-          {
-            "label": "Full video / essay",
-            "delta": 0.75,
-            "type": "quality"
-          },
-          {
-            "label": "Visual media",
-            "delta": 0.14,
-            "type": "quality"
-          },
-          {
-            "label": "Votes · kind:video",
-            "delta": -0.04,
-            "type": "trained"
-          },
-          {
-            "label": "Votes · hop:2",
-            "delta": -0.04,
-            "type": "trained"
-          },
-          {
-            "label": "Votes · source:youtube",
-            "delta": 0.01,
-            "type": "trained"
-          },
-          {
-            "label": "Votes · word:twin",
-            "delta": -0.01,
-            "type": "trained"
-          },
-          {
-            "label": "Daily variety",
-            "delta": 0.03,
-            "type": "quality"
-          },
-          {
-            "label": "2nd-hop diversity · #17 via same follow",
-            "delta": -2,
-            "type": "quality"
-          },
-          {
-            "label": "Feed diversity · balancing videos",
-            "delta": -0.4,
             "type": "quality"
           }
         ]
@@ -6896,7 +6685,7 @@
             "type": "graph"
           },
           {
-            "label": "Older · 37 days ago",
+            "label": "Older · 38 days ago",
             "delta": -1.8,
             "type": "recency"
           },
@@ -6979,41 +6768,41 @@
       }
     },
     {
-      "id": "0bd1c5c03e3bf59ce1fd",
-      "title": "Root Access in One Second: Linux Dirty Wrap - Computerphile",
-      "body": "Can a simple Python script give an attacker full control over a Linux server? In this episode, Dr. Steve Bagley breaks down the \"Dirty Wrap\" exploit—a local privilege escalation vulnerability. Learn how a bug in the Linux kernel's TLS module allows attackers to overwrite file caches in memory, bypassing security permissions to gain…",
-      "itemUri": "https://www.youtube.com/watch?v=GjPUCgL7YdA",
-      "sourceUri": "https://www.youtube.com/feeds/videos.xml?channel_id=UC9-y-6csu5WGm29I7JiwpnA",
-      "sourceLabel": "Computerphile",
+      "id": "982421101f8cee286305",
+      "title": "The Twin-T Active Notch Filter (ft. Mr. Spock)",
+      "body": "This is a follow up to our previous episode on the Apollo Comms system (Part 42), explaining how the active twin-T filter we used works. And a bit of a rant for and against AI (don't use it in your Thumbnails!). And a little help from our good friend Mr. Spock. RIGOL RSA800: https://www.rigolna.com/products/spectrum-analyzers/rsa800/…",
+      "itemUri": "https://www.youtube.com/watch?v=tqHdkMiIOcw",
+      "sourceUri": "https://www.youtube.com/feeds/videos.xml?channel_id=UC3bosUr3WlKYm4sBaLs-Adw",
+      "sourceLabel": "CuriousMarc",
       "adapter": "youtube",
       "kind": "video",
-      "publishedAt": "2026-12-18T15:15:01.000Z",
+      "publishedAt": "2026-12-16T09:49:40.000Z",
       "tags": [],
       "media": {
-        "image": "https://i.ytimg.com/vi/GjPUCgL7YdA/hqdefault.jpg",
+        "image": "https://i.ytimg.com/vi/tqHdkMiIOcw/hqdefault.jpg",
         "engagement": {
-          "views": 175828,
-          "likes": 2265
+          "views": 51606,
+          "likes": 2015
         }
       },
       "live": true,
       "author": {
-        "id": "feed-5925d3bfcd8910da8986",
-        "name": "Computerphile",
+        "id": "feed-e3e084cbca49082d641c",
+        "name": "CuriousMarc",
         "handle": "@www.youtube.com",
-        "siteUrl": "https://www.youtube.com/channel/UC9-y-6csu5WGm29I7JiwpnA",
+        "siteUrl": "https://www.youtube.com/channel/UC3bosUr3WlKYm4sBaLs-Adw",
         "avatar": "C",
-        "color": "#5925d3",
+        "color": "#e3e084",
         "followed": false
       },
       "vote": 0,
-      "score": 0.08,
+      "score": 0.09,
       "blame": {
         "hop": 2,
-        "summary": "Because you follow HackerSpace, who follows Computerphile (via ourspace:following)",
+        "summary": "Because you follow HackerSpace, who follows CuriousMarc (via ourspace:following)",
         "discoveryMethod": "ourspace",
         "intermediaryId": "hackerspace",
-        "sourceFeedUri": "https://www.youtube.com/feeds/videos.xml?channel_id=UC9-y-6csu5WGm29I7JiwpnA",
+        "sourceFeedUri": "https://www.youtube.com/feeds/videos.xml?channel_id=UC3bosUr3WlKYm4sBaLs-Adw",
         "path": [
           {
             "id": "murfalo",
@@ -7026,9 +6815,9 @@
             "feedUri": "https://ml.murfalo.com/HackerSpace.xml"
           },
           {
-            "id": "feed-5925d3bfcd8910da8986",
-            "name": "Computerphile",
-            "feedUri": "https://www.youtube.com/feeds/videos.xml?channel_id=UC9-y-6csu5WGm29I7JiwpnA"
+            "id": "feed-e3e084cbca49082d641c",
+            "name": "CuriousMarc",
+            "feedUri": "https://www.youtube.com/feeds/videos.xml?channel_id=UC3bosUr3WlKYm4sBaLs-Adw"
           }
         ],
         "factors": [
@@ -7038,33 +6827,260 @@
             "type": "graph"
           },
           {
-            "label": "Freshness · 10 days ago",
-            "delta": 0.8,
+            "label": "Freshness · 13 days ago",
+            "delta": 0.63,
             "type": "recency"
           },
           {
-            "label": "Taste keyword · linux",
-            "delta": 0.46,
+            "label": "Taste keyword · ai",
+            "delta": 0.45,
             "type": "taste"
           },
           {
-            "label": "Taste keyword · python",
+            "label": "Semantic taste · AI",
+            "delta": 0.12,
+            "type": "taste"
+          },
+          {
+            "label": "Full video / essay",
+            "delta": 0.75,
+            "type": "quality"
+          },
+          {
+            "label": "Visual media",
+            "delta": 0.14,
+            "type": "quality"
+          },
+          {
+            "label": "Votes · kind:video",
+            "delta": -0.04,
+            "type": "trained"
+          },
+          {
+            "label": "Votes · hop:2",
+            "delta": -0.04,
+            "type": "trained"
+          },
+          {
+            "label": "Votes · source:youtube",
+            "delta": 0.01,
+            "type": "trained"
+          },
+          {
+            "label": "Votes · word:twin",
+            "delta": -0.01,
+            "type": "trained"
+          },
+          {
+            "label": "Daily variety",
+            "delta": 0.03,
+            "type": "quality"
+          },
+          {
+            "label": "2nd-hop diversity · #17 via same follow",
+            "delta": -2,
+            "type": "quality"
+          },
+          {
+            "label": "Feed diversity · balancing videos",
+            "delta": -0.4,
+            "type": "quality"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ee94f394baa446480a86",
+      "title": "Cuba is not an imminent military threat to the United States. In our lifetimes we have…",
+      "body": "Cuba is not an imminent military threat to the United States. In our lifetimes we have learned - repeatedly and the hard way - just because a country has a bad regime doesn’t mean you send American troops to engage in war.",
+      "itemUri": "https://bsky.app/profile/petebuttigieg.bsky.social/post/3n5qitjhkt22f",
+      "sourceUri": "https://bsky.app/profile/petebuttigieg.bsky.social/rss",
+      "sourceLabel": "Bluesky",
+      "adapter": "rss",
+      "kind": "post",
+      "publishedAt": "2026-12-28T15:55:00.000Z",
+      "tags": [],
+      "media": {
+        "engagement": {
+          "likes": 11452,
+          "reposts": 1909,
+          "replies": 589,
+          "quotes": 176,
+          "hasExternal": false,
+          "isQuote": false
+        }
+      },
+      "live": true,
+      "author": {
+        "id": "feed-db649762470d61ce3515",
+        "name": "Pete Buttigieg",
+        "handle": "@petebuttigieg.bsky.social",
+        "siteUrl": "https://bsky.app/profile/petebuttigieg.bsky.social",
+        "avatar": "PB",
+        "color": "#db6497",
+        "followed": false
+      },
+      "vote": 0,
+      "score": 0.26,
+      "blame": {
+        "hop": 2,
+        "summary": "Because you follow Roxane Gay, who follows Pete Buttigieg (discovered live via Bluesky)",
+        "discoveryMethod": "bluesky",
+        "intermediaryId": "roxane-gay",
+        "sourceFeedUri": "https://bsky.app/profile/petebuttigieg.bsky.social/rss",
+        "path": [
+          {
+            "id": "murfalo",
+            "name": "murfalo",
+            "feedUri": "https://murfalo.com/rss.xml"
+          },
+          {
+            "id": "roxane-gay",
+            "name": "Roxane Gay",
+            "feedUri": "https://audacity.substack.com/feed"
+          },
+          {
+            "id": "feed-db649762470d61ce3515",
+            "name": "Pete Buttigieg",
+            "feedUri": "https://bsky.app/profile/petebuttigieg.bsky.social/rss"
+          }
+        ],
+        "factors": [
+          {
+            "label": "Through a direct follow",
+            "delta": 0.45,
+            "type": "graph"
+          },
+          {
+            "label": "Freshness · 13h ago",
+            "delta": 1.39,
+            "type": "recency"
+          },
+          {
+            "label": "Taste for post",
             "delta": 0.34,
             "type": "taste"
           },
           {
-            "label": "Taste keyword · kernel",
-            "delta": 0.34,
+            "label": "Standout 2nd-hop engagement (11452 likes)",
+            "delta": 0.62,
+            "type": "quality"
+          },
+          {
+            "label": "Votes · kind:post",
+            "delta": 0.12,
+            "type": "trained"
+          },
+          {
+            "label": "Votes · source:rss",
+            "delta": 0.04,
+            "type": "trained"
+          },
+          {
+            "label": "Votes · hop:2",
+            "delta": -0.04,
+            "type": "trained"
+          },
+          {
+            "label": "Votes · format:micro",
+            "delta": 0.02,
+            "type": "trained"
+          },
+          {
+            "label": "Daily variety",
+            "delta": -0.08,
+            "type": "quality"
+          },
+          {
+            "label": "2nd-hop diversity · #3 via same follow",
+            "delta": -1,
+            "type": "quality"
+          },
+          {
+            "label": "Feed diversity · balancing posts",
+            "delta": -1.6,
+            "type": "quality"
+          }
+        ]
+      }
+    },
+    {
+      "id": "5b9143ccdae2e35c8cb5",
+      "title": "talking AI in game dev w. Epic Games coder Dietmar Hauser",
+      "body": "a conversation with Dietmar Hauser, who is a principal software engineer at Epic Games, about programming, AI, and its role in game development, hosted and moderated by @jackgeneralist 💖 Patreon ❱ https://www.patreon.com/acegikmo 🐦 Bsky ❱ https://bsky.app/profile/freya.bsky.social 🦋 Twitter ❱ https://twitter.com/FreyaHolmer 📺 Twitch ❱…",
+      "itemUri": "https://www.youtube.com/watch?v=fgGo9YG2Gmg",
+      "sourceUri": "https://www.youtube.com/feeds/videos.xml?channel_id=UC7M-Wz4zK8oikt6ATcoTwBA",
+      "sourceLabel": "Freya Holmér",
+      "adapter": "youtube",
+      "kind": "video",
+      "publishedAt": "2026-11-06T23:17:55.000Z",
+      "tags": [],
+      "media": {
+        "image": "https://i.ytimg.com/vi/fgGo9YG2Gmg/hqdefault.jpg",
+        "engagement": {
+          "views": 50412,
+          "likes": 505
+        }
+      },
+      "live": true,
+      "author": {
+        "id": "feed-dcb954c95400fbd03822",
+        "name": "Freya Holmér",
+        "handle": "@www.youtube.com",
+        "siteUrl": "https://www.youtube.com/channel/UC7M-Wz4zK8oikt6ATcoTwBA",
+        "avatar": "FH",
+        "color": "#dcb954",
+        "followed": false
+      },
+      "vote": 0,
+      "score": 0.08,
+      "blame": {
+        "hop": 2,
+        "summary": "Because you follow HackerSpace, who follows Freya Holmér (via ourspace:following)",
+        "discoveryMethod": "ourspace",
+        "intermediaryId": "hackerspace",
+        "sourceFeedUri": "https://www.youtube.com/feeds/videos.xml?channel_id=UC7M-Wz4zK8oikt6ATcoTwBA",
+        "path": [
+          {
+            "id": "murfalo",
+            "name": "murfalo",
+            "feedUri": "https://murfalo.com/rss.xml"
+          },
+          {
+            "id": "hackerspace",
+            "name": "HackerSpace",
+            "feedUri": "https://ml.murfalo.com/HackerSpace.xml"
+          },
+          {
+            "id": "feed-dcb954c95400fbd03822",
+            "name": "Freya Holmér",
+            "feedUri": "https://www.youtube.com/feeds/videos.xml?channel_id=UC7M-Wz4zK8oikt6ATcoTwBA"
+          }
+        ],
+        "factors": [
+          {
+            "label": "Through a direct follow",
+            "delta": 0.45,
+            "type": "graph"
+          },
+          {
+            "label": "Older video · 52 days ago",
+            "delta": -0.54,
+            "type": "recency"
+          },
+          {
+            "label": "Taste keyword · ai",
+            "delta": 0.61,
             "type": "taste"
           },
           {
-            "label": "Semantic taste · software",
-            "delta": 0.42,
+            "label": "Taste keyword · software",
+            "delta": 0.45,
             "type": "taste"
           },
           {
-            "label": "Semantic avoid · crypto",
-            "delta": -1.12,
+            "label": "Semantic taste · AI",
+            "delta": 0.72,
             "type": "taste"
           },
           {
@@ -7247,44 +7263,35 @@
       }
     },
     {
-      "id": "5d3886a47c86bf6018b9",
-      "title": "We’re banning landlords and brokers from listing AI-generated videos and photos of…",
-      "body": "We’re banning landlords and brokers from listing AI-generated videos and photos of apartments without telling New Yorkers. We’re cracking down on rental ripoffs — because New Yorkers deserve to know if they’re looking at a real apartment, or just AI slop.",
-      "itemUri": "https://bsky.app/profile/mayor.nyc.gov/post/3n5f2xlfrvc25",
-      "sourceUri": "https://bsky.app/profile/mayor.nyc.gov/rss",
-      "sourceLabel": "Bluesky",
+      "id": "184e8622556b0738a6d1",
+      "title": "B4: Experience with a Globally-Deployed Software Defined WAN",
+      "body": "Abstract We present the design, implementation, and evaluation of B4, a private WAN connecting Google’s data centers across the planet. B4 has a number of unique characteristics: i) massive bandwidth requirements deployed to a modest number of sites, ii) elastic traffic demand that seeks to maximize average bandwidth, and iii) full…",
+      "itemUri": "https://paperswelove.org/papers/b4-experience-with-a-globally-deployed-software-de-0f56e9e9/",
+      "sourceUri": "https://paperswelove.org/papers_feed.xml",
+      "sourceLabel": "Papers We Love - Papers",
       "adapter": "rss",
-      "kind": "post",
-      "publishedAt": "2026-12-24T02:47:00.000Z",
+      "kind": "paper",
+      "publishedAt": "2026-09-01T00:48:01.000Z",
       "tags": [],
-      "media": {
-        "engagement": {
-          "likes": 27133,
-          "reposts": 4357,
-          "replies": 372,
-          "quotes": 471,
-          "hasExternal": false,
-          "isQuote": false
-        }
-      },
+      "media": {},
       "live": true,
       "author": {
-        "id": "feed-119eb1f409dec775c42d",
-        "name": "Mayor Zohran Kwame Mamdani",
-        "handle": "@mayor.nyc.gov",
-        "siteUrl": "https://bsky.app/profile/mayor.nyc.gov",
-        "avatar": "MZ",
-        "color": "#119eb1",
+        "id": "feed-0c1ddb7f3ba9025c12b1",
+        "name": "Papers We Love - Papers",
+        "handle": "@paperswelove.org",
+        "siteUrl": "https://paperswelove.org/papers/",
+        "avatar": "PW",
+        "color": "#0c1ddb",
         "followed": false
       },
       "vote": 0,
-      "score": -0.1,
+      "score": 0.3,
       "blame": {
         "hop": 2,
-        "summary": "Because you follow Simon Willison, who follows Mayor Zohran Kwame Mamdani (discovered live via Bluesky)",
-        "discoveryMethod": "bluesky",
-        "intermediaryId": "simon-willison",
-        "sourceFeedUri": "https://bsky.app/profile/mayor.nyc.gov/rss",
+        "summary": "Because you follow HackerSpace, who follows Papers We Love - Papers (via ourspace:following)",
+        "discoveryMethod": "ourspace",
+        "intermediaryId": "hackerspace",
+        "sourceFeedUri": "https://paperswelove.org/papers_feed.xml",
         "path": [
           {
             "id": "murfalo",
@@ -7292,14 +7299,14 @@
             "feedUri": "https://murfalo.com/rss.xml"
           },
           {
-            "id": "simon-willison",
-            "name": "Simon Willison",
-            "feedUri": "https://simonwillison.net/atom/entries/"
+            "id": "hackerspace",
+            "name": "HackerSpace",
+            "feedUri": "https://ml.murfalo.com/HackerSpace.xml"
           },
           {
-            "id": "feed-119eb1f409dec775c42d",
-            "name": "Mayor Zohran Kwame Mamdani",
-            "feedUri": "https://bsky.app/profile/mayor.nyc.gov/rss"
+            "id": "feed-0c1ddb7f3ba9025c12b1",
+            "name": "Papers We Love - Papers",
+            "feedUri": "https://paperswelove.org/papers_feed.xml"
           }
         ],
         "factors": [
@@ -7309,38 +7316,38 @@
             "type": "graph"
           },
           {
-            "label": "Broad Bluesky follow list (1,495 follows)",
-            "delta": -0.65,
-            "type": "graph"
-          },
-          {
-            "label": "Freshness · 5 days ago",
-            "delta": 0.07,
+            "label": "Older paper · 119 days ago",
+            "delta": -1.11,
             "type": "recency"
           },
           {
-            "label": "Taste for post",
-            "delta": 0.34,
+            "label": "Taste for paper",
+            "delta": 1.35,
             "type": "taste"
           },
           {
-            "label": "Taste keyword · ai",
+            "label": "Taste keyword · software",
             "delta": 0.61,
             "type": "taste"
           },
           {
-            "label": "Semantic taste · AI",
-            "delta": 0.92,
+            "label": "Semantic taste · software",
+            "delta": 0.85,
             "type": "taste"
           },
           {
-            "label": "Standout 2nd-hop engagement (27133 likes)",
-            "delta": 0.62,
+            "label": "Research publication",
+            "delta": 0.3,
             "type": "quality"
           },
           {
-            "label": "Votes · kind:post",
-            "delta": 0.12,
+            "label": "Votes · kind:paper",
+            "delta": -0.09,
+            "type": "trained"
+          },
+          {
+            "label": "Votes · format:paper",
+            "delta": -0.06,
             "type": "trained"
           },
           {
@@ -7354,18 +7361,8 @@
             "type": "trained"
           },
           {
-            "label": "Votes · format:micro",
-            "delta": 0.02,
-            "type": "trained"
-          },
-          {
-            "label": "2nd-hop diversity · #3 via same follow",
-            "delta": -1,
-            "type": "quality"
-          },
-          {
-            "label": "Feed diversity · balancing posts",
-            "delta": -1.6,
+            "label": "2nd-hop diversity · #19 via same follow",
+            "delta": -2,
             "type": "quality"
           }
         ]
